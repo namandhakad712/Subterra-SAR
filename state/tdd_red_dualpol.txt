@@ -1,0 +1,5 @@
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_physics_invariants.py::test_dual_pol_dvol_is_bounded_crosspol_fraction
+1 failed, 13 warnings in 2.05s

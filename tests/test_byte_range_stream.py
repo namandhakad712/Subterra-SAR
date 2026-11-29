@@ -13,6 +13,7 @@ from subterra_sar.ingest.asf_stream import (
     NisarGcovReader,
     cmr_granule_query,
     get_earthdata_credentials,
+    stream_granule_slice,
 )
 
 from tests.conftest import GRANULE_ID
@@ -126,3 +127,49 @@ def test_cmr_query_network_failure_is_captured_not_raised():
     assert res["status"] == "NETWORK_UNAVAILABLE"
     assert "network unreachable" in res["error"]
     assert res["granule_ids"] == []
+
+
+def test_reader_opens_dhdh_granule_without_vv(nisar_dhdh_test_granule):
+    """Real NISAR Thar acquisitions are DHDH (HH/HV only, no VVVV dataset).
+    The reader must open them and read_bbox must omit the absent channel
+    so the dual-pol decomposition path (see physics tests) can consume it."""
+    path, meta = nisar_dhdh_test_granule
+    reader = NisarGcovReader.open_file(path, band="L")
+    try:
+        assert reader.granule_id == "NISAR_L2_GCOV_TEST_DHDH"
+        assert reader.shape == (meta["nr"], meta["nc"])
+        bbox = (meta["x"][10], meta["y"][-10], meta["x"][-10], meta["y"][10])
+        data = reader.read_bbox(bbox)
+        assert "VV" not in data
+        assert data["HH"].shape == data["HV"].shape
+        assert data["HH"].size > 0
+    finally:
+        reader.close()
+
+
+def test_open_https_accepts_prebuilt_fsspec_filesystem(nisar_dhdh_test_granule):
+    """EDL bearer-token streaming: earthaccess.get_fsspec_https_session()
+    returns a pre-built fsspec filesystem; open_https must accept it via
+    fs= instead of building its own basic-auth filesystem (Earthdata cloud
+    granules need the session route). Verified offline with a local fs."""
+    import fsspec
+    path, _ = nisar_dhdh_test_granule
+    fs = fsspec.filesystem("file")
+    reader = NisarGcovReader.open_https(path, band="L", fs=fs)
+    try:
+        assert reader.granule_id == "NISAR_L2_GCOV_TEST_DHDH"
+        assert reader.shape[0] > 0 and reader.shape[1] > 0
+    finally:
+        reader.close()
+
+
+def test_stream_granule_slice_passes_fs_through(nisar_dhdh_test_granule):
+    """stream_granule_slice must forward fs= (telemetry path, never raises)."""
+    import fsspec
+    path, meta = nisar_dhdh_test_granule
+    fs = fsspec.filesystem("file")
+    bbox = (meta["x"][10], meta["y"][-10], meta["x"][-10], meta["y"][10])
+    tel = stream_granule_slice(path, bbox, band="L", fs=fs)
+    assert tel["status"] == "OK"
+    assert tel["granule_id"] == "NISAR_L2_GCOV_TEST_DHDH"
+    assert tel["slice_shape"][0] > 0

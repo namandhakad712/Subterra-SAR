@@ -4,6 +4,13 @@ Implements exactly:
   delta_p = lambda_0 / (2 pi eps'')                      [skin depth]
   D_vol   = sigma0_L,HV / (sigma0_L,HH + sigma0_L,VV)     [depolarization]
   S_anom  = Z(delta_sigma_sub) * I(sigma_S,HH < -16 dB) * (1 + Z(D_vol))
+
+Dual-pol (DHDH) mode: real NISAR Thar acquisitions ship HH/HV only
+(e.g. NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_*; see
+docs/literature_review.md row 10). With l_vv=None the observable-Span
+depolarization proxy D_vol_dp = 2*HV / (HH + 2*HV) is used (reciprocity
+VH == HV): the cross-pol fraction of the dual-pol total power, bounded
+in [0, 1]. The mode is recorded in every output dict for provenance.
 """
 import numpy as np
 
@@ -34,11 +41,18 @@ def delta_sigma_sub_db(l_hh_filt, s_hh_filt):
     return lin_to_db(l_hh_filt) - lin_to_db(s_hh_filt)
 
 
-def depolarization_index(l_hv_filt, l_hh_filt, l_vv_filt, eps=1e-12):
-    """Subsurface volume depolarization index D_vol."""
-    return (np.asarray(l_hv_filt, dtype=np.float64)
-            / (np.asarray(l_hh_filt, dtype=np.float64)
-               + np.asarray(l_vv_filt, dtype=np.float64) + eps))
+def depolarization_index(l_hv_filt, l_hh_filt, l_vv_filt=None, eps=1e-12):
+    """Subsurface volume depolarization index D_vol.
+
+    Quad-pol:  D_vol = HV / (HH + VV)            (blueprint eq. 2).
+    Dual-pol:  D_vol_dp = 2*HV / (HH + 2*HV)     (DHDH granules, l_vv=None).
+    """
+    hv = np.asarray(l_hv_filt, dtype=np.float64)
+    hh = np.asarray(l_hh_filt, dtype=np.float64)
+    if l_vv_filt is None:
+        return 2.0 * hv / (hh + 2.0 * hv + eps)
+    vv = np.asarray(l_vv_filt, dtype=np.float64)
+    return hv / (hh + vv + eps)
 
 
 def anomaly_score(delta_sigma_db, s_hh_filt, d_vol,
@@ -61,23 +75,36 @@ def idealized_burial_depth_m(delta_db, skin_depth_m):
     return float(delta_db) * float(skin_depth_m) / 17.37
 
 
-def filter_covariance_channels(l_hh, l_hv, l_vv, enl=16.0, window=5):
-    """Refined-Lee filter each channel with the total power as edge guide."""
+def filter_covariance_channels(l_hh, l_hv, l_vv=None, enl=16.0, window=5):
+    """Refined-Lee filter each channel with the total power as edge guide.
 
-    guide = (np.asarray(l_hh, np.float64) + 2.0 * np.asarray(l_hv, np.float64)
-             + np.asarray(l_vv, np.float64))
+    Dual-pol (l_vv=None): the guide is the observable Span proxy HH + 2*HV.
+    """
+    hh = np.asarray(l_hh, np.float64)
+    hv = np.asarray(l_hv, np.float64)
+    if l_vv is None:
+        guide = hh + 2.0 * hv
+        vv_out = None
+    else:
+        vv = np.asarray(l_vv, np.float64)
+        guide = hh + 2.0 * hv + vv
+        vv_out = refined_lee(l_vv, window=window, enl=enl, guide=guide)
     return {
         "HH": refined_lee(l_hh, window=window, enl=enl, guide=guide),
         "HV": refined_lee(l_hv, window=window, enl=enl, guide=guide),
-        "VV": refined_lee(l_vv, window=window, enl=enl, guide=guide),
+        "VV": vv_out,
     }
 
 
 def subsurface_decomposition(l_hh, l_hv, l_vv, s_hh, enl=16.0, window=5):
     """Full Agent 2 chain: filter -> indices -> composite score.
 
+    l_vv may be None for DHDH dual-pol granules (HH/HV only); the mode is
+    recorded as pol_mode in the result for provenance.
+
     Returns a dict of float32 arrays:
-      delta_sigma_sub_db, d_vol, s_anom, s_hh_db, l_hh_db, filtered channels.
+      delta_sigma_sub_db, d_vol, s_anom, s_hh_db, l_hh_db, filtered channels,
+      pol_mode ("quad" | "dual").
     """
     lf = filter_covariance_channels(l_hh, l_hv, l_vv, enl=enl, window=window)
     sf = {"HH": refined_lee(s_hh, window=window, enl=enl, guide=None)}
@@ -86,6 +113,7 @@ def subsurface_decomposition(l_hh, l_hv, l_vv, s_hh, enl=16.0, window=5):
     s_anom = anomaly_score(delta, sf["HH"], d_vol)
     return {
         "l_filt": lf, "s_filt": sf,
+        "pol_mode": "dual" if l_vv is None else "quad",
         "delta_sigma_sub_db": delta.astype(np.float32),
         "d_vol": d_vol.astype(np.float32),
         "s_anom": s_anom.astype(np.float32),

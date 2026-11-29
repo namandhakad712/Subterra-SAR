@@ -144,20 +144,28 @@ class NisarGcovReader:
         return cls(h5py.File(path, "r"), band, source=str(path))
 
     @classmethod
-    def open_https(cls, url, band="L", credentials=None, storage_options=None):
+    def open_https(cls, url, band="L", credentials=None, storage_options=None,
+                   fs=None):
         """HTTP byte-range streaming open (fsspec + h5py). No full download:
-        h5py reads only the chunks backing the requested slice."""
+        h5py reads only the chunks backing the requested slice.
+
+        fs: optional pre-built fsspec filesystem (e.g. from
+        earthaccess.get_fsspec_https_session()). This is the Earthdata-
+        recommended bearer-token route for cloud-hosted granules and takes
+        precedence over credentials/storage_options.
+        """
         import h5py
-        try:
-            import fsspec
-        except ImportError as exc:
-            raise ImportError(f"fsspec required for HTTPS streaming: {exc}")
-        opts = dict(storage_options or {})
-        if credentials is not None:
-            opts.setdefault("client_kwargs", {})
-            opts["client_kwargs"].setdefault(
-                "auth", (credentials.username, credentials.password))
-        fs = fsspec.filesystem("https", **opts)
+        if fs is None:
+            try:
+                import fsspec
+            except ImportError as exc:
+                raise ImportError(f"fsspec required for HTTPS streaming: {exc}")
+            opts = dict(storage_options or {})
+            if credentials is not None:
+                opts.setdefault("client_kwargs", {})
+                opts["client_kwargs"].setdefault(
+                    "auth", (credentials.username, credentials.password))
+            fs = fsspec.filesystem("https", **opts)
         return cls(h5py.File(fs.open(url, "rb"), "r"), band, source=url)
 
     # -- helpers -----------------------------------------------------------
@@ -214,13 +222,17 @@ class NisarGcovReader:
         return out
 
 
-def stream_granule_slice(url, bbox_utm, credentials=None, band="L"):
-    """Attempt an authenticated/anonymous byte-range slice. Never raises."""
+def stream_granule_slice(url, bbox_utm, credentials=None, band="L", fs=None):
+    """Attempt an authenticated/anonymous byte-range slice. Never raises.
+
+    fs: optional pre-built fsspec filesystem (earthaccess EDL session).
+    """
     telemetry = {"url": url, "stage": "BYTE_RANGE_READ", "utc": utc_now(),
-                 "status": "OK", "error": None}
+                 "status": "OK", "error": None,
+                 "fs_session": "earthaccess_https" if fs is not None else None}
     try:
         reader = NisarGcovReader.open_https(url, band=band,
-                                            credentials=credentials)
+                                            credentials=credentials, fs=fs)
         try:
             data = reader.read_bbox(bbox_utm)
             telemetry["slice_shape"] = data["HH"].shape

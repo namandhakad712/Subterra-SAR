@@ -129,6 +129,23 @@ def live_ingest_attempt(target_cfg, collections, pixel_budget_deg=0.5):
         except Exception as exc:  # noqa: BLE001
             tel["earthaccess"] = {"status": "FAILED",
                                   "error": f"{type(exc).__name__}: {exc}"}
+        # EDL bearer-token route: a pre-built fsspec https session from
+        # earthaccess is the reliable way to stream cloud granules (basic
+        # auth alone does not clear the URS OAuth redirect).
+        if tel["earthaccess"] and tel["earthaccess"].get("status") == "OK":
+            try:
+                https_fs = earthaccess.get_fsspec_https_session()
+                tel["byte_range_attempts"].append(
+                    stream_granule_slice(
+                        data_urls[0] if data_urls else tel["granule_data_urls"][0],
+                        _subtile_bbox_utm(bbox), credentials=creds, fs=https_fs))
+            except Exception as exc:  # noqa: BLE001
+                tel["byte_range_attempts"].append({
+                    "url": (data_urls or tel["granule_data_urls"] or [""])[0],
+                    "stage": "BYTE_RANGE_READ", "utc": utc_now(),
+                    "status": "FAILED",
+                    "fs_session": "earthaccess_https",
+                    "error": f"{type(exc).__name__}: {exc}"})
 
     if creds is None:
         tel["outcome"] = "BLOCKED_NO_CREDENTIALS"

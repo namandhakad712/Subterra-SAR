@@ -15,6 +15,7 @@ from subterra_sar.physics.decomposition import (
     delta_sigma_sub_db,
     idealized_burial_depth_m,
     skin_depth,
+    subsurface_decomposition,
 )
 from subterra_sar.sim.synthetic_scene import make_channel_only_scene
 from subterra_sar.discovery.topology_miner import run_detection
@@ -150,3 +151,50 @@ def test_synthetic_channel_injection_recovered_iou_gt_90pct():
     truth = binary_dilation(scene["channel_centerline"], structure=disk(radius))
     iou = np.logical_and(det, truth).sum() / np.logical_or(det, truth).sum()
     assert iou > 0.90, f"IoU={iou:.3f}"
+
+
+# ------------------------------------------- dual-pol (DHDH) invariants
+# Real NISAR Thar granules are DHDH (HH/HV only, no VVVV); see
+# docs/literature_review.md row 10 and state/run_manifest.json granule IDs.
+def test_dual_pol_dvol_is_bounded_crosspol_fraction():
+    """DHDH proxy D_vol = 2*HV / (HH + 2*HV) is the cross-pol fraction of
+    the observable dual-pol Span (reciprocity VH == HV), hence in [0, 1]."""
+    rng = np.random.default_rng(3)
+    hh = 10 ** (-16 / 10.0) * rng.gamma(16.0, 1 / 16.0, size=(64, 64))
+    hv = hh * rng.uniform(0.01, 0.9, size=(64, 64))
+    d = depolarization_index(hv, hh, None)
+    assert np.all(d >= 0.0) and np.all(d <= 1.0)
+    # no cross-pol -> no depolarization
+    assert np.allclose(depolarization_index(np.zeros_like(hh), hh, None), 0.0)
+
+
+def test_dual_pol_decomposition_labels_mode_and_stays_finite():
+    """Full Agent-2 chain must run on HH/HV-only tensors, record
+    pol_mode='dual' for provenance, and keep every index finite."""
+    rng = np.random.default_rng(4)
+    n = 96
+    l_hh = 10 ** (-15 / 10.0) * rng.gamma(16.0, 1 / 16.0, size=(n, n))
+    l_hv = l_hh * 0.12
+    s_hh = 10 ** (-17.8 / 10.0) * rng.gamma(16.0, 1 / 16.0, size=(n, n))
+    out = subsurface_decomposition(l_hh, l_hv, None, s_hh)
+    assert out["pol_mode"] == "dual"
+    assert out["l_filt"]["VV"] is None
+    for key in ("delta_sigma_sub_db", "d_vol", "s_anom"):
+        assert np.all(np.isfinite(out[key]))
+    assert out["s_anom"].shape == (n, n)
+
+
+def test_quad_pol_definition_unchanged_by_dual_pol_support():
+    """Backward compatibility: with VV present the blueprint definition
+    D_vol = HV / (HH + VV) and pol_mode='quad' are preserved exactly."""
+    rng = np.random.default_rng(5)
+    n = 64
+    l_hh = 10 ** (-15 / 10.0) * rng.gamma(16.0, 1 / 16.0, size=(n, n))
+    l_hv = l_hh * 0.12
+    l_vv = l_hh * 1.05
+    s_hh = 10 ** (-17.8 / 10.0) * rng.gamma(16.0, 1 / 16.0, size=(n, n))
+    d = depolarization_index(l_hv, l_hh, l_vv)
+    assert np.allclose(d, l_hv / (l_hh + l_vv))
+    out = subsurface_decomposition(l_hh, l_hv, l_vv, s_hh)
+    assert out["pol_mode"] == "quad"
+    assert out["l_filt"]["VV"] is not None

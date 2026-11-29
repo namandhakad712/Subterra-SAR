@@ -1,8 +1,8 @@
 # SUBTERRA-SAR AGENT MEMORY — CROSS-ROUND HANDOFF
 > **Purpose:** durable mission memory so the next agent session can resume
 > without loss. This file + the repository ARE the memory (conversation
-> context does not persist). Last updated: 2026-11-29 UTC (post GitHub
-publication).
+> context does not persist). Last updated: 2026-11-29 UTC (research round:
+> literature basis + network diagnosis + dual-pol DHDH + live-scan workflow).
 
 **Sandbox-recycle note:** the sandbox was recycled mid-round (10:27 UTC) and
 pruned `data/` (regenerable artifacts). The deterministic mission round was
@@ -27,41 +27,60 @@ overlap), G2×1 (dune-flank lag, mean slope 20°), G3×1 (veg canal, NDVI 0.32),
 G4×0 → 1 verified truth-channel analogue: MC p=9.99e-4 (z=64), temporal
 overlap 100%, SI 1.66, width 61 m, depth estimate 1.8 m (injected truth 1.8 m).
 
-## 2. EXACT BLOCKERS (why live data did not flow)
+## 1b. RESEARCH ROUND 2026-11-29 (post-publication; Agent-0 + 2 subagents)
 
-1. **NASA Earthdata credentials ABSENT** (no `~/.netrc`, no
-   `EARTHDATA_USERNAME/PASSWORD`). CMR search is anonymous and works; granule
-   DOWNLOAD/byte-range needs EDL auth. Sandbox HTTPS to
-   `nisar.asf.earthdatacloud.nasa.gov` also timed out anonymously
-   (`FSTimeoutError` — may additionally require creds to even redirect).
-2. Overpass API (OSM) unreachable from sandbox (`Network is unreachable`).
-   Gate 1 used bundled proxy vectors in synthetic mode.
-3. No VLM API key → Gate 4 ran deterministic surrogate (logged on every record).
-4. ISRO Bhoonidhi S-band not configured; Sentinel-1 fallback implemented but
-   not exercised live.
+| Item | Result |
+|---|---|
+| Subagent 3-a literature review | `docs/literature_review.md` — 31 verified refs (CrossRef/OpenAlex live-checked), 13-row gate-calibration table. Key: L-band imaging depth ≤1.5 m hyperarid / 2–3 m dune sand; channels dark-by-default but caliche-bright (RR-1/2/3); NISAR validated GCOV released 2026-11-06 (acquisitions ≥2026-10-21); Thar granules are DHDH dual-pol; −18 dB S-band prior is [UNVERIFIED] → re-estimate from in-scene gamma-0 stats |
+| Subagent 3-b network probe | `state/anonymous_access_probe.{json,md}` — CMR/ASF/CDSE search WORKS-ANON (Thar 10 / Kutch 16 / Ladakh 12 reconfirmed; CDSE 5 S1 GRD over Thar); every science-byte path NEEDS-AUTH; ROOT CAUSE of old FSTimeoutError = `urs.earthdata.nasa.gov:443` TCP-blackholed from sandbox (data host itself healthy: DNS/TCP/TLS-1.3 fine, GET→302→URS auth). `api.asf.alaska.edu` DNS fails — alias `api.daac.asf.alaska.edu` works |
+| Dual-pol (DHDH) physics | DONE, TDD: `subsurface_decomposition(..., l_vv=None)` → `pol_mode="dual"`, `D_vol_dp=2HV/(HH+2HV)` ∈ [0,1]; reader already tolerated missing VVVV; 4 new tests |
+| EDL bearer-token streaming | DONE, TDD: `open_https(fs=...)` / `stream_granule_slice(fs=...)`; orchestrator uses `earthaccess.get_fsspec_https_session()` when login OK (basic auth alone cannot clear URS OAuth); 2 new tests |
+| live-scan workflow | `.github/workflows/live_scan.yml` — workflow_dispatch, secrets-guarded, runs scans on GitHub runners (clean URS egress), uploads outputs/catalog/state artifacts |
+| GitHub issues | #1 creds blocker (step-by-step how-to), #2 S-band control channel (Bhoonidhi vs Sentinel-1 CDSE; agent rec: CDSE), #3 full live chain checklist, #4 Gate-4 VLM key |
+| Tests | 41/41 green (35 + 6 new), both plain `pytest` and `python -m pytest` |
+
+## 2. EXACT BLOCKERS (updated 2026-11-29 with full network diagnosis)
+
+1. **NASA Earthdata credentials ABSENT** (still the only hard blocker for
+   bytes) AND **sandbox egress to `urs.earthdata.nasa.gov:443` is
+   TCP-blackholed** (DNS/TCP/TLS to the data host are fine; the OAuth
+   redirect target is what times out — curl stage traces in
+   `state/anonymous_access_probe.md`). Consequence: live ingestion MUST run
+   on GitHub Actions runners (live-scan workflow) or any host with URS
+   egress; credentials alone do NOT fix the sandbox.
+2. **S-band control channel**: CMR hosts L-band GCOV ONLY; NISAR S-band is
+   Bhoonidhi-only (lit review row 11). Recommendation: Sentinel-1 C-band
+   via CDSE as the control (anonymous search verified; download needs free
+   CDSE creds) — decision pending, issue #2.
+3. Overpass API (OSM) unreachable from sandbox; Gate 1 used bundled proxy
+   vectors in synthetic mode. Runner reachability unverified (issue #3).
+4. No VLM API key → Gate 4 deterministic surrogate (always logged; issue #4).
 
 ## 3. WHAT THE NEXT AGENT MUST DO (in order)
 
-1. **Ask the user for** (a) NASA Earthdata credentials (`.netrc` or env
-   vars) — the ONLY hard blocker left for live mode; (b) optionally a VLM
-   API key for Gate 4; (c) optionally Bhoonidhi S-band credentials.
-   (GitHub repo + token: RECEIVED AND WIRED this round, see §6.)
-2. With Earthdata creds:
-   `cd /home/z/my-project/subterra-sar && PYTHONPATH=src python3 -m subterra_sar.cli scan --target thar_jaisalmer_core --mode live`
-   The full streaming path is implemented (`NisarGcovReader.open_https` +
-   `stream_granule_slice` + earthaccess login). Target URLs already known,
-   e.g. Thar: `NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521...h5`
-   (see `state/live_byte_range_probe.json` and `state/run_manifest.json`).
-3. GitHub (DONE 2026-11-29): repo is LIVE at
-   https://github.com/namandhakad712/Subterra-SAR (branch `main`). To push:
-   token file `/home/z/my-project/.ghtoken` (OUTSIDE the repo, never
-   committed) used via a one-shot git credential helper. Before EVERY push,
-   scan the token VALUE: `git grep -l -F "$(cat /home/z/my-project/.ghtoken)"
-   $(git rev-list HEAD)` — it must output nothing. CI: the `ci` workflow runs the offline synthetic suite on
-   every push/PR (matrix 3.11+3.12) — check it green after each push.
-4. Re-run `pytest` (must stay 35/35 under BOTH plain `pytest` and
-   `python -m pytest` — guaranteed by `tests/__init__.py` +
-   `pythonpath=["src","."]`), then re-run the audit (`subterra-sar audit`).
+1. **The ONE thing needed from the user:** NASA Earthdata credentials
+   (free, https://urs.earthdata.nasa.gov/). When they arrive either (a) the
+   user adds repo secrets EARTHDATA_USERNAME/EARTHDATA_PASSWORD and runs
+   the live-scan workflow from the Actions tab, or (b) the agent sets the
+   secrets itself (PUT /repos/namandhakad712/Subterra-SAR/actions/secrets/
+   {name} — value libsodium-sealed with the repo public key via pynacl;
+   token has Secrets R/W) and triggers via POST .../actions/workflows/
+   live_scan.yml/dispatches with {"ref":"main","inputs":{"target":
+   "thar_jaisalmer_core","mode":"live"}}. NEVER attempt live mode from the
+   sandbox (URS egress blocked, §2).
+2. After the first live run: fetch artifacts (outputs/, catalog/, state/),
+   inspect run_manifest.json byte_range_attempts, then implement issue #3
+   (full live chain). Issue #2 decision (S-band control; agent
+   recommendation: Sentinel-1 C-band via CDSE) is needed before the
+   L-vs-control delta can run live.
+3. Push protocol (unchanged): token at `/home/z/my-project/.ghtoken`
+   (never committed; one-shot git credential helper; value-scan
+   `git grep -l -F "$(cat /home/z/my-project/.ghtoken)" $(git rev-list --all)`
+   must output nothing before every push). `ci` workflow must stay green
+   after each push (matrix 3.11+3.12).
+4. Tests must stay 41/41 under BOTH plain `pytest` and `python -m pytest`
+   (`tests/__init__.py` + `pythonpath=["src","."]` guarantee this), then
+   re-run the audit (`subterra-sar audit`).
 
 ## 4. KEY PATHS
 
@@ -69,9 +88,11 @@ overlap 100%, SI 1.66, width 61 m, depth estimate 1.8 m (injected truth 1.8 m).
 - Run manifest (machine-readable mission record): `state/run_manifest.json`
 - Audit certificate: `catalog/AUDIT_CERTIFICATE.md`
 - Live byte-range probe telemetry: `state/live_byte_range_probe.json`
+- Anonymous access probe (2026-11-29): `state/anonymous_access_probe.{json,md}`
+- Literature basis: `docs/literature_review.md`
 - Deliverables copy: `/home/z/my-project/download/subterra-sar-deliverables/`
 - Repo zip: `/home/z/my-project/download/subterra-sar-repo.zip`
-- GitHub repo created this round (see §6)
+- GitHub repo: https://github.com/namandhakad712/Subterra-SAR (see §6)
 
 ## 5. TECHNICAL NOTES / GOTCHAS (learned this round)
 
@@ -80,6 +101,8 @@ overlap 100%, SI 1.66, width 61 m, depth estimate 1.8 m (injected truth 1.8 m).
   magnitude substitution inflates cross-pol ~18x and breaks D_vol).
 - S-band background must match L-band (−18 dB) over featureless sand so
   Δσ_sub ≈ 0; the S < −16 dB indicator then gates ~2–3% of pixels.
+  (Lit review: the −18 dB prior is [UNVERIFIED] — re-estimate from real
+  in-scene gamma-0 statistics before live Gate-1 calibration.)
 - Frangi 99.5th-percentile threshold is rank-based: injected feature
   footprints must stay well under 0.5% of scene pixels or they self-compete
   and fragment (channel radius 1.0–1.25 px at 20 m works).
@@ -88,6 +111,20 @@ overlap 100%, SI 1.66, width 61 m, depth estimate 1.8 m (injected truth 1.8 m).
   the (1+Z(D_vol)) factor suppresses S_anom on the target.
 - `cmr_granule_query` never raises; injectable `request_fn` for tests.
 - numpy scalars must be cast to python before `json.dump` (see `_jsonify`).
+- Sandbox recycle can DELETE subterra-sar/.git: a platform checkpoint repo
+  (root /home/z/my-project, UUID messages, no remotes) then absorbs the
+  tree and chmods tests/__init__.py +x. Rebuild: `git init -b main; git
+  remote add origin <url>; <cred-helper> fetch origin main; git reset
+  origin/main` (keeps working tree); `chmod 644 tests/__init__.py`; commit
+  new files; token value-scan before pushing.
+- NISAR Thar granules are DHDH (HH/HV, no VVVV): use the dual-pol path
+  (l_vv=None → pol_mode="dual"). Quad-pol fixtures/tests remain for
+  full-pol granules.
+- EDL streaming needs the earthaccess fsspec https SESSION (bearer token),
+  not basic auth: `open_https(fs=earthaccess.get_fsspec_https_session())`.
+- `api.asf.alaska.edu` DNS fails from sandbox; alias
+  `api.daac.asf.alaska.edu` works. NISAR .h5 ≈ 6.2 GiB — byte-range
+  subtiles only, never full files.
 
 ## 6. GITHUB STATE
 
@@ -109,6 +146,11 @@ overlap 100%, SI 1.66, width 61 m, depth estimate 1.8 m (injected truth 1.8 m).
   text-only).
 - Recommend the user ROTATE the PAT after mission end (it was pasted in
   chat).
+- Research round (2026-11-29, later): 2 subagents (literature review →
+  `docs/literature_review.md`; network probe →
+  `state/anonymous_access_probe.*`); DHDH dual-pol + EDL fs-session
+  streaming implemented TDD (41/41); `live_scan.yml` workflow; issues #1–#4
+  filed; README + this memory updated. Details in §1b.
 
 ## 7. MISSION INVARIANTS (still binding)
 
