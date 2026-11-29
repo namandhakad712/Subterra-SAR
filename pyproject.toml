@@ -42,6 +42,8 @@ subterra-sar = "subterra_sar.cli:main"
 where = ["src"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+# "." makes `from tests.conftest import ...` work under plain `pytest`
+# (repo root on sys.path) regardless of invocation style.
+pythonpath = ["src", "."]
 testpaths = ["tests"]
 addopts = "-ra"

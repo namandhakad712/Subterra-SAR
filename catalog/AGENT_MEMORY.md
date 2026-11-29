@@ -1,7 +1,8 @@
 # SUBTERRA-SAR AGENT MEMORY — CROSS-ROUND HANDOFF
 > **Purpose:** durable mission memory so the next agent session can resume
 > without loss. This file + the repository ARE the memory (conversation
-> context does not persist). Last updated: 2026-11-29 UTC (post-recycle).
+> context does not persist). Last updated: 2026-11-29 UTC (post GitHub
+publication).
 
 **Sandbox-recycle note:** the sandbox was recycled mid-round (10:27 UTC) and
 pruned `data/` (regenerable artifacts). The deterministic mission round was
@@ -41,19 +42,26 @@ overlap 100%, SI 1.66, width 61 m, depth estimate 1.8 m (injected truth 1.8 m).
 
 ## 3. WHAT THE NEXT AGENT MUST DO (in order)
 
-1. **Ask the user for** (a) NASA Earthdata credentials (`.netrc` or env vars),
-   (b) the promised GitHub repo token / repo selection, (c) optionally a VLM
-   API key for Gate 4, (d) optionally Bhoonidhi S-band credentials.
+1. **Ask the user for** (a) NASA Earthdata credentials (`.netrc` or env
+   vars) — the ONLY hard blocker left for live mode; (b) optionally a VLM
+   API key for Gate 4; (c) optionally Bhoonidhi S-band credentials.
+   (GitHub repo + token: RECEIVED AND WIRED this round, see §6.)
 2. With Earthdata creds:
    `cd /home/z/my-project/subterra-sar && PYTHONPATH=src python3 -m subterra_sar.cli scan --target thar_jaisalmer_core --mode live`
    The full streaming path is implemented (`NisarGcovReader.open_https` +
    `stream_granule_slice` + earthaccess login). Target URLs already known,
    e.g. Thar: `NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521...h5`
    (see `state/live_byte_range_probe.json` and `state/run_manifest.json`).
-3. With the GitHub token: push updates / wire the user's chosen repo
-   (`push_files` supports text files only — binaries stay in artifacts).
-4. Re-run `pytest -v` (must stay 35/35), then re-run the audit
-   (`subterra-sar audit`).
+3. GitHub (DONE 2026-11-29): repo is LIVE at
+   https://github.com/namandhakad712/Subterra-SAR (branch `main`). To push:
+   token file `/home/z/my-project/.ghtoken` (OUTSIDE the repo, never
+   committed) used via a one-shot git credential helper. Run
+   `git grep github_pat $(git rev-list HEAD)` (must output nothing) before
+   EVERY push. CI: the `ci` workflow runs the offline synthetic suite on
+   every push/PR (matrix 3.11+3.12) — check it green after each push.
+4. Re-run `pytest` (must stay 35/35 under BOTH plain `pytest` and
+   `python -m pytest` — guaranteed by `tests/__init__.py` +
+   `pythonpath=["src","."]`), then re-run the audit (`subterra-sar audit`).
 
 ## 4. KEY PATHS
 
@@ -83,15 +91,24 @@ overlap 100%, SI 1.66, width 61 m, depth estimate 1.8 m (injected truth 1.8 m).
 
 ## 6. GITHUB STATE
 
-- Plugin was authenticated as **rankify-ai** this round, but the user
-  DECLINED the `create_repository` call — no GitHub repo was created and
-  nothing was pushed. Do NOT retry repo creation without explicit approval.
-- User promised a token "next round" for their selected repo. When it
-  arrives: ask which repo to target, then push the text tree (src, tests,
-  configs, README, LICENSE, pyproject, CI, paper, catalog, state manifest)
-  via `push_files` (text files only; binary artifacts stay in downloads).
-- The complete push-ready file set is in `/home/z/my-project/subterra-sar/`
-  and archived at `/home/z/my-project/download/subterra-sar-repo.zip`.
+- **Repo LIVE since 2026-11-29:** https://github.com/namandhakad712/Subterra-SAR
+  (user-created; fine-grained PAT: 39 permissions, 1 repo, expires
+  2027-01-28; token stored at `/home/z/my-project/.ghtoken`, chmod 600,
+  OUTSIDE the repo and never committed — `git grep github_pat` verified
+  clean before every push).
+- Initial commit `e634c96` pushed to `main`: full tree, 57 files (~30 MB
+  tracked) incl. 300-DPI plates + `paper/main.pdf`. `data/` NOT pushed
+  (regenerable deterministically with seed 42; excluded via `.gitignore`).
+- CI (`.github/workflows/ci.yml`): first run FAILED — `from tests.conftest
+  import ...` breaks under plain `pytest` (repo root not on sys.path, unlike
+  `python -m pytest`). Fixed: added `tests/__init__.py`, set
+  `pythonpath=["src","."]` in pyproject, CI uses `python -m pytest`, matrix
+  widened to 3.11 + 3.12. Local re-verified 35/35 under BOTH styles.
+- MCP plugin identity is `rankify-ai` (read access to the repo); real pushes
+  go via the user's token + git CLI (handles binaries; MCP `push_files` is
+  text-only).
+- Recommend the user ROTATE the PAT after mission end (it was pasted in
+  chat).
 
 ## 7. MISSION INVARIANTS (still binding)
 

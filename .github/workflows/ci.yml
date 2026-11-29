@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.11"]
+        python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,4 +21,4 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[dev,geo]"
       - name: Physics invariant + falsification gate test suite (offline, synthetic tensors)
-        run: pytest -v --tb=short
+        run: python -m pytest -v --tb=short
