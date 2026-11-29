@@ -55,9 +55,9 @@ overlap 100%, SI 1.66, width 61 m, depth estimate 1.8 m (injected truth 1.8 m).
 3. GitHub (DONE 2026-11-29): repo is LIVE at
    https://github.com/namandhakad712/Subterra-SAR (branch `main`). To push:
    token file `/home/z/my-project/.ghtoken` (OUTSIDE the repo, never
-   committed) used via a one-shot git credential helper. Run
-   `git grep github_pat $(git rev-list HEAD)` (must output nothing) before
-   EVERY push. CI: the `ci` workflow runs the offline synthetic suite on
+   committed) used via a one-shot git credential helper. Before EVERY push,
+   scan the token VALUE: `git grep -l -F "$(cat /home/z/my-project/.ghtoken)"
+   $(git rev-list HEAD)` — it must output nothing. CI: the `ci` workflow runs the offline synthetic suite on
    every push/PR (matrix 3.11+3.12) — check it green after each push.
 4. Re-run `pytest` (must stay 35/35 under BOTH plain `pytest` and
    `python -m pytest` — guaranteed by `tests/__init__.py` +
@@ -94,8 +94,8 @@ overlap 100%, SI 1.66, width 61 m, depth estimate 1.8 m (injected truth 1.8 m).
 - **Repo LIVE since 2026-11-29:** https://github.com/namandhakad712/Subterra-SAR
   (user-created; fine-grained PAT: 39 permissions, 1 repo, expires
   2027-01-28; token stored at `/home/z/my-project/.ghtoken`, chmod 600,
-  OUTSIDE the repo and never committed — `git grep github_pat` verified
-  clean before every push).
+  OUTSIDE the repo and never committed — the token VALUE was verified
+  absent from every commit via fixed-string grep across all git history).
 - Initial commit `e634c96` pushed to `main`: full tree, 57 files (~30 MB
   tracked) incl. 300-DPI plates + `paper/main.pdf`. `data/` NOT pushed
   (regenerable deterministically with seed 42; excluded via `.gitignore`).
