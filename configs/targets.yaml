@@ -1,0 +1,71 @@
+# Project SubTerra-SAR -- Target Priority Matrix (Agent 0 bootstrap scan list)
+# Falsification thresholds are HARD limits consumed by Agent 4 adversarial gates.
+
+targets:
+  - id: "thar_jaisalmer_core"
+    name: "Jaisalmer-Bikaner Parabolic Dune Corridor (Thar Desert)"
+    bbox: [70.35, 26.65, 71.15, 27.35] # [lon_min, lat_min, lon_max, lat_max]
+    hypothesis: "Buried Ghaggar-Hakra / Sarasvati tributary paleochannels beneath 1-4m aeolian sand"
+    max_ndvi: 0.14
+    max_precip_7d_mm: 2.0
+    max_slope_deg: 12.0
+    temporal: ["2026-10-21", "2026-11-28"]
+
+  - id: "kutch_northern_margin"
+    name: "Great Rann of Kutch Paleoshoreline & Allah Bund Margin"
+    bbox: [69.40, 23.85, 70.20, 24.40]
+    hypothesis: "Buried distributary channels and coseismic uplift scarps"
+    max_ndvi: 0.15
+    max_precip_7d_mm: 2.0
+    max_slope_deg: 10.0
+    temporal: ["2026-10-21", "2026-11-28"]
+
+  - id: "ladakh_shyok_fan"
+    name: "Nubra-Shyok Hyper-Arid Cold Desert Alluvial Fan"
+    bbox: [77.25, 34.50, 77.75, 34.85]
+    hypothesis: "Sub-surface glacio-fluvial paleochannels beneath dry talus/sand"
+    max_ndvi: 0.12
+    max_precip_7d_mm: 3.0
+    max_slope_deg: 18.0
+    temporal: ["2026-10-21", "2026-11-28"]
+
+# NISAR collections probed per target (validated + provisional short names)
+nisar_collections:
+  - "NISAR_L2_GCOV_V1"
+  - "NISAR_L2_GCOV_PROVISIONAL_V1"
+
+# Physics constants (Section 2.1 of master blueprint)
+physics:
+  lambda_L_m: 0.240
+  lambda_S_m: 0.094
+  eps_prime_dry_sand: 2.55
+  eps_second_dry_sand: 0.012
+  s_band_surface_threshold_db: -16.0
+
+# Detection parameters (Agent 3)
+mining:
+  frangi_sigmas: [1, 2, 4, 8]   # 20 m - 160 m channel widths at 20 m pixels
+  threshold_percentile: 99.5
+  closing_radius_px: 2
+  min_skeleton_path_km: 1.5     # spur prune
+  min_candidate_length_km: 2.0
+  max_sinuosity: 2.8
+  min_contrast_db: 4.0
+
+# Falsification gates (Agent 4)
+gates:
+  osm_buffer_m: 100
+  osm_overlap_reject: 0.15
+  straight_sinuosity: 1.04
+  straight_width_cv: 0.12
+  ridge_alignment_deg: 10.0
+  ridge_min_slope_deg: 8.0
+  s2_cloud_max: 5.0
+  s2_temporal_tol_days: 15
+
+# Truth verification (Agent 5)
+verification:
+  monte_carlo_n: 1000
+  p_value_max: 0.001
+  temporal_overlap_min: 0.6
+  temporal_contrast_min_db: 4.0

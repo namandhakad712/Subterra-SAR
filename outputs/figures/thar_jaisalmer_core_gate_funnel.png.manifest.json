@@ -1,0 +1,23 @@
+{
+  "artifact": "thar_jaisalmer_core_gate_funnel.png",
+  "sha256": "f5d986c93607610a3728597801354d5e1d6201ff52511a48ce5e052cf832b169",
+  "software": {
+    "earthaccess": "not-installed",
+    "fsspec": "2026.3.0",
+    "geopandas": "1.1.2",
+    "h5py": "3.15.1",
+    "matplotlib": "3.9.2",
+    "networkx": "3.6.1",
+    "numpy": "2.1.3",
+    "pyproj": "3.7.2",
+    "rasterio": "1.5.0",
+    "scikit-image": "0.24.0",
+    "scipy": "1.14.1",
+    "shapely": "2.1.2",
+    "subterra-sar": "not-installed"
+  },
+  "software_manifest_sha256": "dd3371395920680d12e2d29ea93d8c3747a2c06853278316f6e2f5f8697c1a19",
+  "synthetic": true,
+  "target": "thar_jaisalmer_core",
+  "utc": "2026-11-29T10:29:54Z"
+}

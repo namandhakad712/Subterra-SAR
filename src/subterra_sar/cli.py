@@ -1,0 +1,65 @@
+"""Runnable CLI: python -m subterra_sar.cli scan --target thar_jaisalmer_core"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        prog="subterra-sar",
+        description="Dual-frequency NISAR subsurface paleochannel discovery "
+                    "with adversarial falsification.")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    scan = sub.add_parser("scan", help="Execute an end-to-end scan")
+    scan.add_argument("--target", required=True,
+                      help="target id from configs/targets.yaml")
+    scan.add_argument("--mode", choices=["auto", "live", "synthetic"],
+                      default="auto",
+                      help="auto: live attempt + synthetic validation "
+                           "fallback; live: strict, no fallback")
+    scan.add_argument("--seed", type=int, default=42)
+    scan.add_argument("--config", default=None)
+    scan.add_argument("--root", default=None)
+
+    audit = sub.add_parser("audit", help="Rebuild AUDIT_CERTIFICATE.md")
+    audit.add_argument("--root", default=None)
+
+    args = parser.parse_args(argv)
+
+    if args.cmd == "scan":
+        from .orchestrator import Orchestrator
+        orch = Orchestrator(config_path=args.config, root=args.root)
+        report = orch.run_target(args.target, mode=args.mode, seed=args.seed)
+        orch._finalize()
+        summary = {
+            "target": args.target,
+            "mode": args.mode,
+            "live_outcome": (report.get("live", {}) or {}).get("outcome"),
+            "synthetic_validation": {
+                k: v for k, v in (report.get("synthetic_validation")
+                                  or {}).items() if k != "verified"},
+            "n_verified_synthetic": len(
+                (report.get("synthetic_validation") or {}).get("verified", [])),
+        }
+        print(json.dumps(summary, indent=2, default=str))
+        return 0
+
+    if args.cmd == "audit":
+        from .orchestrator import Orchestrator
+        from .audit.truth_verifier import build_audit_certificate
+        from pathlib import Path
+        orch = Orchestrator(root=args.root)
+        with open(orch.root / "state" / "run_manifest.json") as fh:
+            manifest = json.load(fh)
+        out = build_audit_certificate(
+            manifest, orch.root / "catalog" / "AUDIT_CERTIFICATE.md")
+        print(f"audit certificate rebuilt: {out}")
+        return 0
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

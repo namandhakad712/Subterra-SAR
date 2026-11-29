@@ -1,0 +1,3 @@
+ERROR tests/test_byte_range_stream.py
+ERROR tests/test_falsification_gates.py
+ERROR tests/test_physics_invariants.py

@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subterra-sar"
+version = "0.1.0"
+description = "Dual-frequency (L/S-band) NISAR subsurface paleochannel discovery with adversarial falsification and 100% provenance auditing"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Project SubTerra-SAR" }]
+keywords = ["NISAR", "SAR", "paleochannel", "remote-sensing", "subsurface", "Thar"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+dependencies = [
+    "numpy",
+    "scipy",
+    "scikit-image",
+    "shapely",
+    "networkx",
+    "matplotlib",
+    "pyproj",
+    "h5py",
+    "fsspec",
+    "PyYAML",
+    "requests",
+]
+
+[project.optional-dependencies]
+earthdata = ["earthaccess"]
+geo = ["rasterio", "geopandas"]
+stac = ["pystac-client"]
+dev = ["pytest"]
+
+[project.scripts]
+subterra-sar = "subterra_sar.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"

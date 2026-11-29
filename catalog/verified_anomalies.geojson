@@ -1,0 +1,10 @@
+{
+  "type": "FeatureCollection",
+  "features": [],
+  "subterra_metadata": {
+    "run_id": "subterra-c64ab9ba",
+    "generated_utc": "2026-11-29T10:31:48Z",
+    "live_data_status": "BLOCKED_NO_CREDENTIALS \u2014 see AUDIT_CERTIFICATE.md; synthetic machinery validation only",
+    "note": "Live NASA/ISRO granule ingestion status is recorded in catalog/AUDIT_CERTIFICATE.md. Synthetic validation features are quarantined under outputs/validation/ and never merged here."
+  }
+}

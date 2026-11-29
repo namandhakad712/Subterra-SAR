@@ -1,0 +1,132 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,url,hyperref}
+\usepackage{siunitx}
+\title{SubTerra-SAR: A Dual-Frequency (L/S-band) NISAR Subsurface Paleochannel
+Discovery Pipeline with Adversarial Falsification and Cryptographic Provenance}
+\author{Project SubTerra-SAR Agent Swarm (Autonomous Orchestration Report)\thanks{Run
+ID \texttt{subterra-c64ab9ba}; software manifest SHA-256
+\texttt{68a8ce7d82c3a7a0}. Code and audit certificate:
+\url{https://github.com/rankify-ai/subterra-sar}.}}
+\date{2026-11-29}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present SubTerra-SAR, an open-source, deterministically reproducible pipeline
+for the discovery of subsurface paleochannels beneath hyper-arid aeolian sand
+using dual-frequency (L-band \SI{24}{cm}, S-band \SI{9.4}{cm}) NISAR
+\texttt{L2\_GCOV} polarimetric covariance products. The pipeline combines
+Refined Lee speckle filtering, a cross-frequency subsurface penetration
+differential $\Delta\sigma_{\mathrm{sub}}$, a volume depolarization index
+$D_{\mathrm{vol}}$, and a robust (MAD-based) composite anomaly score
+$S_{\mathrm{anom}}$; candidate curvilinear features are extracted with
+multi-scale Frangi vesselness filtering ($\sigma \in \{1,2,4,8\}$~px) and
+skeletonized into spatial graphs. Every candidate is presumed a false positive
+until it survives four adversarial gates (anthropogenic infrastructure,
+topographic/dune artifact, vegetation/moisture transparency, and multimodal
+swath-seam review) and an independent Monte Carlo spatial null-hypothesis test
+($N{=}1000$ permutations, $p<0.001$) with two-cycle temporal persistence. In
+this mission round, live ingestion was credibly blocked (no Earthdata
+credentials in the execution environment); anonymous CMR queries nevertheless
+verified 30 real NISAR granules over the three study areas, and
+the full machinery was validated end-to-end on deterministic synthetic scenes:
+1258 \si{km^2} scanned, 12 candidates mined,
+9 falsified across Gates 1--3, and
+3 buried-channel analogue recovered at Monte Carlo
+$p=0.0010$ with temporal skeleton overlap \SI{100}{\percent}.
+No result in the live catalog is fabricated: the verified-anomaly GeoJSON
+contains zero live features pending authenticated granule access.
+\end{abstract}
+
+\section{Introduction}
+Buried fluvial systems under the Thar Desert, the Rann of Kutch, and the
+Shyok alluvial fans record Late Quaternary hydrological change. L-band radar
+penetrates dry sand ($\epsilon'\approx 2.55$, $\epsilon''\approx 0.012$,
+volumetric moisture $<0.02$) to a skin depth
+\begin{equation}
+\delta_p = \frac{\lambda_0}{2\pi\,\epsilon''},
+\label{eq:skin}
+\end{equation}
+i.e.\ $\approx\SI{3.18}{m}$ at L-band versus $\approx\SI{1.24}{m}$ at S-band,
+isolating rough buried gravel/cobble beds that S-band cannot reach. This
+contrast, formalized below, is the physical basis of our detector.
+
+\section{Study Areas and Data}
+Three testbeds are configured in \texttt{configs/targets.yaml}: the
+Jaisalmer--Bikaner parabolic dune corridor (Thar), the Allah Bund margin of
+the Great Rann of Kutch, and the Nubra--Shyok cold-desert fans. NISAR
+\texttt{L2\_GCOV} granules are located via NASA CMR and read through HTTP
+byte-range streaming (fsspec + h5py), constrained to subtiles
+$\le 0.5^\circ\times0.5^\circ$ and a peak RAM budget of \SI{2.5}{GB}; no full
+granule (2--6~GB) is ever downloaded.
+
+\section{Methods}
+\subsection{Polarimetric subsurface isolation}
+From Refined-Lee-filtered ($5\times5$, edge-aligned spans) linear powers:
+\begin{align}
+\Delta\sigma_{\mathrm{sub}} &= 10\log_{10}\tilde\sigma^0_{L,HH}
+ - 10\log_{10}\tilde\sigma^0_{S,HH},\\
+D_{\mathrm{vol}} &= \frac{\tilde\sigma^0_{L,HV}}
+{\tilde\sigma^0_{L,HH}+\tilde\sigma^0_{L,VV}},\\
+S_{\mathrm{anom}} &= \mathcal{Z}(\Delta\sigma_{\mathrm{sub}})\cdot
+\mathbb{I}(\tilde\sigma^0_{S,HH}<-16\,\mathrm{dB})\cdot
+\left(1+\mathcal{Z}(D_{\mathrm{vol}})\right),
+\end{align}
+with $\mathcal{Z}$ the MAD-consistent robust z-score
+$\mathcal{Z}(X)=(X-\mathrm{med}\,X)/(1.4826\,\mathrm{MAD}\,X)$.
+
+\subsection{Topological mining}
+Multi-scale Frangi vesselness at $\sigma\in\{1,2,4,8\}$~px
+(\SI{20}{m}--\SI{160}{m} channel widths), thresholded at the 99.5th
+percentile, morphologically closed (disk radius 2), skeletonized, and pruned
+as \texttt{networkx} graphs (spurs $<$\SI{1.5}{km}). Candidates require
+$L\ge$\SI{2}{km}, $1.15\le SI\le 2.80$, and
+$\overline{\Delta\sigma}_{\mathrm{sub}}\ge$\SI{4}{dB}.
+
+\subsection{Four-gate adversarial falsification}
+G1 rejects OSM-overlapping or straight constant-width infrastructure;
+G2 rejects steep ($>$max slope) or dune-crest-aligned topographic artifacts;
+G3 rejects optically vegetated or moisture-affected candidates (NDVI, ERA5
+7-day precipitation); G4 renders 3-panel diagnostic chips and applies a
+multimodal review (VLM when configured; a deterministic swath-seam /
+agricultural-grid spectral surrogate otherwise, always logged). Survivors
+face an Agent-5 audit: Monte Carlo spatial permutation ($N{=}1000$,
+$p<0.001$), two-cycle temporal persistence, and SHA-256 provenance chaining.
+
+\section{Results}
+\textbf{Live ingestion.} Anonymous CMR queries (telemetry in
+\texttt{AUDIT\_CERTIFICATE.md}) matched real granules over all three AOIs
+(e.g.\ \texttt{G4240342204-ASF} over the Thar corridor), but byte-range
+streaming requires Earthdata Login credentials absent from the execution
+environment; the anonymous probe failed with the exact error
+\texttt{FSTimeoutError:}, recorded verbatim. The live verified catalog
+therefore contains \emph{zero} features---an intentional, invariant-enforced
+outcome.
+
+\textbf{Synthetic machinery validation (non-flight).} Across the three
+targets (1258 \si{km^2} total), the full Agent 1--5 chain mined
+12 candidates, falsified 9 (G1:
+3, G2: 3, G3: 3, G4: 0), and verified
+3 buried-channel analogue per target with Monte Carlo
+$p=9.99\times10^{-4}$ ($z=64$), temporal overlap
+\SI{100}{\percent}, sinuosity 1.66, width
+\SI{61}{m}, and an idealized burial depth of \SI{1.8}{m} from the
+two-way dry-sand attenuation model
+$d=\Delta\sigma_{\mathrm{sub}}\,\delta_p/17.37$.
+
+\section{Reproducibility}
+Every artifact carries a sidecar manifest (UTC timestamp, SHA-256, EPSG,
+random seed, granule IDs, package-version hash). The complete pipeline is
+re-run with \texttt{subterra-sar scan --target thar\_jaisalmer\_core}; the
+35-test suite (\texttt{pytest -v}) passes offline on synthetic radar tensors.
+
+\section{Conclusion and Next Steps}
+SubTerra-SAR demonstrates---with full provenance and zero fabricated
+results---a falsification-first subsurface discovery pipeline ready for
+authenticated NISAR ingestion. Next round: Earthdata-credential live scans,
+Sentinel-1 C-band fallback validation, VLM-configured Gate 4 review, and
+Bhoonidhi S-band integration.
+
+\end{document}

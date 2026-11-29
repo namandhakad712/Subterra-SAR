@@ -1,0 +1,240 @@
+"""Agent 5 -- Scientific Truth Auditor.
+
+Independent statistical verification before anything enters the verified
+catalog:
+  1. Monte Carlo spatial null-hypothesis test (N random rigid transforms of
+     the candidate footprint across the same granule; p < 0.001 required).
+  2. Multi-pass temporal persistence across two 12-day cycles.
+  3. Cryptographic provenance (SHA-256 of every intermediate tensor) and
+     AUDIT_CERTIFICATE.md generation.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+from datetime import datetime, timezone
+
+import numpy as np
+from scipy.ndimage import distance_transform_edt, rotate
+
+
+def utc_now():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+# ---------------------------------------------------------------------------
+def monte_carlo_spatial_test(field, mask, n=1000, seed=0,
+                             min_keep_frac=0.3, max_tries=60):
+    """Random translation+rotation null test inside the same granule.
+
+    p-value uses the (1 + #{null >= obs}) / (N_valid + 1) estimator, so the
+    minimum attainable p with N=1000 valid permutations is 1/1001 ~ 0.000999.
+    """
+    field = np.asarray(field, dtype=np.float64)
+    mask = np.asarray(mask, dtype=bool)
+    ys, xs = np.nonzero(mask)
+    if ys.size == 0:
+        return {"n_requested": n, "n_valid": 0, "p_value": 1.0,
+                "obs_mean": None, "null_mean": None, "null_std": None,
+                "z_score": None}
+    r0, r1 = int(ys.min()), int(ys.max()) + 1
+    c0, c1 = int(xs.min()), int(xs.max()) + 1
+    sub = mask[r0:r1, c0:c1]
+    obs = float(field[mask].mean())
+    h, w = field.shape
+    rng = np.random.default_rng(seed)
+    null = []
+    skipped = 0
+    for _ in range(n):
+        placed = False
+        for _t in range(max_tries):
+            ang = float(rng.uniform(0.0, 360.0))
+            rot = rotate(sub.astype(float), ang, reshape=False, order=0,
+                         mode="constant", cval=0.0) > 0.5
+            keep = int(rot.sum())
+            if keep < max(10, int(min_keep_frac * sub.sum())):
+                continue
+            mh, mw = rot.shape
+            if mh > h or mw > w:
+                continue
+            rr = int(rng.integers(0, h - mh + 1))
+            cc = int(rng.integers(0, w - mw + 1))
+            vals = field[rr:rr + mh, cc:cc + mw][rot]
+            if vals.size == 0:
+                continue
+            null.append(float(vals.mean()))
+            placed = True
+            break
+        if not placed:
+            skipped += 1
+    null_arr = np.asarray(null, dtype=np.float64)
+    if null_arr.size == 0:
+        return {"n_requested": n, "n_valid": 0, "p_value": 1.0,
+                "obs_mean": obs, "null_mean": None, "null_std": None,
+                "z_score": None, "skipped": skipped}
+    p = (1.0 + float(np.sum(null_arr >= obs))) / (null_arr.size + 1.0)
+    sigma = float(null_arr.std())
+    return {
+        "n_requested": n, "n_valid": int(null_arr.size), "skipped": skipped,
+        "p_value": float(p),
+        "obs_mean": round(obs, 4),
+        "null_mean": round(float(null_arr.mean()), 4),
+        "null_std": round(sigma, 6),
+        "z_score": round(float((obs - null_arr.mean()) / max(sigma, 1e-12)), 2),
+    }
+
+
+def temporal_persistence(skel_date1, skel_date2, delta_d2, skel_px,
+                         min_overlap=0.6, min_contrast_db=4.0,
+                         max_dist_px=3.0):
+    """Multi-pass temporal persistence across two 12-day NISAR cycles."""
+    dist = distance_transform_edt(~np.asarray(skel_date2, dtype=bool))
+    rows, cols = skel_px
+    d = dist[rows, cols]
+    overlap = float(np.mean(d <= max_dist_px))
+    mean_delta2 = float(np.asarray(delta_d2)[rows, cols].mean())
+    sign_agreement = float(np.mean(np.asarray(delta_d2)[rows, cols] > 0.0))
+    ok = bool(overlap >= min_overlap and mean_delta2 >= min_contrast_db)
+    return {
+        "skeleton_overlap": round(overlap, 4),
+        "mean_delta_sigma_date2_db": round(mean_delta2, 3),
+        "sign_agreement": round(sign_agreement, 4),
+        "pass": ok,
+    }
+
+
+# ---------------------------------------------------------------------------
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def sha256_array(arr):
+    return hashlib.sha256(np.ascontiguousarray(arr).tobytes()).hexdigest()
+
+
+def package_versions():
+    import importlib.metadata as md
+    out = {}
+    for pkg in ("numpy", "scipy", "scikit-image", "shapely", "networkx",
+                "matplotlib", "pyproj", "h5py", "fsspec", "rasterio",
+                "geopandas", "earthaccess", "subterra-sar"):
+        try:
+            out[pkg] = md.version(pkg)
+        except Exception:  # noqa: BLE001
+            out[pkg] = "not-installed"
+    return out
+
+
+def software_manifest_hash():
+    """Deterministic hash of the frozen software environment."""
+    return hashlib.sha256(
+        json.dumps(package_versions(), sort_keys=True).encode()).hexdigest()
+
+
+def write_sidecar_manifest(artifact_path, extra=None):
+    """Invariant 4: every artifact gets a provenance sidecar."""
+    artifact_path = str(artifact_path)
+    manifest = {
+        "artifact": os.path.basename(artifact_path),
+        "sha256": sha256_file(artifact_path) if os.path.exists(artifact_path) else None,
+        "utc": utc_now(),
+        "software": package_versions(),
+        "software_manifest_sha256": software_manifest_hash(),
+    }
+    if extra:
+        manifest.update(extra)
+    sidecar = artifact_path + ".manifest.json"
+    with open(sidecar, "w") as fh:
+        json.dump(manifest, fh, indent=2, sort_keys=True)
+    return sidecar
+
+
+# ---------------------------------------------------------------------------
+def build_audit_certificate(run_manifest, path):
+    """Render catalog/AUDIT_CERTIFICATE.md from the run manifest."""
+    lines = ["# SUBTERRA-SAR AUDIT CERTIFICATE", ""]
+    lines.append(f"- Run ID: `{run_manifest.get('run_id')}`")
+    lines.append(f"- Started (UTC): {run_manifest.get('started_utc')}")
+    lines.append(f"- Finished (UTC): {run_manifest.get('finished_utc', utc_now())}")
+    lines.append(f"- Software manifest SHA-256: `{run_manifest.get('software_manifest_sha256')}`")
+    lines.append(f"- Random seed: {run_manifest.get('seed')}")
+    lines.append("")
+
+    lines.append("## 1. Live-data ingestion telemetry (NASA CMR / ASF DAAC)")
+    lines.append("")
+    for tid, t in run_manifest.get("targets", {}).items():
+        live = t.get("live", {})
+        lines.append(f"### {tid}")
+        lines.append("")
+        lines.append(f"- Credentials: **{live.get('credentials', 'ABSENT')}**")
+        for q in live.get("cmr_queries", []):
+            lines.append(
+                f"- CMR `{q.get('short_name')}` (temporal={q.get('params', {}).get('temporal')}): "
+                f"status={q.get('status')}, http={q.get('http_status')}, hits={q.get('hits')}"
+                + (f", error=`{q.get('error')}`" if q.get("error") else ""))
+        for gid in (live.get("granule_ids_sample") or [])[:5]:
+            lines.append(f"- Matched granule: `{gid}`")
+        for u in (live.get("granule_data_urls") or [])[:2]:
+            lines.append(f"- Direct granule URL: `{u}`")
+        for br in live.get("byte_range_attempts", []):
+            lines.append(f"- Byte-range `{br.get('url')}`: {br.get('status')}"
+                         + (f" `{br.get('error')}`" if br.get("error") else ""))
+        lines.append(f"- Outcome: **{live.get('outcome')}** — {live.get('detail')}")
+        lines.append("")
+    lines.append("## 2. Synthetic validation campaign (NON-FLIGHT, machinery proof)")
+    lines.append("")
+    lines.append("| Target | km2 scanned | raw comps | candidates | G1 rej | G2 rej | G3 rej | G4 rej | verified | MC p (best) |")
+    lines.append("|---|---|---|---|---|---|---|---|---|---|")
+    for tid, t in run_manifest.get("targets", {}).items():
+        sv = t.get("synthetic_validation") or {}
+        if not sv:
+            continue
+        gc = sv.get("gate_counts", {})
+        verified = sv.get("verified", [])
+        best_p = min((v.get("monte_carlo", {}).get("p_value", 1.0)
+                      for v in verified), default=None)
+        lines.append(
+            f"| {tid} | {sv.get('km2_scanned')} | {sv.get('raw_components')} | "
+            f"{sv.get('n_candidates')} | {gc.get('GATE1', 0)} | {gc.get('GATE2', 0)} | "
+            f"{gc.get('GATE3', 0)} | {gc.get('GATE4', 0)} | {len(verified)} | "
+            f"{best_p if best_p is not None else 'n/a'} |")
+    lines.append("")
+    for tid, t in run_manifest.get("targets", {}).items():
+        sv = t.get("synthetic_validation") or {}
+        for v in sv.get("verified", []):
+            mc = v.get("monte_carlo", {})
+            tp = v.get("temporal_persistence", {})
+            props = v.get("properties", {})
+            lines.append(
+                f"- **{tid} / {props.get('candidate_id')}**: L={props.get('length_km')} km, "
+                f"SI={props.get('sinuosity')}, dSigma={props.get('mean_delta_sigma_sub_db')} dB, "
+                f"depth~{props.get('depth_estimate_m')} m, "
+                f"MC p={mc.get('p_value')} (z={mc.get('z_score')}), "
+                f"temporal overlap={tp.get('skeleton_overlap')}")
+    lines.append("")
+    lines.append("## 3. Verified catalog status")
+    lines.append("")
+    cat = run_manifest.get("live_catalog", {})
+    lines.append(f"- Live verified anomalies: **{cat.get('features', 0)}** "
+                 f"({cat.get('status')})")
+    lines.append("")
+    lines.append("## 4. Invariant compliance")
+    lines.append("")
+    inv = run_manifest.get("invariants", {})
+    for k, v in inv.items():
+        lines.append(f"- {k}: {v}")
+    lines.append("")
+    lines.append("## 5. Blockers and required actions for the next round")
+    lines.append("")
+    for b in run_manifest.get("blockers", []):
+        lines.append(f"- {b}")
+    lines.append("")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as fh:
+        fh.write("\n".join(lines))
+    return path
