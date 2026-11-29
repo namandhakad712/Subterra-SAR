@@ -112,7 +112,115 @@ def make_plate(scene, dec, det, result, out_path, dpi=300):
     return str(out_path)
 
 
-def make_gate_funnel(result, out_path, dpi=300):
+def make_live_plate(scene, dec, det, result, out_path, dpi=300):
+    """4-panel LIVE plate on REAL NISAR L2 GCOV data:
+    (a) L-HH dB, (b) dual-pol cross-pol fraction D_vol, (c) subsurface
+    contrast (blueprint delta when S-band present, dark-contrast surrogate
+    otherwise, labelled), (d) susceptibility score + extracted network
+    (verified in cyan, gate-rejected in grey).
+    """
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+
+    px = scene["pixel_size_m"]
+    rows, cols = scene["shape"]
+    extent = [0, cols * px / 1000.0, 0, rows * px / 1000.0]
+
+    screened_ids = {s.get("candidate_id") for s in result.get("screened", [])}
+    verified_ids = {v["properties"]["candidate_id"]
+                    for v in result.get("verified", [])}
+
+    fig, axes = plt.subplots(2, 2, figsize=(13.0, 12.0), dpi=dpi,
+                             constrained_layout=True)
+    ax = axes[0, 0]
+    im = ax.imshow(dec["l_hh_db"], extent=extent, origin="upper",
+                   cmap="gray", vmin=-28, vmax=-8)
+    ax.set_title("(a) NISAR L-HH backscatter (dB, real GCOV)", fontsize=10)
+    fig.colorbar(im, ax=ax, shrink=0.75, label="dB")
+
+    ax = axes[0, 1]
+    im = ax.imshow(dec["d_vol"], extent=extent, origin="upper",
+                   cmap="viridis", vmin=0, vmax=0.35)
+    ax.set_title(r"(b) Cross-pol fraction $D_{vol}$ (dual-pol)", fontsize=10)
+    fig.colorbar(im, ax=ax, shrink=0.75, label="D_vol")
+
+    ax = axes[1, 0]
+    if dec.get("delta_sigma_sub_db") is not None:
+        panel_c = dec["delta_sigma_sub_db"]
+        ax.set_title(r"(c) L-band subsurface $\Delta\sigma_{sub}$ (dB)",
+                     fontsize=10)
+        cmap_c, vmin_c, vmax_c = "RdBu_r", -6, 12
+    else:
+        panel_c = dec["dark_contrast_db"]
+        ax.set_title("(c) Dark-contrast surrogate (dB, L-only mode)",
+                     fontsize=10)
+        cmap_c, vmin_c, vmax_c = "magma", -2, 12
+    im = ax.imshow(panel_c, extent=extent, origin="upper", cmap=cmap_c,
+                   vmin=vmin_c, vmax=vmax_c)
+    fig.colorbar(im, ax=ax, shrink=0.75, label="dB")
+
+    ax = axes[1, 1]
+    score = result.get("score_grid")
+    if score is None:
+        score = dec["s_anom"]
+    vmax = float(np.nanpercentile(score, 99.9))
+    if not np.isfinite(vmax) or vmax <= 0:
+        vmax = 1.0
+    im = ax.imshow(np.clip(score, 0, vmax), extent=extent, origin="upper",
+                   cmap="inferno", vmin=0, vmax=vmax)
+    if result.get("s_band_present"):
+        ax.set_title(r"(d) Blueprint $S_{anom}$ + extracted network", fontsize=10)
+    else:
+        ax.set_title(r"(d) L-only surrogate $S_{live}$ + extracted network",
+                     fontsize=10)
+    fig.colorbar(im, ax=ax, shrink=0.75, label="score (clipped p99.9)")
+
+    for cand in det["candidates"]:
+        pts = np.asarray(cand.polyline_xy) / 1000.0
+        x = pts[:, 0] - scene["utm"]["x0"] / 1000.0
+        y = pts[:, 1] - (scene["utm"]["y_top"] - rows * px) / 1000.0
+        if cand.candidate_id in verified_ids:
+            ax.plot(x, y, "-", color="#00e5ff", lw=1.8, zorder=6)
+        elif cand.candidate_id in screened_ids:
+            ax.plot(x, y, "-", color="lime", lw=1.4, zorder=5)
+        else:
+            ax.plot(x, y, "-", color="white", lw=1.1, alpha=0.85, zorder=5)
+
+    for ax in axes.flat:
+        ax.set_xlabel("Easting (km, local UTM frame)", fontsize=8)
+        ax.set_ylabel("Northing (km, local UTM frame)", fontsize=8)
+        ax.tick_params(labelsize=7)
+        _north_arrow(ax)
+    _scale_bar(axes[0, 0], extent[0] + 1.0, extent[2] - 2.2)
+
+    legend = [
+        Line2D([0], [0], color="#00e5ff", lw=2,
+               label="Verified live (Gates 1-4 + MC + temporal)"),
+        Line2D([0], [0], color="lime", lw=2, label="Gate-surviving (pending MC)"),
+        Line2D([0], [0], color="white", lw=2, label="Gate-rejected candidate"),
+    ]
+    axes[1, 1].legend(handles=legend, loc="lower left", fontsize=6.5,
+                      framealpha=0.6)
+
+    band_note = ("L/S dual-frequency"
+                 if result.get("s_band_present")
+                 else "L-only DHDH dual-pol (S-band grids ABSENT from granule)")
+    fig.suptitle(
+        f"Project SubTerra-SAR — LIVE NISAR L2 GCOV — {scene['target_id']}\n"
+        f"{scene['granule_label']} | acq {scene['acq']} | "
+        f"EPSG:{scene['epsg']} | {band_note} | {cols * px / 1000:.1f} km tile",
+        fontsize=11)
+    out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=dpi)
+    plt.close(fig)
+    return str(out_path)
+
+
+def make_gate_funnel(result, out_path, dpi=300,
+                    mode_label="SYNTHETIC VALIDATION"):
     """Candidates -> per-gate rejections -> verified funnel chart."""
     import matplotlib
     matplotlib.use("Agg")
@@ -136,7 +244,7 @@ def make_gate_funnel(result, out_path, dpi=300):
                 ha="center", fontsize=9)
     ax.set_ylabel("count")
     ax.set_title(f"Falsification funnel — {result['target_id']} "
-                 "(SYNTHETIC VALIDATION)", fontsize=11)
+                 f"({mode_label})", fontsize=11)
     ax.set_ylim(0, max(values) * 1.2)
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)

@@ -69,6 +69,62 @@ def get_earthdata_credentials():
     return None
 
 
+def get_edl_bearer_token():
+    """EDL bearer JWT from env (value is never logged). None when absent."""
+    tok = (os.environ.get("SUBTERRA_EDL_TOKEN")
+           or os.environ.get("EARTHDATA_TOKEN") or "")
+    tok = tok.strip()
+    return tok or None
+
+
+def edl_token_fingerprint(token):
+    """First 12 hex of SHA-256 of the token (provenance; never the value)."""
+    import hashlib
+    return hashlib.sha256((token or "").encode()).hexdigest()[:12]
+
+
+def build_edl_bearer_fs(token=None):
+    """fsspec https filesystem carrying an EDL bearer Authorization header.
+
+    The ASF/Cumulus egress proxy accepts `Authorization: Bearer <JWT>` and
+    mints a presigned CloudFront URL (HTTP 303) directly -- no URS OAuth
+    round-trip (which basic auth cannot clear, and which is additionally
+    TCP-unreachable from the dev sandbox; state/anonymous_access_probe.json
+    steps 2f/6a). Verified live 2026-11-29 from the dev sandbox.
+    """
+    if token is None:
+        token = get_edl_bearer_token()
+        if token is None:
+            raise RuntimeError(
+                "no EDL bearer token available (set SUBTERRA_EDL_TOKEN or "
+                "EARTHDATA_TOKEN)")
+    import fsspec
+    return fsspec.filesystem(
+        "https", headers={"Authorization": f"Bearer {token}"})
+
+
+def plain_https_fs():
+    """Header-less fsspec https filesystem (for presigned-URL access)."""
+    import fsspec
+    return fsspec.filesystem("https")
+
+
+def resolve_presigned_url(url, token, timeout=60):
+    """Exchange an EDL bearer token for a server-minted presigned URL.
+
+    The ASF/Cumulus egress proxy answers 303 + Location (a presigned
+    CloudFront URL, ~1 h validity) when presented with the bearer header.
+    The signature must never be logged; only host + expiry may be recorded.
+    """
+    import requests
+    r = requests.get(url, headers={"Authorization": f"Bearer {token}"},
+                     allow_redirects=False, timeout=timeout)
+    if r.status_code not in (301, 302, 303, 307) or "Location" not in r.headers:
+        raise RuntimeError(f"presigned URL resolution failed: HTTP "
+                           f"{r.status_code}")
+    return r.headers["Location"]
+
+
 # --------------------------------------------------------------------------
 def cmr_granule_query(short_name, bbox, temporal=None, page_size=10,
                       request_fn=None):
@@ -115,6 +171,53 @@ def cmr_granule_query(short_name, bbox, temporal=None, page_size=10,
         telemetry["status"] = "NETWORK_UNAVAILABLE"
         telemetry["error"] = f"{type(exc).__name__}: {exc}"
     return telemetry
+
+
+# --------------------------------------------------------------------------
+def cmr_granule_pairs(short_name, bbox, temporal=None, page_size=10,
+                      request_fn=None):
+    """CMR search returning [(granule_id, data_url), ...] + telemetry.
+
+    Same telemetry contract as cmr_granule_query, but pairs ids with their
+    .h5 links so the live pipeline can pick a different-date secondary
+    granule for temporal persistence.
+    """
+    if request_fn is None:
+        import requests
+
+        def request_fn(url, params):
+            return requests.get(url, params=params, timeout=30)
+    params = {
+        "short_name": short_name,
+        "bounding_box": f"{bbox[0]},{bbox[1]},{bbox[2]},{bbox[3]}",
+        "page_size": page_size,
+    }
+    if temporal:
+        params["temporal"] = f"{temporal[0]},{temporal[1]}"
+    telemetry = {"request_url": CMR_GRANULE_URL, "params": params,
+                 "short_name": short_name, "utc": utc_now(),
+                 "status": "OK", "http_status": None, "hits": 0,
+                 "error": None, "pairs": []}
+    pairs = []
+    try:
+        resp = request_fn(CMR_GRANULE_URL, params=params)
+        telemetry["http_status"] = getattr(resp, "status_code", None)
+        entries = resp.json().get("feed", {}).get("entry", [])
+        try:
+            telemetry["hits"] = int(resp.headers.get("CMR-Hits", len(entries)))
+        except (TypeError, ValueError):
+            telemetry["hits"] = len(entries)
+        for e in entries:
+            for link in e.get("links", []):
+                href = link.get("href", "")
+                if href.endswith(".h5"):
+                    pairs.append((e.get("id", ""), href))
+                    break
+        telemetry["pairs"] = pairs
+    except Exception as exc:  # noqa: BLE001
+        telemetry["status"] = "NETWORK_UNAVAILABLE"
+        telemetry["error"] = f"{type(exc).__name__}: {exc}"
+    return pairs, telemetry
 
 
 # --------------------------------------------------------------------------
@@ -198,6 +301,10 @@ class NisarGcovReader:
         c0 = int(np.searchsorted(x, xmin, side="left"))
         c1 = int(np.searchsorted(x, xmax, side="right"))
         return c0, c1
+
+    def has_band(self, band):
+        """True when the granule carries the given band's HH covariance grid."""
+        return DATASET_PATHS[band]["HH"] in self._f
 
     def read_bbox(self, bbox_utm):
         """Read only the pixels whose centres fall inside the UTM bbox.

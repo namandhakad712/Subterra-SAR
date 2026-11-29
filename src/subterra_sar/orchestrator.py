@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sqlite3
+import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -26,11 +28,19 @@ from .audit.truth_verifier import (
 from .discovery.adversarial_falsifier import make_gate_context, run_four_gates
 from .discovery.topology_miner import candidates_to_geojson, run_detection
 from .ingest.asf_stream import (
-    cmr_granule_query, get_earthdata_credentials, stream_granule_slice,
+    NisarGcovReader, build_edl_bearer_fs, cmr_granule_pairs,
+    cmr_granule_query, edl_token_fingerprint, get_earthdata_credentials,
+    get_edl_bearer_token, plain_https_fs, resolve_presigned_url,
+    stream_granule_slice,
+)
+from .ingest.parallel_chunk_reader import parallel_read_bbox
+from .ingest.auxdata import (
+    fetch_copernicus_slope, fetch_osm_lines, fetch_precip_7d_mm,
 )
 from .physics.decomposition import (
-    LAMBDA_M, idealized_burial_depth_m, skin_depth,
-    subsurface_decomposition,
+    LAMBDA_M, anomaly_score_l_only, depolarization_index,
+    filter_covariance_channels, idealized_burial_depth_m, lin_to_db,
+    skin_depth, subsurface_decomposition,
 )
 from .sim.synthetic_scene import make_validation_scene
 
@@ -178,6 +188,862 @@ def _subtile_bbox_utm(bbox):
     xc, yc = fwd.transform(lon0, lat0)
     half = 25000.0  # 50 km sub-tile <= 0.5 deg, peak RAM far below 2.5 GB
     return (xc - half, yc - half, xc + half, yc + half)
+
+
+# ===========================================================================
+# LIVE scan on REAL NISAR granules (Agents 1-5, live mode)
+# ===========================================================================
+def block_mean(arr, factor):
+    """Area-average (factor x factor) block mean; all-NaN blocks stay NaN."""
+    import warnings
+    a = np.asarray(arr, dtype=np.float64)
+    factor = int(factor)
+    if factor <= 1:
+        return a
+    h, w = a.shape
+    h2, w2 = (h // factor) * factor, (w // factor) * factor
+    if h2 == 0 or w2 == 0:
+        return a
+    a = a[:h2, :w2].reshape(h2 // factor, factor, w2 // factor, factor)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        return np.nanmean(a, axis=(1, 3))
+
+
+def _axis_block_mean(v, factor):
+    v = np.asarray(v, dtype=np.float64)
+    factor = int(factor)
+    if factor <= 1 or v.size == 0:
+        return v
+    n2 = (v.size // factor) * factor
+    return v[:n2].reshape(-1, factor).mean(axis=1)
+
+
+def _parse_acq_utc(name):
+    m = re.search(r"(\d{8})T(\d{6})", str(name))
+    if not m:
+        return None
+    d, t = m.group(1), m.group(2)
+    return f"{d[:4]}-{d[4:6]}-{d[6:8]}T{t[:2]}:{t[2:4]}:{t[4:6]}Z"
+
+
+def _live_ingest(target_cfg, collections, root, tel, result, *,
+                 token=None, token_fp=None, lat_c=None, lon_c=None,
+                 open_reader=None, request_fn=None, precip_fetch=None,
+                 slope_fetch=None, osm_fetch=None, subtile_half_m=25000.0,
+                 workers=24, cache_npz=None):
+    """Network-bound live ingest (Agent 1 + aux): CMR discovery ->
+    coverage-probed granule selection -> parallel byte-range reads ->
+    20 m resample -> real auxiliary data -> ingest cache.
+
+    Returns an ingest bundle, or None after setting result status +
+    telemetry (zero-fabrication: every failure short-circuits with the
+    exact error). The covering granule is kept OPEN from its coverage
+    probe to avoid a duplicate metadata open (~20-90 s each).
+    """
+    from pyproj import Transformer
+
+    tid = target_cfg["id"]
+    bbox = [float(v) for v in target_cfg["bbox"]]
+
+    def _read_granule(url, window, band="L", reader=None):
+        """Open + read a window (parallel chunk path for real HTTPS)."""
+        if open_reader is not None:
+            r = reader or open_reader(url, band=band)
+            try:
+                d = r.read_bbox(window)
+                sb = bool(r.has_band("S"))
+                host = None
+            finally:
+                r.close()
+            return d, sb, host
+        pres = resolve_presigned_url(url, token)
+        r = reader or NisarGcovReader.open_https(pres, band=band,
+                                                 fs=plain_https_fs())
+        try:
+            sb = bool(r.has_band("S"))
+            d = parallel_read_bbox(r, window, pres, workers=workers)
+        finally:
+            r.close()
+        return d, sb, pres.split("/")[2]
+
+    # -- Agent 1a: CMR discovery -------------------------------------------
+    pairs = []
+    for short_name in collections:
+        found, qtel = cmr_granule_pairs(
+            short_name, bbox, target_cfg.get("temporal"),
+            request_fn=request_fn)
+        tel.setdefault("cmr_queries", []).append(qtel)
+        pairs.extend(found)
+    uniq, seen = [], set()
+    for gid, url in pairs:
+        if url not in seen:
+            seen.add(url)
+            uniq.append((gid, url))
+    tel["cmr_hits"] = sum(q.get("hits") or 0
+                           for q in tel.get("cmr_queries", []))
+    if not uniq:
+        result.update(status="GRANULES_UNAVAILABLE",
+                      detail="CMR matched zero granules for the AOI/window",
+                      telemetry=tel)
+        return None
+
+    acq_list = [(gid, url, _parse_acq_utc(url)) for gid, url in uniq]
+
+    # -- granule selection: frame grouping + AOI-centre coverage probes ----
+    # (CMR footprints are nominal frames; the valid swath data mask differs
+    # per frame. Empirically 2026-11-29: only frame 063_D_075 covers the
+    # Thar AOI centre; frames 164_D_075 and 041_A_015 probe all-NaN there.)
+    def _frame_token(url):
+        m = re.search(r"_(\d{3}_[AD]_\d{3})_", str(url).rsplit("/", 1)[-1])
+        return m.group(1) if m else None
+
+    frames = {}
+    for entry in acq_list:
+        frames.setdefault(_frame_token(entry[1]) or entry[1], []).append(entry)
+
+    def _probe(url):
+        """Open + read a 4x4 km window at the AOI centre.
+
+        Returns (reader, finite_fraction, epsg); caller owns the reader.
+        """
+        if open_reader is not None:
+            r = open_reader(url, band="L")
+        else:
+            pres = resolve_presigned_url(url, token)
+            r = NisarGcovReader.open_https(pres, band="L",
+                                           fs=plain_https_fs())
+        epsg_p = int(r.epsg)
+        fwd_p = Transformer.from_crs(4326, epsg_p, always_xy=True)
+        xp, yp = fwd_p.transform(lon_c, lat_c)
+        d = r.read_bbox((xp - 2000, yp - 2000, xp + 2000, yp + 2000))
+        fin = float((d["HH"] == d["HH"]).mean()) if d["HH"].size else 0.0
+        return r, fin, epsg_p
+
+    selected = None
+    selected_reader = None
+    epsg = None
+    probes = []
+    for tok, items in frames.items():
+        if len(probes) >= 5:
+            break
+        gid, url, acq = items[0]
+        rec = {"granule": url.rsplit("/", 1)[-1], "frame": tok}
+        try:
+            t0 = time.time()
+            r, fin, epsg_p = _probe(url)
+            rec.update({"aoi_center_finite_fraction": round(fin, 3),
+                        "elapsed_s": round(time.time() - t0, 1)})
+            probes.append(rec)
+            if fin >= 0.9:
+                selected = items
+                selected_reader = r
+                epsg = epsg_p
+                break
+            r.close()
+        except Exception as exc:  # noqa: BLE001
+            rec.update({"status": "FAILED",
+                        "error": f"{type(exc).__name__}: {exc}"})
+            probes.append(rec)
+    tel["granule_probes"] = probes
+    if selected is None:
+        result.update(
+            status="GRANULES_UNAVAILABLE",
+            detail=("none of the matched granules covers the AOI centre "
+                    "with valid (non-NaN) data (" + str(len(probes))
+                    + " frames probed; see granule_probes telemetry)"),
+            telemetry=tel)
+        return None
+
+    # primary = the probed covering granule (reader already open);
+    # secondary = newest different-date granule in the same frame
+    gid1, url1, acq1 = selected[0]
+    gid2 = url2 = acq2 = None
+    dated = sorted([e for e in selected[1:] if e[2]],
+                   key=lambda e: e[2], reverse=True)
+    for gid, url, acq in dated:
+        if acq1 is None or acq[:10] != acq1[:10]:
+            gid2, url2, acq2 = gid, url, acq
+            break
+    if gid2 is None and len(selected) > 1:
+        gid2, url2, acq2 = selected[1]
+    tel["granules"] = {"primary": url1, "secondary": url2,
+                       "n_matched_unique": len(uniq),
+                       "frames_probed": len(probes)}
+
+    # -- mission window in the covering frame's CRS (<= 0.5 deg subtile) ---
+    fwd = Transformer.from_crs(4326, epsg, always_xy=True)
+    xc, yc = fwd.transform(lon_c, lat_c)
+    half = float(subtile_half_m)
+    window = (xc - half, yc - half, xc + half, yc + half)
+
+    # -- parallel byte-range reads ------------------------------------------
+    t0 = time.time()
+    try:
+        data1, s_band_present, pres_host = _read_granule(
+            url1, window, reader=selected_reader)
+        granule_id = str(data1.get("granule_id") or gid1)
+    except Exception as exc:  # noqa: BLE001
+        result.update(status="FAILED", stage="OPEN_OR_READ_PRIMARY",
+                      error=f"{type(exc).__name__}: {exc}", telemetry=tel)
+        return None
+    if data1["HH"].size == 0 or not np.isfinite(data1["HH"]).any():
+        result.update(status="FAILED", stage="READ_WINDOW_EMPTY",
+                      detail="primary granule window outside AOI coverage",
+                      telemetry=tel)
+        return None
+    if int(data1.get("epsg", epsg)) != epsg:
+        result.update(status="FAILED", stage="EPSG_MISMATCH",
+                      detail=(f"primary granule EPSG {data1.get('epsg')} != "
+                              f"probe EPSG {epsg}"), telemetry=tel)
+        return None
+
+    # -- resample native -> 20 m mission grid --------------------------------
+    dx = float(np.median(np.diff(np.asarray(data1["x"], dtype=np.float64))))
+    if not np.isfinite(dx) or dx <= 0:
+        result.update(status="FAILED", stage="BAD_AXIS_SPACING",
+                      detail=f"non-finite/zero axis spacing dx={dx}",
+                      telemetry=tel)
+        return None
+    factor = max(1, int(round(20.0 / dx)))
+    hh = block_mean(data1["HH"], factor)
+    hv = block_mean(data1["HV"], factor)
+    x20 = _axis_block_mean(data1["x"], factor)
+    y20 = _axis_block_mean(data1["y"], factor)
+    vv = block_mean(data1["VV"], factor) if "VV" in data1 else None
+    valid = np.isfinite(hh) & np.isfinite(hv)
+    valid_frac = float(valid.mean())
+    if hh.shape[0] < 64 or hh.shape[1] < 64:
+        result.update(status="FAILED", stage="WINDOW_TOO_SMALL",
+                      detail=f"20 m grid {list(hh.shape)} after resample",
+                      telemetry=tel)
+        return None
+    fill_hh = float(np.nanmedian(np.where(valid, hh, np.nan)))
+    fill_hv = float(np.nanmedian(np.where(valid, hv, np.nan)))
+    hh_f = np.where(valid, hh, fill_hh)
+    hv_f = np.where(valid, hv, fill_hv)
+    pol_mode = "quad" if vv is not None else "dual"
+    resample_tel = {
+        "native_posting_m": round(dx, 3), "factor": factor,
+        "target_posting_m": 20.0,
+        "method": "block mean (radiometric area average)",
+        "valid_fraction": round(valid_frac, 4),
+        "shape_20m": list(hh_f.shape),
+        "nan_filled_with_scene_median": True,
+        "read_elapsed_s": round(time.time() - t0, 1)}
+    tel["resample"] = resample_tel
+
+    # -- S-band read when the granule carries it -----------------------------
+    s_hh = None
+    if s_band_present:
+        try:
+            data_s, _, _ = _read_granule(url1, window, band="S")
+            s_hh = block_mean(data_s["HH"], factor)
+            s_hh = np.where(np.isfinite(s_hh), s_hh,
+                            float(np.nanmedian(s_hh)))
+            tel["s_band"] = {
+                "status": "PRESENT_AND_READ",
+                "granule_id": str(data_s.get("granule_id") or gid1)}
+        except Exception as exc:  # noqa: BLE001
+            s_hh = None
+            tel["s_band"] = {"status": "READ_FAILED_L_ONLY_FALLBACK",
+                             "error": f"{type(exc).__name__}: {exc}"}
+
+    # -- second-date granule read (real temporal persistence) ----------------
+    hh2f = hv2f = valid2 = None
+    if gid2 is not None:
+        try:
+            t0 = time.time()
+            data2, _, _ = _read_granule(url2, window)
+            hh2 = block_mean(data2["HH"], factor)
+            hv2 = block_mean(data2["HV"], factor)
+            valid2 = np.isfinite(hh2) & np.isfinite(hv2)
+            f2h = float(np.nanmedian(np.where(valid2, hh2, np.nan)))
+            f2v = float(np.nanmedian(np.where(valid2, hv2, np.nan)))
+            hh2f = np.where(valid2, hh2, f2h)
+            hv2f = np.where(valid2, hv2, f2v)
+            tel["secondary"] = {
+                "status": "OK", "granule_url": url2, "acq": acq2,
+                "granule_id": str(data2.get("granule_id") or gid2),
+                "read_elapsed_s": round(time.time() - t0, 1)}
+        except Exception as exc:  # noqa: BLE001
+            hh2f = hv2f = valid2 = None
+            tel["secondary"] = {"status": "UNAVAILABLE",
+                                "error": f"{type(exc).__name__}: {exc}"}
+
+    # -- REAL auxiliary data (Gate 1-3 inputs) -------------------------------
+    acq_date = (acq1 or utc_now())[:10]
+    if precip_fetch is not None:
+        precip, precip_tel = precip_fetch(lat_c, lon_c, acq_date)
+    else:
+        precip, precip_tel = fetch_precip_7d_mm(lat_c, lon_c, acq_date)
+    precip_tel["value_mm"] = precip
+    if slope_fetch is not None:
+        slope, slope_tel = slope_fetch(bbox, epsg, x20, y20)
+    else:
+        slope, slope_tel = fetch_copernicus_slope(bbox, epsg, x20, y20)
+    if osm_fetch is not None:
+        osm_lines, osm_tel = osm_fetch(bbox, epsg)
+    else:
+        osm_lines, osm_tel = fetch_osm_lines(bbox, epsg)
+
+    # -- ingest cache (npz tensors + json meta; data/* is gitignored) -------
+    meta = {
+        "target_id": tid, "mode": "live_ingest_cache",
+        "created_utc": utc_now(), "token_fingerprint": token_fp,
+        "granule": {"id": granule_id, "url": url1, "acq": acq1,
+                    "epsg": int(epsg),
+                    "s_band_present": bool(s_band_present
+                                           and s_hh is not None),
+                    "presigned_host": pres_host},
+        "granule_secondary": (
+            {"id": (tel.get("secondary") or {}).get("granule_id"),
+             "url": url2, "acq": acq2}
+            if hh2f is not None else None),
+        "pol_mode": pol_mode,
+        "km2_scanned": round(hh_f.shape[0] * hh_f.shape[1] * 400.0 / 1e6, 1),
+        "resample": resample_tel,
+        "precip": precip_tel, "slope_tel": slope_tel,
+        "osm": {"tel": osm_tel,
+                "lines_utm": [[list(p) for p in line.coords]
+                              for line in osm_lines]},
+        "telemetry": {"cmr_hits": tel.get("cmr_hits"),
+                      "granule_probes": probes,
+                      "resample": resample_tel,
+                      "granules": tel.get("granules"),
+                      "secondary": tel.get("secondary")},
+        "aux_ndvi": {"status": "UNAVAILABLE",
+                     "note": ("Sentinel-2 requires CDSE OAuth; Gate 3 NDVI "
+                              "check skipped and recorded")},
+    }
+    if cache_npz is not None:
+        try:
+            cache_npz.parent.mkdir(parents=True, exist_ok=True)
+            payload = {"l_hh": hh_f, "l_hv": hv_f, "valid": valid,
+                       "x20": x20, "y20": y20}
+            if vv is not None:
+                payload["vv"] = vv
+            if s_hh is not None:
+                payload["s_hh"] = s_hh
+            if hh2f is not None:
+                payload.update({"hh2f": hh2f, "hv2f": hv2f,
+                                 "valid2": valid2})
+            if slope is not None:
+                payload["slope"] = slope
+            np.savez(cache_npz, **payload)
+            meta_p = cache_npz.with_suffix(".meta.json")
+            with open(meta_p, "w") as fh:
+                json.dump(meta, fh, indent=1)
+            write_sidecar_manifest(cache_npz, {
+                "target": tid, "mode": "live", "synthetic": False,
+                "granule_id": granule_id})
+            tel["ingest_cache"] = "WRITTEN"
+        except Exception as exc:  # noqa: BLE001
+            tel["ingest_cache"] = f"WRITE_FAILED: {type(exc).__name__}: {exc}"
+
+    return {"l_hh": hh_f, "l_hv": hv_f, "valid": valid, "x20": x20,
+            "y20": y20, "vv": vv, "s_hh": s_hh, "hh2f": hh2f,
+            "hv2f": hv2f, "valid2": valid2, "slope": slope, "meta": meta}
+
+
+def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
+                  open_reader=None, request_fn=None, precip_fetch=None,
+                  slope_fetch=None, osm_fetch=None, token=None,
+                  subtile_half_m=25000.0, mining=None, gates=None,
+                  verification=None, stage="all", workers=24):
+    """REAL-data Agents 1-5 chain on live NISAR L2 GCOV granules.
+
+    Zero-fabrication contract: every failure short-circuits with exact
+    telemetry; a candidate reaches the verified catalog only after Gates
+    1-4, Monte Carlo p < decision threshold and REAL multi-date temporal
+    persistence on a second granule. S-band absence degrades honestly to
+    the L-only dual-pol surrogate (never to fabricated S-band values), and
+    burial-depth inversion is withheld in that mode.
+    """
+    from pyproj import Transformer
+    from shapely.geometry import LineString
+
+    tid = target_cfg["id"]
+    bbox = [float(v) for v in target_cfg["bbox"]]
+    lat_c = (bbox[1] + bbox[3]) / 2.0
+    lon_c = (bbox[0] + bbox[2]) / 2.0
+    decision_p = float((verification or {}).get("p_value_max", 0.001))
+    result = {"mode": "live", "target_id": tid, "status": "PENDING",
+              "verified": [], "screened": [], "rejections": [],
+              "decision_threshold_p": decision_p}
+    tel = {"mode": "live", "utc": utc_now(), "target_id": tid}
+
+    root = Path(out_dir) if out_dir else None
+    cache_npz = (root / "data" / "interim" / f"{tid}_live_ingest.npz"
+                 if root else None)
+
+    def _load_cache():
+        if cache_npz is None or not cache_npz.exists():
+            return None
+        try:
+            meta = json.loads(
+                cache_npz.with_suffix(".meta.json").read_text())
+            if meta.get("target_id") != tid:
+                return None
+            z = np.load(cache_npz)
+            return {
+                "l_hh": z["l_hh"], "l_hv": z["l_hv"], "valid": z["valid"],
+                "x20": z["x20"], "y20": z["y20"],
+                "vv": z["vv"] if "vv" in z else None,
+                "s_hh": z["s_hh"] if "s_hh" in z else None,
+                "hh2f": z["hh2f"] if "hh2f" in z else None,
+                "hv2f": z["hv2f"] if "hv2f" in z else None,
+                "valid2": z["valid2"] if "valid2" in z else None,
+                "slope": z["slope"] if "slope" in z else None,
+                "meta": meta}
+        except Exception:  # noqa: BLE001
+            return None
+
+    ing = None
+    if stage == "science":
+        ing = _load_cache()
+        if ing is None:
+            result.update(status="FAILED", stage="NO_INGEST_CACHE",
+                          detail=("stage=science requires an existing "
+                                  "ingest cache (run stage=ingest first)"),
+                          telemetry=tel)
+            return result
+        tel["ingest_cache"] = "LOADED"
+        token_fp = ing["meta"].get("token_fingerprint") or "n/a"
+    else:
+        if token is None:
+            token = get_edl_bearer_token()
+        if token is None and open_reader is None:
+            result.update(
+                status="BLOCKED_NO_BEARER_TOKEN",
+                detail=("EDL bearer token (SUBTERRA_EDL_TOKEN or "
+                        "EARTHDATA_TOKEN) absent: live byte-range streaming "
+                        "requires it (basic auth cannot clear the Cumulus "
+                        "egress gate; see state/anonymous_access_probe.json)"),
+                telemetry=tel)
+            return result
+        token_fp = (edl_token_fingerprint(token) if token
+                    else "injected-reader")
+        if stage == "all" and cache_npz is not None:
+            cached = _load_cache()
+            if cached is not None:
+                ing = cached
+                tel["ingest_cache"] = "REUSED"
+        if ing is None:
+            ing = _live_ingest(
+                target_cfg, collections, root, tel, result,
+                token=token, token_fp=token_fp, lat_c=lat_c, lon_c=lon_c,
+                open_reader=open_reader, request_fn=request_fn,
+                precip_fetch=precip_fetch, slope_fetch=slope_fetch,
+                osm_fetch=osm_fetch, subtile_half_m=subtile_half_m,
+                workers=workers, cache_npz=cache_npz)
+        if ing is None:
+            return result  # status + telemetry set by _live_ingest
+        if stage == "ingest":
+            mg = ing["meta"]["granule"]
+            sec_i = ing["meta"].get("granule_secondary") or {}
+            result.update(
+                status="INGEST_CACHED",
+                granule_id=mg["id"], granule_url=mg["url"],
+                granule_id_secondary=sec_i.get("id"),
+                granule_url_secondary=sec_i.get("url"),
+                acquisition_utc_primary=mg.get("acq"),
+                acquisition_utc_secondary=sec_i.get("acq"),
+                s_band_present=bool(mg.get("s_band_present")),
+                s_band=("PRESENT" if mg.get("s_band_present") else "ABSENT"),
+                pol_mode=ing["meta"].get("pol_mode", "dual"),
+                km2_scanned=ing["meta"].get("km2_scanned"),
+                telemetry=tel)
+            return result
+
+    # -- unpack the ingest bundle -------------------------------------------
+    t0 = time.time()
+    meta = ing["meta"]
+    mg = meta["granule"]
+    hh_f, hv_f, valid = ing["l_hh"], ing["l_hv"], ing["valid"]
+    vv = ing.get("vv")
+    s_hh = ing.get("s_hh")
+    x20, y20 = ing["x20"], ing["y20"]
+    epsg = int(mg["epsg"])
+    granule_id, url1, acq1 = mg["id"], mg["url"], mg.get("acq")
+    s_band_present = bool(mg.get("s_band_present"))
+    pol_mode = meta.get("pol_mode", "dual")
+    precip = (meta.get("precip") or {}).get("value_mm")
+    precip_tel = meta.get("precip") or {}
+    slope = ing.get("slope")
+    slope_tel = meta.get("slope_tel") or {}
+    osm_lines = [LineString(c)
+                 for c in ((meta.get("osm") or {}).get("lines_utm") or [])]
+    osm_tel = (meta.get("osm") or {}).get("tel") or {}
+    for k in ("cmr_hits", "granule_probes", "resample", "granules",
+              "secondary"):
+        if k in meta.get("telemetry", {}):
+            tel.setdefault(k, meta["telemetry"][k])
+    sec = meta.get("granule_secondary") or {}
+    url2, acq2 = sec.get("url"), sec.get("acq")
+
+    # -- Agent 2: decomposition (blueprint or honest L-only surrogate) ------
+    s_read_ok = False
+    dec = None
+    if s_band_present and s_hh is not None:
+        dec = subsurface_decomposition(hh_f, hv_f, vv, s_hh)
+        s_read_ok = True
+        tel["s_band"] = {"status": "PRESENT_AND_READ"}
+    if not s_read_ok:
+        lf = filter_covariance_channels(hh_f, hv_f, None)
+        d_vol = depolarization_index(lf["HV"], lf["HH"], None)
+        l_hh_db = lin_to_db(lf["HH"])
+        score = anomaly_score_l_only(lf["HH"], d_vol)
+        contrast = float(np.nanmedian(l_hh_db)) - l_hh_db
+        dec = {
+            "pol_mode": pol_mode,
+            "l_hh_db": l_hh_db.astype(np.float32),
+            "d_vol": d_vol.astype(np.float32),
+            "s_anom": score.astype(np.float32),
+            "delta_sigma_sub_db": None, "s_hh_db": None,
+            "dark_contrast_db": contrast.astype(np.float32),
+        }
+    if dec.get("delta_sigma_sub_db") is not None:
+        score = dec["s_anom"]
+        contrast = dec["delta_sigma_sub_db"]
+        contrast_label = "delta_sigma_sub_db"
+        score_model = "blueprint_s_anom"
+    else:
+        contrast_label = ("dark_contrast_db (L-only surrogate; positive = "
+                          "darker than scene median)")
+        score_model = "L_ONLY_SURROGATE_s_live"
+
+    # -- Agent 3: detection --------------------------------------------------
+    m = mining or {}
+    det_kwargs = dict(
+        percentile=m.get("threshold_percentile", 99.5),
+        sigmas=tuple(m.get("frangi_sigmas", [1, 2, 4, 8])),
+        closing_radius=m.get("closing_radius_px", 2),
+        min_skeleton_path_km=m.get("min_skeleton_path_km", 1.5),
+        min_candidate_length_km=m.get("min_candidate_length_km", 2.0),
+        min_contrast_db=m.get("min_contrast_db", 4.0),
+        max_sinuosity=m.get("max_sinuosity", 2.8))
+    geo = {"x0": float(x20[0]), "y_top": float(y20[0])}
+    det1 = run_detection(score, contrast, dec["d_vol"], 20.0, geo=geo,
+                         prefix=f"{tid}-LIVE", **det_kwargs)
+    candidates, extra_rej = [], []
+    for cand in det1["candidates"]:
+        inv_frac = float(1.0 - valid[cand.skel_rows, cand.skel_cols].mean())
+        if inv_frac > 0.15:
+            extra_rej.append({
+                "stage": "LIVE_PRE_FILTER", "gate": "GATE0",
+                "code": "INVALID_DATA_FRACTION",
+                "candidate_id": cand.candidate_id,
+                "metrics": {"invalid_fraction": round(inv_frac, 3)},
+                "utc": utc_now()})
+        else:
+            candidates.append(cand)
+
+    # -- second-date science (reads came from the ingest bundle) ------------
+    det2 = None
+    dec2 = None
+    if ing.get("hh2f") is not None:
+        try:
+            lf2 = filter_covariance_channels(ing["hh2f"], ing["hv2f"], None)
+            d_vol2 = depolarization_index(lf2["HV"], lf2["HH"], None)
+            score2 = anomaly_score_l_only(lf2["HH"], d_vol2)
+            l2db = lin_to_db(lf2["HH"])
+            contrast2 = float(np.nanmedian(l2db)) - l2db
+            det2 = run_detection(score2, contrast2, d_vol2, 20.0, geo=geo,
+                                 prefix=f"{tid}-LIVE-D2", **det_kwargs)
+            dec2 = {"contrast": contrast2,
+                    "granule_id": (meta.get("granule_secondary")
+                                   or {}).get("id")}
+        except Exception as exc:  # noqa: BLE001
+            det2 = None
+            tel["secondary_science"] = {
+                "status": "FAILED",
+                "error": f"{type(exc).__name__}: {exc}"}
+
+    # -- auxiliary data provenance (fetched during ingest; see cache meta) --
+    tel["aux"] = {
+        "precip": precip_tel, "slope": slope_tel, "osm": osm_tel,
+        "ndvi": {"status": "UNAVAILABLE",
+                 "note": ("Sentinel-2 requires CDSE OAuth; Gate 3 NDVI "
+                          "check skipped and recorded")}}
+
+    g = gates or {}
+    s_panel = dec.get("s_hh_db")
+    if s_panel is None:
+        s_panel = dec.get("l_hh_db")
+    delta_panel = dec.get("delta_sigma_sub_db")
+    if delta_panel is None:
+        delta_panel = contrast
+    ctx = make_gate_context(
+        osm_lines_utm=osm_lines, slope_deg=slope, ndvi=None,
+        precip_7d_mm=(precip if precip is not None else 0.0),
+        s_hh_db=s_panel, delta_db=delta_panel,
+        dune_crest_azimuth_deg=None, epsg=epsg,
+        max_slope_deg=target_cfg.get("max_slope_deg", 12.0),
+        max_ndvi=target_cfg.get("max_ndvi", 0.14),
+        max_precip_7d_mm=target_cfg.get("max_precip_7d_mm", 2.0),
+        osm_buffer_m=g.get("osm_buffer_m", 100),
+        osm_overlap_reject=g.get("osm_overlap_reject", 0.15),
+        straight_sinuosity=g.get("straight_sinuosity", 1.04),
+        straight_width_cv=g.get("straight_width_cv", 0.12),
+        ridge_alignment_deg=g.get("ridge_alignment_deg", 10.0),
+        ridge_min_slope_deg=g.get("ridge_min_slope_deg", 8.0),
+        vlm_api_configured=False)
+    tel["gate_context"] = {
+        "s_hh_panel": ("s_band_hh" if dec.get("s_hh_db") is not None
+                       else "L_HH_dB (substituted: S-band absent)"),
+        "delta_panel": contrast_label,
+        "ndvi": "UNAVAILABLE (S2 requires CDSE OAuth)",
+        "dune_crest_azimuth_deg": "UNAVAILABLE (no dune-crest layer)",
+        "osm_lines": len(osm_lines),
+        "gate4_vlm": "DETERMINISTIC_SURROGATE_NO_VLM_API",
+        "precip_substituted_0.0": precip is None,
+    }
+
+    # -- Agent 4: adversarial gates ------------------------------------------
+    chip_dir = str(Path(out_dir) / "outputs" / "chips" / f"{tid}-live") \
+        if out_dir else None
+    screened, gate_trace, rejections = [], [], list(extra_rej)
+    for cand in candidates:
+        cand.polyline_utm = LineString(cand.polyline_xy)
+        ok, recs = run_four_gates(cand, ctx, chip_dir=chip_dir)
+        gate_trace.extend(recs)
+        if ok:
+            screened.append({"candidate_id": cand.candidate_id,
+                             **cand.to_dict()})
+        else:
+            rejections.extend(r for r in recs if r["code"] is not None)
+    tel["gate_trace"] = gate_trace
+    gate_counts = {k: 0 for k in ("GATE1", "GATE2", "GATE3", "GATE4")}
+    for r in rejections:
+        if r.get("gate") in gate_counts:
+            gate_counts[r["gate"]] += 1
+
+    # -- Agent 5: Monte Carlo + REAL temporal persistence --------------------
+    verified = []
+    mc_n_eff = int(mc_n)
+    for entry in screened:
+        cand = next(c for c in candidates
+                    if c.candidate_id == entry["candidate_id"])
+        mc_score = monte_carlo_spatial_test(score, cand.mask, n=mc_n_eff,
+                                             seed=seed)
+        mc_dvol = monte_carlo_spatial_test(dec["d_vol"], cand.mask,
+                                            n=mc_n_eff, seed=seed + 1)
+        temporal = {"status": "UNAVAILABLE"}
+        temporal_ok = False
+        if det2 is not None:
+            temporal = temporal_persistence(
+                cand.skeleton, det2["skeleton"], dec2["contrast"],
+                (cand.skel_rows, cand.skel_cols))
+            temporal_ok = bool(temporal.get("pass", False))
+        p = max(mc_score["p_value"], mc_dvol["p_value"])
+        if p < decision_p and temporal_ok:
+            xs, ys = zip(*cand.polyline_xy)
+            inv_tr = Transformer.from_crs(epsg, 4326, always_xy=True)
+            lons, lats = inv_tr.transform(np.asarray(xs), np.asarray(ys))
+            coords = [[float(a), float(b)] for a, b in zip(lons, lats)]
+            if dec.get("delta_sigma_sub_db") is not None:
+                depth = idealized_burial_depth_m(
+                    cand.mean_delta_db, skin_depth(LAMBDA_M["L"]))
+                depth_model = ("idealized homogeneous dry-sand two-way "
+                               "attenuation (eps'=2.55, eps''=0.012)")
+            else:
+                depth = None
+                depth_model = ("UNAVAILABLE - delta_sigma_sub not observable "
+                               "(S-band grids absent from granule)")
+            verified.append({
+                "type": "Feature",
+                "geometry": {"type": "LineString", "coordinates": coords},
+                "properties": {
+                    **cand.to_dict(), "target_id": tid,
+                    "depth_estimate_m": depth,
+                    "depth_model": depth_model,
+                    "confidence": round(1.0 - p, 6),
+                    "gates_passed": ["GATE1", "GATE2", "GATE3", "GATE4"],
+                },
+                "monte_carlo": {
+                    "n": mc_n_eff,
+                    "p_value": mc_score["p_value"],
+                    "p_value_d_vol": mc_dvol["p_value"],
+                    "z_score": mc_score["z_score"],
+                    "obs_mean": mc_score["obs_mean"],
+                    "null_mean": mc_score["null_mean"],
+                },
+                "temporal_persistence": temporal,
+                "provenance": {
+                    "mode": "live",
+                    "granule_id": granule_id,
+                    "granule_url": url1,
+                    "granule_id_secondary": (dec2 or {}).get("granule_id"),
+                    "granule_url_secondary": url2,
+                    "acquisition_utc_primary": acq1,
+                    "acquisition_utc_secondary": acq2,
+                    "s_band": "PRESENT" if s_read_ok else "ABSENT",
+                    "score_model": score_model,
+                    "pol_mode": dec.get("pol_mode", pol_mode),
+                    "epsg": epsg,
+                    "token_fingerprint": token_fp,
+                    "resample": tel["resample"],
+                    "aux_data": {
+                        "precip_7d_mm": precip,
+                        "precip_source": precip_tel.get("source"),
+                        "slope_source": slope_tel.get("source"),
+                        "osm_lines": osm_tel.get("n_lines"),
+                        "ndvi": "UNAVAILABLE (S2 requires CDSE OAuth)",
+                    },
+                    "tensor_sha256": {
+                        "l_hh": sha256_array(hh_f),
+                        "l_hv": sha256_array(hv_f),
+                        "valid": sha256_array(valid.astype(np.uint8)),
+                        "s_anom": sha256_array(score),
+                        "d_vol": sha256_array(dec["d_vol"]),
+                    },
+                },
+            })
+        else:
+            code = ("TEMPORAL_PERSISTENCE_FAIL" if p < decision_p
+                    else "MONTE_CARLO_P_FAIL")
+            rejections.append({
+                "stage": "TRUTH_VERIFICATION", "gate": "TRUTH",
+                "code": code, "candidate_id": cand.candidate_id,
+                "metrics": {"p_value": p,
+                            "temporal": _jsonify(temporal)},
+                "utc": utc_now()})
+
+    km2 = hh_f.shape[0] * hh_f.shape[1] * 400.0 / 1e6
+    result.update(
+        status="OK",
+        granule_id=granule_id, granule_url=url1,
+        granule_id_secondary=(dec2 or {}).get("granule_id"),
+        granule_url_secondary=url2,
+        acquisition_utc_primary=acq1, acquisition_utc_secondary=acq2,
+        s_band_present=bool(s_read_ok),
+        s_band="PRESENT" if s_read_ok else "ABSENT",
+        score_model=score_model,
+        pol_mode=dec.get("pol_mode", pol_mode), epsg=epsg,
+        km2_scanned=round(km2, 1),
+        raw_components=int(det1["raw_components"]),
+        n_candidates=len(candidates),
+        screened=screened, gate_counts=gate_counts,
+        rejections=rejections, verified=verified, telemetry=tel,
+        decision_threshold_p=decision_p,
+        prefilter_rejections=det1["prefilter_rejections"],
+        elapsed_s=round(time.time() - t0, 1))
+
+    if out_dir is not None:
+        try:
+            _write_live_artifacts(out_dir, target_cfg, result, hh_f,
+                                  hv_f, valid, dec, det1, x20, y20, epsg,
+                                  granule_id)
+        except Exception as exc:  # noqa: BLE001
+            result["artifact_error"] = f"{type(exc).__name__}: {exc}"
+    return result
+
+
+def _write_live_artifacts(out_dir, target_cfg, result, hh_f, hv_f,
+                          valid, dec, det1, x20, y20, epsg, granule_id):
+    from pyproj import Transformer
+
+    root = Path(out_dir)
+    tid = target_cfg["id"]
+    for sub in ("data/interim", "data/candidates", "data/screened",
+                "outputs/figures", "outputs/chips"):
+        (root / sub).mkdir(parents=True, exist_ok=True)
+
+    npz = root / "data" / "interim" / f"{tid}_live_tensors.npz"
+    np.savez_compressed(npz, l_hh=hh_f, l_hv=hv_f, valid=valid,
+                         s_anom=dec["s_anom"], d_vol=dec["d_vol"])
+    write_sidecar_manifest(npz, {
+        "granule_id": granule_id, "epsg": epsg, "synthetic": False,
+        "mode": "live", "pol_mode": result.get("pol_mode")})
+
+    with open(root / "data" / "screened" / f"{tid}_live_rejection_audit.jsonl",
+              "w") as fh:
+        for rec in (result.get("prefilter_rejections", [])
+                    + result.get("rejections", [])):
+            fh.write(json.dumps(_jsonify(rec)) + "\n")
+    with open(root / "data" / "screened" / f"{tid}_live_gate_trace.jsonl",
+              "w") as fh:
+        for rec in (result.get("telemetry", {}).get("gate_trace", [])):
+            fh.write(json.dumps(_jsonify(rec)) + "\n")
+
+    # tracked evidence copy (data/* is gitignored; state/live_audit/ is not)
+    aud_dir = root / "state" / "live_audit"
+    aud_dir.mkdir(parents=True, exist_ok=True)
+    with open(aud_dir / f"{tid}_rejection_audit.jsonl", "w") as fh:
+        for rec in (result.get("prefilter_rejections", [])
+                    + result.get("rejections", [])):
+            fh.write(json.dumps(_jsonify(rec)) + "\n")
+    with open(aud_dir / f"{tid}_gate_trace.jsonl", "w") as fh:
+        for rec in (result.get("telemetry", {}).get("gate_trace", [])):
+            fh.write(json.dumps(_jsonify(rec)) + "\n")
+    write_sidecar_manifest(aud_dir / f"{tid}_rejection_audit.jsonl",
+                           {"target": tid, "mode": "live",
+                            "synthetic": False})
+
+    inv_tr = Transformer.from_crs(int(epsg), 4326, always_xy=True)
+
+    def to_lonlat(pts):
+        xs, ys = zip(*pts)
+        lons, lats = inv_tr.transform(np.asarray(xs), np.asarray(ys))
+        return [[float(a), float(b)] for a, b in zip(lons, lats)]
+
+    cand_gj = candidates_to_geojson(det1["candidates"], to_lonlat)
+    _dump_json(root / "data" / "candidates" / f"{tid}_live_candidates.geojson",
+               cand_gj, {"synthetic": False, "mode": "live"})
+
+    from .viz.publication_plates import make_gate_funnel, make_live_plate
+    scene = {"pixel_size_m": 20.0, "shape": hh_f.shape,
+             "utm": {"x0": float(x20[0]), "y_top": float(y20[0])},
+             "target_id": tid, "granule_label": str(granule_id)[:48],
+             "acq": (result.get("acquisition_utc_primary") or "")[:10],
+             "epsg": epsg}
+    plate = make_live_plate(
+        scene, dec, det1, result,
+        root / "outputs" / "figures" / f"{tid}_live_plate_300dpi.png",
+        dpi=300)
+    funnel = make_gate_funnel(
+        result, root / "outputs" / "figures" / f"{tid}_live_gate_funnel.png",
+        dpi=300, mode_label="LIVE NISAR INGESTION")
+    write_sidecar_manifest(plate, {"target": tid, "synthetic": False,
+                                   "mode": "live"})
+    write_sidecar_manifest(funnel, {"target": tid, "synthetic": False})
+    result["plate_png"] = plate
+    result["funnel_png"] = funnel
+
+
+def _summarize_live(ls):
+    tel = ls.get("telemetry") or {}
+    return {
+        "status": ls.get("status"),
+        "granule_id": ls.get("granule_id"),
+        "granule_url": ls.get("granule_url"),
+        "granule_id_secondary": ls.get("granule_id_secondary"),
+        "granule_url_secondary": ls.get("granule_url_secondary"),
+        "acquisition_utc_primary": ls.get("acquisition_utc_primary"),
+        "acquisition_utc_secondary": ls.get("acquisition_utc_secondary"),
+        "s_band_present": ls.get("s_band_present"),
+        "s_band": ls.get("s_band"),
+        "score_model": ls.get("score_model"),
+        "pol_mode": ls.get("pol_mode"),
+        "epsg": ls.get("epsg"),
+        "km2_scanned": ls.get("km2_scanned"),
+        "raw_components": ls.get("raw_components"),
+        "n_candidates": ls.get("n_candidates"),
+        "gate_counts": ls.get("gate_counts"),
+        "n_screened": len(ls.get("screened") or []),
+        "n_verified": len(ls.get("verified") or []),
+        "verified": ls.get("verified"),
+        "decision_threshold_p": ls.get("decision_threshold_p"),
+        "plate_png": ls.get("plate_png"),
+        "funnel_png": ls.get("funnel_png"),
+        "aux": tel.get("aux"),
+        "resample": tel.get("resample"),
+        "secondary": tel.get("secondary"),
+        "detail": ls.get("detail"),
+        "error": ls.get("error"),
+        "stage": ls.get("stage"),
+    }
 
 
 # ===========================================================================
@@ -492,7 +1358,7 @@ class Orchestrator:
         print(f"[{utc_now()}] [{agent}] [{target}] {event}")
 
     # -- per-target run -----------------------------------------------------
-    def run_target(self, target_id, mode="auto", seed=42):
+    def run_target(self, target_id, mode="auto", seed=42, live_stage="all"):
         cfg = next((t for t in self.config["targets"] if t["id"] == target_id),
                    None)
         if cfg is None:
@@ -508,6 +1374,19 @@ class Orchestrator:
                       {"outcome": live["outcome"]})
 
         if mode == "live":
+            ls = run_live_scan(
+                cfg, self.config["nisar_collections"], self.root, seed=seed,
+                mc_n=int((self.config.get("verification") or {})
+                         .get("monte_carlo_n", 1000)),
+                mining=self.config.get("mining"),
+                gates=self.config.get("gates"),
+                verification=self.config.get("verification"),
+                stage=live_stage)
+            report["live_scan"] = _jsonify(_summarize_live(ls))
+            self._log(target_id, "AGENT1_5", "LIVE_SCAN_DONE", {
+                "status": ls.get("status"), "granule": ls.get("granule_id"),
+                "n_candidates": ls.get("n_candidates"),
+                "n_verified": len(ls.get("verified") or [])})
             self._log(target_id, "AGENT0", "TARGET_DONE", {"mode": "live"})
             self.manifest["targets"][target_id] = _jsonify(report)
             return report
@@ -531,6 +1410,9 @@ class Orchestrator:
 
         # Live catalog: only real, gate-surviving, truth-verified anomalies.
         live_features = []
+        for t in self.manifest["targets"].values():
+            for feat in (t.get("live_scan") or {}).get("verified") or []:
+                live_features.append(feat)
         catalog_path = self.root / "catalog" / "verified_anomalies.geojson"
         catalog_path.parent.mkdir(parents=True, exist_ok=True)
         catalog = {
@@ -556,8 +1438,23 @@ class Orchestrator:
         return self.manifest
 
     def _live_status(self):
-        outcomes = [t.get("live", {}).get("outcome")
-                    for t in self.manifest["targets"].values()]
+        targets = list(self.manifest["targets"].values())
+        scans = [t.get("live_scan", {}).get("status")
+                 for t in targets if t.get("live_scan")]
+        n_feat = sum(len((t.get("live_scan") or {}).get("verified") or [])
+                     for t in targets)
+        if n_feat:
+            return (f"LIVE_VERIFIED_FEATURES_PRESENT (n={n_feat}) — real "
+                    "NISAR granules through Gates 1-4 + Monte Carlo + "
+                    "multi-date temporal persistence")
+        if scans and all(s == "OK" for s in scans):
+            return ("LIVE_INGESTED_ZERO_SURVIVORS — real granules processed; "
+                    "all candidates falsified by gates/truth tests")
+        if scans and all(s == "BLOCKED_NO_BEARER_TOKEN" for s in scans):
+            return ("BLOCKED_NO_BEARER_TOKEN — set SUBTERRA_EDL_TOKEN or "
+                    "EARTHDATA_TOKEN (EDL bearer JWT); see "
+                    "AUDIT_CERTIFICATE.md")
+        outcomes = [t.get("live", {}).get("outcome") for t in targets]
         if outcomes and all(o == "BLOCKED_NO_CREDENTIALS" for o in outcomes):
             return ("BLOCKED_NO_CREDENTIALS — see AUDIT_CERTIFICATE.md; "
                     "synthetic machinery validation only")
@@ -568,15 +1465,21 @@ class Orchestrator:
 
     def _finalize(self):
         self.manifest["finished_utc"] = utc_now()
+        targets = list(self.manifest["targets"].values())
+        live_ran = any(t.get("live_scan") for t in targets)
+        streaming_note = (
+            "PASS — byte-range streaming EXECUTED on real NISAR granules "
+            "(<= 0.5 deg subtiles, 10 m -> 20 m block mean; no full-granule "
+            "downloads)" if live_ran else
+            "PASS — byte-range reader slices <=0.5deg subtiles (~50 km) "
+            "with no full-granule downloads; live streaming blocked by "
+            "missing credentials this round (telemetry logged)")
         self.manifest["invariants"] = {
             "ZERO_HALLUCINATION_100pct_PROVENANCE":
                 "PASS — live catalog contains zero fabricated features; every "
                 "synthetic artifact is prefixed SYNTHETIC- and quarantined "
                 "under outputs/validation/",
-            "MEMORY_BOUNDED_STREAMING":
-                "PASS — byte-range reader slices <=0.5deg subtiles (~50 km) "
-                "with no full-granule downloads; live streaming blocked by "
-                "missing credentials this round (telemetry logged)",
+            "MEMORY_BOUNDED_STREAMING": streaming_note,
             "ADVERSARIAL_FALSIFICATION":
                 "PASS — every candidate passed through Gates 1-4 with a "
                 "per-candidate rejection audit (JSONL) before truth tests",
@@ -584,21 +1487,41 @@ class Orchestrator:
                 "PASS — sidecar manifests (UTC, seeds, SHA-256, EPSG, "
                 "software hash) written for every artifact",
         }
-        self.manifest["blockers"] = [
-            "NASA Earthdata Login credentials are required to stream NISAR "
-            "L2 GCOV granules (provide ~/.netrc with machine "
-            "urs.earthdata.nasa.gov, or EARTHDATA_USERNAME/EARTHDATA_PASSWORD "
-            "env vars), then re-run: subterra-sar scan --target "
-            "thar_jaisalmer_core --mode live",
-            "Overpass API (OSM) unreachable from this execution sandbox — "
-            "Gate 1 used bundled proxy vectors during synthetic validation; "
-            "live mode will need OSM access or a local extract",
+        blockers = []
+        if not live_ran:
+            blockers.append(
+                "NASA Earthdata Login EDL bearer token required to stream "
+                "NISAR L2 GCOV granules (set SUBTERRA_EDL_TOKEN or "
+                "EARTHDATA_TOKEN to an EDL JWT; basic auth cannot clear the "
+                "Cumulus egress gate), then re-run: subterra-sar scan "
+                "--target thar_jaisalmer_core --mode live")
+        for t in targets:
+            ls = t.get("live_scan") or {}
+            if ls.get("s_band") == "ABSENT":
+                blockers.append(
+                    f"{ls.get('target_id', t.get('config', {}).get('id'))}: "
+                    "NISAR S-band grids ABSENT from every matched granule "
+                    "(census state/ssar_census.json; 11/11 Thar granules) — "
+                    "live chain ran the L-only dual-pol surrogate; burial-"
+                    "depth inversion withheld (delta_sigma_sub unobservable)")
+                break
+        blockers.append(
+            "Overpass API (OSM) reachability is variable from the execution "
+            "sandbox — Gate 1 OSM overlap check runs with real vectors when "
+            "a mirror answers, otherwise the geometry-only straightness test "
+            "applies and the substitution is logged per candidate")
+        blockers.append(
+            "Sentinel-2 NDVI (Gate 3) requires CDSE OAuth — check skipped and "
+            "recorded; Open-Meteo precipitation (real) and Copernicus DEM "
+            "GLO-30 slope (real) are fetched live")
+        blockers.append(
             "No VLM API key configured — Gate 4 ran its deterministic "
             "surrogate (swath-seam + agricultural-grid spectral tests) and "
-            "logged the substitution on every record",
+            "logged the substitution on every record")
+        blockers.append(
             "ISRO Bhoonidhi S-band access not configured — Sentinel-1 C-band "
-            "fallback path is implemented but untested against live STAC",
-        ]
+            "fallback path is implemented but untested against live STAC")
+        self.manifest["blockers"] = blockers
         manifest_path = self.root / "state" / "run_manifest.json"
         with open(manifest_path, "w") as fh:
             json.dump(_jsonify(self.manifest), fh, indent=2)

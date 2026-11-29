@@ -44,7 +44,11 @@ physics:
 
 # Detection parameters (Agent 3)
 mining:
-  frangi_sigmas: [1, 2, 4, 8]   # 20 m - 160 m channel widths at 20 m pixels
+  # 20 m pixels: sigma 1-16 px scans channel widths ~20-320 m, covering the
+  # literature-observed 200-500 m Sarasvati/Ghaggar-Hakra paleochannel widths
+  # (see docs/literature_review.md + state/live_pass1_note.md: pass 1 with
+  # sigmas [1,2,4,8] scanned only 20-160 m and falsified every fragment).
+  frangi_sigmas: [1, 2, 4, 8, 16]
   threshold_percentile: 99.5
   closing_radius_px: 2
   min_skeleton_path_km: 1.5     # spur prune

@@ -23,6 +23,11 @@ def main(argv=None):
     scan.add_argument("--seed", type=int, default=42)
     scan.add_argument("--config", default=None)
     scan.add_argument("--root", default=None)
+    scan.add_argument("--stage", choices=["all", "ingest", "science"],
+                      default="all",
+                      help="live mode: ingest (network phase, writes "
+                           "data/interim cache), science (from cache), or "
+                           "all")
 
     audit = sub.add_parser("audit", help="Rebuild AUDIT_CERTIFICATE.md")
     audit.add_argument("--root", default=None)
@@ -32,12 +37,23 @@ def main(argv=None):
     if args.cmd == "scan":
         from .orchestrator import Orchestrator
         orch = Orchestrator(config_path=args.config, root=args.root)
-        report = orch.run_target(args.target, mode=args.mode, seed=args.seed)
+        report = orch.run_target(args.target, mode=args.mode, seed=args.seed,
+                                 live_stage=getattr(args, "stage", "all"))
         orch._finalize()
         summary = {
             "target": args.target,
             "mode": args.mode,
             "live_outcome": (report.get("live", {}) or {}).get("outcome"),
+            "live_scan_status": (report.get("live_scan") or {}).get("status"),
+            "live_scan": {
+                "granule": (report.get("live_scan") or {}).get("granule_id"),
+                "s_band": (report.get("live_scan") or {}).get("s_band"),
+                "pol_mode": (report.get("live_scan") or {}).get("pol_mode"),
+                "n_candidates": (report.get("live_scan") or {})
+                .get("n_candidates"),
+                "n_screened": (report.get("live_scan") or {}).get("n_screened"),
+                "n_verified": (report.get("live_scan") or {}).get("n_verified"),
+            },
             "synthetic_validation": {
                 k: v for k, v in (report.get("synthetic_validation")
                                   or {}).items() if k != "verified"},

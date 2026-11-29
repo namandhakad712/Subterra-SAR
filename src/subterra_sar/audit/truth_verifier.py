@@ -186,6 +186,63 @@ def build_audit_certificate(run_manifest, path):
                          + (f" `{br.get('error')}`" if br.get("error") else ""))
         lines.append(f"- Outcome: **{live.get('outcome')}** — {live.get('detail')}")
         lines.append("")
+    lines.append("## 1b. Live scan on REAL NISAR granules (Agents 1-5, live mode)")
+    lines.append("")
+    any_live = False
+    for tid, t in run_manifest.get("targets", {}).items():
+        ls = t.get("live_scan") or {}
+        if not ls:
+            continue
+        any_live = True
+        lines.append(f"### {tid}")
+        lines.append("")
+        lines.append(f"- Status: **{ls.get('status')}**"
+                     + (f" — {ls.get('detail')}" if ls.get("detail") else "")
+                     + (f" (stage `{ls.get('stage')}`, error `{ls.get('error')}`)"
+                        if ls.get("error") else ""))
+        if ls.get("granule_id"):
+            lines.append(f"- Primary granule: `{ls.get('granule_id')}` "
+                         f"(acq {ls.get('acquisition_utc_primary')})")
+            lines.append(f"- Secondary granule (temporal persistence): "
+                         f"`{ls.get('granule_id_secondary')}` "
+                         f"(acq {ls.get('acquisition_utc_secondary')})")
+            lines.append(f"- S-band grids: **{ls.get('s_band')}** — "
+                         f"score model `{ls.get('score_model')}`, "
+                         f"pol mode `{ls.get('pol_mode')}`, "
+                         f"EPSG:{ls.get('epsg')}")
+            aux = ls.get("aux") or {}
+            lines.append(
+                f"- Real aux data — precip 7d: "
+                f"{(aux.get('precip') or {}).get('value_mm')} mm "
+                f"({(aux.get('precip') or {}).get('source')}); slope: "
+                f"{(aux.get('slope') or {}).get('source')}; OSM lines: "
+                f"{(aux.get('osm') or {}).get('n_lines')}; NDVI: "
+                f"{(aux.get('ndvi') or {}).get('status')}")
+            lines.append(
+                f"- Detection funnel: {ls.get('raw_components')} raw components "
+                f"-> {ls.get('n_candidates')} candidates -> "
+                f"{ls.get('n_screened')} gate survivors -> "
+                f"**{ls.get('n_verified')} verified** "
+                f"(Monte Carlo p < {ls.get('decision_threshold_p')})")
+        for v in ls.get("verified") or []:
+            mc = v.get("monte_carlo", {})
+            tp = v.get("temporal_persistence", {})
+            props = v.get("properties", {})
+            coord0 = (v.get("geometry", {}).get("coordinates") or [[None, None]])[0]
+            lines.append(
+                f"- **LIVE VERIFIED {tid} / {props.get('candidate_id')}**: "
+                f"L={props.get('length_km')} km, SI={props.get('sinuosity')}, "
+                f"width={props.get('width_m')} m, "
+                f"MC p={mc.get('p_value')} (z={mc.get('z_score')}), "
+                f"temporal overlap={tp.get('skeleton_overlap')}, "
+                f"depth={'n/a (S-band absent)' if props.get('depth_estimate_m') is None else props.get('depth_estimate_m')}, "
+                f"first vertex {coord0}")
+        lines.append("")
+    if not any_live:
+        lines.append("- No live scan executed this round (telemetry-only "
+                     "live ingest attempt above).")
+        lines.append("")
+
     lines.append("## 2. Synthetic validation campaign (NON-FLIGHT, machinery proof)")
     lines.append("")
     lines.append("| Target | km2 scanned | raw comps | candidates | G1 rej | G2 rej | G3 rej | G4 rej | verified | MC p (best) |")

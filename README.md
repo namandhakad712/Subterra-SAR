@@ -4,23 +4,21 @@ Dual-frequency (L-band 24 cm + S-band 9.4 cm) **NISAR subsurface paleochannel
 discovery** with adversarial falsification, 100%-provenance auditing, and a
 deterministic multi-agent orchestration pipeline.
 
-> **Mission status (updated 2026-11-29):** the discovery machinery is
-> validated end-to-end on deterministic, clearly-labelled synthetic scenes:
-> **41/41 tests pass**, all four falsification gates fire correctly, the
-> Monte Carlo truth verifier accepts only the injected truth channel
-> (p = 9.99e-4, z = 64), and the physics now also supports **DHDH dual-pol
-> granules** (the mode actually flown over Thar). Live NISAR ingestion is
-> **blocked only on NASA Earthdata credentials** — and because the dev
-> sandbox cannot reach the Earthdata login portal (TCP blackholed; curl
-> stage traces in
-> [`state/anonymous_access_probe.md`](state/anonymous_access_probe.md)),
-> live scans run via the **live-scan** GitHub Actions workflow: add the
-> two repo secrets, click Run — see
-> [issue #1](https://github.com/namandhakad712/Subterra-SAR/issues/1).
-> The verified literature basis (31 sources, anti-fabrication checked) is in
-> [`docs/literature_review.md`](docs/literature_review.md). The live
-> verified catalog intentionally contains **zero** features — nothing is
-> fabricated.
+> **Mission status (updated 2026-11-29, LIVE ROUND COMPLETE):** the
+> discovery machinery is validated end-to-end on synthetic scenes AND has
+> now **EXECUTED ON REAL NISAR L2 GCOV GRANULES**: parallel byte-range
+> streaming (24-way chunk GETs, gzip+shuffle decode) of
+> `NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702` + a real
+> second-date granule for temporal persistence, real Copernicus GLO-30 DEM
+> slope + real Open-Meteo precipitation, through Gates 1-4 + Monte Carlo.
+> **Honest outcome: zero verified live anomalies** — 256 ridge fragments,
+> every one falsified (< 2 km; largest 1.71 km; sensitivity analysis in
+> `state/live_pass1_note.md`). No S-band grids exist in ANY matched granule
+> (census: 11/11 Thar granules LSAR-only), so the live chain ran the
+> documented L-only dual-pol surrogate and **withheld burial-depth
+> inversion**. A VLM adversarial review of the real-data plate is recorded
+> in `state/gate4_vlm_live_review.md`. **55/55 tests pass.** The live
+> verified catalog intentionally contains zero fabricated features.
 
 ## Scientific core
 
@@ -37,48 +35,56 @@ deterministic multi-agent orchestration pipeline.
 
 ```
 Agent 0 orchestrator (SQLite event log, run manifest)
- └─ Agent 1 ingest: CMR search (earthaccess/requests) + fsspec/h5py byte-range
-     streaming of NISAR L2_GCOV (<=0.5 deg subtiles, RAM-bounded)
+ └─ Agent 1 ingest: CMR search + frame-grouped AOI-coverage probes + EDL
+     bearer-token presigned URL resolution + PARALLEL byte-range chunk reader
+     (24-way GETs, gzip+shuffle filter-mask-aware decode; h5py-equivalence
+     tested) of NISAR L2 GCOV (<=0.5 deg subtiles, RAM-bounded),
+     10 m -> 20 m radiometric block-mean, ingest cache (ingest/science stages)
  └─ Agent 2 physics: Refined Lee speckle filter (5x5 edge-aligned spans),
-     L/S co-registration, delta_sigma / D_vol / S_anom, 7-band GeoTIFF
-     (quad-pol AND DHDH dual-pol; pol_mode recorded on every output)
- └─ Agent 3 topology: multi-scale Frangi (sigma 1/2/4/8), 99.5th-pct
-     threshold, skeletonize, networkx graphs, sinuosity/length/width metrics
- └─ Agent 4 falsifier: G1 OSM infrastructure, G2 DEM slope/dune azimuth,
-     G3 NDVI/precip, G4 3-panel chip + VLM (deterministic surrogate when no
-     API key; substitution always logged)
+     delta_sigma / D_vol / S_anom (quad) OR L-only surrogate S_live (DHDH;
+     pol_mode + s_band provenance on every output)
+ └─ Agent 3 topology: multi-scale Frangi (sigma 1-16 = 20-320 m channels),
+     99.5th-pct threshold, skeletonize, networkx graphs, sinuosity/length/width
+ └─ Agent 4 falsifier: G1 OSM infrastructure, G2 real Copernicus GLO-30 slope,
+     G3 real Open-Meteo precip + NDVI (substitutions logged), G4 3-panel chip
+     + VLM (deterministic surrogate when no API key; always logged)
  └─ Agent 5 truth auditor: Monte Carlo spatial permutation (N=1000, p<0.001),
-     two-cycle temporal persistence, SHA-256 provenance, audit certificate
- └─ Agent 6 publisher: 300-DPI plates, CLI, CI, LaTeX preprint
+     real multi-date temporal persistence, SHA-256 provenance, audit certificate
+ └─ Agent 6 publisher: 300-DPI plates (synthetic + LIVE), CLI, CI, LaTeX preprint
 ```
 
 ## Install and run
 
 ```bash
 pip install -e ".[dev,geo,earthdata]"
-pytest -v                                   # 41 offline tests on synthetic tensors
+pytest -v                                   # 55 offline tests (synthetic + live pipeline + parallel reader)
 subterra-sar scan --target thar_jaisalmer_core          # auto: live attempt + validation
-subterra-sar scan --target thar_jaisalmer_core --mode live   # strict live (needs creds)
+subterra-sar scan --target thar_jaisalmer_core --mode live   # strict live (needs EDL token)
+subterra-sar scan --target thar_jaisalmer_core --mode live --stage ingest   # network phase only
+subterra-sar scan --target thar_jaisalmer_core --mode live --stage science  # CPU phase from cache
 subterra-sar scan --target kutch_northern_margin --mode synthetic
 ```
 
 ### Enabling live ingestion
 
-**Path A (recommended) — GitHub Actions**, works even where the dev sandbox
-cannot reach the Earthdata portal: add repository secrets
-`EARTHDATA_USERNAME` / `EARTHDATA_PASSWORD` (Settings → Secrets and
-variables → Actions → New repository secret), then run the **live-scan**
-workflow from the Actions tab (target `thar_jaisalmer_core`, mode `live`).
-Artifacts: `outputs/`, `catalog/`, `state/`. Full how-to:
-[issue #1](https://github.com/namandhakad712/Subterra-SAR/issues/1).
-
-**Path B — local**, only where egress to `urs.earthdata.nasa.gov` exists:
+**Path A (recommended, verified working 2026-11-29) — EDL bearer token.**
+An Earthdata Login JWT (`https://urs.earthdata.nasa.gov` → user menu →
+generate EDL token) lets the pipeline bypass the URS OAuth redirect
+entirely: the ASF/Cumulus egress proxy accepts `Authorization: Bearer` and
+mints a presigned CloudFront URL directly (HTTP 303, ~1 h validity). Works
+even from hosts where `urs.earthdata.nasa.gov` is TCP-unreachable (the
+dev-sandbox case; see
+[`state/anonymous_access_probe.md`](state/anonymous_access_probe.md)).
 
 ```bash
-export EARTHDATA_USERNAME=...   EARTHDATA_PASSWORD=...
-# or ~/.netrc:
-# machine urs.earthdata.nasa.gov login <user> password <pass>
+export SUBTERRA_EDL_TOKEN=<EDL-JWT>    # or EARTHDATA_TOKEN
+subterra-sar scan --target thar_jaisalmer_core --mode live
 ```
+
+**Path B — GitHub Actions**: add repository secret `EARTHDATA_TOKEN` (the
+EDL JWT; `EARTHDATA_USERNAME`/`EARTHDATA_PASSWORD` also supported), then
+run the **live-scan** workflow from the Actions tab. Artifacts: `outputs/`,
+`catalog/`, `state/`.
 
 ## Repository map
 

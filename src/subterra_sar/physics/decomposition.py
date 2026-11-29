@@ -64,6 +64,23 @@ def anomaly_score(delta_sigma_db, s_hh_filt, d_vol,
     return z_delta * indicator * (1.0 + z_dvol)
 
 
+def anomaly_score_l_only(l_hh_filt, d_vol):
+    """L-band-only susceptibility surrogate (S-band grid ABSENT case).
+
+    NOT blueprint eq. 3 (which requires S-HH): the L-only observable is
+    S_live = Z(-L_HH_dB) * (1 + Z(D_vol)), which peaks where the L-band
+    return is anomalously dark AND the cross-pol fraction is elevated --
+    the dual-pol signature of a smooth buried channel under dry aeolian
+    sand. Every downstream record must label this a surrogate
+    (s_band=ABSENT provenance); burial-depth inversion is withheld in this
+    mode because delta_sigma_sub is not observable.
+    """
+    hh_db = lin_to_db(l_hh_filt)
+    z_dark = robust_zscore(-hh_db)
+    z_dvol = robust_zscore(d_vol)
+    return z_dark * (1.0 + z_dvol)
+
+
 def idealized_burial_depth_m(delta_db, skin_depth_m):
     """First-order burial depth from two-way attenuation in dry sand.
 

@@ -117,11 +117,21 @@ def gate3_moisture(cand, ctx):
 
 
 def _detect_swath_seam(s_hh_db):
-    """Column-mean discontinuity test on the surface radar panel."""
+    """Column-mean discontinuity test on the surface radar panel.
+
+    Documented deviation (2026-11-29, live-chain validation): the original
+    6*MAD threshold alone has no absolute scale. On refined-Lee-filtered
+    GCOV panels the column-mean profile is very smooth, so the MAD-based
+    threshold shrinks below the column-mean step produced by a REAL
+    linear feature (e.g. a dark channel boundary crossing the column
+    direction) -- falsifying genuine candidates as sensor seams. Real
+    mosaicked-GCOV subswath seams are >1 dB column-mean discontinuities,
+    so the threshold now carries a 1.0 dB absolute floor.
+    """
     cm = np.nanmean(s_hh_db, axis=0)
     d = np.abs(np.diff(cm))
     mad = float(np.nanmedian(np.abs(d - np.nanmedian(d))))
-    thresh = 6.0 * (1.4826 * mad + 1e-6)
+    thresh = max(6.0 * (1.4826 * mad + 1e-6), 1.0)
     j = int(np.argmax(d)) if d.size else 0
     return bool(d.size and d[j] > thresh), (float(d[j]) if d.size else 0.0), thresh, j
 
