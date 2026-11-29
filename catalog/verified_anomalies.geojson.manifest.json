@@ -1,7 +1,8 @@
 {
   "artifact": "verified_anomalies.geojson",
-  "run_id": "subterra-c64ab9ba",
-  "sha256": "01646c4be1ab24841c8b3998ca4d6ced83f5ad5dc58282a035c8518f82796910",
+  "live_verified_features": 0,
+  "run_id": "subterra-fc93b18c",
+  "sha256": "ec91599e03f9ad7efa0fa8997b5e3d33c1c40725d172f9d3685b7f5220deea87",
   "software": {
     "earthaccess": "not-installed",
     "fsspec": "2026.3.0",
@@ -18,5 +19,5 @@
     "subterra-sar": "not-installed"
   },
   "software_manifest_sha256": "dd3371395920680d12e2d29ea93d8c3747a2c06853278316f6e2f5f8697c1a19",
-  "utc": "2026-11-29T10:31:48Z"
+  "utc": "2026-11-29T16:46:55Z"
 }
