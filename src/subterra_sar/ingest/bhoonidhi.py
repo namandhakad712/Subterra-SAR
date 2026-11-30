@@ -1,0 +1,285 @@
+"""Agent 1b -- Bhoonidhi (NRSC/ISRO) S-band access client.
+
+Implements the Bhoonidhi Data Access Software Interface Specification
+(SIS): https://bhoonidhi.nrsc.gov.in/bhoonidhi-api/
+
+Endpoints (verbatim from the SIS page):
+- POST /auth/token   {"userId", "password", "grant_type": "password"}
+                     -> {"access_token", "refresh_token", "expires_in"}
+- POST /auth/logout  Authorization: Bearer <refresh_token> (session hygiene)
+- POST /data/search  STAC search (collections / bbox / datetime / cql2-json
+                     Online filter; pagination via links rel="next")
+- GET  /download?id=<item>&collection=<name>   Bearer; client-side paced
+                     <= 2 requests/min per IP (SIS rate limit)
+
+Mission invariants:
+- Credentials NEVER appear in telemetry, logs or exception text.
+- Every network interaction records machine-readable telemetry.
+- Downloads stream to disk in bounded chunks (never fully buffered).
+- Default transport is `requests`; injectable for offline unit tests.
+"""
+from __future__ import annotations
+
+import hashlib
+import os
+import time
+from datetime import datetime, timezone
+from urllib.parse import urlencode
+
+BHOO_BASE_URL = "https://bhoonidhi-api.nrsc.gov.in"
+NISAR_SSAR_GCOV = "NISAR_SSAR_GCOV"
+SEARCH_LIMIT_MAX = 500
+# SIS rate limit: download 2 requests/min per IP -> pace with a margin.
+DOWNLOAD_MIN_INTERVAL_S = 31.0
+DOWNLOAD_RETRY_WAIT_S = 35.0
+CHUNK_BYTES = 1 << 20  # 1 MiB streaming chunks
+
+
+def utc_now():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+class BhoonidhiError(RuntimeError):
+    """Typed Bhoonidhi client error. NEVER carries credential values."""
+
+    def __init__(self, code, message, http_status=None):
+        super().__init__(f"[{code}] {message}")
+        self.code = code
+        self.http_status = http_status
+
+
+class BhoonidhiClient:
+    """Telemetry-first Bhoonidhi API client (auth / STAC search / download)."""
+
+    def __init__(self, base_url=BHOO_BASE_URL, transport=None, sleep=None,
+                 monotonic=None, timeout=(30, 300)):
+        self._base = base_url.rstrip("/")
+        self._transport = transport
+        if self._transport is None:
+            import requests
+            self._transport = requests
+        self._sleep = sleep if sleep is not None else time.sleep
+        self._monotonic = monotonic if monotonic is not None else time.monotonic
+        self._timeout = timeout
+        self._access_token = None
+        self._refresh_token = None
+        self._expires_in = None
+        self._last_download_request = None
+        self.telemetry = []
+
+    # ------------------------------------------------------------------ auth
+    @property
+    def authenticated(self):
+        return self._access_token is not None
+
+    def authenticate(self, user_id, password):
+        """POST /auth/token (grant_type=password). The password is used for
+        this request only and is never stored, logged or re-serialised."""
+        body = {"userId": user_id, "password": password,
+                "grant_type": "password"}
+        resp = self._transport.post(
+            f"{self._base}/auth/token", json=body,
+            headers={"Accept": "application/json"}, timeout=self._timeout)
+        code = getattr(resp, "status_code", None)
+        if code == 200:
+            data = resp.json()
+            self._access_token = data.get("access_token")
+            self._refresh_token = data.get("refresh_token")
+            self._expires_in = data.get("expires_in")
+            if not self._access_token:
+                raise BhoonidhiError(
+                    "AUTH_MALFORMED_RESPONSE",
+                    "token response lacks access_token")
+            tele = {"endpoint": "/auth/token", "utc": utc_now(), "http": 200,
+                    "status": "OK", "token_type": data.get("token_type"),
+                    "expires_in": self._expires_in}
+            self.telemetry.append(tele)
+            return tele
+        if code == 401:
+            raise BhoonidhiError(
+                "AUTH_UNAUTHORIZED", "incorrect userId or password", 401)
+        if code == 403:
+            raise BhoonidhiError(
+                "AUTH_MAX_SESSIONS",
+                "max sessions already active: logout via /auth/logout "
+                "(Bearer refresh_token) or re-use the active session", 403)
+        if code == 429:
+            raise BhoonidhiError(
+                "AUTH_RATE_LIMITED",
+                "token endpoint rate limit exceeded (20 requests/h per IP)",
+                429)
+        raise BhoonidhiError("AUTH_HTTP_ERROR", f"unexpected HTTP {code}",
+                             code)
+
+    def _auth_headers(self):
+        if not self._access_token:
+            raise BhoonidhiError("NOT_AUTHENTICATED",
+                                 "call authenticate() first")
+        return {"Authorization": f"Bearer {self._access_token}",
+                "Accept": "application/json"}
+
+    def logout(self):
+        """POST /auth/logout (Bearer refresh_token) -- session hygiene."""
+        if not self._refresh_token:
+            raise BhoonidhiError("NO_REFRESH_TOKEN", "nothing to log out")
+        resp = self._transport.post(
+            f"{self._base}/auth/logout", json={},
+            headers={"Authorization": f"Bearer {self._refresh_token}"},
+            timeout=self._timeout)
+        return {"endpoint": "/auth/logout",
+                "http": getattr(resp, "status_code", None),
+                "utc": utc_now()}
+
+    # ---------------------------------------------------------------- search
+    def search(self, collections, bbox=None, datetime_range=None,
+               online_only=True, limit=100, max_pages=10):
+        """STAC POST /data/search. Returns (features, telemetry) and never
+        raises on HTTP/network failures -- telemetry carries the status,
+        matching the cmr_granule_query contract used by the ingest agents."""
+        body = {"collections": list(collections),
+                "limit": max(1, min(int(limit), SEARCH_LIMIT_MAX))}
+        if bbox is not None:
+            body["bbox"] = [float(v) for v in bbox]
+        if datetime_range is not None:
+            body["datetime"] = datetime_range
+        if online_only:
+            body["filter"] = {"args": [{"property": "Online"}, "Y"],
+                              "op": "eq"}
+            body["filter-lang"] = "cql2-json"
+        tele = {"endpoint": "/data/search", "utc": utc_now(),
+                "collections": list(collections), "status": "OK",
+                "http": None, "pages": 0, "returned": 0, "error": None}
+        features = []
+        url = f"{self._base}/data/search"
+        try:
+            while url and tele["pages"] < max_pages:
+                resp = self._transport.post(
+                    url, json=body, headers=self._auth_headers(),
+                    timeout=self._timeout)
+                tele["http"] = getattr(resp, "status_code", None)
+                if tele["http"] != 200:
+                    tele["status"] = f"HTTP_{tele['http']}"
+                    tele["error"] = "search request failed"
+                    break
+                data = resp.json()
+                features.extend(data.get("features") or [])
+                tele["pages"] += 1
+                url = None
+                for link in data.get("links") or []:
+                    if link.get("rel") == "next" and link.get("href"):
+                        url = link["href"]
+                        break
+        except BhoonidhiError:
+            raise
+        except Exception as exc:  # noqa: BLE001
+            tele["status"] = "NETWORK_UNAVAILABLE"
+            tele["error"] = f"{type(exc).__name__}: {exc}"
+        tele["returned"] = len(features)
+        self.telemetry.append(tele)
+        return features, tele
+
+    def search_nisar_sband(self, bbox, datetime_range=None, online_only=True,
+                           limit=100, max_pages=10):
+        """Census helper: NISAR S-band GCOV collection over an AOI bbox."""
+        return self.search([NISAR_SSAR_GCOV], bbox=bbox,
+                           datetime_range=datetime_range,
+                           online_only=online_only, limit=limit,
+                           max_pages=max_pages)
+
+    # -------------------------------------------------------------- download
+    def _pace_download(self):
+        if self._last_download_request is not None:
+            wait = DOWNLOAD_MIN_INTERVAL_S - (
+                self._monotonic() - self._last_download_request)
+            if wait > 0:
+                self._sleep(wait)
+
+    def download(self, item_id, collection, dest_path, max_bytes=None,
+                 max_attempts=4):
+        """GET /download?id=&collection= (Bearer), streamed to dest_path.
+
+        Honors the documented download contract: 412 (concurrent downloads
+        exceeded) and 429 (rate limited) wait and retry; 404 means the
+        product is not on online storage; 504 restarts the transfer.
+        Returns telemetry with the SHA-256 of the file as written.
+        """
+        query = urlencode({"id": item_id, "collection": collection})
+        url = f"{self._base}/download?{query}"
+        attempt = 0
+        while True:
+            attempt += 1
+            self._pace_download()
+            self._last_download_request = self._monotonic()
+            started = self._monotonic()
+            resp = self._transport.get(
+                url, headers=self._auth_headers(), stream=True,
+                timeout=self._timeout)
+            code = getattr(resp, "status_code", None)
+            if code in (412, 429):
+                if attempt >= max_attempts:
+                    raise BhoonidhiError(
+                        "DOWNLOAD_BUSY",
+                        f"HTTP {code} persisted after {attempt} attempts",
+                        code)
+                self._sleep(DOWNLOAD_RETRY_WAIT_S)
+                continue
+            if code == 404:
+                raise BhoonidhiError(
+                    "PRODUCT_NOT_ONLINE",
+                    "product is not available for online download "
+                    "(Online=N products require Bhoonidhi Browse&Order)",
+                    404)
+            if code == 504:
+                if attempt >= max_attempts:
+                    raise BhoonidhiError(
+                        "DOWNLOAD_INTERRUPTED",
+                        "gateway timeout persisted after "
+                        f"{attempt} attempts", 504)
+                continue
+            if code != 200:
+                raise BhoonidhiError("DOWNLOAD_HTTP_ERROR",
+                                     f"unexpected HTTP {code}", code)
+            digest = hashlib.sha256()
+            nbytes = 0
+            parent = os.path.dirname(os.path.abspath(dest_path))
+            if parent:
+                os.makedirs(parent, exist_ok=True)
+            with open(dest_path, "wb") as fh:
+                for chunk in resp.iter_content(chunk_size=CHUNK_BYTES):
+                    if not chunk:
+                        continue
+                    nbytes += len(chunk)
+                    if max_bytes is not None and nbytes > max_bytes:
+                        raise BhoonidhiError(
+                            "DOWNLOAD_TOO_LARGE",
+                            f"exceeded max_bytes={max_bytes}")
+                    digest.update(chunk)
+                    fh.write(chunk)
+            tele = {"endpoint": "/download", "item_id": item_id,
+                    "collection": collection, "http": 200,
+                    "attempts": attempt, "bytes": nbytes,
+                    "sha256": digest.hexdigest(),
+                    "seconds": round(self._monotonic() - started, 3),
+                    "utc": utc_now()}
+            self.telemetry.append(tele)
+            return tele
+
+
+def summarize_features(features, max_items=None):
+    """Compact per-feature summaries for census records (ids, dates, Online
+    flag, bbox, polarization). Pure data; no credentials involved."""
+    feats = features if max_items is None else features[:max_items]
+    out = []
+    for feat in feats:
+        props = feat.get("properties") or {}
+        out.append({
+            "id": feat.get("id"),
+            "collection": feat.get("collection"),
+            "datetime": props.get("datetime"),
+            "start_datetime": props.get("start_datetime"),
+            "end_datetime": props.get("end_datetime"),
+            "online": props.get("Online"),
+            "polarization": props.get("Polarization"),
+            "bbox": feat.get("bbox"),
+        })
+    return out
