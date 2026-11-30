@@ -1,10 +1,14 @@
-"""Agent 4 -- Adversarial Falsifier (four sequential rejection gates).
+"""Agent 4 -- Adversarial Falsifier (sequential rejection gates).
 
 Every candidate is presumed a false positive until it survives:
   GATE 1  anthropogenic infrastructure cross-check (OSM overlap / straight
           constant-width geometry)
   GATE 2  topographic layover & dune slip-face check (DEM slope + ridge
           azimuth alignment)
+  GATE 2.5  dune-crest azimuth alignment / interdune-corridor confounder
+          (multi-scale GST orientation field; scored reject rule per
+          docs/paleochannel_course.md section 5 -- runs only when a
+          DuneOrientationField is supplied in the gate context)
   GATE 3  optical & moisture transparency check (NDVI + 7-day precipitation)
   GATE 4  multimodal skeptical review (3-panel chip + VLM when configured,
           deterministic seam/grid surrogate otherwise -- always logged)
@@ -41,6 +45,16 @@ def make_gate_context(**kwargs):
         "delta_db": None,
         "vlm_api_configured": False,
         "epsg": None,
+        # -- GATE 2.5 (dune-crest alignment, docs/paleochannel_course.md s5) --
+        "dune_orientation_field": None,   # DuneOrientationField (UTM, same CRS as polyline)
+        "dune_wavelength_m": None,        # overrides field.wavelength_m when set
+        "crest_lines_utm": None,          # optional list[LineString] override
+        "gate25_max_reject_delta_deg": 10.0,
+        "gate25_min_f15": 0.70,
+        "gate25_aligned_length_factor": 1.5,
+        "gate25_soft_delta_deg": 25.0,
+        "gate25_min_valid_coverage": 0.60,
+        "gate25_crest_crossing_safe": 0.30,
     }
     ctx.update(kwargs)
     return ctx
@@ -242,10 +256,96 @@ def gate4_multimodal_review(cand, ctx, chip_dir=None):
 
 
 # ---------------------------------------------------------------------------
+def gate25_dune_alignment(cand, ctx):
+    """GATE 2.5 -- dune-crest azimuth alignment (interdune confounder).
+
+    Scored rule (docs/paleochannel_course.md section 5d, NOT naked-binary --
+    Kar 2020 documents dune realignment along buried-valley margins, so
+    azimuth alone must never hard-reject a true channel):
+      REJECT  mean axial delta <= 10 deg AND f15 >= 0.70 AND aligned
+              length >= 1.5 x dune wavelength  ->  INTERDUNE_CORRIDOR
+      SOFT-FLAG  mean delta in (10, 25] deg, or aligned-but-not-rejectable
+              -> crest-crossing discriminator (>30% of nearby crests
+              crossed clears it; periodic interdune family rejects it;
+              otherwise KEEP for review, never silently reject)
+      ABSTAIN  mean delta > 25 deg, or valid dune coverage < 60% of the
+              buffered skeleton, or no orientation field supplied.
+    """
+    from .dune_orientation import (
+        crest_crossing_fraction,
+        crest_skeleton_lines,
+        interdune_periodic,
+        station_alignment_stats,
+    )
+
+    fld = ctx.get("dune_orientation_field")
+    if fld is None:
+        return True, _record(cand, "GATE25", None,
+                             {"status": "ABSTAIN_NO_ORIENTATION_FIELD"})
+    poly = getattr(cand, "polyline_utm", None)
+    if poly is None or float(poly.length) <= 0:
+        return True, _record(cand, "GATE25", None,
+                             {"status": "ABSTAIN_NO_POLYLINE"})
+    lam = ctx.get("dune_wavelength_m") or getattr(fld, "wavelength_m", None)
+    stats = station_alignment_stats(poly, fld, wavelength_m=lam)
+    metrics = {k: stats.get(k) for k in
+               ("mean_delta_deg", "f10", "f15", "aligned_length_m",
+                "coverage", "axial_concentration", "bimodal_fraction",
+                "n_stations", "covered", "status")}
+    metrics["dune_wavelength_m"] = lam
+    if stats["coverage"] < ctx["gate25_min_valid_coverage"]:
+        metrics["status"] = "ABSTAIN_LOW_VALID_COVERAGE"
+        return True, _record(cand, "GATE25", None, metrics)
+    mean_d = stats["mean_delta_deg"]
+    # without a wavelength the aligned-length criterion cannot be verified
+    # -> treat as unmet (candidate falls to the corroborated soft band)
+    aligned_ok = bool(lam is not None
+                     and stats["aligned_length_m"] >=
+                     ctx["gate25_aligned_length_factor"] * float(lam))
+    reject = (mean_d <= ctx["gate25_max_reject_delta_deg"]
+              and stats["f15"] >= ctx["gate25_min_f15"]
+              and aligned_ok)
+    if reject:
+        metrics["status"] = "INTERDUNE_CORRIDOR_REJECT"
+        return False, _record(cand, "GATE25", "INTERDUNE_CORRIDOR", metrics)
+    if mean_d <= ctx["gate25_soft_delta_deg"]:
+        # soft band: crest-crossing discriminator + periodicity check
+        lines = ctx.get("crest_lines_utm")
+        if lines is None:
+            try:
+                lines = crest_skeleton_lines(fld)
+            except Exception:  # noqa: BLE001 -- abstain, never crash the chain
+                lines = None
+        if lines:
+            xf = crest_crossing_fraction(poly, list(lines))
+            metrics["crest_crossing_fraction"] = xf
+            if xf is not None and xf > ctx["gate25_crest_crossing_safe"]:
+                metrics["status"] = "SOFT_FLAG_CLEARED_BY_CREST_CROSSING"
+                return True, _record(cand, "GATE25", None, metrics)
+            per, per_metrics = interdune_periodic(fld, poly, lam)
+            metrics["interdune_periodicity"] = per_metrics
+            if per is True:
+                metrics["status"] = "INTERDUNE_PERIODIC_FAMILY"
+                return False, _record(cand, "GATE25", "INTERDUNE_CORRIDOR",
+                                      metrics)
+            metrics["status"] = "SOFT_FLAG_UNRESOLVED_KEEP_FOR_REVIEW"
+            return True, _record(cand, "GATE25", None, metrics)
+        metrics["status"] = "SOFT_FLAG_UNRESOLVED_NO_CREST_DATA"
+        return True, _record(cand, "GATE25", None, metrics)
+    metrics["status"] = "PASS_DELTA_ABOVE_SOFT_BAND"
+    return True, _record(cand, "GATE25", None, metrics)
+
+
 def run_four_gates(cand, ctx, chip_dir=None):
-    """Run gates 1->4; first failure stops and is returned. Never raises."""
+    """Run gates 1->2.5->3->4; first failure stops and is returned.
+
+    Historical name kept (call sites); gate 2.5 runs between gates 2 and 3
+    whenever a dune orientation field is present in the context. Never
+    raises.
+    """
     records = []
-    for gate in (gate1_infrastructure, gate2_topography, gate3_moisture):
+    for gate in (gate1_infrastructure, gate2_topography,
+                 gate25_dune_alignment, gate3_moisture):
         try:
             ok, rec = gate(cand, ctx)
         except Exception as exc:  # noqa: BLE001
