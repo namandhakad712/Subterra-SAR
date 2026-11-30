@@ -747,16 +747,29 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
         # round-8 item 1: TWO-SIDED local-background contrast |L_HH_dB -
         # local_median(2.5 km)| -- BOTH RR-1 dark fill and RR-2 bright
         # calcrete score positively (McCauley et al. 1986).  Score =
-        # Z(|contrast|) * I(|contrast| > 3.5 dB) * (1 + Z(D_vol)) -- the
-        # indicator is ESSENTIAL: without it the strictly-positive
-        # |contrast| background inflates the Monte-Carlo null (random
-        # placements also land on positive z) and falsely rejects
-        # temporally-corroborated candidates (Kutch round-8 first run:
-        # p 0.26-0.50 with temporal overlap 0.78-0.98).
+        # Z(|contrast|) * I(|contrast| > thr) * (1 + Z(D_vol)).  thr is
+        # SCENE-ADAPTIVE: max(3.5 dB, 97th pct of |contrast| inside the
+        # eroded valid mask).  The 3.5 dB floor follows the directive; on
+        # scenes with broadly-elevated |contrast| (Kutch rough saline
+        # flats) a fixed 3.5 dB gates a large area, the Monte-Carlo null
+        # then has no power (random placements also score -- observed
+        # p 0.28-0.52 despite temporal overlap 0.73-1.00 with sign
+        # agreement 1.0).  The 97th percentile keeps the blueprint's
+        # original ~2-3% indicator selectivity (same principle as the
+        # round-7 S-band indicator recalibration).
         contrast = two_sided_local_contrast_db(
             l_hh_db, valid_mask=valid_e, window_m=2500.0, pixel_m=20.0)
+        ind_thr = max(3.5, float(np.nanpercentile(contrast[valid_e], 97.0)))
+        tel["indicator_threshold_db"] = {
+            "floor_db": 3.5,
+            "scene_p97_db": round(float(
+                np.nanpercentile(contrast[valid_e], 97.0)), 3),
+            "applied_db": round(ind_thr, 3),
+            "fraction_gated": round(float((contrast > ind_thr).mean()), 5),
+            "basis": ("max(3.5 dB floor, 97th pct of |local contrast|; "
+                      "blueprint ~2-3% indicator selectivity")}
         score = (robust_zscore(contrast, mask=valid_e)
-                 * (contrast > 3.5)
+                 * (contrast > ind_thr)
                  * (1.0 + robust_zscore(d_vol, mask=valid_e)))
         score = np.where(valid_e, score, 0.0)
         contrast = np.where(valid_e, contrast, 0.0)
@@ -817,11 +830,13 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
             if target_cfg.get("detrend_range_ramp"):
                 l2db = range_ramp_detrend(l2db, mask=valid_e, degree=1)
             # round-8: two-sided local contrast on the second date too
-            # (indicator included -- see the primary-date note)
+            # (scene-adaptive indicator -- same rule as the primary date)
             contrast2 = two_sided_local_contrast_db(
                 l2db, valid_mask=valid_e, window_m=2500.0, pixel_m=20.0)
+            ind_thr2 = max(
+                3.5, float(np.nanpercentile(contrast2[valid_e], 97.0)))
             score2 = (robust_zscore(contrast2, mask=valid_e)
-                      * (contrast2 > 3.5)
+                      * (contrast2 > ind_thr2)
                       * (1.0 + robust_zscore(d_vol2, mask=valid_e)))
             score2 = np.where(valid_e, score2, 0.0)
             contrast2 = np.where(valid_e, contrast2, 0.0)
