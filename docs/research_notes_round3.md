@@ -38,13 +38,25 @@ account + S-band GCOV over the AOI. This was already listed as the mission
 
 ## 2. Paleochannel vs interdune discrimination (Thar/Jaisalmer)
 
-- Govil & Mishra (2022), "Contribution of L band SAR data for
+- Monika, Govil & Thakur (2022), "Contribution of L band SAR data for
   identification of buried/paleochannels in Jaisalmer region of
-  Rajasthan, India", Adv. Space Research 70:3870 — the exact predecessor
-  study for our AOI: L-band + ground-penetrating radar integration for
-  buried channel detection in Jaisalmer.
+  Rajasthan, India", Adv. Space Research 70(12):3870-3877, DOI
+  10.1016/j.asr.2022.03.036 — the exact predecessor study for our AOI:
+  L-band + ground-penetrating radar integration for buried channel
+  detection in Jaisalmer. CORRECTION (round 6, subagent 6-b, Crossref/
+  OpenAlex/SemanticScholar-verified): the earlier attribution "Govil &
+  Mishra (2022)" was WRONG — the authors are Monika (single-name first
+  author), Himanshu Govil, Mahesh Thakur; no Mishra exists on the paper,
+  and the volume/pages are 70(12):3870-3877 (not 70:3870). Full text is
+  closed access; quantitative dB contrasts remain [UNVERIFIED]; the
+  companion abstract (Bhaumik, Govil, Besoya & Thakur, ICPC2T 2025, DOI
+  10.1109/icpc2t63847.2025.10958618) confirms ALOS PALSAR-2 L-band data
+  over the same area, buried channels "20 km northeast of Jaisalmer",
+  validated by field investigation + GPR survey (GPR showed buried
+  fluvial deposits causing high-amplitude reflections).
   https://ui.adsabs.harvard.edu/abs/2022AdSpR..70.3870M/abstract
-  (ResearchGate mirror: https://www.researchgate.net/publication/359774609)
+  (ScienceDirect PII S0273117722002447; ResearchGate mirror:
+  https://www.researchgate.net/publication/359774609)
 - NRSC "River Saraswati" integrated report (2014) — Ghaggar-Hakra
   palaeochannel course mapping from remote sensing + GIS + ground data;
   the canonical course maps for planning subwindow placement:
@@ -94,5 +106,7 @@ extract the course coordinates before choosing additional subwindows.
    azimuth field (Blumberg 1993 basis; our dune_crest_azimuth input is
    currently UNAVAILABLE — a dune-crest extraction from the DEM would
    close this gap).
-4. Read Govil & Mishra 2022 in full and calibrate our contrast thresholds
-   to their reported Jaisalmer paleochannel backscatter contrasts.
+4. Read Monika, Govil & Thakur 2022 (DOI 10.1016/j.asr.2022.03.036,
+   closed access — institutional Elsevier access or the 2025 ICPC2T
+   companion paper) in full and calibrate our contrast thresholds to
+   their reported Jaisalmer paleochannel backscatter contrasts.

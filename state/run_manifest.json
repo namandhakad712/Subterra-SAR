@@ -1,334 +1,962 @@
 {
-  "run_id": "subterra-fc93b18c",
-  "started_utc": "2026-11-29T15:57:00Z",
-  "finished_utc": "2026-11-29T15:59:49Z",
-  "software": {
-    "numpy": "2.1.3",
-    "scipy": "1.14.1",
-    "scikit-image": "0.24.0",
-    "shapely": "2.1.2",
-    "networkx": "3.6.1",
-    "matplotlib": "3.9.2",
-    "pyproj": "3.7.2",
-    "h5py": "3.15.1",
-    "fsspec": "2026.3.0",
-    "rasterio": "1.5.0",
-    "geopandas": "1.1.2",
-    "earthaccess": "not-installed",
-    "subterra-sar": "not-installed"
+ "blockers": [
+  "thar_jaisalmer_core: NISAR S-band grids ABSENT from every matched granule (census state/ssar_census.json; 11/11 Thar granules) \u2014 live chain ran the L-only dual-pol surrogate; burial-depth inversion withheld (delta_sigma_sub unobservable)",
+  "Overpass API (OSM) reachability is variable from the execution sandbox \u2014 Gate 1 OSM overlap check runs with real vectors when a mirror answers, otherwise the geometry-only straightness test applies and the substitution is logged per candidate",
+  "Sentinel-2 NDVI (Gate 3) requires CDSE OAuth \u2014 check skipped and recorded; Open-Meteo precipitation (real) and Copernicus DEM GLO-30 slope (real) are fetched live",
+  "No VLM API key configured \u2014 Gate 4 ran its deterministic surrogate (swath-seam + agricultural-grid spectral tests) and logged the substitution on every record",
+  "ISRO Bhoonidhi S-band access not configured \u2014 Sentinel-1 C-band fallback path is implemented but untested against live STAC"
+ ],
+ "finished_utc": "2026-11-30T14:02:44Z",
+ "invariants": {
+  "ADVERSARIAL_FALSIFICATION": "PASS \u2014 every candidate passed through Gates 1-4 with a per-candidate rejection audit (JSONL) before truth tests",
+  "DETERMINISTIC_REPRODUCIBILITY": "PASS \u2014 sidecar manifests (UTC, seeds, SHA-256, EPSG, software hash) written for every artifact",
+  "MEMORY_BOUNDED_STREAMING": "PASS \u2014 byte-range streaming EXECUTED on real NISAR granules (<= 0.5 deg subtiles, 10 m -> 20 m block mean; no full-granule downloads)",
+  "ZERO_HALLUCINATION_100pct_PROVENANCE": "PASS \u2014 live catalog contains zero fabricated features; every synthetic artifact is prefixed SYNTHETIC- and quarantined under outputs/validation/"
+ },
+ "live_catalog": {
+  "features": 0,
+  "status": null
+ },
+ "round6_runs": {
+  "note": "targets merged from three GitHub Actions live-scan runs (workflow run ids below); thar entry is the course-window re-scan (subwindow_center 70.30,27.20; frame 164_D_075)",
+  "runs": {
+   "bhoonidhi_sband_census": {
+    "actions_run": 46433247975,
+    "url": "https://github.com/namandhakad712/Subterra-SAR/actions/runs/46433247975"
+   },
+   "kutch": {
+    "actions_run": 46433252789,
+    "run_id": "subterra-81bcf6ee",
+    "url": "https://github.com/namandhakad712/Subterra-SAR/actions/runs/46433252789"
+   },
+   "ladakh": {
+    "actions_run": 46433257262,
+    "run_id": "subterra-6e4cc376",
+    "url": "https://github.com/namandhakad712/Subterra-SAR/actions/runs/46433257262"
+   },
+   "thar_course": {
+    "actions_run": 46433972557,
+    "run_id": "subterra-73827f09",
+    "url": "https://github.com/namandhakad712/Subterra-SAR/actions/runs/46433972557"
+   }
   },
-  "software_manifest_sha256": "dd3371395920680d12e2d29ea93d8c3747a2c06853278316f6e2f5f8697c1a19",
-  "targets": {
-    "thar_jaisalmer_core": {
-      "config": {
-        "id": "thar_jaisalmer_core",
-        "name": "Jaisalmer-Bikaner Parabolic Dune Corridor (Thar Desert)",
-        "bbox": [
-          70.35,
-          26.65,
-          71.15,
-          27.35
-        ],
-        "hypothesis": "Buried Ghaggar-Hakra / Sarasvati tributary paleochannels beneath 1-4m aeolian sand",
-        "max_ndvi": 0.14,
-        "max_precip_7d_mm": 2.0,
-        "max_slope_deg": 12.0,
-        "temporal": [
-          "2026-10-21",
-          "2026-11-28"
-        ]
+  "utc_recorded": "2026-11-30T14:30:00Z"
+ },
+ "run_id": "subterra-73827f09",
+ "software": {
+  "earthaccess": "1.0.0",
+  "fsspec": "2026.9.0",
+  "geopandas": "1.2.0",
+  "h5py": "3.16.0",
+  "matplotlib": "3.11.2",
+  "networkx": "3.7",
+  "numpy": "2.5.5",
+  "pyproj": "3.8.0",
+  "rasterio": "1.5.2",
+  "scikit-image": "0.26.0",
+  "scipy": "1.18.1",
+  "shapely": "2.2.0",
+  "subterra-sar": "0.1.0"
+ },
+ "software_manifest_sha256": "a82f9ca5233675b8519b205ebe4845ab771c46cb847911cdfbc3cf464e2aa7ca",
+ "started_utc": "2026-11-30T13:59:45Z",
+ "targets": {
+  "kutch_northern_margin": {
+   "config": {
+    "bbox": [
+     69.4,
+     23.85,
+     70.2,
+     24.4
+    ],
+    "hypothesis": "Buried distributary channels and coseismic uplift scarps",
+    "id": "kutch_northern_margin",
+    "max_ndvi": 0.15,
+    "max_precip_7d_mm": 2.0,
+    "max_slope_deg": 10.0,
+    "name": "Great Rann of Kutch Paleoshoreline & Allah Bund Margin",
+    "temporal": [
+     "2026-10-21",
+     "2026-11-28"
+    ]
+   },
+   "live": {
+    "byte_range_attempts": [
+     {
+      "error": "FileNotFoundError: https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5",
+      "fs_session": null,
+      "stage": "BYTE_RANGE_READ",
+      "status": "FAILED",
+      "url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5",
+      "utc": "2026-11-30T13:55:35Z"
+     }
+    ],
+    "cmr_queries": [
+     {
+      "data_urls": [
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5"
+      ],
+      "error": null,
+      "granule_ids": [
+       "G4408153145-ASF",
+       "G4408168578-ASF",
+       "G4408170642-ASF",
+       "G4406546826-ASF",
+       "G4407558219-ASF",
+       "G4412404015-ASF",
+       "G4414169643-ASF",
+       "G4414172520-ASF",
+       "G4414545507-ASF",
+       "G4414470376-ASF"
+      ],
+      "hits": 16,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "69.4,23.85,70.2,24.4",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_V1",
+       "temporal": "2026-10-21,2026-11-28"
       },
-      "live": {
-        "utc": "2026-11-29T15:57:00Z",
-        "credentials": "ABSENT",
-        "cmr_queries": [
-          {
-            "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
-            "params": {
-              "short_name": "NISAR_L2_GCOV_V1",
-              "bounding_box": "70.35,26.65,71.15,27.35",
-              "page_size": 10,
-              "temporal": "2026-10-21,2026-11-28"
-            },
-            "short_name": "NISAR_L2_GCOV_V1",
-            "utc": "2026-11-29T15:57:00Z",
-            "status": "OK",
-            "http_status": 200,
-            "hits": 10,
-            "granule_ids": [
-              "G4408143930-ASF",
-              "G4408164446-ASF",
-              "G4406548507-ASF",
-              "G4412406870-ASF",
-              "G4414170010-ASF",
-              "G4414648953-ASF",
-              "G4412186417-ASF",
-              "G4416145044-ASF",
-              "G4423264776-ASF",
-              "G4424894293-ASF"
-            ],
-            "error": null,
-            "data_urls": [
-              "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5",
-              "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001.h5",
-              "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001.h5"
-            ],
-            "window": "mission_window"
-          },
-          {
-            "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
-            "params": {
-              "short_name": "NISAR_L2_GCOV_V1",
-              "bounding_box": "70.35,26.65,71.15,27.35",
-              "page_size": 10
-            },
-            "short_name": "NISAR_L2_GCOV_V1",
-            "utc": "2026-11-29T15:57:01Z",
-            "status": "OK",
-            "http_status": 200,
-            "hits": 10,
-            "granule_ids": [
-              "G4408143930-ASF",
-              "G4408164446-ASF",
-              "G4406548507-ASF",
-              "G4412406870-ASF",
-              "G4414170010-ASF",
-              "G4414648953-ASF",
-              "G4412186417-ASF",
-              "G4416145044-ASF",
-              "G4423264776-ASF",
-              "G4424894293-ASF"
-            ],
-            "error": null,
-            "data_urls": [
-              "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5",
-              "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001.h5",
-              "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001.h5"
-            ],
-            "window": "all_time"
-          },
-          {
-            "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
-            "params": {
-              "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
-              "bounding_box": "70.35,26.65,71.15,27.35",
-              "page_size": 10,
-              "temporal": "2026-10-21,2026-11-28"
-            },
-            "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
-            "utc": "2026-11-29T15:57:02Z",
-            "status": "OK",
-            "http_status": 200,
-            "hits": 0,
-            "granule_ids": [],
-            "error": null,
-            "data_urls": [],
-            "window": "mission_window"
-          },
-          {
-            "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
-            "params": {
-              "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
-              "bounding_box": "70.35,26.65,71.15,27.35",
-              "page_size": 10
-            },
-            "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
-            "utc": "2026-11-29T15:57:03Z",
-            "status": "OK",
-            "http_status": 200,
-            "hits": 42,
-            "granule_ids": [
-              "G4249953107-ASF",
-              "G4240342204-ASF",
-              "G4245298019-ASF",
-              "G4243419731-ASF",
-              "G4243047790-ASF",
-              "G4250883113-ASF",
-              "G4248106481-ASF",
-              "G4241668290-ASF",
-              "G4249535168-ASF",
-              "G4252755413-ASF"
-            ],
-            "error": null,
-            "data_urls": [
-              "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_041_A_015_4005_DHDH_A_20260617T004523_20260617T004558_P05023_F_F_J_001/NISAR_L2_PR_GCOV_023_041_A_015_4005_DHDH_A_20260617T004523_20260617T004558_P05023_F_F_J_001.h5",
-              "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_063_D_075_4005_DHDH_A_20260618T135705_20260618T135739_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_063_D_075_4005_DHDH_A_20260618T135705_20260618T135739_P05023_N_F_J_001.h5",
-              "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_113_A_015_4005_DHDH_A_20260622T003704_20260622T003738_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_113_A_015_4005_DHDH_A_20260622T003704_20260622T003738_P05023_N_F_J_001.h5"
-            ],
-            "window": "all_time"
-          }
-        ],
-        "byte_range_attempts": [
-          {
-            "url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5",
-            "stage": "BYTE_RANGE_READ",
-            "utc": "2026-11-29T15:57:03Z",
-            "status": "FAILED",
-            "error": "FSTimeoutError: ",
-            "fs_session": null
-          }
-        ],
-        "earthaccess": null,
-        "outcome": "BLOCKED_NO_CREDENTIALS",
-        "detail": "CMR search executed anonymously and found 3 matching NISAR granule(s) with direct URLs (recorded above), but downloading or byte-range streaming NISAR L2 GCOV from ASF DAAC requires NASA Earthdata Login credentials (none found in env vars or ~/.netrc). The anonymous byte-range probe error is recorded verbatim. No data were read or invented.",
-        "granule_data_urls": [
-          "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5",
-          "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001.h5",
-          "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001.h5"
-        ],
-        "granule_ids_sample": [
-          "G4240342204-ASF",
-          "G4241668290-ASF",
-          "G4243047790-ASF",
-          "G4243419731-ASF",
-          "G4245298019-ASF",
-          "G4248106481-ASF",
-          "G4249535168-ASF",
-          "G4249953107-ASF",
-          "G4250883113-ASF",
-          "G4252755413-ASF"
-        ]
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_V1",
+      "status": "OK",
+      "utc": "2026-11-30T13:55:34Z",
+      "window": "mission_window"
+     },
+     {
+      "data_urls": [
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5"
+      ],
+      "error": null,
+      "granule_ids": [
+       "G4408153145-ASF",
+       "G4408168578-ASF",
+       "G4408170642-ASF",
+       "G4406546826-ASF",
+       "G4407558219-ASF",
+       "G4412404015-ASF",
+       "G4414169643-ASF",
+       "G4414172520-ASF",
+       "G4414545507-ASF",
+       "G4414470376-ASF"
+      ],
+      "hits": 16,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "69.4,23.85,70.2,24.4",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_V1"
       },
-      "live_scan": {
-        "status": "OK",
-        "granule_id": "NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001",
-        "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001.h5",
-        "granule_id_secondary": "NISAR_L2_PR_GCOV_036_063_D_075_4005_DHDH_A_20261121T135703_20261121T135737_P05036_N_F_J_001",
-        "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_063_D_075_4005_DHDH_A_20261121T135703_20261121T135737_P05036_N_F_J_001/NISAR_L2_PR_GCOV_036_063_D_075_4005_DHDH_A_20261121T135703_20261121T135737_P05036_N_F_J_001.h5",
-        "acquisition_utc_primary": "2026-10-28T13:57:02Z",
-        "acquisition_utc_secondary": "2026-11-21T13:57:03Z",
-        "s_band_present": false,
-        "s_band": "ABSENT",
-        "score_model": "L_ONLY_SURROGATE_s_live",
-        "pol_mode": "dual",
-        "epsg": 32642,
-        "km2_scanned": 2500.0,
-        "raw_components": 256,
-        "n_candidates": 0,
-        "gate_counts": {
-          "GATE1": 0,
-          "GATE2": 0,
-          "GATE3": 0,
-          "GATE4": 0
-        },
-        "n_screened": 0,
-        "n_verified": 0,
-        "verified": [],
-        "decision_threshold_p": 0.001,
-        "plate_png": "/home/z/my-project/subterra-sar/outputs/figures/thar_jaisalmer_core_live_plate_300dpi.png",
-        "funnel_png": "/home/z/my-project/subterra-sar/outputs/figures/thar_jaisalmer_core_live_gate_funnel.png",
-        "aux": {
-          "precip": {
-            "source": "open-meteo-era5-archive",
-            "url": "https://archive-api.open-meteo.com/v1/archive",
-            "lat": 27.0,
-            "lon": 70.75,
-            "utc": "2026-11-29T15:52:08Z",
-            "status": "OK",
-            "error": null,
-            "params": {
-              "latitude": 27.0,
-              "longitude": 70.75,
-              "start_date": "2026-10-21",
-              "end_date": "2026-10-28",
-              "daily": "precipitation_sum",
-              "timezone": "UTC"
-            },
-            "http_status": 200,
-            "daily_mm": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0
-            ],
-            "n_days": 8,
-            "n_missing_days": 0,
-            "missing_days_filled_with_zero": 0,
-            "value_mm": 0.0
-          },
-          "slope": {
-            "source": "copernicus-dem-glo-30 (AWS open data, windowed COG)",
-            "utc": "2026-11-29T15:52:09Z",
-            "status": "OK",
-            "error": null,
-            "tiles": [
-              "Copernicus_DSM_COG_10_N26_00_E070_00_DEM",
-              "Copernicus_DSM_COG_10_N26_00_E071_00_DEM",
-              "Copernicus_DSM_COG_10_N27_00_E070_00_DEM",
-              "Copernicus_DSM_COG_10_N27_00_E071_00_DEM"
-            ],
-            "grid_epsg": 32642,
-            "n_nan_filled": 0,
-            "mean_slope_deg": 1.238,
-            "max_slope_deg": 29.878,
-            "shape": [
-              2500,
-              2500
-            ]
-          },
-          "osm": {
-            "source": "osm-overpass",
-            "utc": "2026-11-29T15:52:33Z",
-            "status": "FAILED",
-            "error": "RuntimeError: all Overpass mirrors failed/unreachable",
-            "mirrors_tried": [
-              "https://overpass-api.de/api/interpreter",
-              "https://overpass.kumi.systems/api/interpreter",
-              "https://overpass.private.coffee/api/interpreter"
-            ],
-            "n_elements": 0,
-            "n_lines": 0
-          },
-          "ndvi": {
-            "status": "UNAVAILABLE",
-            "note": "Sentinel-2 requires CDSE OAuth; Gate 3 NDVI check skipped and recorded"
-          }
-        },
-        "resample": {
-          "native_posting_m": 10.0,
-          "factor": 2,
-          "target_posting_m": 20.0,
-          "method": "block mean (radiometric area average)",
-          "valid_fraction": 1.0,
-          "shape_20m": [
-            2500,
-            2500
-          ],
-          "nan_filled_with_scene_median": true,
-          "read_elapsed_s": 35.7
-        },
-        "secondary": {
-          "status": "OK",
-          "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_063_D_075_4005_DHDH_A_20261121T135703_20261121T135737_P05036_N_F_J_001/NISAR_L2_PR_GCOV_036_063_D_075_4005_DHDH_A_20261121T135703_20261121T135737_P05036_N_F_J_001.h5",
-          "acq": "2026-11-21T13:57:03Z",
-          "granule_id": "NISAR_L2_PR_GCOV_036_063_D_075_4005_DHDH_A_20261121T135703_20261121T135737_P05036_N_F_J_001",
-          "read_elapsed_s": 70.6
-        },
-        "detail": null,
-        "error": null,
-        "stage": null
-      }
-    }
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_V1",
+      "status": "OK",
+      "utc": "2026-11-30T13:55:34Z",
+      "window": "all_time"
+     },
+     {
+      "data_urls": [],
+      "error": null,
+      "granule_ids": [],
+      "hits": 0,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "69.4,23.85,70.2,24.4",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
+       "temporal": "2026-10-21,2026-11-28"
+      },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
+      "status": "OK",
+      "utc": "2026-11-30T13:55:34Z",
+      "window": "mission_window"
+     },
+     {
+      "data_urls": [
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_005_164_D_076_2005_QPDH_A_20251121T140556_20251121T140630_P05023_N_F_J_001/NISAR_L2_PR_GCOV_005_164_D_076_2005_QPDH_A_20251121T140556_20251121T140630_P05023_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_006_164_D_076_4005_DHDH_A_20251203T140556_20251203T140631_P05023_N_F_J_001/NISAR_L2_PR_GCOV_006_164_D_076_4005_DHDH_A_20251203T140556_20251203T140631_P05023_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_007_164_D_076_2005_QPDH_A_20251215T140557_20251215T140631_P05023_N_F_J_001/NISAR_L2_PR_GCOV_007_164_D_076_2005_QPDH_A_20251215T140557_20251215T140631_P05023_N_F_J_001.h5"
+      ],
+      "error": null,
+      "granule_ids": [
+       "G4271441806-ASF",
+       "G4271546584-ASF",
+       "G4275118786-ASF",
+       "G4275132929-ASF",
+       "G4275135193-ASF",
+       "G4275154356-ASF",
+       "G4275159776-ASF",
+       "G4275154727-ASF",
+       "G4275215313-ASF",
+       "G4275233475-ASF"
+      ],
+      "hits": 74,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "69.4,23.85,70.2,24.4",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1"
+      },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
+      "status": "OK",
+      "utc": "2026-11-30T13:55:34Z",
+      "window": "all_time"
+     }
+    ],
+    "credentials": "PRESENT (source=env, user=thisisnaman)",
+    "detail": "See byte_range_attempts telemetry.",
+    "earthaccess": {
+     "error": "TypeError: DataGranulesQuery.bounding_box() missing 3 required positional arguments: 'lower_left_lat', 'upper_right_lon', and 'upper_right_lat'",
+     "status": "FAILED"
+    },
+    "granule_data_urls": [
+     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5",
+     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001.h5",
+     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5"
+    ],
+    "granule_ids_sample": [
+     "G4271441806-ASF",
+     "G4271546584-ASF",
+     "G4275118786-ASF",
+     "G4275132929-ASF",
+     "G4275135193-ASF",
+     "G4275154356-ASF",
+     "G4275154727-ASF",
+     "G4275159776-ASF",
+     "G4275215313-ASF",
+     "G4275233475-ASF"
+    ],
+    "outcome": "ATTEMPTED",
+    "utc": "2026-11-30T13:55:34Z"
+   },
+   "live_scan": {
+    "acquisition_utc_primary": "2026-10-27T00:44:46Z",
+    "acquisition_utc_secondary": "2026-11-08T00:44:47Z",
+    "aux": {
+     "ndvi": {
+      "note": "Sentinel-2 requires CDSE OAuth; Gate 3 NDVI check skipped and recorded",
+      "status": "UNAVAILABLE"
+     },
+     "osm": {
+      "error": "RuntimeError: all Overpass mirrors failed/unreachable",
+      "mirrors_tried": [
+       "https://overpass-api.de/api/interpreter",
+       "https://overpass.kumi.systems/api/interpreter",
+       "https://overpass.private.coffee/api/interpreter"
+      ],
+      "n_elements": 0,
+      "n_lines": 0,
+      "source": "osm-overpass",
+      "status": "FAILED",
+      "utc": "2026-11-30T13:57:15Z"
+     },
+     "precip": {
+      "daily_mm": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "error": null,
+      "http_status": 200,
+      "lat": 24.125,
+      "lon": 69.8,
+      "missing_days_filled_with_zero": 0,
+      "n_days": 8,
+      "n_missing_days": 0,
+      "params": {
+       "daily": "precipitation_sum",
+       "end_date": "2026-10-27",
+       "latitude": 24.125,
+       "longitude": 69.8,
+       "start_date": "2026-10-20",
+       "timezone": "UTC"
+      },
+      "source": "open-meteo-era5-archive",
+      "status": "OK",
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "utc": "2026-11-30T13:57:05Z",
+      "value_mm": 0.0
+     },
+     "slope": {
+      "error": null,
+      "grid_epsg": 32642,
+      "max_slope_deg": 48.609,
+      "mean_slope_deg": 1.208,
+      "n_nan_filled": 7063,
+      "shape": [
+       2500,
+       2500
+      ],
+      "source": "copernicus-dem-glo-30 (AWS open data, windowed COG)",
+      "status": "OK",
+      "tiles": [
+       "Copernicus_DSM_COG_10_N23_00_E069_00_DEM",
+       "Copernicus_DSM_COG_10_N23_00_E070_00_DEM",
+       "Copernicus_DSM_COG_10_N24_00_E069_00_DEM",
+       "Copernicus_DSM_COG_10_N24_00_E070_00_DEM"
+      ],
+      "utc": "2026-11-30T13:57:06Z"
+     }
+    },
+    "decision_threshold_p": 0.001,
+    "detail": null,
+    "epsg": 32642,
+    "error": null,
+    "funnel_png": "/home/runner/work/Subterra-SAR/Subterra-SAR/outputs/figures/kutch_northern_margin_live_gate_funnel.png",
+    "gate_counts": {
+     "GATE1": 0,
+     "GATE2": 0,
+     "GATE3": 0,
+     "GATE4": 0
+    },
+    "granule_id": "NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001",
+    "granule_id_secondary": "NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001",
+    "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5",
+    "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001.h5",
+    "km2_scanned": 2500.0,
+    "n_candidates": 0,
+    "n_screened": 0,
+    "n_verified": 0,
+    "plate_png": "/home/runner/work/Subterra-SAR/Subterra-SAR/outputs/figures/kutch_northern_margin_live_plate_300dpi.png",
+    "pol_mode": "dual",
+    "raw_components": 343,
+    "resample": {
+     "factor": 2,
+     "method": "block mean (radiometric area average)",
+     "nan_filled_with_scene_median": true,
+     "native_posting_m": 10.0,
+     "read_elapsed_s": 13.2,
+     "shape_20m": [
+      2500,
+      2500
+     ],
+     "target_posting_m": 20.0,
+     "valid_fraction": 1.0
+    },
+    "s_band": "ABSENT",
+    "s_band_present": false,
+    "score_model": "L_ONLY_SURROGATE_s_live",
+    "secondary": {
+     "acq": "2026-11-08T00:44:47Z",
+     "granule_id": "NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001",
+     "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001.h5",
+     "read_elapsed_s": 22.7,
+     "status": "OK"
+    },
+    "stage": null,
+    "status": "OK",
+    "verified": []
+   }
   },
-  "live_catalog": {
-    "features": 0,
-    "status": null
+  "ladakh_shyok_fan": {
+   "config": {
+    "bbox": [
+     77.25,
+     34.5,
+     77.75,
+     34.85
+    ],
+    "hypothesis": "Sub-surface glacio-fluvial paleochannels beneath dry talus/sand",
+    "id": "ladakh_shyok_fan",
+    "max_ndvi": 0.12,
+    "max_precip_7d_mm": 3.0,
+    "max_slope_deg": 18.0,
+    "name": "Nubra-Shyok Hyper-Arid Cold Desert Alluvial Fan",
+    "temporal": [
+     "2026-10-21",
+     "2026-11-28"
+    ]
+   },
+   "live": {
+    "byte_range_attempts": [
+     {
+      "error": "FileNotFoundError: https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001.h5",
+      "fs_session": null,
+      "stage": "BYTE_RANGE_READ",
+      "status": "FAILED",
+      "url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001.h5",
+      "utc": "2026-11-30T13:55:37Z"
+     }
+    ],
+    "cmr_queries": [
+     {
+      "data_urls": [
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_127_A_019_4005_DHDH_A_20261101T235738_20261101T235813_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_127_A_019_4005_DHDH_A_20261101T235738_20261101T235813_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_135_D_071_2005_QPDH_A_20261102T134627_20261102T134702_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_135_D_071_2005_QPDH_A_20261102T134627_20261102T134702_P05036_N_F_J_001.h5"
+      ],
+      "error": null,
+      "granule_ids": [
+       "G4405300926-ASF",
+       "G4405776379-ASF",
+       "G4405007955-ASF",
+       "G4406304255-ASF",
+       "G4408262296-ASF",
+       "G4412839623-ASF",
+       "G4413242401-ASF",
+       "G4420663356-ASF",
+       "G4431896508-ASF",
+       "G4429790517-ASF"
+      ],
+      "hits": 12,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "77.25,34.5,77.75,34.85",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_V1",
+       "temporal": "2026-10-21,2026-11-28"
+      },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_V1",
+      "status": "OK",
+      "utc": "2026-11-30T13:55:36Z",
+      "window": "mission_window"
+     },
+     {
+      "data_urls": [
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_127_A_019_4005_DHDH_A_20261101T235738_20261101T235813_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_127_A_019_4005_DHDH_A_20261101T235738_20261101T235813_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_135_D_071_2005_QPDH_A_20261102T134627_20261102T134702_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_135_D_071_2005_QPDH_A_20261102T134627_20261102T134702_P05036_N_F_J_001.h5"
+      ],
+      "error": null,
+      "granule_ids": [
+       "G4405300926-ASF",
+       "G4405776379-ASF",
+       "G4405007955-ASF",
+       "G4406304255-ASF",
+       "G4408262296-ASF",
+       "G4412839623-ASF",
+       "G4413242401-ASF",
+       "G4420663356-ASF",
+       "G4431896508-ASF",
+       "G4429790517-ASF"
+      ],
+      "hits": 12,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "77.25,34.5,77.75,34.85",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_V1"
+      },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_V1",
+      "status": "OK",
+      "utc": "2026-11-30T13:55:37Z",
+      "window": "all_time"
+     },
+     {
+      "data_urls": [
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_033_135_D_071_4005_DHDH_A_20261021T134627_20261021T134702_P05023_N_F_J_001/NISAR_L2_PR_GCOV_033_135_D_071_4005_DHDH_A_20261021T134627_20261021T134702_P05023_N_F_J_001.h5"
+      ],
+      "error": null,
+      "granule_ids": [
+       "G4384892388-ASF"
+      ],
+      "hits": 1,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "77.25,34.5,77.75,34.85",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
+       "temporal": "2026-10-21,2026-11-28"
+      },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
+      "status": "OK",
+      "utc": "2026-11-30T13:55:37Z",
+      "window": "mission_window"
+     },
+     {
+      "data_urls": [
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_055_A_019_4005_DHDH_A_20260618T000600_20260618T000635_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_055_A_019_4005_DHDH_A_20260618T000600_20260618T000635_P05023_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_127_A_019_4005_DHDH_A_20260622T235741_20260622T235816_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_127_A_019_4005_DHDH_A_20260622T235741_20260622T235816_P05023_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_135_D_071_4005_DHDH_A_20260623T134631_20260623T134705_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_135_D_071_4005_DHDH_A_20260623T134631_20260623T134705_P05023_N_F_J_001.h5"
+      ],
+      "error": null,
+      "granule_ids": [
+       "G4240294048-ASF",
+       "G4246668979-ASF",
+       "G4244701929-ASF",
+       "G4250896992-ASF",
+       "G4243644819-ASF",
+       "G4248106590-ASF",
+       "G4246277828-ASF",
+       "G4248767004-ASF",
+       "G4252503941-ASF",
+       "G4254468220-ASF"
+      ],
+      "hits": 37,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "77.25,34.5,77.75,34.85",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1"
+      },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
+      "status": "OK",
+      "utc": "2026-11-30T13:55:37Z",
+      "window": "all_time"
+     }
+    ],
+    "credentials": "PRESENT (source=env, user=thisisnaman)",
+    "detail": "See byte_range_attempts telemetry.",
+    "earthaccess": {
+     "error": "TypeError: DataGranulesQuery.bounding_box() missing 3 required positional arguments: 'lower_left_lat', 'upper_right_lon', and 'upper_right_lat'",
+     "status": "FAILED"
+    },
+    "granule_data_urls": [
+     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001.h5",
+     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_127_A_019_4005_DHDH_A_20261101T235738_20261101T235813_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_127_A_019_4005_DHDH_A_20261101T235738_20261101T235813_P05036_N_F_J_001.h5",
+     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_135_D_071_2005_QPDH_A_20261102T134627_20261102T134702_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_135_D_071_2005_QPDH_A_20261102T134627_20261102T134702_P05036_N_F_J_001.h5"
+    ],
+    "granule_ids_sample": [
+     "G4240294048-ASF",
+     "G4243644819-ASF",
+     "G4244701929-ASF",
+     "G4246277828-ASF",
+     "G4246668979-ASF",
+     "G4248106590-ASF",
+     "G4248767004-ASF",
+     "G4250896992-ASF",
+     "G4252503941-ASF",
+     "G4254468220-ASF"
+    ],
+    "outcome": "ATTEMPTED",
+    "utc": "2026-11-30T13:55:36Z"
+   },
+   "live_scan": {
+    "acquisition_utc_primary": "2026-10-28T00:05:57Z",
+    "acquisition_utc_secondary": "2026-11-21T00:05:58Z",
+    "aux": {
+     "ndvi": {
+      "note": "Sentinel-2 requires CDSE OAuth; Gate 3 NDVI check skipped and recorded",
+      "status": "UNAVAILABLE"
+     },
+     "osm": {
+      "error": "RuntimeError: all Overpass mirrors failed/unreachable",
+      "mirrors_tried": [
+       "https://overpass-api.de/api/interpreter",
+       "https://overpass.kumi.systems/api/interpreter",
+       "https://overpass.private.coffee/api/interpreter"
+      ],
+      "n_elements": 0,
+      "n_lines": 0,
+      "source": "osm-overpass",
+      "status": "FAILED",
+      "utc": "2026-11-30T13:56:39Z"
+     },
+     "precip": {
+      "daily_mm": [
+       0.0,
+       0.0,
+       0.0,
+       1.1,
+       2.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "error": null,
+      "http_status": 200,
+      "lat": 34.675,
+      "lon": 77.5,
+      "missing_days_filled_with_zero": 0,
+      "n_days": 8,
+      "n_missing_days": 0,
+      "params": {
+       "daily": "precipitation_sum",
+       "end_date": "2026-10-28",
+       "latitude": 34.675,
+       "longitude": 77.5,
+       "start_date": "2026-10-21",
+       "timezone": "UTC"
+      },
+      "source": "open-meteo-era5-archive",
+      "status": "OK",
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "utc": "2026-11-30T13:56:34Z",
+      "value_mm": 3.1
+     },
+     "slope": {
+      "error": null,
+      "grid_epsg": 32643,
+      "max_slope_deg": 88.964,
+      "mean_slope_deg": 27.763,
+      "n_nan_filled": 44150,
+      "shape": [
+       2500,
+       2500
+      ],
+      "source": "copernicus-dem-glo-30 (AWS open data, windowed COG)",
+      "status": "OK",
+      "tiles": [
+       "Copernicus_DSM_COG_10_N34_00_E077_00_DEM"
+      ],
+      "utc": "2026-11-30T13:56:35Z"
+     }
+    },
+    "decision_threshold_p": 0.001,
+    "detail": null,
+    "epsg": 32643,
+    "error": null,
+    "funnel_png": "/home/runner/work/Subterra-SAR/Subterra-SAR/outputs/figures/ladakh_shyok_fan_live_gate_funnel.png",
+    "gate_counts": {
+     "GATE1": 0,
+     "GATE2": 0,
+     "GATE3": 0,
+     "GATE4": 0
+    },
+    "granule_id": "NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001",
+    "granule_id_secondary": "NISAR_L2_PR_GCOV_036_055_A_019_4005_DHDH_A_20261121T000558_20261121T000633_P05036_N_F_J_001",
+    "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001.h5",
+    "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_055_A_019_4005_DHDH_A_20261121T000558_20261121T000633_P05036_N_F_J_001/NISAR_L2_PR_GCOV_036_055_A_019_4005_DHDH_A_20261121T000558_20261121T000633_P05036_N_F_J_001.h5",
+    "km2_scanned": 2500.0,
+    "n_candidates": 0,
+    "n_screened": 0,
+    "n_verified": 0,
+    "plate_png": "/home/runner/work/Subterra-SAR/Subterra-SAR/outputs/figures/ladakh_shyok_fan_live_plate_300dpi.png",
+    "pol_mode": "dual",
+    "raw_components": 296,
+    "resample": {
+     "factor": 2,
+     "method": "block mean (radiometric area average)",
+     "nan_filled_with_scene_median": true,
+     "native_posting_m": 10.0,
+     "read_elapsed_s": 14.2,
+     "shape_20m": [
+      2500,
+      2500
+     ],
+     "target_posting_m": 20.0,
+     "valid_fraction": 0.997
+    },
+    "s_band": "ABSENT",
+    "s_band_present": false,
+    "score_model": "L_ONLY_SURROGATE_s_live",
+    "secondary": {
+     "acq": "2026-11-21T00:05:58Z",
+     "granule_id": "NISAR_L2_PR_GCOV_036_055_A_019_4005_DHDH_A_20261121T000558_20261121T000633_P05036_N_F_J_001",
+     "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_055_A_019_4005_DHDH_A_20261121T000558_20261121T000633_P05036_N_F_J_001/NISAR_L2_PR_GCOV_036_055_A_019_4005_DHDH_A_20261121T000558_20261121T000633_P05036_N_F_J_001.h5",
+     "read_elapsed_s": 23.3,
+     "status": "OK"
+    },
+    "stage": null,
+    "status": "OK",
+    "verified": []
+   }
   },
-  "invariants": {
-    "ZERO_HALLUCINATION_100pct_PROVENANCE": "PASS \u2014 live catalog contains zero fabricated features; every synthetic artifact is prefixed SYNTHETIC- and quarantined under outputs/validation/",
-    "MEMORY_BOUNDED_STREAMING": "PASS \u2014 byte-range streaming EXECUTED on real NISAR granules (<= 0.5 deg subtiles, 10 m -> 20 m block mean; no full-granule downloads)",
-    "ADVERSARIAL_FALSIFICATION": "PASS \u2014 every candidate passed through Gates 1-4 with a per-candidate rejection audit (JSONL) before truth tests",
-    "DETERMINISTIC_REPRODUCIBILITY": "PASS \u2014 sidecar manifests (UTC, seeds, SHA-256, EPSG, software hash) written for every artifact"
-  },
-  "blockers": [
-    "thar_jaisalmer_core: NISAR S-band grids ABSENT from every matched granule (census state/ssar_census.json; 11/11 Thar granules) \u2014 live chain ran the L-only dual-pol surrogate; burial-depth inversion withheld (delta_sigma_sub unobservable)",
-    "Overpass API (OSM) reachability is variable from the execution sandbox \u2014 Gate 1 OSM overlap check runs with real vectors when a mirror answers, otherwise the geometry-only straightness test applies and the substitution is logged per candidate",
-    "Sentinel-2 NDVI (Gate 3) requires CDSE OAuth \u2014 check skipped and recorded; Open-Meteo precipitation (real) and Copernicus DEM GLO-30 slope (real) are fetched live",
-    "No VLM API key configured \u2014 Gate 4 ran its deterministic surrogate (swath-seam + agricultural-grid spectral tests) and logged the substitution on every record",
-    "ISRO Bhoonidhi S-band access not configured \u2014 Sentinel-1 C-band fallback path is implemented but untested against live STAC"
-  ]
+  "thar_jaisalmer_core": {
+   "config": {
+    "bbox": [
+     70.35,
+     26.65,
+     71.15,
+     27.35
+    ],
+    "hypothesis": "Buried Ghaggar-Hakra / Sarasvati tributary paleochannels beneath 1-4m aeolian sand",
+    "id": "thar_jaisalmer_core",
+    "max_ndvi": 0.14,
+    "max_precip_7d_mm": 2.0,
+    "max_slope_deg": 12.0,
+    "name": "Jaisalmer-Bikaner Parabolic Dune Corridor (Thar Desert)",
+    "subwindow_basis": "Kar 2020 PINSA 86:405 Anupgarh-Khajuwala-Tanot-Shahgarh paleo-valley reach; waypoint-polyline interpolation",
+    "subwindow_center": [
+     70.3,
+     27.2
+    ],
+    "temporal": [
+     "2026-10-21",
+     "2026-11-28"
+    ]
+   },
+   "live": {
+    "byte_range_attempts": [
+     {
+      "error": "FileNotFoundError: https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5",
+      "fs_session": null,
+      "stage": "BYTE_RANGE_READ",
+      "status": "FAILED",
+      "url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5",
+      "utc": "2026-11-30T13:59:46Z"
+     }
+    ],
+    "cmr_queries": [
+     {
+      "data_urls": [
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001.h5"
+      ],
+      "error": null,
+      "granule_ids": [
+       "G4408143930-ASF",
+       "G4408164446-ASF",
+       "G4406548507-ASF",
+       "G4412406870-ASF",
+       "G4414170010-ASF",
+       "G4414648953-ASF",
+       "G4412186417-ASF",
+       "G4416145044-ASF",
+       "G4423264776-ASF",
+       "G4424894293-ASF"
+      ],
+      "hits": 10,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "70.35,26.65,71.15,27.35",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_V1",
+       "temporal": "2026-10-21,2026-11-28"
+      },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_V1",
+      "status": "OK",
+      "utc": "2026-11-30T13:59:45Z",
+      "window": "mission_window"
+     },
+     {
+      "data_urls": [
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001.h5"
+      ],
+      "error": null,
+      "granule_ids": [
+       "G4408143930-ASF",
+       "G4408164446-ASF",
+       "G4406548507-ASF",
+       "G4412406870-ASF",
+       "G4414170010-ASF",
+       "G4414648953-ASF",
+       "G4412186417-ASF",
+       "G4416145044-ASF",
+       "G4423264776-ASF",
+       "G4424894293-ASF"
+      ],
+      "hits": 10,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "70.35,26.65,71.15,27.35",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_V1"
+      },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_V1",
+      "status": "OK",
+      "utc": "2026-11-30T13:59:45Z",
+      "window": "all_time"
+     },
+     {
+      "data_urls": [],
+      "error": null,
+      "granule_ids": [],
+      "hits": 0,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "70.35,26.65,71.15,27.35",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
+       "temporal": "2026-10-21,2026-11-28"
+      },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
+      "status": "OK",
+      "utc": "2026-11-30T13:59:46Z",
+      "window": "mission_window"
+     },
+     {
+      "data_urls": [
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_041_A_015_4005_DHDH_A_20260617T004523_20260617T004558_P05023_F_F_J_001/NISAR_L2_PR_GCOV_023_041_A_015_4005_DHDH_A_20260617T004523_20260617T004558_P05023_F_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_063_D_075_4005_DHDH_A_20260618T135705_20260618T135739_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_063_D_075_4005_DHDH_A_20260618T135705_20260618T135739_P05023_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_113_A_015_4005_DHDH_A_20260622T003704_20260622T003738_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_113_A_015_4005_DHDH_A_20260622T003704_20260622T003738_P05023_N_F_J_001.h5"
+      ],
+      "error": null,
+      "granule_ids": [
+       "G4249953107-ASF",
+       "G4240342204-ASF",
+       "G4245298019-ASF",
+       "G4243419731-ASF",
+       "G4243047790-ASF",
+       "G4250883113-ASF",
+       "G4248106481-ASF",
+       "G4241668290-ASF",
+       "G4249535168-ASF",
+       "G4252755413-ASF"
+      ],
+      "hits": 42,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "70.35,26.65,71.15,27.35",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1"
+      },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
+      "status": "OK",
+      "utc": "2026-11-30T13:59:46Z",
+      "window": "all_time"
+     }
+    ],
+    "credentials": "PRESENT (source=env, user=thisisnaman)",
+    "detail": "See byte_range_attempts telemetry.",
+    "earthaccess": {
+     "error": "TypeError: DataGranulesQuery.bounding_box() missing 3 required positional arguments: 'lower_left_lat', 'upper_right_lon', and 'upper_right_lat'",
+     "status": "FAILED"
+    },
+    "granule_data_urls": [
+     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5",
+     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001.h5",
+     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001.h5"
+    ],
+    "granule_ids_sample": [
+     "G4240342204-ASF",
+     "G4241668290-ASF",
+     "G4243047790-ASF",
+     "G4243419731-ASF",
+     "G4245298019-ASF",
+     "G4248106481-ASF",
+     "G4249535168-ASF",
+     "G4249953107-ASF",
+     "G4250883113-ASF",
+     "G4252755413-ASF"
+    ],
+    "outcome": "ATTEMPTED",
+    "utc": "2026-11-30T13:59:45Z"
+   },
+   "live_scan": {
+    "acquisition_utc_primary": "2026-10-23T14:05:21Z",
+    "acquisition_utc_secondary": "2026-11-16T14:05:21Z",
+    "aux": {
+     "ndvi": {
+      "note": "Sentinel-2 requires CDSE OAuth; Gate 3 NDVI check skipped and recorded",
+      "status": "UNAVAILABLE"
+     },
+     "osm": {
+      "error": "RuntimeError: all Overpass mirrors failed/unreachable",
+      "mirrors_tried": [
+       "https://overpass-api.de/api/interpreter",
+       "https://overpass.kumi.systems/api/interpreter",
+       "https://overpass.private.coffee/api/interpreter"
+      ],
+      "n_elements": 0,
+      "n_lines": 0,
+      "source": "osm-overpass",
+      "status": "FAILED",
+      "utc": "2026-11-30T14:00:50Z"
+     },
+     "precip": {
+      "daily_mm": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "error": null,
+      "http_status": 200,
+      "lat": 27.2,
+      "lon": 70.3,
+      "missing_days_filled_with_zero": 0,
+      "n_days": 8,
+      "n_missing_days": 0,
+      "params": {
+       "daily": "precipitation_sum",
+       "end_date": "2026-10-23",
+       "latitude": 27.2,
+       "longitude": 70.3,
+       "start_date": "2026-10-16",
+       "timezone": "UTC"
+      },
+      "source": "open-meteo-era5-archive",
+      "status": "OK",
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "utc": "2026-11-30T14:00:40Z",
+      "value_mm": 0.0
+     },
+     "slope": {
+      "error": null,
+      "grid_epsg": 32642,
+      "max_slope_deg": 62.469,
+      "mean_slope_deg": 0.509,
+      "n_nan_filled": 3295562,
+      "shape": [
+       2500,
+       2500
+      ],
+      "source": "copernicus-dem-glo-30 (AWS open data, windowed COG)",
+      "status": "OK",
+      "tiles": [
+       "Copernicus_DSM_COG_10_N26_00_E070_00_DEM",
+       "Copernicus_DSM_COG_10_N26_00_E071_00_DEM",
+       "Copernicus_DSM_COG_10_N27_00_E070_00_DEM",
+       "Copernicus_DSM_COG_10_N27_00_E071_00_DEM"
+      ],
+      "utc": "2026-11-30T14:00:40Z"
+     }
+    },
+    "decision_threshold_p": 0.001,
+    "detail": null,
+    "epsg": 32642,
+    "error": null,
+    "funnel_png": "/home/runner/work/Subterra-SAR/Subterra-SAR/outputs/figures/thar_jaisalmer_core_live_gate_funnel.png",
+    "gate_counts": {
+     "GATE1": 0,
+     "GATE2": 0,
+     "GATE3": 0,
+     "GATE4": 0
+    },
+    "granule_id": "NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001",
+    "granule_id_secondary": "NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001",
+    "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5",
+    "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001.h5",
+    "km2_scanned": 2500.0,
+    "n_candidates": 0,
+    "n_screened": 0,
+    "n_verified": 0,
+    "plate_png": "/home/runner/work/Subterra-SAR/Subterra-SAR/outputs/figures/thar_jaisalmer_core_live_plate_300dpi.png",
+    "pol_mode": "dual",
+    "raw_components": 273,
+    "resample": {
+     "factor": 2,
+     "method": "block mean (radiometric area average)",
+     "nan_filled_with_scene_median": true,
+     "native_posting_m": 10.0,
+     "read_elapsed_s": 13.7,
+     "shape_20m": [
+      2500,
+      2500
+     ],
+     "target_posting_m": 20.0,
+     "valid_fraction": 0.7918
+    },
+    "s_band": "ABSENT",
+    "s_band_present": false,
+    "score_model": "L_ONLY_SURROGATE_s_live",
+    "secondary": {
+     "acq": "2026-11-16T14:05:21Z",
+     "granule_id": "NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001",
+     "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001.h5",
+     "read_elapsed_s": 22.8,
+     "status": "OK"
+    },
+    "stage": null,
+    "status": "OK",
+    "verified": []
+   }
+  }
+ }
 }

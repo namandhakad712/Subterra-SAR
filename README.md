@@ -4,21 +4,26 @@ Dual-frequency (L-band 24 cm + S-band 9.4 cm) **NISAR subsurface paleochannel
 discovery** with adversarial falsification, 100%-provenance auditing, and a
 deterministic multi-agent orchestration pipeline.
 
-> **Mission status (updated 2026-11-29, LIVE ROUND COMPLETE):** the
-> discovery machinery is validated end-to-end on synthetic scenes AND has
-> now **EXECUTED ON REAL NISAR L2 GCOV GRANULES**: parallel byte-range
-> streaming (24-way chunk GETs, gzip+shuffle decode) of
-> `NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702` + a real
-> second-date granule for temporal persistence, real Copernicus GLO-30 DEM
-> slope + real Open-Meteo precipitation, through Gates 1-4 + Monte Carlo.
-> **Honest outcome: zero verified live anomalies** — 256 ridge fragments,
-> every one falsified (< 2 km; largest 1.71 km; sensitivity analysis in
-> `state/live_pass1_note.md`). No S-band grids exist in ANY matched granule
-> (census: 11/11 Thar granules LSAR-only), so the live chain ran the
-> documented L-only dual-pol surrogate and **withheld burial-depth
-> inversion**. A VLM adversarial review of the real-data plate is recorded
-> in `state/gate4_vlm_live_review.md`. **55/55 tests pass.** The live
-> verified catalog intentionally contains zero fabricated features.
+> **Mission status (updated 2026-11-30, ROUND 6 — S-BAND CHANNEL UNLOCKED):**
+> the discovery machinery is validated end-to-end on synthetic scenes AND has
+> **EXECUTED ON REAL NISAR L2 GCOV GRANULES at ALL THREE AOIs** (Thar,
+> Kutch, Ladakh; real 24-day temporal pairs, real DEM/precip aux, Gates 1-4
+> + Monte Carlo). **Honest outcome so far: zero verified live anomalies**
+> — 256 + 273 + 343 + 296 ridge fragments across four scans, every one
+> falsified at target scales (largest 1.71 km < 2 km minimum). The Thar
+> subwindow is now **course-informed** (`subwindow_center [70.30, 27.20]`;
+> Kar 2020 maps the buried Saraswati paleo-valley ~25-45 km west of the
+> old AOI-centre tile; `docs/paleochannel_course.md`), which auto-switched
+> the covering frame to `164_D_075`. **The S-band control channel is now
+> live: the Bhoonidhi census found 31/31 Online=Y `NISAR_SSAR_GCOV`
+> granules over the Thar AOI** (S-band is Bhoonidhi-only, never on ASF;
+> `state/bhoonidhi_sband_census.json`), including **same-satellite-pass
+> L+S pairs** (e.g. S2 `033_164_D_075` CRNA 2026-10-23T14:05:20 vs
+> validated L2 `033_164_D_075` DHDH 2026-10-23T14:05:21) — enabling the
+> blueprint's native co-registered L/S `delta_sigma_sub` decomposition
+> and the previously-withheld burial-depth inversion. **71/71 tests
+> pass.** The live verified catalog intentionally contains zero
+> fabricated features.
 
 ## Scientific core
 
@@ -57,12 +62,13 @@ Agent 0 orchestrator (SQLite event log, run manifest)
 
 ```bash
 pip install -e ".[dev,geo,earthdata]"
-pytest -v                                   # 55 offline tests (synthetic + live pipeline + parallel reader)
+pytest -v                                   # 71 offline tests (synthetic + live pipeline + parallel reader + Bhoonidhi client + subwindow placement)
 subterra-sar scan --target thar_jaisalmer_core          # auto: live attempt + validation
-subterra-sar scan --target thar_jaisalmer_core --mode live   # strict live (needs EDL token)
+subterra-sar scan --target thar_jaisalmer_core --mode live   # strict live (needs EDL token; course-informed subwindow)
 subterra-sar scan --target thar_jaisalmer_core --mode live --stage ingest   # network phase only
 subterra-sar scan --target thar_jaisalmer_core --mode live --stage science  # CPU phase from cache
-subterra-sar scan --target kutch_northern_margin --mode synthetic
+subterra-sar scan --target kutch_northern_margin --mode live
+subterra-sar scan --target ladakh_shyok_fan --mode live
 ```
 
 ### Enabling live ingestion
@@ -86,21 +92,35 @@ EDL JWT; `EARTHDATA_USERNAME`/`EARTHDATA_PASSWORD` also supported), then
 run the **live-scan** workflow from the Actions tab. Artifacts: `outputs/`,
 `catalog/`, `state/`.
 
+**Path C — S-band control channel (Bhoonidhi, round 6).** NISAR S-band
+GCOV lives only on ISRO's Bhoonidhi portal. Add repository secrets
+`BHOO_USERNAME` / `BHOO_PASSWORD` (free registration,
+https://bhoonidhi.nrsc.gov.in), then run the **bhoonidhi-sband** workflow:
+an honest census of `NISAR_SSAR_GCOV` over the target AOI (and optionally
+the download + AOI subtile extraction of specific granules, e.g. the
+same-pass L+S frame picks). Client:
+`src/subterra_sar/ingest/bhoonidhi.py` (12 offline tests; rate limits
+auth 20/h, search 3/s, download 2/min enforced client-side; credentials
+never logged).
+
 ## Repository map
 
 | Path | Content |
 |---|---|
-| `configs/targets.yaml` | 3 AOIs + physics/mining/gate/verification thresholds |
-| `src/subterra_sar/` | orchestrator, ingest, physics, discovery, audit, viz, sim |
-| `tests/` | physics invariants, falsification gates, byte-range streaming (TDD) |
-| `catalog/verified_anomalies.geojson` | LIVE verified catalog (empty until creds) |
-| `catalog/AUDIT_CERTIFICATE.md` | full live telemetry + validation accounting |
+| `configs/targets.yaml` | 3 AOIs (course-informed `subwindow_center` on Thar) + physics/mining/gate/verification thresholds |
+| `src/subterra_sar/` | orchestrator, ingest (CMR/ASF stream + **Bhoonidhi S-band client**), physics, discovery, audit, viz, sim |
+| `tests/` | physics invariants, falsification gates, byte-range streaming, Bhoonidhi client, subwindow placement (TDD) |
+| `tools/bhoonidhi_sband_round.py` | Bhoonidhi census + best-granule download + subtile extraction (runs on Actions runners) |
+| `catalog/verified_anomalies.geojson` | LIVE verified catalog (zero fabricated features) |
+| `catalog/AUDIT_CERTIFICATE.md` | full live telemetry + validation accounting (all 3 AOIs) |
 | `outputs/validation/` | synthetic validation GeoJSONs (quarantined, SYNTHETIC- ids) |
-| `outputs/figures/` | 300-DPI 4-panel plates + falsification funnels |
+| `outputs/figures/` | 300-DPI 4-panel plates + falsification funnels (incl. live rounds: 063-frame AOI-centre + course-window 164-frame Thar, Kutch, Ladakh) |
 | `data/` | interim tensors, processed 7-band GeoTIFF stacks, candidates, gate traces |
-| `state/run_manifest.json` | machine-readable audited mission record |
+| `state/run_manifest.json` | machine-readable audited mission record (all 3 targets + round6 run registry) |
+| `state/bhoonidhi_sband_census.json` | NISAR S-band GCOV census over the Thar AOI (31/31 Online=Y) |
 | `paper/main.tex` + `main.pdf` | auto-populated preprint (numbers from the manifest) |
 | `docs/literature_review.md` | 31-source verified literature basis + gate-calibration table |
+| `docs/paleochannel_course.md` | mapped Saraswati paleo-valley course vs the AOI + Gate-2.5 interdune-confounder design |
 | `state/anonymous_access_probe.md` | per-source anonymous-access verdicts (curl stage traces) |
 
 ## Non-negotiable invariants (enforced in code)

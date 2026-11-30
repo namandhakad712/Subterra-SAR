@@ -1,17 +1,33 @@
 # SUBTERRA-SAR AGENT MEMORY — CROSS-ROUND HANDOFF
 > **Purpose:** durable mission memory so the next agent session can resume
 > without loss. This file + the repository ARE the memory (conversation
-> context does not persist). Last updated: 2026-11-29 UTC (research round:
-> literature basis + network diagnosis + dual-pol DHDH + live-scan workflow).
+> context does not persist). Last updated: 2026-11-30 UTC (research round 6:
+> S-band channel UNLOCKED via Bhoonidhi; course-informed subwindow; all-3-target
+> live scans; 71/71 tests; same-pass L+S pairing discovered).
 
-**Sandbox-recycle note:** the sandbox was recycled mid-round (10:27 UTC) and
-pruned `data/` (regenerable artifacts). The deterministic mission round was
-re-run with seed 42 and reproduced IDENTICAL results (4 candidates/target,
-gates G1/G2/G3 = 1 each, 1 verified/target, p=9.99e-4, L=15.942 km) —
-reproducibility invariant empirically confirmed. Latest run_id:
-`subterra-c64ab9ba` (see state/run_manifest.json).
+## 0. ROUND 6 (2026-11-30) — WHAT HAPPENED (read this first)
 
-## 1. WHAT THIS ROUND COMPLETED (Phases 1–5 of the master blueprint)
+User provided (in chat, plaintext — ROTATE at mission end): EDL bearer JWT
+(exp 2027-01-28, uid thisisnaman, stored `/home/z/my-project/.edl_token`)
+AND Bhoonidhi portal credentials (stored
+`/home/z/my-project/.bhoonidhi_creds`, both chmod 600, repo-external,
+value-scan-clean across all commits). Repo secrets ADDED via API
+(libsodium-sealed, `scripts/push_secrets.py`): `EARTHDATA_TOKEN`,
+`BHOO_USERNAME`, `BHOO_PASSWORD` (+ user's earlier `EARTHDATA_USERNAME`/
+`EARTHDATA_PASSWORD`).
+
+| Item | Result |
+|---|---|
+| Remote sync | Remote was 5 commits AHEAD of stale summary (live round 049d6dd..c83eea9 done 2026-11-29). Local .git rebuilt per §5 gotcha; HEAD = round-6 commits on main |
+| **Bhoonidhi S-band census (THE unlock)** | PR #5 (squash 4f0824a): `ingest/bhoonidhi.py` (SIS-exact client: /auth/token grant_type=password, STAC /data/search cql2-json Online filter + next-link pagination, paced /download 2/min; credentials never logged; 12 offline tests incl. no-leak). Census on Actions runner (sandbox egress to bhoonidhi-api TCP-blackholed; DoH resolves 218.248.46.169): **31/31 NISAR_SSAR_GCOV granules Online=Y over Thar AOI** (state/bhoonidhi_sband_census.json): DHNA dual-H on 113_A_015 UR frames + CRNA compact-pol on 164_D_075/074 + 063_D_075 PR frames |
+| **Same-pass L+S pairs** | S2 033_164_D_075 CRNA 2026-10-23T14:05:20 = SAME PASS as validated L2 033_164_D_075 DHDH 2026-10-23T14:05:21 (also S2 034_164_D_075 2026-11-04 pairs with L2 034_164_D_075 QPDH). S-band 063_D_075 duty-cycled OFF after 2026-10-04; no L2 032_063_D_075 exists (V1 nor provisional) |
+| Course-informed subwindow | `_mission_center()` + `subwindow_center: [70.30, 27.20]` on thar (TDD, 4 tests): Kar 2020 (PINSA 86:405, FULL TEXT read by subagent 6-c) maps buried Saraswati paleo-valley Anupgarh→Khajuwala→Tanot→Shahgarh→Umarkot, ~25-45 km WEST of old AOI-centre tile; docs/paleochannel_course.md (waypoints, Gate-2.5 GST design) |
+| Live scans (3 targets) | All OK on Actions runners: THAR course-window (033+035_164_D_075 pair, 273 raw→0 cands), KUTCH (034+035_041_A_014, 343→0), LADAKH (034+036_055_A_019, 296→0). Honest no-detections; records committed (renamed *_coursewin* Thar files; merged manifest + round6_runs registry; audit cert rebuilt) |
+| Citation correction | "Govil & Mishra 2022" was WRONG → **Monika, Govil & Thakur 2022, ASR 70(12):3870-3877, DOI 10.1016/j.asr.2022.03.036** (PII S0273117722002447, closed access; companion ICPC2T 2025 abstract: ALOS PALSAR-2, buried channels 20 km NE of Jaisalmer, GPR-validated). Fixed in docs/research_notes_round3.md |
+| In flight at save time | bhoonidhi-sband best-granule run (Actions 46435088087): downloading S2 033_164_D_075 CRNA + S2 034_164_D_075 CRNA + S2 036_113_A_015 DHNA with subwindow-center 70.30,27.20 → artifacts data/bhoonidhi/*_subtile.npz + state/bhoonidhi_sband_round.json |
+| Tests | 71/71 green (55 + 12 Bhoonidhi + 4 subwindow) |
+
+## 1. WHAT ROUND 1-5 COMPLETED (Phases 1-5 + live round, condensed)
 
 | Phase | Status | Evidence |
 |---|---|---|
@@ -39,63 +55,49 @@ overlap 100%, SI 1.66, width 61 m, depth estimate 1.8 m (injected truth 1.8 m).
 | GitHub issues | #1 creds blocker (step-by-step how-to), #2 S-band control channel (Bhoonidhi vs Sentinel-1 CDSE; agent rec: CDSE), #3 full live chain checklist, #4 Gate-4 VLM key |
 | Tests | 41/41 green (35 + 6 new), both plain `pytest` and `python -m pytest` |
 
-## 1c. LIVE ROUND 2026-11-29 (Agent-0; REAL NISAR data, zero fabrication)
+## 2. EXACT BLOCKERS (updated 2026-11-29 with full network diagnosis)
 
-| Item | Result |
-|---|---|
-| EDL bearer-token route | **VERIFIED WORKING**: user-provided EDL JWT (`/home/z/my-project/.edl_token`, chmod 600, NEVER committed) — ASF/Cumulus egress accepts `Authorization: Bearer` → HTTP 303 → presigned CloudFront (1 h). **Bypasses the URS OAuth redirect entirely — the old "sandbox cannot reach URS" blocker is SOLVED** | 
-| Parallel chunk reader | `ingest/parallel_chunk_reader.py`: 24-way parallel range GETs + filter-mask-aware gzip+shuffle decode; h5py-equivalence unit-tested (NaN regions, partial edge chunks, unallocated fill). Single connection 0.5 MiB/s → 4-8 MiB/s parallel (measured) |
-| Granule selection | CMR footprints are nominal frames; probe 4x4 km AOI-centre window per frame. Thar: only frame `063_D_075` covers the AOI centre (164_D_075 / 041_A_015 all-NaN there). Primary = 034_063 (10-28), secondary = 036_063 (11-21) — real 24-day pair |
-| LIVE scan EXECUTED | 2500x2500 @ 20 m, valid 1.0, EPSG:32642; real GLO-30 slope (mean 1.24 deg) + real Open-Meteo precip (0.0 mm) + OSM/NDVI substitutions logged; stage split `--stage ingest|science` with ingest cache (`data/interim/{tid}_live_ingest.npz+.meta.json`) |
-| S-band census | **11/11 matched Thar granules carry NO SSAR grids** (incl. provisional 2026-06-17) → L-only dual-pol surrogate `S_live = Z(-L_HH_dB)*(1+Z(D_vol_dp))`, provenance on every output; **burial-depth inversion WITHHELD** (delta_sigma_sub unobservable) |
-| Honest outcome | **0 verified live anomalies** — 256 ridge fragments all falsified (<2 km; largest 1.71 km; sensitivity 99.5→98.0 pct x sigma 1-16 px: max 1.7 km). `state/live_pass1_note.md`; Frangi scales extended to [1,2,4,8,16] per literature (20-320 m) |
-| VLM Gate-4 review | REAL vision-model adversarial review of the live plate recorded verbatim: `state/gate4_vlm_live_review.md` (no seams, co-registered, real SAR stats; dark NE-SW corridors = interdune-confounded) |
-| Tests | **55/55 green** (41 + 8 live-pipeline + 5 parallel-reader + 1 stage); TDD red evidence `state/tdd_red_live.txt` |
-| Research | `docs/research_notes_round3.md` — **S-band GCOV IS released, Bhoonidhi-only (Cycle 25+, 2026-07-08)**; Govil & Mishra 2022 is the direct Jaisalmer predecessor study; NRSC Saraswati report = course maps for subwindow placement |
-| Issues | #1 closed earlier; **#3 (full live chain) CLOSED COMPLETED**; #2 updated (rec: Bhoonidhi S-band, not Sentinel-1); #4 updated (VLM review executed at Agent-0 level) |
-
-## 2. EXACT BLOCKERS (updated 2026-11-29, post-live-round)
-
-1. ~~NASA Earthdata credentials~~ **SOLVED**: EDL bearer JWT works from the
-   sandbox (`SUBTERRA_EDL_TOKEN`/`EARTHDATA_TOKEN` env; token value at
-   `/home/z/my-project/.edl_token`, NEVER commit). URS-blackhole no longer
-   matters. NOTE: user pasted the JWT in chat — recommend rotating it
-   after the project ends.
-2. **S-band for the full L/S decomposition**: ASF/NASA hosts L-band GCOV
-   only; **NISAR S-band GCOV lives at ISRO Bhoonidhi (Cycle 25+, from
-   2026-07-08) — VERIFIED** (research notes round 3). Need: free
-   Bhoonidhi registration/credentials. Then ingest `NISAR_S2_*_GCOV` over
-   the AOI and run the blueprint `delta_sigma_sub` + burial-depth
-   inversion (code path already implemented + unit-tested).
-3. Subwindow placement: pass-1/2 scanned the AOI bbox CENTRE only. Next:
-   extract the mapped Ghaggar-Hakra course from the NRSC Saraswati report
-   and place 50x50 km subwindows ON the course (see research notes §4).
-4. OSM Overpass: all 3 mirrors unreachable from sandbox (substitution
-   logged; issue #3 checklist). NDVI: S2 needs CDSE OAuth (substitution
-   logged). In-pipeline Gate 4 still deterministic surrogate (no VLM key
-   in pipeline env; issue #4).
+1. **NASA Earthdata credentials ABSENT** (still the only hard blocker for
+   bytes) AND **sandbox egress to `urs.earthdata.nasa.gov:443` is
+   TCP-blackholed** (DNS/TCP/TLS to the data host are fine; the OAuth
+   redirect target is what times out — curl stage traces in
+   `state/anonymous_access_probe.md`). Consequence: live ingestion MUST run
+   on GitHub Actions runners (live-scan workflow) or any host with URS
+   egress; credentials alone do NOT fix the sandbox.
+2. **S-band control channel**: CMR hosts L-band GCOV ONLY; NISAR S-band is
+   Bhoonidhi-only (lit review row 11). Recommendation: Sentinel-1 C-band
+   via CDSE as the control (anonymous search verified; download needs free
+   CDSE creds) — decision pending, issue #2.
+3. Overpass API (OSM) unreachable from sandbox; Gate 1 used bundled proxy
+   vectors in synthetic mode. Runner reachability unverified (issue #3).
+4. No VLM API key → Gate 4 deterministic surrogate (always logged; issue #4).
 
 ## 3. WHAT THE NEXT AGENT MUST DO (in order)
 
-1. **Ask the user for Bhoonidhi (ISRO) credentials** (free registration at
-   https://bhoonidhi.nrsc.gov.in) — the ONLY remaining data blocker for
-   the full L/S `delta_sigma_sub` decomposition + burial-depth inversion.
-   Then: ingest `NISAR_S2_*_GCOV` over the Thar AOI (same bearer/parallel
-   reader pattern if Bhoonidhi supports it; check their auth model),
-   co-register with the L-band GCOV, run `subsurface_decomposition(..., s_hh)`
-   (blueprint path — already implemented + tested).
-2. Subwindow iteration along the mapped course: open the NRSC Saraswati
-   report (`docs/research_notes_round3.md` §2 URL), extract course coords,
-   scan additional 50x50 km subwindows ON the course (run_live_scan's
-   `subtile_half_m`/AOI-centre probe logic generalizes).
-3. Keep the push protocol (unchanged): token at `/home/z/my-project/.ghtoken`
-   (never committed; one-shot git credential helper; value-scan
-   `git grep -l -F "$(cat /home/z/my-project/.ghtoken)" $(git rev-list --all)`
-   must output nothing before every push). `ci` workflow must stay green
-   after each push (matrix 3.11+3.12).
-4. Tests must stay 55/55 under BOTH plain `pytest` and `python -m pytest`,
-   then re-run the audit (`subterra-sar audit`). Rotate the user's pasted
-   EDL JWT + GitHub PAT at project end (both appeared in chat).
+1. **Collect the S-band acquisition** (bhoonidhi-sband run 46435088087,
+   in flight at memory-save time; or its successor): fetch artifact
+   `subterra-sband-thar_jaisalmer_core-<run>` (state/bhoonidhi_sband_round.json
+   + data/bhoonidhi/*_coursewin_subtile.npz). If CRNA products lack
+   /science/SSAR/.../frequencyA/HHHH grids, the round json carries an
+   h5_tree_sample — map the actual compact-pol dataset paths and extend
+   DATASET_PATHS["S"] accordingly (TDD).
+2. **Run the L/S delta_sigma_sub analysis**: stream L2 033_164_D_075 DHDH
+   (2026-10-23, same pass as S2 033_164_D_075 CRNA) over the course
+   subwindow (70.30, 27.20) via the bearer route (works from the sandbox;
+   §5 gotchas), then compute delta_sigma_sub = L-HH − S-HH (Refined-Lee
+   filtered) + burial-depth inversion d = delta_sigma*delta_p/17.37 —
+   the blueprint computation that was WITHHELD in L-only mode. Consider
+   running it as an Actions workflow (data already on runners).
+3. Implement Gate 2.5 (dune-crest azimuth alignment) per
+   docs/paleochannel_course.md §5 (GST orientation field on GLO-30,
+   scored reject rule, soft-flag band 10-25 deg + crest-crossing
+   discriminator).
+4. Push protocol (unchanged): token at `/home/z/my-project/.ghtoken`
+   (never committed; value-scan across all commits before every push:
+   PAT + JWT + Bhoonidhi password), `ci` must stay green (71/71),
+   plain `pytest` AND `python -m pytest`.
+5. GitHub Pages site: enable via API (PUT /repos/.../pages, source
+   workflow) + deploy workflow — user asked for "GitHub sites".
 
 ## 4. KEY PATHS
 
