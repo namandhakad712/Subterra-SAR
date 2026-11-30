@@ -878,12 +878,24 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
         try:
             from .ingest.glo30 import glo30_tiles_for_bbox, \
                 orientation_field_from_glo30
+            # Round-8 fix: build the field over the SCANNED SUBWINDOW (the
+            # mission window where candidates live), NOT the full target
+            # bbox -- the Sahara bbox (3.0 x 1.6 deg, ~60 M px at 30 m)
+            # OOM-killed three Actions runners and the sandbox during the
+            # 4-scale GST; the 50x50 km subwindow is memory-bounded.
+            from pyproj import Transformer as _Tr
+            _inv = _Tr.from_crs(int(epsg), 4326, always_xy=True)
+            w_lon, n_lat = _inv.transform(float(x20[0]), float(y20[0]))
+            e_lon, s_lat = _inv.transform(float(x20[-1]), float(y20[-1]))
+            win_bbox = [min(w_lon, e_lon), min(s_lat, n_lat),
+                        max(w_lon, e_lon), max(s_lat, n_lat)]
             field = orientation_field_from_glo30(
-                bbox, dst_epsg=int(epsg), dst_res_m=30.0)
+                win_bbox, dst_epsg=int(epsg), dst_res_m=30.0)
             glo30_tel = {
                 "status": "OK",
                 "source": "s3://copernicus-dem-30m (anonymous)",
-                "tiles": glo30_tiles_for_bbox(bbox),
+                "window_bbox": [round(v, 4) for v in win_bbox],
+                "tiles": glo30_tiles_for_bbox(win_bbox),
                 "valid_fraction": round(float(field.valid.mean()), 4),
                 "wavelength_m": field.wavelength_m,
                 "note": ("settlement/irrigation masking deferred "
