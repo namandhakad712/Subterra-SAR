@@ -1,0 +1,8 @@
+=========================== short test summary info ============================
+FAILED tests/test_compact_pol_reader.py::test_crna_reader_opens_compact_pol
+FAILED tests/test_compact_pol_reader.py::test_crna_reader_maps_compact_terms_onto_pol_keys
+FAILED tests/test_compact_pol_reader.py::test_crna_reader_bbox_slice_exact_pixels
+FAILED tests/test_compact_pol_reader.py::test_s_full_pol_still_opens_as_full
+FAILED tests/test_compact_pol_reader.py::test_missing_both_layouts_lists_compact_hint
+FAILED tests/test_compact_pol_reader.py::test_has_band_accepts_compact_pol - ...
+6 failed in 0.17s

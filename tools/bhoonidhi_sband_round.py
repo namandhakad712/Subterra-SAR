@@ -124,7 +124,13 @@ def _windows_for(aoi, subwindow_center, half_m=25000.0):
 
 def _extract_subtile(h5_path, center_lon, center_lat, half_m, out_npz):
     """Read the S-band HH/HV grids over the AOI (WGS84 bbox -> grid CRS)
-    and save a compressed NPZ + provenance info dict."""
+    and save a compressed NPZ + provenance info dict.
+
+    Full-pol products carry HHHH/HVHV; compact-pol (CRNA) products carry
+    RHRH/RHRV/RVRV covariance terms mapped onto HH/HV/VV by the reader
+    (pol_mode recorded in the NPZ and the round record; round-6 live
+    discovery: state/bhoonidhi_sband_round.json h5_tree_sample).
+    """
     from pyproj import Transformer
 
     from subterra_sar.ingest.asf_stream import NisarGcovReader
@@ -142,7 +148,8 @@ def _extract_subtile(h5_path, center_lon, center_lat, half_m, out_npz):
         data = reader.read_bbox(window)
         np.savez_compressed(
             out_npz, HH=data["HH"], HV=data["HV"], x=data["x"], y=data["y"],
-            epsg=np.int64(data["epsg"]), granule_id=data["granule_id"])
+            epsg=np.int64(data["epsg"]), granule_id=data["granule_id"],
+            pol_mode=reader.pol_mode)
         with open(out_npz, "rb") as fh:
             sha = hashlib.sha256(fh.read()).hexdigest()
         hh = np.asarray(data["HH"], dtype=float)
@@ -151,6 +158,8 @@ def _extract_subtile(h5_path, center_lon, center_lat, half_m, out_npz):
             "shape": [int(v) for v in data["HH"].shape],
             "epsg": int(data["epsg"]),
             "granule_id": data["granule_id"],
+            "pol_mode": reader.pol_mode,
+            "pol_note": reader.pol_note,
             "sha256": sha,
             "valid_fraction": float(np.isfinite(hh).mean()),
             "hh_db_p1_p99": [float(np.nanpercentile(hh_db, 1)),

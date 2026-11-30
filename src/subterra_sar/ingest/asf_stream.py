@@ -36,6 +36,43 @@ DATASET_PATHS = {
     },
 }
 
+# compact-pol covariance terms (same grid, alternate covariance naming):
+# verified live 2026-11-30 on Bhoonidhi NISAR_S2_*_CRNA products
+# (state/bhoonidhi_sband_round.json, Actions run 46435088087 h5_tree_sample):
+# grids/frequencyA carries RHRH / RHRV / RVRV and NO HHHH / HVHV.
+COMPACT_POL_TERMS = {"HH": "RHRH", "HV": "RHRV", "VV": "RVRV"}
+
+
+def _compact_paths(band):
+    """Effective path dict with compact-pol terms mapped onto HH/HV/VV."""
+    base = DATASET_PATHS[band]
+    prefix = base["HH"].rsplit("/", 1)[0]
+    out = {k: base[k] for k in ("x", "y", "projection", "granule")}
+    for key, term in COMPACT_POL_TERMS.items():
+        out[key] = f"{prefix}/{term}"
+    return out
+
+
+def resolve_pol_paths(band, h5file):
+    """Effective dataset paths for full-pol OR compact-pol NISAR GCOV.
+
+    Full-pol (HHHH/HVHV[/VVVV]) is preferred. Compact-pol products (e.g.
+    Bhoonidhi NISAR_S2_*_CRNA) carry RHRH/RHRV/RVRV covariance terms
+    instead; the co-pol term RHRH maps onto the HH key (recorded via
+    pol_mode="compact"), RHRV onto HV, RVRV onto VV. Raises
+    FileNotFoundError naming both layouts when neither is present.
+    """
+    base = DATASET_PATHS[band]
+    if base["HH"] in h5file and base["HV"] in h5file:
+        return dict(base), "full"
+    cr = _compact_paths(band)
+    if cr["HH"] in h5file and cr["HV"] in h5file:
+        return cr, "compact"
+    raise FileNotFoundError(
+        f"Required NISAR {band}-band covariance grids missing: neither "
+        f"full-pol {base['HH']}/{base['HV']} nor compact-pol "
+        f"{cr['HH']}/{cr['HV']} is present in this GCOV product")
+
 
 def utc_now():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -228,12 +265,11 @@ class NisarGcovReader:
         self._f = h5file
         self.band = band
         self.source = source
-        self.paths = DATASET_PATHS[band]
-        for key in ("HH", "HV", "x", "y", "projection", "granule"):
-            if self.paths[key] not in self._f:
-                self._f.close()
-                raise FileNotFoundError(
-                    f"Required NISAR dataset missing: {self.paths[key]}")
+        self.paths, self.pol_mode = resolve_pol_paths(band, h5file)
+        self.pol_note = (None if self.pol_mode == "full" else
+                         "compact-pol covariance terms mapped: HH<-%s, "
+                         "HV<-%s, VV<-%s" % tuple(
+                             COMPACT_POL_TERMS[k] for k in ("HH", "HV", "VV")))
         self.granule_id = self._read_string(self.paths["granule"])
         self.epsg = int(np.asarray(self._f[self.paths["projection"]])[()])
         self.x = np.asarray(self._f[self.paths["x"]])
@@ -303,8 +339,13 @@ class NisarGcovReader:
         return c0, c1
 
     def has_band(self, band):
-        """True when the granule carries the given band's HH covariance grid."""
-        return DATASET_PATHS[band]["HH"] in self._f
+        """True when the granule carries a usable covariance grid (full or
+        compact-pol layout)."""
+        try:
+            resolve_pol_paths(band, self._f)
+            return True
+        except FileNotFoundError:
+            return False
 
     def read_bbox(self, bbox_utm):
         """Read only the pixels whose centres fall inside the UTM bbox.
