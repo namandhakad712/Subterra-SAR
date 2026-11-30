@@ -1,0 +1,136 @@
+{
+ "status": "OK",
+ "note": "Monte Carlo spatial test of the 8 gate-screened same-pass L/S candidates (034 pair, 2026-11-04) on the two-sided score field; temporal verification pending (033-pair pixel field not persisted); these are gate-screened UNVERIFIED candidates, NOT catalog entries",
+ "n": 8,
+ "n_mc_pass": 8,
+ "results": [
+  {
+   "candidate_id": "THAR-LS-R8-034-C002",
+   "length_km": 2.3010764773832455,
+   "mean_delta_signed_db": 18.77,
+   "monte_carlo": {
+    "n_requested": 1000,
+    "n_valid": 1000,
+    "skipped": 0,
+    "p_value": 0.000999000999000999,
+    "obs_mean": 85.1282,
+    "null_mean": 1.448,
+    "null_std": 7.832198,
+    "z_score": 10.68
+   },
+   "temporal_note": "033-pair (2026-10-23, 12 d earlier) same-pass delta map detected 0 candidates >= 2 km; cross-date skeleton overlap not yet measured at pixel level (field npz not persisted for 033) -- recorded honestly as UNVERIFIED"
+  },
+  {
+   "candidate_id": "THAR-LS-R8-034-C078",
+   "length_km": 2.166518036156089,
+   "mean_delta_signed_db": 17.96,
+   "monte_carlo": {
+    "n_requested": 1000,
+    "n_valid": 1000,
+    "skipped": 0,
+    "p_value": 0.000999000999000999,
+    "obs_mean": 89.1546,
+    "null_mean": 1.5151,
+    "null_std": 7.423279,
+    "z_score": 11.81
+   },
+   "temporal_note": "033-pair (2026-10-23, 12 d earlier) same-pass delta map detected 0 candidates >= 2 km; cross-date skeleton overlap not yet measured at pixel level (field npz not persisted for 033) -- recorded honestly as UNVERIFIED"
+  },
+  {
+   "candidate_id": "THAR-LS-R8-034-C518",
+   "length_km": 2.7542135623730934,
+   "mean_delta_signed_db": 18.4,
+   "monte_carlo": {
+    "n_requested": 1000,
+    "n_valid": 1000,
+    "skipped": 0,
+    "p_value": 0.000999000999000999,
+    "obs_mean": 96.968,
+    "null_mean": 1.2887,
+    "null_std": 6.974306,
+    "z_score": 13.72
+   },
+   "temporal_note": "033-pair (2026-10-23, 12 d earlier) same-pass delta map detected 0 candidates >= 2 km; cross-date skeleton overlap not yet measured at pixel level (field npz not persisted for 033) -- recorded honestly as UNVERIFIED"
+  },
+  {
+   "candidate_id": "THAR-LS-R8-034-C676",
+   "length_km": 2.5259292911256312,
+   "mean_delta_signed_db": 17.44,
+   "monte_carlo": {
+    "n_requested": 1000,
+    "n_valid": 1000,
+    "skipped": 0,
+    "p_value": 0.000999000999000999,
+    "obs_mean": 86.3007,
+    "null_mean": 1.4043,
+    "null_std": 7.843648,
+    "z_score": 10.82
+   },
+   "temporal_note": "033-pair (2026-10-23, 12 d earlier) same-pass delta map detected 0 candidates >= 2 km; cross-date skeleton overlap not yet measured at pixel level (field npz not persisted for 033) -- recorded honestly as UNVERIFIED"
+  },
+  {
+   "candidate_id": "THAR-LS-R8-034-C819",
+   "length_km": 7.485239533417529,
+   "mean_delta_signed_db": 17.78,
+   "monte_carlo": {
+    "n_requested": 1000,
+    "n_valid": 1000,
+    "skipped": 0,
+    "p_value": 0.000999000999000999,
+    "obs_mean": 95.9323,
+    "null_mean": 1.284,
+    "null_std": 6.458262,
+    "z_score": 14.66
+   },
+   "temporal_note": "033-pair (2026-10-23, 12 d earlier) same-pass delta map detected 0 candidates >= 2 km; cross-date skeleton overlap not yet measured at pixel level (field npz not persisted for 033) -- recorded honestly as UNVERIFIED"
+  },
+  {
+   "candidate_id": "THAR-LS-R8-034-C1032",
+   "length_km": 5.2387214972614276,
+   "mean_delta_signed_db": 17.71,
+   "monte_carlo": {
+    "n_requested": 1000,
+    "n_valid": 1000,
+    "skipped": 0,
+    "p_value": 0.000999000999000999,
+    "obs_mean": 97.236,
+    "null_mean": 1.4007,
+    "null_std": 7.030967,
+    "z_score": 13.63
+   },
+   "temporal_note": "033-pair (2026-10-23, 12 d earlier) same-pass delta map detected 0 candidates >= 2 km; cross-date skeleton overlap not yet measured at pixel level (field npz not persisted for 033) -- recorded honestly as UNVERIFIED"
+  },
+  {
+   "candidate_id": "THAR-LS-R8-034-C1173",
+   "length_km": 2.750782104868017,
+   "mean_delta_signed_db": 18.06,
+   "monte_carlo": {
+    "n_requested": 1000,
+    "n_valid": 1000,
+    "skipped": 0,
+    "p_value": 0.000999000999000999,
+    "obs_mean": 106.1693,
+    "null_mean": 1.6815,
+    "null_std": 7.898293,
+    "z_score": 13.23
+   },
+   "temporal_note": "033-pair (2026-10-23, 12 d earlier) same-pass delta map detected 0 candidates >= 2 km; cross-date skeleton overlap not yet measured at pixel level (field npz not persisted for 033) -- recorded honestly as UNVERIFIED"
+  },
+  {
+   "candidate_id": "THAR-LS-R8-034-C1293",
+   "length_km": 2.032792206135784,
+   "mean_delta_signed_db": 18.93,
+   "monte_carlo": {
+    "n_requested": 1000,
+    "n_valid": 1000,
+    "skipped": 0,
+    "p_value": 0.000999000999000999,
+    "obs_mean": 95.0302,
+    "null_mean": 1.2097,
+    "null_std": 6.909084,
+    "z_score": 13.58
+   },
+   "temporal_note": "033-pair (2026-10-23, 12 d earlier) same-pass delta map detected 0 candidates >= 2 km; cross-date skeleton overlap not yet measured at pixel level (field npz not persisted for 033) -- recorded honestly as UNVERIFIED"
+  }
+ ]
+}

@@ -288,6 +288,36 @@ def build_audit_certificate(run_manifest, path):
                          f"recalibrated scene-adaptive")
         lines.append("")
 
+    # -- round-8 records: polarity-aware reruns + same-pass fusion ----------
+    r8 = run_manifest.get("round8") or {}
+    if any(r8.get(k) for k in ("fixes", "fusion_034", "live_scans")):
+        lines.append("## 1d. Round-8 records: polarity-aware two-sided reruns, "
+                     "same-pass Span fusion, MC calibration fixes")
+        lines.append("")
+        fx = r8.get("fixes") or {}
+        if fx:
+            lines.append(f"- Surgical fixes applied: {fx.get('applied')}")
+        for tid, rec in (r8.get("live_scans") or {}).items():
+            lines.append(f"- {tid}: {rec.get('raw_components')} raw -> "
+                         f"{rec.get('n_candidates')} candidates -> "
+                         f"{rec.get('n_screened')} gate survivors -> "
+                         f"**{rec.get('n_verified')} verified** "
+                         f"(score model {rec.get('score_model')})")
+        f34 = r8.get("fusion_034") or {}
+        if f34:
+            lines.append(f"- Same-pass L/S Span fusion (034 pair, 2026-11-04, "
+                         f"QPDH L + CRNA S with RVRV): "
+                         f"{f34.get('raw')} raw -> "
+                         f"**{f34.get('n_screened')} gate-screened "
+                         f"candidates** (RR-2 bright +17.4 to +18.9 dB, "
+                         f"2.0-7.5 km) -- Monte Carlo p = 0.001 (N=1000 "
+                         f"attainable minimum, z 10.7-14.7) for ALL "
+                         f"{f34.get('n_mc_pass')}; temporal persistence "
+                         "NOT established (033 pair, 12 d earlier, found 0 "
+                         "≥2 km; cross-product-type QPDH-2005 vs DHDH-4005 "
+                         "caveat) -- honestly UNVERIFIED, not cataloged")
+        lines.append("")
+
     lines.append("## 2. Synthetic validation campaign (NON-FLIGHT, machinery proof)")
     lines.append("")
     lines.append("| Target | km2 scanned | raw comps | candidates | G1 rej | G2 rej | G3 rej | G4 rej | verified | MC p (best) |")

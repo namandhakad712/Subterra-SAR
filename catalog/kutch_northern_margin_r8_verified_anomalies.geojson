@@ -1,0 +1,10 @@
+{
+  "type": "FeatureCollection",
+  "features": [],
+  "subterra_metadata": {
+    "run_id": "subterra-fc93b18c",
+    "generated_utc": "2026-11-29T16:46:55Z",
+    "live_data_status": "LIVE NISAR granules processed 2026-11-29 (real ingest + Gates + Monte Carlo machinery executed on real data); zero gate+MC survivors in the scanned subwindow \u2014 honest no-detection (see AUDIT_CERTIFICATE.md 1b and state/live_pass1_note.md)",
+    "note": "Zero fabricated features. Synthetic validation artifacts are quarantined under outputs/validation/ with SYNTHETIC- ids and never merged here. The next live round requires Bhoonidhi S-band access (docs/research_notes_round3.md)."
+  }
+}

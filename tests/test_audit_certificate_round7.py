@@ -57,3 +57,31 @@ def test_cert_without_round7_omits_section(tmp_path):
     manifest.pop("round7")
     text = _render(manifest, tmp_path)
     assert "## 1c" not in text
+
+
+def test_cert_renders_round8_section(tmp_path):
+    manifest = dict(MANIFEST)
+    manifest["round8"] = {
+        "fixes": {"applied": "polarity, swath, ramp, bridging, MC"},
+        "live_scans": {
+            "kutch_northern_margin": {
+                "raw_components": 381, "n_candidates": 8,
+                "n_screened": 4, "n_verified": 0,
+                "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)"},
+        },
+        "fusion_034": {
+            "raw": 278, "n_screened": 8, "n_mc_pass": 8,
+        },
+    }
+    text = _render(manifest, tmp_path)
+    assert "## 1d. Round-8 records" in text
+    assert "381 raw -> 8 candidates -> 4 gate survivors" in text
+    assert "Monte Carlo p = 0.001" in text
+    assert "UNVERIFIED" in text
+
+
+def test_cert_without_round8_omits_section(tmp_path):
+    manifest = dict(MANIFEST)
+    manifest.pop("round8", None)
+    text = _render(manifest, tmp_path)
+    assert "## 1d" not in text

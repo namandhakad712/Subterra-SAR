@@ -1,0 +1,227 @@
+{
+ "background_matching": {
+  "method": "median of Span_L-Span_S over dimmest tercile (featureless-sand proxy)",
+  "note": "delta_sigma_sub ~= 0 over featureless sand by construction",
+  "offset_db": -2.201
+ },
+ "center_lon_lat": [
+  70.3,
+  27.2
+ ],
+ "delta_model": "delta = 10log10(Span_L) - 10log10(Span_S), two-sided hunt |delta| > 3.5 dB (McCauley 1986 RR-1/RR-2); dimmest-tercile background matching",
+ "delta_sigma_sub_db_percentiles": {
+  "1": -2.748,
+  "25": 0.095,
+  "5": -1.691,
+  "50": 0.714,
+  "75": 2.021,
+  "95": 7.218,
+  "99": 19.764
+ },
+ "detection": {
+  "n_candidates": 8,
+  "n_screened": 8,
+  "prefilter_rejection_reasons": {
+   "LENGTH_LT_2.0KM": 33,
+   "SINUOSITY_GT_2.8": 3,
+   "SPUR_LT_1.5KM": 234
+  },
+  "raw_components": 278,
+  "rejection_codes": [],
+  "rejections": 0
+ },
+ "epsg": 32642,
+ "gate25": {
+  "crest_lines": 0,
+  "status": "LIVE (real GLO-30 orientation field, round-7 product)",
+  "wavelength_m": 3837.8368
+ },
+ "gate_trace_n": 40,
+ "half_m": 25000.0,
+ "indicator_calibration": {
+  "frac_delta_gt_plus3.5": 0.11565,
+  "frac_delta_lt_minus3.5": 0.00237,
+  "note": "round-8 two-sided indicator (replaces the fixed S<-16 dB and scene-adaptive p2.5 co-pol indicators of round 7): BOTH RR-2 bright calcrete (+delta) and RR-1 dark fill (-delta) hunted; irrigated IGNP blocks are bright in BOTH bands -> delta ~ 0 and are separated by construction",
+  "two_sided_threshold_db": 3.5
+ },
+ "l_band": {
+  "acquisition_utc": "2026-11-04T14:05:21Z",
+  "granule_id": "NISAR_L2_PR_GCOV_034_164_D_075_2005_QPDH_A_20261104T140521_20261104T140556_P05036_N_F_J_001",
+  "pixel_m": 20.0,
+  "pol_mode": "quad (QPDH)",
+  "shape": [
+   2500,
+   2500
+  ],
+  "source": "ASF (EDL bearer route)"
+ },
+ "mode": "same-pass L/S SPAN-based TWO-SIDED delta_sigma_sub (round-8 surgical fix directive items 1+3)",
+ "resample": {
+  "co_registration": "both block-mean 1x1 / 1x1 to 20 m (aligned)",
+  "l_factor": 1,
+  "l_native_posting_m": 20.0,
+  "method": "block mean (radiometric area average)",
+  "nan_filled_with_scene_median": true,
+  "s_factor": 1,
+  "s_native_posting_m": 20.0,
+  "target_posting_m": 20.0,
+  "valid_fraction": 0.7937
+ },
+ "s_band": {
+  "acquisition_utc": "2026-11-04T14:05:21Z",
+  "granule_id": "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001",
+  "pixel_m": 20.0,
+  "pol_mode": "compact",
+  "pol_note": "compact-pol co-pol covariance term RHRH mapped onto HH; background matching absorbs the systematic offset (caveat recorded)",
+  "source": "Bhoonidhi (Actions run; compact-pol CRNA)"
+ },
+ "s_hh_db_percentiles": {
+  "1": -44.223,
+  "25": -15.941,
+  "5": -28.779,
+  "50": -15.086,
+  "75": -14.378,
+  "95": -12.296,
+  "99": -10.036
+ },
+ "s_span_basis": "compact_trace_RHRH_plus_RVRV",
+ "same_pass_check": {
+  "delta_seconds": 0,
+  "l_utc": "2026-11-04T14:05:21Z",
+  "s_utc": "2026-11-04T14:05:21Z",
+  "same_pass": true
+ },
+ "screened_candidates": [
+  {
+   "azimuth_deg": 41.8,
+   "burial_depth_m": 3.44,
+   "candidate_id": "THAR-LS-R8-034-C002",
+   "component_id": 2,
+   "depth_model": "idealized homogeneous dry-sand two-way attenuation (eps'=2.55, eps''=0.012; Span-based |delta|, cross-pol bias documented)",
+   "length_km": 2.301,
+   "mean_d_vol": 0.32,
+   "mean_delta_sigma_sub_db": 18.77,
+   "mean_delta_signed_db": 18.77,
+   "polarity_class": "RR-2_bright_calcrete_under_smooth_sand",
+   "sinuosity": 1.5326,
+   "total_path_km": 9.226,
+   "width_cv": 0.4023,
+   "width_m": 56.6
+  },
+  {
+   "azimuth_deg": 173.2,
+   "burial_depth_m": 3.29,
+   "candidate_id": "THAR-LS-R8-034-C078",
+   "component_id": 78,
+   "depth_model": "idealized homogeneous dry-sand two-way attenuation (eps'=2.55, eps''=0.012; Span-based |delta|, cross-pol bias documented)",
+   "length_km": 2.167,
+   "mean_d_vol": 0.3395,
+   "mean_delta_sigma_sub_db": 17.96,
+   "mean_delta_signed_db": 17.96,
+   "polarity_class": "RR-2_bright_calcrete_under_smooth_sand",
+   "sinuosity": 2.1511,
+   "total_path_km": 5.888,
+   "width_cv": 0.4715,
+   "width_m": 64.6
+  },
+  {
+   "azimuth_deg": 129.7,
+   "burial_depth_m": 3.37,
+   "candidate_id": "THAR-LS-R8-034-C518",
+   "component_id": 518,
+   "depth_model": "idealized homogeneous dry-sand two-way attenuation (eps'=2.55, eps''=0.012; Span-based |delta|, cross-pol bias documented)",
+   "length_km": 2.754,
+   "mean_d_vol": 0.3578,
+   "mean_delta_sigma_sub_db": 18.4,
+   "mean_delta_signed_db": 18.4,
+   "polarity_class": "RR-2_bright_calcrete_under_smooth_sand",
+   "sinuosity": 1.9992,
+   "total_path_km": 4.57,
+   "width_cv": 0.3989,
+   "width_m": 54.8
+  },
+  {
+   "azimuth_deg": 135.6,
+   "burial_depth_m": 3.2,
+   "candidate_id": "THAR-LS-R8-034-C676",
+   "component_id": 676,
+   "depth_model": "idealized homogeneous dry-sand two-way attenuation (eps'=2.55, eps''=0.012; Span-based |delta|, cross-pol bias documented)",
+   "length_km": 2.526,
+   "mean_d_vol": 0.3544,
+   "mean_delta_sigma_sub_db": 17.44,
+   "mean_delta_signed_db": 17.44,
+   "polarity_class": "RR-2_bright_calcrete_under_smooth_sand",
+   "sinuosity": 1.734,
+   "total_path_km": 8.724,
+   "width_cv": 0.5097,
+   "width_m": 70.0
+  },
+  {
+   "azimuth_deg": 15.0,
+   "burial_depth_m": 3.26,
+   "candidate_id": "THAR-LS-R8-034-C819",
+   "component_id": 819,
+   "depth_model": "idealized homogeneous dry-sand two-way attenuation (eps'=2.55, eps''=0.012; Span-based |delta|, cross-pol bias documented)",
+   "length_km": 7.485,
+   "mean_d_vol": 0.3607,
+   "mean_delta_sigma_sub_db": 17.78,
+   "mean_delta_signed_db": 17.78,
+   "polarity_class": "RR-2_bright_calcrete_under_smooth_sand",
+   "sinuosity": 2.0195,
+   "total_path_km": 35.739,
+   "width_cv": 0.4893,
+   "width_m": 64.8
+  },
+  {
+   "azimuth_deg": 16.9,
+   "burial_depth_m": 3.24,
+   "candidate_id": "THAR-LS-R8-034-C1032",
+   "component_id": 1032,
+   "depth_model": "idealized homogeneous dry-sand two-way attenuation (eps'=2.55, eps''=0.012; Span-based |delta|, cross-pol bias documented)",
+   "length_km": 5.239,
+   "mean_d_vol": 0.3655,
+   "mean_delta_sigma_sub_db": 17.71,
+   "mean_delta_signed_db": 17.71,
+   "polarity_class": "RR-2_bright_calcrete_under_smooth_sand",
+   "sinuosity": 2.3863,
+   "total_path_km": 25.638,
+   "width_cv": 0.4194,
+   "width_m": 63.0
+  },
+  {
+   "azimuth_deg": 38.8,
+   "burial_depth_m": 3.31,
+   "candidate_id": "THAR-LS-R8-034-C1173",
+   "component_id": 1173,
+   "depth_model": "idealized homogeneous dry-sand two-way attenuation (eps'=2.55, eps''=0.012; Span-based |delta|, cross-pol bias documented)",
+   "length_km": 2.751,
+   "mean_d_vol": 0.3798,
+   "mean_delta_sigma_sub_db": 18.06,
+   "mean_delta_signed_db": 18.06,
+   "polarity_class": "RR-2_bright_calcrete_under_smooth_sand",
+   "sinuosity": 1.3066,
+   "total_path_km": 15.35,
+   "width_cv": 0.4163,
+   "width_m": 65.4
+  },
+  {
+   "azimuth_deg": 175.1,
+   "burial_depth_m": 3.47,
+   "candidate_id": "THAR-LS-R8-034-C1293",
+   "component_id": 1293,
+   "depth_model": "idealized homogeneous dry-sand two-way attenuation (eps'=2.55, eps''=0.012; Span-based |delta|, cross-pol bias documented)",
+   "length_km": 2.033,
+   "mean_d_vol": 0.3318,
+   "mean_delta_sigma_sub_db": 18.93,
+   "mean_delta_signed_db": 18.93,
+   "polarity_class": "RR-2_bright_calcrete_under_smooth_sand",
+   "sinuosity": 1.4467,
+   "total_path_km": 8.052,
+   "width_cv": 0.4881,
+   "width_m": 70.7
+  }
+ ],
+ "status": "OK",
+ "utc": "2026-11-30T17:13:38Z",
+ "window": "course_subwindow"
+}

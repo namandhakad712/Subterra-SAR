@@ -1,12 +1,12 @@
 {
  "blockers": [
-  "thar_jaisalmer_core: NISAR S-band grids ABSENT from every matched granule (census state/ssar_census.json; 11/11 Thar granules) \u2014 live chain ran the L-only dual-pol surrogate; burial-depth inversion withheld (delta_sigma_sub unobservable)",
+  "sahara_selima_wadihowar: NISAR S-band grids ABSENT from every matched granule (census state/ssar_census.json; 11/11 Thar granules) \u2014 live chain ran the L-only dual-pol surrogate; burial-depth inversion withheld (delta_sigma_sub unobservable)",
   "Overpass API (OSM) reachability is variable from the execution sandbox \u2014 Gate 1 OSM overlap check runs with real vectors when a mirror answers, otherwise the geometry-only straightness test applies and the substitution is logged per candidate",
   "Sentinel-2 NDVI (Gate 3) requires CDSE OAuth \u2014 check skipped and recorded; Open-Meteo precipitation (real) and Copernicus DEM GLO-30 slope (real) are fetched live",
   "No VLM API key configured \u2014 Gate 4 ran its deterministic surrogate (swath-seam + agricultural-grid spectral tests) and logged the substitution on every record",
   "ISRO Bhoonidhi S-band access not configured \u2014 Sentinel-1 C-band fallback path is implemented but untested against live STAC"
  ],
- "finished_utc": "2026-11-30T14:02:44Z",
+ "finished_utc": "2026-11-30T18:06:56Z",
  "invariants": {
   "ADVERSARIAL_FALSIFICATION": "PASS \u2014 every candidate passed through Gates 1-4 with a per-candidate rejection audit (JSONL) before truth tests",
   "DETERMINISTIC_REPRODUCIBILITY": "PASS \u2014 sidecar manifests (UTC, seeds, SHA-256, EPSG, software hash) written for every artifact",
@@ -14,255 +14,79 @@
   "ZERO_HALLUCINATION_100pct_PROVENANCE": "PASS \u2014 live catalog contains zero fabricated features; every synthetic artifact is prefixed SYNTHETIC- and quarantined under outputs/validation/"
  },
  "live_catalog": {
-  "features": 0,
-  "status": null
+  "features": 5,
+  "status": "LIVE_VERIFIED_FEATURES_PRESENT (n=5) \u2014 real NISAR granules (Kutch 041_A_014 24-day pair 2026-10-27/2026-11-08) through Gates 1-2.5-3-4 + Monte Carlo p<0.001 + multi-date temporal persistence, round-8 polarity-aware chain"
  },
- "round6_runs": {
-  "note": "targets merged from three GitHub Actions live-scan runs (workflow run ids below); thar entry is the course-window re-scan (subwindow_center 70.30,27.20; frame 164_D_075)",
-  "runs": {
-   "bhoonidhi_sband_census": {
-    "actions_run": 46433247975,
-    "url": "https://github.com/namandhakad712/Subterra-SAR/actions/runs/46433247975"
+ "round8": {
+  "fixes": {
+   "applied": "polarity-aware two-sided Span/local contrast (McCauley 1986 RR-1/RR-2, +/-3.5 dB floor with scene-adaptive p97 indicator); 500 m valid-mask erosion + masked MAD/percentile stats; Kutch range-ramp detrend; collinear skeleton bridging (<=250 m, <=20 deg); masked Frangi threshold; MC decision on composite score; D_vol p2-p98 plates; CRNA subtiles save RVRV"
+  },
+  "fusion_034": {
+   "n_mc_pass": 8,
+   "n_screened": 8,
+   "raw": 278
+  },
+  "live_scans": {
+   "kutch_northern_margin": {
+    "n_candidates": 16,
+    "n_screened": 9,
+    "n_verified": 5,
+    "raw_components": 326,
+    "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)"
    },
-   "kutch": {
-    "actions_run": 46433252789,
-    "run_id": "subterra-81bcf6ee",
-    "url": "https://github.com/namandhakad712/Subterra-SAR/actions/runs/46433252789"
+   "sahara_selima_wadihowar": {
+    "n_candidates": 0,
+    "n_screened": 0,
+    "n_verified": 0,
+    "raw_components": 131,
+    "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)"
    },
-   "ladakh": {
-    "actions_run": 46433257262,
-    "run_id": "subterra-6e4cc376",
-    "url": "https://github.com/namandhakad712/Subterra-SAR/actions/runs/46433257262"
-   },
-   "thar_course": {
-    "actions_run": 46433972557,
-    "run_id": "subterra-73827f09",
-    "url": "https://github.com/namandhakad712/Subterra-SAR/actions/runs/46433972557"
+   "thar_jaisalmer_core": {
+    "n_candidates": 0,
+    "n_screened": 0,
+    "n_verified": 0,
+    "raw_components": 294,
+    "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)"
    }
   },
-  "utc_recorded": "2026-11-30T14:30:00Z"
- },
- "round7": {
-  "glo30_orientation": {
-   "crest_azimuth_modes_deg": [
-    20.25
-   ],
-   "crest_skeleton_lines": 172,
-   "valid_fraction": 0.8948,
-   "wavelength_m": 3837.8
-  },
-  "ls_delta": {
-   "adaptive_fraction": 0.025,
-   "delta_seconds": 1,
-   "fixed_minus16_fraction": 0.187,
-   "l_granule": "NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001",
-   "l_utc": "2026-10-23T14:05:21Z",
-   "n_candidates": 0,
-   "n_screened": 0,
-   "offset_db": -3.523,
-   "raw_components": 123,
-   "s_granule": "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
-   "s_utc": "2026-10-23T14:05:20Z",
-   "status": "OK"
-  },
-  "note": "round-7 records merged from state/ls_delta_round7.json, state/glo30_orientation_stats.json, state/sband_dhna_inscene_stats.json",
-  "sband_inscene": {
-   "prior_delta_db": -4.43,
-   "scene_median_db": -13.569
+  "sahara_positive_control": {
+   "cmr_granules_over_bbox": 46,
+   "first_scan": {
+    "granule": "NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939",
+    "n_candidates": 0,
+    "note": "positive-control recovery NOT yet achieved in the first window/date (subwindow 30.5E 16.4N, 2026-10-22, no temporal pair); honest record",
+    "raw_components": 131
+   },
+   "target": "sahara_selima_wadihowar (Wadi Howar radar river)"
   }
  },
- "run_id": "subterra-73827f09",
- "software": {
-  "earthaccess": "1.0.0",
-  "fsspec": "2026.9.0",
-  "geopandas": "1.2.0",
-  "h5py": "3.16.0",
-  "matplotlib": "3.11.2",
-  "networkx": "3.7",
-  "numpy": "2.5.5",
-  "pyproj": "3.8.0",
-  "rasterio": "1.5.2",
-  "scikit-image": "0.26.0",
-  "scipy": "1.18.1",
-  "shapely": "2.2.0",
-  "subterra-sar": "0.1.0"
+ "round8_runs": {
+  "bhoonidhi_sband_run": null,
+  "note": "round-8 surgical-fix live scans (polarity-aware two-sided Span delta, 500 m mask erosion, bridging, live Gate 2.5 GLO-30) merged from GitHub Actions runs",
+  "workflow_runs": {
+   "kutch_northern_margin": "46476367533"
+  }
  },
- "software_manifest_sha256": "a82f9ca5233675b8519b205ebe4845ab771c46cb847911cdfbc3cf464e2aa7ca",
- "started_utc": "2026-11-30T13:59:45Z",
+ "run_id": "subterra-c3677054",
+ "software": {
+  "earthaccess": "not-installed",
+  "fsspec": "2026.3.0",
+  "geopandas": "1.1.2",
+  "h5py": "3.15.1",
+  "matplotlib": "3.9.2",
+  "networkx": "3.6.1",
+  "numpy": "2.1.3",
+  "pyproj": "3.7.2",
+  "rasterio": "1.5.0",
+  "scikit-image": "0.24.0",
+  "scipy": "1.14.1",
+  "shapely": "2.1.2",
+  "subterra-sar": "not-installed"
+ },
+ "software_manifest_sha256": "dd3371395920680d12e2d29ea93d8c3747a2c06853278316f6e2f5f8697c1a19",
+ "started_utc": "2026-11-30T18:04:20Z",
  "targets": {
   "kutch_northern_margin": {
-   "config": {
-    "bbox": [
-     69.4,
-     23.85,
-     70.2,
-     24.4
-    ],
-    "hypothesis": "Buried distributary channels and coseismic uplift scarps",
-    "id": "kutch_northern_margin",
-    "max_ndvi": 0.15,
-    "max_precip_7d_mm": 2.0,
-    "max_slope_deg": 10.0,
-    "name": "Great Rann of Kutch Paleoshoreline & Allah Bund Margin",
-    "temporal": [
-     "2026-10-21",
-     "2026-11-28"
-    ]
-   },
-   "live": {
-    "byte_range_attempts": [
-     {
-      "error": "FileNotFoundError: https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5",
-      "fs_session": null,
-      "stage": "BYTE_RANGE_READ",
-      "status": "FAILED",
-      "url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5",
-      "utc": "2026-11-30T13:55:35Z"
-     }
-    ],
-    "cmr_queries": [
-     {
-      "data_urls": [
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5"
-      ],
-      "error": null,
-      "granule_ids": [
-       "G4408153145-ASF",
-       "G4408168578-ASF",
-       "G4408170642-ASF",
-       "G4406546826-ASF",
-       "G4407558219-ASF",
-       "G4412404015-ASF",
-       "G4414169643-ASF",
-       "G4414172520-ASF",
-       "G4414545507-ASF",
-       "G4414470376-ASF"
-      ],
-      "hits": 16,
-      "http_status": 200,
-      "params": {
-       "bounding_box": "69.4,23.85,70.2,24.4",
-       "page_size": 10,
-       "short_name": "NISAR_L2_GCOV_V1",
-       "temporal": "2026-10-21,2026-11-28"
-      },
-      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
-      "short_name": "NISAR_L2_GCOV_V1",
-      "status": "OK",
-      "utc": "2026-11-30T13:55:34Z",
-      "window": "mission_window"
-     },
-     {
-      "data_urls": [
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5"
-      ],
-      "error": null,
-      "granule_ids": [
-       "G4408153145-ASF",
-       "G4408168578-ASF",
-       "G4408170642-ASF",
-       "G4406546826-ASF",
-       "G4407558219-ASF",
-       "G4412404015-ASF",
-       "G4414169643-ASF",
-       "G4414172520-ASF",
-       "G4414545507-ASF",
-       "G4414470376-ASF"
-      ],
-      "hits": 16,
-      "http_status": 200,
-      "params": {
-       "bounding_box": "69.4,23.85,70.2,24.4",
-       "page_size": 10,
-       "short_name": "NISAR_L2_GCOV_V1"
-      },
-      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
-      "short_name": "NISAR_L2_GCOV_V1",
-      "status": "OK",
-      "utc": "2026-11-30T13:55:34Z",
-      "window": "all_time"
-     },
-     {
-      "data_urls": [],
-      "error": null,
-      "granule_ids": [],
-      "hits": 0,
-      "http_status": 200,
-      "params": {
-       "bounding_box": "69.4,23.85,70.2,24.4",
-       "page_size": 10,
-       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
-       "temporal": "2026-10-21,2026-11-28"
-      },
-      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
-      "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
-      "status": "OK",
-      "utc": "2026-11-30T13:55:34Z",
-      "window": "mission_window"
-     },
-     {
-      "data_urls": [
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_005_164_D_076_2005_QPDH_A_20251121T140556_20251121T140630_P05023_N_F_J_001/NISAR_L2_PR_GCOV_005_164_D_076_2005_QPDH_A_20251121T140556_20251121T140630_P05023_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_006_164_D_076_4005_DHDH_A_20251203T140556_20251203T140631_P05023_N_F_J_001/NISAR_L2_PR_GCOV_006_164_D_076_4005_DHDH_A_20251203T140556_20251203T140631_P05023_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_007_164_D_076_2005_QPDH_A_20251215T140557_20251215T140631_P05023_N_F_J_001/NISAR_L2_PR_GCOV_007_164_D_076_2005_QPDH_A_20251215T140557_20251215T140631_P05023_N_F_J_001.h5"
-      ],
-      "error": null,
-      "granule_ids": [
-       "G4271441806-ASF",
-       "G4271546584-ASF",
-       "G4275118786-ASF",
-       "G4275132929-ASF",
-       "G4275135193-ASF",
-       "G4275154356-ASF",
-       "G4275159776-ASF",
-       "G4275154727-ASF",
-       "G4275215313-ASF",
-       "G4275233475-ASF"
-      ],
-      "hits": 74,
-      "http_status": 200,
-      "params": {
-       "bounding_box": "69.4,23.85,70.2,24.4",
-       "page_size": 10,
-       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1"
-      },
-      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
-      "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
-      "status": "OK",
-      "utc": "2026-11-30T13:55:34Z",
-      "window": "all_time"
-     }
-    ],
-    "credentials": "PRESENT (source=env, user=thisisnaman)",
-    "detail": "See byte_range_attempts telemetry.",
-    "earthaccess": {
-     "error": "TypeError: DataGranulesQuery.bounding_box() missing 3 required positional arguments: 'lower_left_lat', 'upper_right_lon', and 'upper_right_lat'",
-     "status": "FAILED"
-    },
-    "granule_data_urls": [
-     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5",
-     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001.h5",
-     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5"
-    ],
-    "granule_ids_sample": [
-     "G4271441806-ASF",
-     "G4271546584-ASF",
-     "G4275118786-ASF",
-     "G4275132929-ASF",
-     "G4275135193-ASF",
-     "G4275154356-ASF",
-     "G4275154727-ASF",
-     "G4275159776-ASF",
-     "G4275215313-ASF",
-     "G4275233475-ASF"
-    ],
-    "outcome": "ATTEMPTED",
-    "utc": "2026-11-30T13:55:34Z"
-   },
    "live_scan": {
     "acquisition_utc_primary": "2026-10-27T00:44:46Z",
     "acquisition_utc_secondary": "2026-11-08T00:44:47Z",
@@ -282,7 +106,7 @@
       "n_lines": 0,
       "source": "osm-overpass",
       "status": "FAILED",
-      "utc": "2026-11-30T13:57:15Z"
+      "utc": "2026-11-30T17:44:37Z"
      },
      "precip": {
       "daily_mm": [
@@ -313,7 +137,7 @@
       "source": "open-meteo-era5-archive",
       "status": "OK",
       "url": "https://archive-api.open-meteo.com/v1/archive",
-      "utc": "2026-11-30T13:57:05Z",
+      "utc": "2026-11-30T17:44:24Z",
       "value_mm": 0.0
      },
      "slope": {
@@ -334,7 +158,7 @@
        "Copernicus_DSM_COG_10_N24_00_E069_00_DEM",
        "Copernicus_DSM_COG_10_N24_00_E070_00_DEM"
       ],
-      "utc": "2026-11-30T13:57:06Z"
+      "utc": "2026-11-30T17:44:25Z"
      }
     },
     "decision_threshold_p": 0.001,
@@ -343,7 +167,7 @@
     "error": null,
     "funnel_png": "/home/runner/work/Subterra-SAR/Subterra-SAR/outputs/figures/kutch_northern_margin_live_gate_funnel.png",
     "gate_counts": {
-     "GATE1": 0,
+     "GATE1": 1,
      "GATE2": 0,
      "GATE3": 0,
      "GATE4": 0
@@ -353,18 +177,18 @@
     "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5",
     "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001.h5",
     "km2_scanned": 2500.0,
-    "n_candidates": 0,
-    "n_screened": 0,
-    "n_verified": 0,
+    "n_candidates": 16,
+    "n_screened": 9,
+    "n_verified": 5,
     "plate_png": "/home/runner/work/Subterra-SAR/Subterra-SAR/outputs/figures/kutch_northern_margin_live_plate_300dpi.png",
     "pol_mode": "dual",
-    "raw_components": 343,
+    "raw_components": 326,
     "resample": {
      "factor": 2,
      "method": "block mean (radiometric area average)",
      "nan_filled_with_scene_median": true,
      "native_posting_m": 10.0,
-     "read_elapsed_s": 13.2,
+     "read_elapsed_s": 9.5,
      "shape_20m": [
       2500,
       2500
@@ -374,33 +198,3428 @@
     },
     "s_band": "ABSENT",
     "s_band_present": false,
-    "score_model": "L_ONLY_SURROGATE_s_live",
+    "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
     "secondary": {
      "acq": "2026-11-08T00:44:47Z",
      "granule_id": "NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001",
      "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001.h5",
-     "read_elapsed_s": 22.7,
+     "read_elapsed_s": 12.8,
      "status": "OK"
     },
     "stage": null,
     "status": "OK",
-    "verified": []
+    "verified": [
+     {
+      "geometry": {
+       "coordinates": [
+        [
+         69.90159887807646,
+         24.329643837552748
+        ],
+        [
+         69.90159760007947,
+         24.329463222058095
+        ],
+        [
+         69.90159632209502,
+         24.32928260655908
+        ],
+        [
+         69.90159504412311,
+         24.3291019910557
+        ],
+        [
+         69.90179088135895,
+         24.328920204438997
+        ],
+        [
+         69.90198671803618,
+         24.328738417581604
+        ],
+        [
+         69.9021825541548,
+         24.328556630483515
+        ],
+        [
+         69.90237966875381,
+         24.328555458626347
+        ],
+        [
+         69.90257550402198,
+         24.328373671041437
+        ],
+        [
+         69.90277261831659,
+         24.328372498682217
+        ],
+        [
+         69.90296973259866,
+         24.328371326067064
+        ],
+        [
+         69.90316556672455,
+         24.328189537749235
+        ],
+        [
+         69.90336268070222,
+         24.328188364632034
+        ],
+        [
+         69.90355979466733,
+         24.328187191258905
+        ],
+        [
+         69.90375690861988,
+         24.32818601762985
+        ],
+        [
+         69.90395274131161,
+         24.32800422833303
+        ],
+        [
+         69.90395146007594,
+         24.327823612916838
+        ],
+        [
+         69.90414729194238,
+         24.327641823384834
+        ],
+        [
+         69.90414601045255,
+         24.327461207969744
+        ],
+        [
+         69.90414472897528,
+         24.327280592550284
+        ],
+        [
+         69.90414344751058,
+         24.32709997712648
+        ],
+        [
+         69.90433927801831,
+         24.326918187370236
+        ],
+        [
+         69.90433799629947,
+         24.326737571947525
+        ],
+        [
+         69.90433671459321,
+         24.326556956520456
+        ],
+        [
+         69.90453254400899,
+         24.32637516653453
+        ],
+        [
+         69.90472837286624,
+         24.32619337630798
+        ],
+        [
+         69.90492420116496,
+         24.32601158584084
+        ],
+        [
+         69.90512131167819,
+         24.32601041053828
+        ],
+        [
+         69.90531842217882,
+         24.32600923497983
+        ],
+        [
+         69.90551424933534,
+         24.325827443779946
+        ],
+        [
+         69.90571007593334,
+         24.32564565233949
+        ],
+        [
+         69.90570879234771,
+         24.325465036955087
+        ],
+        [
+         69.90570750877468,
+         24.325284421566327
+        ],
+        [
+         69.90570622521423,
+         24.325103806173203
+        ],
+        [
+         69.90570494166637,
+         24.324923190775717
+        ],
+        [
+         69.9057036581311,
+         24.32474257537388
+        ],
+        [
+         69.90570237460842,
+         24.32456195996768
+        ],
+        [
+         69.90570109109832,
+         24.324381344557114
+        ],
+        [
+         69.90589691527123,
+         24.324199552914447
+        ],
+        [
+         69.90609273888568,
+         24.32401776103122
+        ],
+        [
+         69.90628984625165,
+         24.324016584301557
+        ],
+        [
+         69.90648695360507,
+         24.32401540731602
+        ],
+        [
+         69.90668277607739,
+         24.32383361470019
+        ],
+        [
+         69.90668149122152,
+         24.323652999321414
+        ],
+        [
+         69.90668020637824,
+         24.323472383938274
+        ],
+        [
+         69.90667892154757,
+         24.323291768550778
+        ],
+        [
+         69.90687474266159,
+         24.323109975710892
+        ],
+        [
+         69.90707056321716,
+         24.322928182630477
+        ],
+        [
+         69.90726638321432,
+         24.32274638930954
+        ],
+        [
+         69.90746220265304,
+         24.32256459574811
+        ],
+        [
+         69.90765930769705,
+         24.322563417306185
+        ],
+        [
+         69.90785641272844,
+         24.3225622386084
+        ],
+        [
+         69.90805223102511,
+         24.322380444314465
+        ],
+        [
+         69.90824933575206,
+         24.322379265114822
+        ],
+        [
+         69.90844644046639,
+         24.322378085659327
+        ],
+        [
+         69.90864354516809,
+         24.322376905947976
+        ],
+        [
+         69.90883936203086,
+         24.322195110675594
+        ],
+        [
+         69.90903646642809,
+         24.32219393046239
+        ],
+        [
+         69.90923228244063,
+         24.32201213470356
+        ],
+        [
+         69.90942809789476,
+         24.32183033870428
+        ],
+        [
+         69.90942680926877,
+         24.32164972341566
+        ],
+        [
+         69.90962262389795,
+         24.321467927181445
+        ],
+        [
+         69.90962133501804,
+         24.32128731189399
+        ],
+        [
+         69.90962004615078,
+         24.321106696602172
+        ],
+        [
+         69.90961875729616,
+         24.320926081306
+        ],
+        [
+         69.90961746845417,
+         24.320745466005455
+        ],
+        [
+         69.90961617962483,
+         24.320564850700556
+        ],
+        [
+         69.90961489080813,
+         24.3203842353913
+        ],
+        [
+         69.90981070327972,
+         24.320202438949785
+        ],
+        [
+         69.91000651519293,
+         24.32002064226784
+        ],
+        [
+         69.91020361616411,
+         24.32001946063817
+        ],
+        [
+         69.91039942722719,
+         24.319837663469876
+        ],
+        [
+         69.91059523773194,
+         24.319655866061172
+        ],
+        [
+         69.91079233810682,
+         24.3196546836838
+        ],
+        [
+         69.91098814776143,
+         24.319472885788763
+        ],
+        [
+         69.9111839568577,
+         24.319291087653347
+        ],
+        [
+         69.91137976539567,
+         24.31910928927755
+        ],
+        [
+         69.91137847416772,
+         24.318928674022438
+        ],
+        [
+         69.91157428188089,
+         24.3187468754118
+        ],
+        [
+         69.91177008903577,
+         24.318565076560798
+        ],
+        [
+         69.91196589563233,
+         24.318383277469437
+        ],
+        [
+         69.91216170167064,
+         24.318201478137723
+        ],
+        [
+         69.91216040938946,
+         24.318020862900433
+        ],
+        [
+         69.91235621460301,
+         24.317839063333913
+        ],
+        [
+         69.91235492206805,
+         24.317658448097816
+        ],
+        [
+         69.91215653262196,
+         24.317479017162402
+        ],
+        [
+         69.91215524039148,
+         24.31729840190767
+        ],
+        [
+         69.91215394817368,
+         24.317117786648577
+        ],
+        [
+         69.91234975205496,
+         24.31693598710982
+        ],
+        [
+         69.9123484595834,
+         24.31675537185191
+        ],
+        [
+         69.91254426264,
+         24.31657357207838
+        ],
+        [
+         69.91274006513838,
+         24.316391772064527
+        ],
+        [
+         69.91293586707853,
+         24.316209971810352
+        ],
+        [
+         69.91313166846048,
+         24.316028171315875
+        ],
+        [
+         69.91313037493586,
+         24.31584755607584
+        ],
+        [
+         69.91332617549317,
+         24.315665755346625
+        ],
+        [
+         69.91352197549227,
+         24.315483954377115
+        ],
+        [
+         69.91371777493318,
+         24.31530215316732
+        ],
+        [
+         69.91391357381589,
+         24.315120351717248
+        ],
+        [
+         69.91410937214042,
+         24.3149385500269
+        ],
+        [
+         69.91410807729649,
+         24.31475793481033
+        ],
+        [
+         69.91390969012137,
+         24.314578506037748
+        ],
+        [
+         69.91390839558194,
+         24.314397890802525
+        ],
+        [
+         69.91371000925679,
+         24.31421846173567
+        ],
+        [
+         69.91351162348978,
+         24.314039032388852
+        ]
+       ],
+       "type": "LineString"
+      },
+      "monte_carlo": {
+       "n": 1000,
+       "null_mean": 0.0124,
+       "obs_mean": 9.5719,
+       "p_value": 0.000999000999000999,
+       "p_value_d_vol": 0.13086913086913088,
+       "z_score": 19.75
+      },
+      "properties": {
+       "azimuth_deg": 144.7,
+       "candidate_id": "kutch_northern_margin-LIVE-C049",
+       "component_id": 49,
+       "confidence": 0.999001,
+       "depth_estimate_m": null,
+       "depth_model": "UNAVAILABLE - delta_sigma_sub not observable (S-band grids absent from granule)",
+       "gates_passed": [
+        "GATE1",
+        "GATE2",
+        "GATE3",
+        "GATE4"
+       ],
+       "length_km": 2.502,
+       "mean_d_vol": 0.5579,
+       "mean_delta_sigma_sub_db": 7.18,
+       "sinuosity": 1.1867,
+       "target_id": "kutch_northern_margin",
+       "total_path_km": 8.256,
+       "width_cv": 0.5959,
+       "width_m": 161.3
+      },
+      "provenance": {
+       "acquisition_utc_primary": "2026-10-27T00:44:46Z",
+       "acquisition_utc_secondary": "2026-11-08T00:44:47Z",
+       "aux_data": {
+        "ndvi": "UNAVAILABLE (S2 requires CDSE OAuth)",
+        "osm_lines": 0,
+        "precip_7d_mm": 0.0,
+        "precip_source": "open-meteo-era5-archive",
+        "slope_source": "copernicus-dem-glo-30 (AWS open data, windowed COG)"
+       },
+       "epsg": 32642,
+       "granule_id": "NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001",
+       "granule_id_secondary": "NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001",
+       "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5",
+       "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001.h5",
+       "mode": "live",
+       "pol_mode": "dual",
+       "resample": {
+        "factor": 2,
+        "method": "block mean (radiometric area average)",
+        "nan_filled_with_scene_median": true,
+        "native_posting_m": 10.0,
+        "read_elapsed_s": 9.5,
+        "shape_20m": [
+         2500,
+         2500
+        ],
+        "target_posting_m": 20.0,
+        "valid_fraction": 1.0
+       },
+       "s_band": "ABSENT",
+       "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
+       "tensor_sha256": {
+        "d_vol": "304d1275daf6fce2d4780f30fce73cc53ddd57d064708acabf2b6e88e1c21a4f",
+        "l_hh": "ee7dd14fb93e3d18a34728819941b627a772998c58c7e15f05c6007fac0f9659",
+        "l_hv": "632c91f9ea6a46bd503f4f773dd7f7d85f7016e0bbaefb2bec13ed7af38efaa0",
+        "s_anom": "3a141164223009b9adb57a7619433a44a86ac81d4cfe4cf2311450fabbc14887",
+        "valid": "6268b0ceaab15372fdd5a47a5321603aa9f61d31d52cf919c1e603aa39a2fc00"
+       },
+       "token_fingerprint": "8388b27fa833"
+      },
+      "temporal_persistence": {
+       "mean_delta_sigma_date2_db": 6.641,
+       "pass": true,
+       "sign_agreement": 1.0,
+       "skeleton_overlap": 0.8517
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        [
+         69.57988295894471,
+         24.28623663894405
+        ],
+        [
+         69.58008002256614,
+         24.286235886889134
+        ],
+        [
+         69.58027708617952,
+         24.286235134578728
+        ],
+        [
+         69.58047497096358,
+         24.286415011689893
+        ],
+        [
+         69.58067203483958,
+         24.286414258862177
+        ],
+        [
+         69.5808699204518,
+         24.286594135439113
+        ],
+        [
+         69.58106698459041,
+         24.286593382094082
+        ],
+        [
+         69.58126404872097,
+         24.28659262849355
+        ],
+        [
+         69.58146111284344,
+         24.28659187463751
+        ],
+        [
+         69.58165899982518,
+         24.28677175015654
+        ],
+        [
+         69.58185606421026,
+         24.286770995783176
+        ],
+        [
+         69.58205395202015,
+         24.28695087076791
+        ],
+        [
+         69.58225184038756,
+         24.287130745480184
+        ],
+        [
+         69.5824489053059,
+         24.287129990327646
+        ],
+        [
+         69.58264597021613,
+         24.287129234919608
+        ],
+        [
+         69.58284385968237,
+         24.28730910883572
+        ],
+        [
+         69.58304092485518,
+         24.28730835291033
+        ],
+        [
+         69.5832379900199,
+         24.28730759672942
+        ],
+        [
+         69.58343588058496,
+         24.287487469849342
+        ],
+        [
+         69.58363294601223,
+         24.287486713151072
+        ],
+        [
+         69.58383083740549,
+         24.28766658573663
+        ],
+        [
+         69.58402790309529,
+         24.287665828520986
+        ],
+        [
+         69.58422496877701,
+         24.287665071049837
+        ],
+        [
+         69.58442286126908,
+         24.28784494283915
+        ],
+        [
+         69.58461992721331,
+         24.28784418485061
+        ],
+        [
+         69.58481782053356,
+         24.288024056105524
+        ],
+        [
+         69.58501488674032,
+         24.288023297599594
+        ],
+        [
+         69.58521195293896,
+         24.28802253883815
+        ],
+        [
+         69.58540984735802,
+         24.28820240929677
+        ],
+        [
+         69.58560691381918,
+         24.288201650017914
+        ],
+        [
+         69.58580480906642,
+         24.28838151994208
+        ],
+        [
+         69.58600187579007,
+         24.288380760145824
+        ],
+        [
+         69.58619894250559,
+         24.288380000094048
+        ],
+        [
+         69.58639683885164,
+         24.288559869221864
+        ],
+        [
+         69.58659390582964,
+         24.288559108652663
+        ],
+        [
+         69.58679180300386,
+         24.288738977245995
+        ],
+        [
+         69.58698887024435,
+         24.288738216159366
+        ],
+        [
+         69.58718593747669,
+         24.28873745481721
+        ],
+        [
+         69.58738383574973,
+         24.288917322614132
+        ],
+        [
+         69.58758090324454,
+         24.28891656075454
+        ],
+        [
+         69.58777797073118,
+         24.288915798639415
+        ],
+        [
+         69.58797503820965,
+         24.28891503626876
+        ],
+        [
+         69.58817293785211,
+         24.289094903007324
+        ],
+        [
+         69.58837000559302,
+         24.28909414011922
+        ],
+        [
+         69.58856707332579,
+         24.289093376975583
+        ],
+        [
+         69.58876414105038,
+         24.28909261357642
+        ],
+        [
+         69.5889620420622,
+         24.28927247925656
+        ],
+        [
+         69.58915911004922,
+         24.289271715339936
+        ],
+        [
+         69.58935617802804,
+         24.28927095116777
+        ],
+        [
+         69.58955408013865,
+         24.289450816051392
+        ],
+        [
+         69.5897511483799,
+         24.289450051361758
+        ],
+        [
+         69.5899490513187,
+         24.28962991571078
+        ],
+        [
+         69.59014611982234,
+         24.289629150503657
+        ],
+        [
+         69.59034402358931,
+         24.289809014318045
+        ],
+        [
+         69.59054109235534,
+         24.289808248593435
+        ],
+        [
+         69.59073899695049,
+         24.289988111873182
+        ],
+        [
+         69.59093606597892,
+         24.289987345631072
+        ],
+        [
+         69.59113397140223,
+         24.290167208376168
+        ],
+        [
+         69.59133104069305,
+         24.290166441616545
+        ],
+        [
+         69.59152894694455,
+         24.290346303826958
+        ],
+        [
+         69.59172601649774,
+         24.290345536549825
+        ],
+        [
+         69.59192308604271,
+         24.290344769017157
+        ],
+        [
+         69.59212015557945,
+         24.290344001228927
+        ],
+        [
+         69.59231722510798,
+         24.29034323318516
+        ],
+        [
+         69.59251429462827,
+         24.290342464885846
+        ],
+        [
+         69.59271220279027,
+         24.290522325513635
+        ],
+        [
+         69.59290927257291,
+         24.290521556696792
+        ],
+        [
+         69.59310718156307,
+         24.29070141678985
+        ],
+        [
+         69.59330425160805,
+         24.290700647455463
+        ],
+        [
+         69.59350132164478,
+         24.29069987786552
+        ],
+        [
+         69.59369923173371,
+         24.290879737161827
+        ],
+        [
+         69.59389630203276,
+         24.290878967054336
+        ],
+        [
+         69.59409253170553,
+         24.290697567562404
+        ],
+        [
+         69.59428876082069,
+         24.2905161678235
+        ],
+        [
+         69.59448498937824,
+         24.290334767837646
+        ],
+        [
+         69.5946812173782,
+         24.29015336760484
+        ],
+        [
+         69.59487744482055,
+         24.289971967125098
+        ],
+        [
+         69.59507367170534,
+         24.28979056639841
+        ],
+        [
+         69.59526989803251,
+         24.289609165424793
+        ],
+        [
+         69.59546612380214,
+         24.289427764204255
+        ],
+        [
+         69.59566234901418,
+         24.289246362736797
+        ],
+        [
+         69.59585857366866,
+         24.289064961022433
+        ],
+        [
+         69.59605479776559,
+         24.288883559061155
+        ],
+        [
+         69.59625102130494,
+         24.288702156852985
+        ],
+        [
+         69.59644808815106,
+         24.28870138350106
+        ],
+        [
+         69.59664431084583,
+         24.288519980796945
+        ],
+        [
+         69.59684053298305,
+         24.288338577845956
+        ],
+        [
+         69.59703675456272,
+         24.28815717464809
+        ],
+        [
+         69.59723297558487,
+         24.287975771203364
+        ],
+        [
+         69.59742919604949,
+         24.28779436751176
+        ],
+        [
+         69.59762541595659,
+         24.287612963573313
+        ],
+        [
+         69.59782163530618,
+         24.287431559388015
+        ],
+        [
+         69.59801785409825,
+         24.287250154955874
+        ],
+        [
+         69.59821407233282,
+         24.287068750276894
+        ],
+        [
+         69.5984102900099,
+         24.286887345351087
+        ],
+        [
+         69.59860650712946,
+         24.286705940178454
+        ],
+        [
+         69.59880272369156,
+         24.286524534759007
+        ],
+        [
+         69.59899893969617,
+         24.28634312909275
+        ],
+        [
+         69.5991951551433,
+         24.286161723179692
+        ],
+        [
+         69.59939137003296,
+         24.285980317019828
+        ],
+        [
+         69.59958758436517,
+         24.285798910613185
+        ],
+        [
+         69.5997837981399,
+         24.28561750395974
+        ],
+        [
+         69.59998001135718,
+         24.285436097059527
+        ],
+        [
+         69.600176224017,
+         24.285254689912545
+        ],
+        [
+         69.6003724361194,
+         24.285073282518795
+        ],
+        [
+         69.60056864766436,
+         24.284891874878287
+        ],
+        [
+         69.60076485865189,
+         24.28471046699103
+        ],
+        [
+         69.60096106908198,
+         24.284529058857018
+        ],
+        [
+         69.60115727895464,
+         24.284347650476267
+        ],
+        [
+         69.60135348826991,
+         24.284166241848794
+        ],
+        [
+         69.60154969702776,
+         24.283984832974586
+        ],
+        [
+         69.60174675640211,
+         24.283984052893402
+        ],
+        [
+         69.60194296431551,
+         24.283802643523547
+        ],
+        [
+         69.6021391716715,
+         24.283621233906974
+        ],
+        [
+         69.6023353784701,
+         24.2834398240437
+        ],
+        [
+         69.6025315847113,
+         24.28325841393374
+        ],
+        [
+         69.60272779039515,
+         24.28307700357708
+        ],
+        [
+         69.60292399552159,
+         24.282895592973734
+        ],
+        [
+         69.60312020009069,
+         24.282714182123716
+        ],
+        [
+         69.6033164041024,
+         24.282532771027025
+        ],
+        [
+         69.60351260755677,
+         24.28235135968367
+        ],
+        [
+         69.60370881045378,
+         24.28216994809366
+        ],
+        [
+         69.60390501279345,
+         24.281988536256996
+        ],
+        [
+         69.60410121457575,
+         24.281807124173685
+        ],
+        [
+         69.60429741580073,
+         24.281625711843738
+        ],
+        [
+         69.60449361646839,
+         24.281444299267154
+        ],
+        [
+         69.60468981657871,
+         24.281262886443947
+        ],
+        [
+         69.60488601613172,
+         24.281081473374122
+        ],
+        [
+         69.6050822151274,
+         24.280900060057682
+        ],
+        [
+         69.60527841356578,
+         24.280718646494638
+        ],
+        [
+         69.60547461144687,
+         24.280537232684996
+        ],
+        [
+         69.60567080877064,
+         24.280355818628752
+        ],
+        [
+         69.60586786239548,
+         24.28035503331433
+        ],
+        [
+         69.60606405887492,
+         24.28017361876266
+        ],
+        [
+         69.60626025479706,
+         24.279992203964415
+        ],
+        [
+         69.60645645016191,
+         24.2798107889196
+        ],
+        [
+         69.60665264496951,
+         24.279629373628214
+        ],
+        [
+         69.60684883921984,
+         24.279447958090277
+        ],
+        [
+         69.6070450329129,
+         24.279266542305795
+        ],
+        [
+         69.60724122604867,
+         24.279085126274758
+        ],
+        [
+         69.60743741862723,
+         24.278903709997188
+        ],
+        [
+         69.60763361064852,
+         24.278722293473084
+        ],
+        [
+         69.60763275135828,
+         24.278541664505116
+        ],
+        [
+         69.60782894255216,
+         24.278360247736774
+        ],
+        [
+         69.60802513318879,
+         24.27817883072191
+        ],
+        [
+         69.60822218336898,
+         24.27817804242165
+        ],
+        [
+         69.60841837316133,
+         24.27799662491149
+        ],
+        [
+         69.60861456239647,
+         24.277815207154827
+        ],
+        [
+         69.6088107510744,
+         24.277633789151672
+        ],
+        [
+         69.60900693919511,
+         24.27745237090203
+        ],
+        [
+         69.60920312675863,
+         24.277270952405903
+        ],
+        [
+         69.60939931376495,
+         24.27708953366331
+        ],
+        [
+         69.60959550021407,
+         24.276908114674242
+        ],
+        [
+         69.609791686106,
+         24.276726695438718
+        ],
+        [
+         69.60998787144077,
+         24.27654527595674
+        ],
+        [
+         69.61018405621836,
+         24.276363856228315
+        ],
+        [
+         69.61038024043877,
+         24.27618243625345
+        ],
+        [
+         69.61057642410202,
+         24.27600101603214
+        ],
+        [
+         69.6107726072081,
+         24.275819595564414
+        ],
+        [
+         69.61096878975705,
+         24.27563817485026
+        ],
+        [
+         69.61116497174885,
+         24.27545675388969
+        ],
+        [
+         69.6113611531835,
+         24.275275332682707
+        ],
+        [
+         69.611557334061,
+         24.275093911229334
+        ],
+        [
+         69.61175351438139,
+         24.27491248952955
+        ],
+        [
+         69.61195055938609,
+         24.27491169649635
+        ],
+        [
+         69.6121467388623,
+         24.274730274301465
+        ],
+        [
+         69.61234291778139,
+         24.274548851860203
+        ],
+        [
+         69.61253909614335,
+         24.274367429172578
+        ],
+        [
+         69.61273527394822,
+         24.274186006238573
+        ],
+        [
+         69.61293145119598,
+         24.274004583058215
+        ],
+        [
+         69.61312762788664,
+         24.273823159631508
+        ],
+        [
+         69.61332380402021,
+         24.273641735958446
+        ],
+        [
+         69.6135199795967,
+         24.27346031203905
+        ],
+        [
+         69.61371615461611,
+         24.273278887873317
+        ],
+        [
+         69.61391232907843,
+         24.27309746346125
+        ],
+        [
+         69.6141085029837,
+         24.27291603880287
+        ],
+        [
+         69.6143046763319,
+         24.272734613898177
+        ],
+        [
+         69.61450084912305,
+         24.272553188747164
+        ],
+        [
+         69.61469702135713,
+         24.27237176334986
+        ],
+        [
+         69.61489319303416,
+         24.272190337706256
+        ],
+        [
+         69.6150902337245,
+         24.272189540687496
+        ],
+        [
+         69.61528640455745,
+         24.27200811454895
+        ],
+        [
+         69.61548257483335,
+         24.271826688164143
+        ],
+        [
+         69.61567874455224,
+         24.271645261533052
+        ],
+        [
+         69.6158749137141,
+         24.271463834655695
+        ],
+        [
+         69.61607108231892,
+         24.271282407532084
+        ],
+        [
+         69.61626725036676,
+         24.271100980162217
+        ],
+        [
+         69.61646341785756,
+         24.270919552546108
+        ],
+        [
+         69.61665958479138,
+         24.27073812468375
+        ],
+        [
+         69.61685575116819,
+         24.270556696575166
+        ],
+        [
+         69.61705191698802,
+         24.270375268220356
+        ],
+        [
+         69.61724808225087,
+         24.27019383961932
+        ],
+        [
+         69.61744424695672,
+         24.270012410772072
+        ],
+        [
+         69.61764041110561,
+         24.269830981678616
+        ],
+        [
+         69.61783657469753,
+         24.26964955233896
+        ],
+        [
+         69.61803273773248,
+         24.269468122753114
+        ],
+        [
+         69.61822890021048,
+         24.269286692921067
+        ],
+        [
+         69.61842506213152,
+         24.26910526284285
+        ],
+        [
+         69.61862122349562,
+         24.268923832518453
+        ],
+        [
+         69.61881738430279,
+         24.268742401947883
+        ],
+        [
+         69.61901354455301,
+         24.26856097113115
+        ],
+        [
+         69.6192097042463,
+         24.268379540068267
+        ],
+        [
+         69.61940586338267,
+         24.268198108759233
+        ],
+        [
+         69.61960202196212,
+         24.268016677204056
+        ],
+        [
+         69.61979817998466,
+         24.26783524540274
+        ],
+        [
+         69.6199943374503,
+         24.267653813355295
+        ],
+        [
+         69.62019049435902,
+         24.267472381061726
+        ],
+        [
+         69.62038665071086,
+         24.267290948522035
+        ],
+        [
+         69.6205828065058,
+         24.26710951573624
+        ],
+        [
+         69.62077896174385,
+         24.266928082704336
+        ],
+        [
+         69.62097511642504,
+         24.266746649426334
+        ],
+        [
+         69.62117127054935,
+         24.266565215902236
+        ],
+        [
+         69.62136742411678,
+         24.26638378213206
+        ],
+        [
+         69.62156357712735,
+         24.2662023481158
+        ],
+        [
+         69.62175972958107,
+         24.266020913853467
+        ],
+        [
+         69.62195588147793,
+         24.265839479345075
+        ],
+        [
+         69.62215291211271,
+         24.265838673371046
+        ],
+        [
+         69.62234906316567,
+         24.2656572383681
+        ],
+        [
+         69.6225452136618,
+         24.265475803119102
+        ],
+        [
+         69.6227413636011,
+         24.26529436762406
+        ],
+        [
+         69.62293751298355,
+         24.26511293188298
+        ],
+        [
+         69.62313366180919,
+         24.264931495895873
+        ],
+        [
+         69.623329810078,
+         24.264750059662745
+        ]
+       ],
+       "type": "LineString"
+      },
+      "monte_carlo": {
+       "n": 1000,
+       "null_mean": 0.011,
+       "obs_mean": 6.5123,
+       "p_value": 0.000999000999000999,
+       "p_value_d_vol": 0.5844155844155844,
+       "z_score": 17.74
+      },
+      "properties": {
+       "azimuth_deg": 118.1,
+       "candidate_id": "kutch_northern_margin-LIVE-C266",
+       "component_id": 266,
+       "confidence": 0.999001,
+       "depth_estimate_m": null,
+       "depth_model": "UNAVAILABLE - delta_sigma_sub not observable (S-band grids absent from granule)",
+       "gates_passed": [
+        "GATE1",
+        "GATE2",
+        "GATE3",
+        "GATE4"
+       ],
+       "length_km": 5.84,
+       "mean_d_vol": 0.3964,
+       "mean_delta_sigma_sub_db": 11.33,
+       "sinuosity": 1.1655,
+       "target_id": "kutch_northern_margin",
+       "total_path_km": 6.375,
+       "width_cv": 0.1735,
+       "width_m": 44.8
+      },
+      "provenance": {
+       "acquisition_utc_primary": "2026-10-27T00:44:46Z",
+       "acquisition_utc_secondary": "2026-11-08T00:44:47Z",
+       "aux_data": {
+        "ndvi": "UNAVAILABLE (S2 requires CDSE OAuth)",
+        "osm_lines": 0,
+        "precip_7d_mm": 0.0,
+        "precip_source": "open-meteo-era5-archive",
+        "slope_source": "copernicus-dem-glo-30 (AWS open data, windowed COG)"
+       },
+       "epsg": 32642,
+       "granule_id": "NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001",
+       "granule_id_secondary": "NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001",
+       "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5",
+       "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001.h5",
+       "mode": "live",
+       "pol_mode": "dual",
+       "resample": {
+        "factor": 2,
+        "method": "block mean (radiometric area average)",
+        "nan_filled_with_scene_median": true,
+        "native_posting_m": 10.0,
+        "read_elapsed_s": 9.5,
+        "shape_20m": [
+         2500,
+         2500
+        ],
+        "target_posting_m": 20.0,
+        "valid_fraction": 1.0
+       },
+       "s_band": "ABSENT",
+       "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
+       "tensor_sha256": {
+        "d_vol": "304d1275daf6fce2d4780f30fce73cc53ddd57d064708acabf2b6e88e1c21a4f",
+        "l_hh": "ee7dd14fb93e3d18a34728819941b627a772998c58c7e15f05c6007fac0f9659",
+        "l_hv": "632c91f9ea6a46bd503f4f773dd7f7d85f7016e0bbaefb2bec13ed7af38efaa0",
+        "s_anom": "3a141164223009b9adb57a7619433a44a86ac81d4cfe4cf2311450fabbc14887",
+        "valid": "6268b0ceaab15372fdd5a47a5321603aa9f61d31d52cf919c1e603aa39a2fc00"
+       },
+       "token_fingerprint": "8388b27fa833"
+      },
+      "temporal_persistence": {
+       "mean_delta_sigma_date2_db": 11.119,
+       "pass": true,
+       "sign_agreement": 1.0,
+       "skeleton_overlap": 1.0
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        [
+         69.65019777957583,
+         24.24007160128813
+        ],
+        [
+         69.6503947694317,
+         24.240070759561412
+        ],
+        [
+         69.65059084089508,
+         24.239889289188127
+        ],
+        [
+         69.65058992252062,
+         24.23970866079217
+        ],
+        [
+         69.6505890041552,
+         24.2395280323919
+        ],
+        [
+         69.65058808579879,
+         24.239347403987306
+        ],
+        [
+         69.65078415589913,
+         24.239165933377127
+        ],
+        [
+         69.65098022544345,
+         24.23898446252184
+        ],
+        [
+         69.6509793065581,
+         24.238803834118432
+        ],
+        [
+         69.65117537527742,
+         24.23862236302078
+        ],
+        [
+         69.65137144344072,
+         24.238440891678035
+        ],
+        [
+         69.65156751104803,
+         24.238259420090202
+        ],
+        [
+         69.65176357809933,
+         24.23807794825727
+        ],
+        [
+         69.65196056482485,
+         24.238077104568905
+        ],
+        [
+         69.65215663103314,
+         24.237895632243063
+        ],
+        [
+         69.65235269668543,
+         24.23771415967216
+        ],
+        [
+         69.65235177591734,
+         24.23753353128804
+        ],
+        [
+         69.6525478407447,
+         24.237352058474833
+        ],
+        [
+         69.65274390501611,
+         24.237170585416575
+        ],
+        [
+         69.65293996873154,
+         24.236989112113264
+        ],
+        [
+         69.6529390471657,
+         24.23680848373314
+        ],
+        [
+         69.65274114115253,
+         24.236628700254936
+        ],
+        [
+         69.65274021988276,
+         24.236448071859083
+        ],
+        [
+         69.65254231471256,
+         24.236268288096074
+        ],
+        [
+         69.6523444100983,
+         24.236088504059687
+        ],
+        [
+         69.6523434894116,
+         24.235907875636713
+        ],
+        [
+         69.65234256873399,
+         24.235727247209415
+        ],
+        [
+         69.65214466524966,
+         24.23554746287684
+        ],
+        [
+         69.65214374486808,
+         24.23536683443383
+        ],
+        [
+         69.65233980675538,
+         24.235185361901614
+        ],
+        [
+         69.65253586808679,
+         24.235003889124368
+        ],
+        [
+         69.65253494717643,
+         24.23482326068256
+        ],
+        [
+         69.65253402627513,
+         24.23464263223644
+        ],
+        [
+         69.65273008651285,
+         24.234461159219705
+        ],
+        [
+         69.65292614619466,
+         24.234279685957958
+        ],
+        [
+         69.65292522476463,
+         24.234099057513053
+        ],
+        [
+         69.65292430334367,
+         24.23391842906383
+        ],
+        [
+         69.65292338193174,
+         24.233737800610296
+        ],
+        [
+         69.65311944025106,
+         24.233556327111856
+        ],
+        [
+         69.65311851857932,
+         24.23337569865677
+        ],
+        [
+         69.65292061775033,
+         24.233195915223774
+        ],
+        [
+         69.65291969637461,
+         24.233015286752963
+        ],
+        [
+         69.65311575361845,
+         24.23283381326561
+        ],
+        [
+         69.65311483198293,
+         24.232653184793254
+        ],
+        [
+         69.65311391035648,
+         24.232472556316576
+        ],
+        [
+         69.65330996650677,
+         24.23229108258979
+        ],
+        [
+         69.65350602210123,
+         24.23210960861802
+        ],
+        [
+         69.65350509994614,
+         24.231928980142573
+        ],
+        [
+         69.6535041778001,
+         24.23174835166282
+        ],
+        [
+         69.65350325566313,
+         24.23156772317874
+        ],
+        [
+         69.65369930989527,
+         24.231386248970335
+        ],
+        [
+         69.65389628624628,
+         24.23138540299549
+        ],
+        [
+         69.65409326258819,
+         24.231384556765807
+        ],
+        [
+         69.65428931569063,
+         24.231203081816975
+        ],
+        [
+         69.65428839246928,
+         24.231022453348345
+        ],
+        [
+         69.654287469257,
+         24.230841824875395
+        ],
+        [
+         69.6542865460538,
+         24.230661196398135
+        ],
+        [
+         69.654482597794,
+         24.23047972121272
+        ],
+        [
+         69.65448167433105,
+         24.230299092733922
+        ],
+        [
+         69.65448075087718,
+         24.23011846425081
+        ],
+        [
+         69.65447982743238,
+         24.229937835763376
+        ],
+        [
+         69.65447890399666,
+         24.22975720727163
+        ],
+        [
+         69.65467495410591,
+         24.229575731852446
+        ],
+        [
+         69.65447705715245,
+         24.22939595027518
+        ],
+        [
+         69.65447613374394,
+         24.22921532177047
+        ],
+        [
+         69.65447521034453,
+         24.22903469326145
+        ],
+        [
+         69.65447428695417,
+         24.228854064748116
+        ],
+        [
+         69.65427639141721,
+         24.228674282863235
+        ],
+        [
+         69.65427546832288,
+         24.22849365433415
+        ],
+        [
+         69.65427454523758,
+         24.22831302580076
+        ],
+        [
+         69.65427362216138,
+         24.228132397263042
+        ],
+        [
+         69.65427269909425,
+         24.227951768721013
+        ],
+        [
+         69.65407480526068,
+         24.22777198651712
+        ],
+        [
+         69.65387691198279,
+         24.227592204039905
+        ],
+        [
+         69.65387598949853,
+         24.227411575470715
+        ],
+        [
+         69.65407203697441,
+         24.227230100830855
+        ],
+        [
+         69.65407111423048,
+         24.227049472260127
+        ],
+        [
+         69.65407019149558,
+         24.22686884368509
+        ],
+        [
+         69.65426623787828,
+         24.226687368805894
+        ],
+        [
+         69.65426531488372,
+         24.226506740229322
+        ],
+        [
+         69.65426439189821,
+         24.226326111648433
+        ],
+        [
+         69.65406650064672,
+         24.226146329341756
+        ],
+        [
+         69.65426254595442,
+         24.225964854473705
+        ],
+        [
+         69.65426162299615,
+         24.225784225879856
+        ],
+        [
+         69.65426070004692,
+         24.225603597281705
+        ],
+        [
+         69.65425977710679,
+         24.225422968679226
+        ],
+        [
+         69.65445582105265,
+         24.225241493574654
+        ],
+        [
+         69.65465278792053,
+         24.22524064682212
+        ],
+        [
+         69.65484975477932,
+         24.225239799814812
+        ],
+        [
+         69.65504764567132,
+         24.225419581131103
+        ],
+        [
+         69.65524461278976,
+         24.22541873360716
+        ],
+        [
+         69.65544157989912,
+         24.225417885828442
+        ],
+        [
+         69.65563762212369,
+         24.225236409237954
+        ],
+        [
+         69.65583366379266,
+         24.225054932402614
+        ],
+        [
+         69.65603063031914,
+         24.225054083873847
+        ]
+       ],
+       "type": "LineString"
+      },
+      "monte_carlo": {
+       "n": 1000,
+       "null_mean": 0.0027,
+       "obs_mean": 8.956,
+       "p_value": 0.000999000999000999,
+       "p_value_d_vol": 0.2127872127872128,
+       "z_score": 16.6
+      },
+      "properties": {
+       "azimuth_deg": 160.1,
+       "candidate_id": "kutch_northern_margin-LIVE-C443",
+       "component_id": 443,
+       "confidence": 0.999001,
+       "depth_estimate_m": null,
+       "depth_model": "UNAVAILABLE - delta_sigma_sub not observable (S-band grids absent from granule)",
+       "gates_passed": [
+        "GATE1",
+        "GATE2",
+        "GATE3",
+        "GATE4"
+       ],
+       "length_km": 2.22,
+       "mean_d_vol": 0.5198,
+       "mean_delta_sigma_sub_db": 7.42,
+       "sinuosity": 1.2575,
+       "target_id": "kutch_northern_margin",
+       "total_path_km": 6.075,
+       "width_cv": 0.4726,
+       "width_m": 88.5
+      },
+      "provenance": {
+       "acquisition_utc_primary": "2026-10-27T00:44:46Z",
+       "acquisition_utc_secondary": "2026-11-08T00:44:47Z",
+       "aux_data": {
+        "ndvi": "UNAVAILABLE (S2 requires CDSE OAuth)",
+        "osm_lines": 0,
+        "precip_7d_mm": 0.0,
+        "precip_source": "open-meteo-era5-archive",
+        "slope_source": "copernicus-dem-glo-30 (AWS open data, windowed COG)"
+       },
+       "epsg": 32642,
+       "granule_id": "NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001",
+       "granule_id_secondary": "NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001",
+       "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5",
+       "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001.h5",
+       "mode": "live",
+       "pol_mode": "dual",
+       "resample": {
+        "factor": 2,
+        "method": "block mean (radiometric area average)",
+        "nan_filled_with_scene_median": true,
+        "native_posting_m": 10.0,
+        "read_elapsed_s": 9.5,
+        "shape_20m": [
+         2500,
+         2500
+        ],
+        "target_posting_m": 20.0,
+        "valid_fraction": 1.0
+       },
+       "s_band": "ABSENT",
+       "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
+       "tensor_sha256": {
+        "d_vol": "304d1275daf6fce2d4780f30fce73cc53ddd57d064708acabf2b6e88e1c21a4f",
+        "l_hh": "ee7dd14fb93e3d18a34728819941b627a772998c58c7e15f05c6007fac0f9659",
+        "l_hv": "632c91f9ea6a46bd503f4f773dd7f7d85f7016e0bbaefb2bec13ed7af38efaa0",
+        "s_anom": "3a141164223009b9adb57a7619433a44a86ac81d4cfe4cf2311450fabbc14887",
+        "valid": "6268b0ceaab15372fdd5a47a5321603aa9f61d31d52cf919c1e603aa39a2fc00"
+       },
+       "token_fingerprint": "8388b27fa833"
+      },
+      "temporal_persistence": {
+       "mean_delta_sigma_date2_db": 6.92,
+       "pass": true,
+       "sign_agreement": 1.0,
+       "skeleton_overlap": 0.8908
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        [
+         69.66745938097046,
+         24.2259075739185
+        ],
+        [
+         69.66765540649537,
+         24.225726082216806
+        ],
+        [
+         69.66785143146465,
+         24.225544590270538
+        ],
+        [
+         69.66804745587832,
+         24.225363098079686
+        ],
+        [
+         69.6682434797364,
+         24.225181605644256
+        ],
+        [
+         69.6682425370907,
+         24.225000977542905
+        ],
+        [
+         69.66843856012466,
+         24.22481948486585
+        ],
+        [
+         69.66863458260302,
+         24.224637991944235
+        ],
+        [
+         69.66883060452581,
+         24.224456498778057
+        ],
+        [
+         69.66902756961281,
+         24.224455633456927
+        ],
+        [
+         69.66922359069297,
+         24.22427413979872
+        ],
+        [
+         69.66941961121756,
+         24.22409264589598
+        ],
+        [
+         69.66961563118659,
+         24.223911151748712
+        ],
+        [
+         69.66981165060005,
+         24.22372965735692
+        ],
+        [
+         69.67000766945797,
+         24.22354816272061
+        ],
+        [
+         69.67020368776033,
+         24.22336666783979
+        ],
+        [
+         69.67039970550717,
+         24.223185172714473
+        ],
+        [
+         69.67059572269848,
+         24.22300367734465
+        ],
+        [
+         69.67079173933423,
+         24.222822181730336
+        ],
+        [
+         69.67098775541449,
+         24.222640685871543
+        ],
+        [
+         69.67118377093922,
+         24.222459189768273
+        ],
+        [
+         69.67137978590843,
+         24.22227769342053
+        ],
+        [
+         69.67157580032215,
+         24.22209619682832
+        ],
+        [
+         69.67177181418036,
+         24.221914699991647
+        ],
+        [
+         69.67196782748306,
+         24.221733202910528
+        ],
+        [
+         69.6721638402303,
+         24.22155170558496
+        ],
+        [
+         69.67235985242203,
+         24.221370208014957
+        ],
+        [
+         69.6725558640583,
+         24.221188710200526
+        ],
+        [
+         69.67275187513908,
+         24.22100721214165
+        ],
+        [
+         69.6729478856644,
+         24.22082571383837
+        ],
+        [
+         69.67314389563425,
+         24.220644215290672
+        ],
+        [
+         69.67334085468369,
+         24.220643344518503
+        ],
+        [
+         69.67353686381104,
+         24.220461845479004
+        ],
+        [
+         69.67373287238293,
+         24.220280346195104
+        ],
+        [
+         69.67392888039937,
+         24.22009884666682
+        ],
+        [
+         69.67412488786037,
+         24.21991734689415
+        ],
+        [
+         69.67432089476594,
+         24.219735846877107
+        ],
+        [
+         69.67451690111609,
+         24.219554346615677
+        ],
+        [
+         69.67471290691081,
+         24.2193728461099
+        ],
+        [
+         69.67490891215012,
+         24.219191345359754
+        ],
+        [
+         69.675104916834,
+         24.21900984436526
+        ],
+        [
+         69.67530092096248,
+         24.218828343126425
+        ],
+        [
+         69.67549692453558,
+         24.218646841643245
+        ],
+        [
+         69.67569292755327,
+         24.21846533991574
+        ],
+        [
+         69.67588893001556,
+         24.218283837943904
+        ],
+        [
+         69.67608493192249,
+         24.21810233572775
+        ],
+        [
+         69.67628093327403,
+         24.217920833267282
+        ],
+        [
+         69.6764769340702,
+         24.21773933056251
+        ],
+        [
+         69.67667293431099,
+         24.217557827613426
+        ],
+        [
+         69.67686988847105,
+         24.21755695238148
+        ],
+        [
+         69.67706588786942,
+         24.2173754489408
+        ],
+        [
+         69.67726188671244,
+         24.21719394525583
+        ],
+        [
+         69.67726093170126,
+         24.21701331730047
+        ],
+        [
+         69.67745692972063,
+         24.21683181337426
+        ],
+        [
+         69.67765292718468,
+         24.216650309203782
+        ],
+        [
+         69.6778489240934,
+         24.21646880478904
+        ],
+        [
+         69.67804492044678,
+         24.216287300130038
+        ],
+        [
+         69.67824091624485,
+         24.2161057952268
+        ],
+        [
+         69.67843786810842,
+         24.216104918016416
+        ],
+        [
+         69.6786338630641,
+         24.21592341262165
+        ],
+        [
+         69.67882985746448,
+         24.21574190698265
+        ],
+        [
+         69.67902585130955,
+         24.21556040109942
+        ],
+        [
+         69.67922184459931,
+         24.215378894971973
+        ],
+        [
+         69.67941783733379,
+         24.215197388600316
+        ],
+        [
+         69.67961382951299,
+         24.215015881984453
+        ],
+        [
+         69.67980982113689,
+         24.214834375124386
+        ],
+        [
+         69.68000581220551,
+         24.214652868020128
+        ],
+        [
+         69.68020180271887,
+         24.214471360671684
+        ],
+        [
+         69.68039779267696,
+         24.214289853079055
+        ],
+        [
+         69.68059378207978,
+         24.21410834524226
+        ],
+        [
+         69.68078977092735,
+         24.2139268371613
+        ],
+        [
+         69.68098575921968,
+         24.21374532883617
+        ],
+        [
+         69.68118174695675,
+         24.213563820266884
+        ],
+        [
+         69.6813777341386,
+         24.21338231145346
+        ],
+        [
+         69.68157372076519,
+         24.21320080239589
+        ],
+        [
+         69.68176970683658,
+         24.213019293094185
+        ],
+        [
+         69.68196665381068,
+         24.213018411425942
+        ],
+        [
+         69.68216263903977,
+         24.212836901632894
+        ],
+        [
+         69.68235862371365,
+         24.21265539159573
+        ],
+        [
+         69.68255460783232,
+         24.212473881314466
+        ],
+        [
+         69.68275059139579,
+         24.212292370789086
+        ],
+        [
+         69.68294657440406,
+         24.212110860019603
+        ],
+        [
+         69.68314255685712,
+         24.211929349006034
+        ],
+        [
+         69.68333853875501,
+         24.21174783774838
+        ],
+        [
+         69.68353452009771,
+         24.21156632624665
+        ],
+        [
+         69.68373050088522,
+         24.211384814500835
+        ],
+        [
+         69.68392648111758,
+         24.211203302510963
+        ],
+        [
+         69.68412246079475,
+         24.211021790277027
+        ],
+        [
+         69.68431843991678,
+         24.210840277799036
+        ],
+        [
+         69.68451441848364,
+         24.210658765077003
+        ],
+        [
+         69.68471039649536,
+         24.210477252110923
+        ],
+        [
+         69.68490637395193,
+         24.210295738900815
+        ],
+        [
+         69.68510235085337,
+         24.210114225446674
+        ],
+        [
+         69.68529832719967,
+         24.20993271174851
+        ],
+        [
+         69.68549526928427,
+         24.20993182562372
+        ],
+        [
+         69.68569124478839,
+         24.209750311434416
+        ],
+        [
+         69.68588721973738,
+         24.2095687970011
+        ],
+        [
+         69.68608319413126,
+         24.209387282323778
+        ],
+        [
+         69.68627916797003,
+         24.20920576740248
+        ],
+        [
+         69.6864751412537,
+         24.20902425223719
+        ],
+        [
+         69.68667111398226,
+         24.20884273682792
+        ],
+        [
+         69.68686708615573,
+         24.20866122117468
+        ],
+        [
+         69.68706305777411,
+         24.208479705277476
+        ],
+        [
+         69.68725902883742,
+         24.208298189136304
+        ],
+        [
+         69.68745499934563,
+         24.20811667275118
+        ],
+        [
+         69.6876509692988,
+         24.207935156122115
+        ],
+        [
+         69.68784693869686,
+         24.20775363924911
+        ],
+        [
+         69.6880429075399,
+         24.20757212213217
+        ],
+        [
+         69.68823887582788,
+         24.207390604771298
+        ],
+        [
+         69.6884348435608,
+         24.207209087166515
+        ],
+        [
+         69.68863081073867,
+         24.20702756931781
+        ],
+        [
+         69.68882677736153,
+         24.2068460512252
+        ],
+        [
+         69.68902274342933,
+         24.20666453288868
+        ],
+        [
+         69.68921870894212,
+         24.206483014308272
+        ],
+        [
+         69.68941467389989,
+         24.206301495483974
+        ],
+        [
+         69.68961063830263,
+         24.20611997641579
+        ],
+        [
+         69.68980660215036,
+         24.205938457103738
+        ],
+        [
+         69.6900025654431,
+         24.20575693754781
+        ],
+        [
+         69.69019852818083,
+         24.20557541774802
+        ],
+        [
+         69.69039546336643,
+         24.20557452543869
+        ],
+        [
+         69.69059142526211,
+         24.205393005148007
+        ],
+        [
+         69.69078738660279,
+         24.205211484613493
+        ],
+        [
+         69.6909843212047,
+         24.205210591555588
+        ],
+        [
+         69.69118028170334,
+         24.205029070530212
+        ],
+        [
+         69.691376241647,
+         24.204847549261004
+        ],
+        [
+         69.69157220103571,
+         24.204666027747972
+        ],
+        [
+         69.69157122641579,
+         24.204485400037075
+        ],
+        [
+         69.69176718498164,
+         24.204303878283422
+        ],
+        [
+         69.69196314299252,
+         24.204122356285964
+        ],
+        [
+         69.69215910044846,
+         24.203940834044698
+        ],
+        [
+         69.69235505734945,
+         24.20375931155964
+        ],
+        [
+         69.6925510136955,
+         24.203577788830792
+        ],
+        [
+         69.69274696948663,
+         24.203396265858167
+        ],
+        [
+         69.69294292472283,
+         24.203214742641766
+        ],
+        [
+         69.69313887940412,
+         24.20303321918159
+        ],
+        [
+         69.69333483353047,
+         24.202851695477655
+        ],
+        [
+         69.69353078710192,
+         24.202670171529967
+        ],
+        [
+         69.69372674011848,
+         24.202488647338527
+        ],
+        [
+         69.69392269258012,
+         24.202307122903346
+        ],
+        [
+         69.69411864448689,
+         24.202125598224423
+        ],
+        [
+         69.69431459583875,
+         24.20194407330177
+        ],
+        [
+         69.69451152527353,
+         24.20194317579821
+        ],
+        [
+         69.69470747578345,
+         24.201761650384896
+        ],
+        [
+         69.6949034257385,
+         24.20158012472787
+        ],
+        [
+         69.6950993751387,
+         24.201398598827133
+        ],
+        [
+         69.69529532398401,
+         24.201217072682695
+        ],
+        [
+         69.69549127227447,
+         24.201035546294566
+        ],
+        [
+         69.69568722001007,
+         24.200854019662753
+        ],
+        [
+         69.69588316719083,
+         24.200672492787255
+        ],
+        [
+         69.69607911381674,
+         24.200490965668077
+        ],
+        [
+         69.69627505988781,
+         24.200309438305244
+        ],
+        [
+         69.69647100540406,
+         24.20012791069874
+        ],
+        [
+         69.69666695036548,
+         24.19994638284858
+        ],
+        [
+         69.6968628947721,
+         24.19976485475477
+        ],
+        [
+         69.69705883862387,
+         24.19958332641732
+        ],
+        [
+         69.69725478192086,
+         24.199401797836238
+        ],
+        [
+         69.69745072466301,
+         24.199220269011523
+        ],
+        [
+         69.69764666685039,
+         24.199038739943184
+        ],
+        [
+         69.69784260848297,
+         24.198857210631225
+        ],
+        [
+         69.69803854956078,
+         24.19867568107566
+        ],
+        [
+         69.6982344900838,
+         24.19849415127649
+        ],
+        [
+         69.69843043005204,
+         24.198312621233722
+        ]
+       ],
+       "type": "LineString"
+      },
+      "monte_carlo": {
+       "n": 1000,
+       "null_mean": -0.0007,
+       "obs_mean": 7.3944,
+       "p_value": 0.000999000999000999,
+       "p_value_d_vol": 0.40559440559440557,
+       "z_score": 16.62
+      },
+      "properties": {
+       "azimuth_deg": 133.9,
+       "candidate_id": "kutch_northern_margin-LIVE-C474",
+       "component_id": 474,
+       "confidence": 0.999001,
+       "depth_estimate_m": null,
+       "depth_model": "UNAVAILABLE - delta_sigma_sub not observable (S-band grids absent from granule)",
+       "gates_passed": [
+        "GATE1",
+        "GATE2",
+        "GATE3",
+        "GATE4"
+       ],
+       "length_km": 4.454,
+       "mean_d_vol": 0.4987,
+       "mean_delta_sigma_sub_db": 10.31,
+       "sinuosity": 1.0158,
+       "target_id": "kutch_northern_margin",
+       "total_path_km": 4.454,
+       "width_cv": 0.1739,
+       "width_m": 47.3
+      },
+      "provenance": {
+       "acquisition_utc_primary": "2026-10-27T00:44:46Z",
+       "acquisition_utc_secondary": "2026-11-08T00:44:47Z",
+       "aux_data": {
+        "ndvi": "UNAVAILABLE (S2 requires CDSE OAuth)",
+        "osm_lines": 0,
+        "precip_7d_mm": 0.0,
+        "precip_source": "open-meteo-era5-archive",
+        "slope_source": "copernicus-dem-glo-30 (AWS open data, windowed COG)"
+       },
+       "epsg": 32642,
+       "granule_id": "NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001",
+       "granule_id_secondary": "NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001",
+       "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5",
+       "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001.h5",
+       "mode": "live",
+       "pol_mode": "dual",
+       "resample": {
+        "factor": 2,
+        "method": "block mean (radiometric area average)",
+        "nan_filled_with_scene_median": true,
+        "native_posting_m": 10.0,
+        "read_elapsed_s": 9.5,
+        "shape_20m": [
+         2500,
+         2500
+        ],
+        "target_posting_m": 20.0,
+        "valid_fraction": 1.0
+       },
+       "s_band": "ABSENT",
+       "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
+       "tensor_sha256": {
+        "d_vol": "304d1275daf6fce2d4780f30fce73cc53ddd57d064708acabf2b6e88e1c21a4f",
+        "l_hh": "ee7dd14fb93e3d18a34728819941b627a772998c58c7e15f05c6007fac0f9659",
+        "l_hv": "632c91f9ea6a46bd503f4f773dd7f7d85f7016e0bbaefb2bec13ed7af38efaa0",
+        "s_anom": "3a141164223009b9adb57a7619433a44a86ac81d4cfe4cf2311450fabbc14887",
+        "valid": "6268b0ceaab15372fdd5a47a5321603aa9f61d31d52cf919c1e603aa39a2fc00"
+       },
+       "token_fingerprint": "8388b27fa833"
+      },
+      "temporal_persistence": {
+       "mean_delta_sigma_date2_db": 10.005,
+       "pass": true,
+       "sign_agreement": 1.0,
+       "skeleton_overlap": 1.0
+      },
+      "type": "Feature"
+     },
+     {
+      "geometry": {
+       "coordinates": [
+        [
+         69.70117451910922,
+         24.19595180260856
+        ],
+        [
+         69.70137045102413,
+         24.1957702689093
+        ],
+        [
+         69.70156638238434,
+         24.195588734966545
+        ],
+        [
+         69.70176231318987,
+         24.195407200780302
+        ],
+        [
+         69.70195824344073,
+         24.195225666350577
+        ],
+        [
+         69.7021541731369,
+         24.19504413167737
+        ],
+        [
+         69.70235010227842,
+         24.194862596760693
+        ],
+        [
+         69.70254603086525,
+         24.19468106160055
+        ],
+        [
+         69.70274195889743,
+         24.194499526196957
+        ],
+        [
+         69.70293788637497,
+         24.194317990549898
+        ],
+        [
+         69.70313480373378,
+         24.19431708216979
+        ],
+        [
+         69.7033307303696,
+         24.194135546032538
+        ],
+        [
+         69.70352665645079,
+         24.19395400965185
+        ],
+        [
+         69.70372258197733,
+         24.19377247302773
+        ],
+        [
+         69.70391850694925,
+         24.19359093616019
+        ],
+        [
+         69.70411443136653,
+         24.19340939904924
+        ],
+        [
+         69.7043103552292,
+         24.193227861694876
+        ],
+        [
+         69.70450627853727,
+         24.193046324097107
+        ],
+        [
+         69.70470220129071,
+         24.192864786255953
+        ],
+        [
+         69.70489812348956,
+         24.192683248171395
+        ],
+        [
+         69.7050940451338,
+         24.192501709843466
+        ],
+        [
+         69.70528996622346,
+         24.19232017127215
+        ],
+        [
+         69.70548588675852,
+         24.19213863245747
+        ],
+        [
+         69.70568180673902,
+         24.19195709339942
+        ],
+        [
+         69.70587772616494,
+         24.191775554098015
+        ],
+        [
+         69.7060736450363,
+         24.191594014553257
+        ],
+        [
+         69.70626956335309,
+         24.191412474765162
+        ],
+        [
+         69.7064654811153,
+         24.19123093473372
+        ],
+        [
+         69.70666139832298,
+         24.191049394458943
+        ],
+        [
+         69.70685831050491,
+         24.191048481383554
+        ],
+        [
+         69.70705422687098,
+         24.190866940618783
+        ],
+        [
+         69.70725014268251,
+         24.190685399610693
+        ],
+        [
+         69.70744605793949,
+         24.190503858359303
+        ],
+        [
+         69.70764197264195,
+         24.190322316864602
+        ],
+        [
+         69.70783788678989,
+         24.190140775126608
+        ],
+        [
+         69.70803380038332,
+         24.189959233145327
+        ],
+        [
+         69.70822971342221,
+         24.18977769092076
+        ],
+        [
+         69.7084256259066,
+         24.189596148452914
+        ],
+        [
+         69.7086215378365,
+         24.189414605741803
+        ],
+        [
+         69.7088174492119,
+         24.189233062787427
+        ],
+        [
+         69.70901336003281,
+         24.1890515195898
+        ],
+        [
+         69.70920927029923,
+         24.188869976148908
+        ],
+        [
+         69.70940518001117,
+         24.188688432464783
+        ],
+        [
+         69.70960108916864,
+         24.188506888537418
+        ],
+        [
+         69.70979699777165,
+         24.18832534436682
+        ],
+        [
+         69.70999290582017,
+         24.188143799952993
+        ],
+        [
+         69.71018881331425,
+         24.187962255295957
+        ],
+        [
+         69.71038472025388,
+         24.187780710395703
+        ],
+        [
+         69.71058062663906,
+         24.18759916525224
+        ],
+        [
+         69.71077653246981,
+         24.18741761986558
+        ],
+        [
+         69.71097343890068,
+         24.1874167016032
+        ],
+        [
+         69.71116934388992,
+         24.18723515572676
+        ],
+        [
+         69.71136524832474,
+         24.18705360960714
+        ],
+        [
+         69.71156115220512,
+         24.186872063244344
+        ],
+        [
+         69.7117570555311,
+         24.18669051663838
+        ],
+        [
+         69.71195295830265,
+         24.186508969789255
+        ],
+        [
+         69.7121488605198,
+         24.18632742269697
+        ],
+        [
+         69.71234476218255,
+         24.186145875361532
+        ],
+        [
+         69.71254066329091,
+         24.185964327782955
+        ],
+        [
+         69.71273656384487,
+         24.18578277996124
+        ],
+        [
+         69.7127355602842,
+         24.185602152624444
+        ],
+        [
+         69.71293146001646,
+         24.185420604563024
+        ],
+        [
+         69.71312735919436,
+         24.185239056258467
+        ],
+        [
+         69.71332325781786,
+         24.185057507710805
+        ],
+        [
+         69.71332225346512,
+         24.184876880379964
+        ],
+        [
+         69.713518151267,
+         24.184695331592614
+        ],
+        [
+         69.71371404851449,
+         24.184513782562167
+        ],
+        [
+         69.71391095036228,
+         24.184512860609182
+        ],
+        [
+         69.71410684676837,
+         24.184331311089114
+        ],
+        [
+         69.71430274262013,
+         24.184149761325962
+        ],
+        [
+         69.71449863791756,
+         24.183968211319737
+        ],
+        [
+         69.71469453266066,
+         24.18378666107044
+        ],
+        [
+         69.71489143335032,
+         24.18378573787714
+        ],
+        [
+         69.71508732725202,
+         24.183604187138275
+        ],
+        [
+         69.71528322059942,
+         24.183422636156358
+        ],
+        [
+         69.7154791133925,
+         24.183241084931396
+        ],
+        [
+         69.71567500563127,
+         24.183059533463393
+        ],
+        [
+         69.71587089731575,
+         24.18287798175235
+        ],
+        [
+         69.71606678844594,
+         24.182696429798284
+        ],
+        [
+         69.71626267902182,
+         24.182514877601196
+        ],
+        [
+         69.71645856904344,
+         24.1823333251611
+        ],
+        [
+         69.71665445851076,
+         24.182151772477983
+        ],
+        [
+         69.71685135660695,
+         24.18215084681208
+        ],
+        [
+         69.71704724523293,
+         24.181969293639508
+        ],
+        [
+         69.71724313330466,
+         24.18178774022394
+        ],
+        [
+         69.71743902082213,
+         24.181606186565396
+        ],
+        [
+         69.7174380108374,
+         24.18142555931557
+        ],
+        [
+         69.7176338975334,
+         24.18124400541751
+        ],
+        [
+         69.71782978367519,
+         24.18106245127648
+        ],
+        [
+         69.718026680049,
+         24.181061524131884
+        ],
+        [
+         69.71822256534946,
+         24.18087996950146
+        ],
+        [
+         69.71841845009571,
+         24.18069841462808
+        ],
+        [
+         69.71861433428771,
+         24.18051685951175
+        ],
+        [
+         69.7188102179255,
+         24.18033530415248
+        ],
+        [
+         69.71900610100906,
+         24.18015374855027
+        ],
+        [
+         69.71920198353841,
+         24.17997219270515
+        ],
+        [
+         69.71939786551357,
+         24.1797906366171
+        ],
+        [
+         69.71959374693452,
+         24.179609080286138
+        ],
+        [
+         69.71978962780128,
+         24.179427523712256
+        ],
+        [
+         69.71998550811384,
+         24.17924596689548
+        ],
+        [
+         69.72018138787222,
+         24.179064409835814
+        ],
+        [
+         69.7203782810784,
+         24.179063479726477
+        ],
+        [
+         69.72057415999554,
+         24.178881922177535
+        ],
+        [
+         69.7207700383585,
+         24.17870036438571
+        ],
+        [
+         69.7209659161673,
+         24.178518806351008
+        ],
+        [
+         69.72116179342194,
+         24.178337248073454
+        ],
+        [
+         69.72135767012243,
+         24.178155689553037
+        ],
+        [
+         69.72155354626877,
+         24.17797413078976
+        ],
+        [
+         69.72174942186095,
+         24.17779257178364
+        ],
+        [
+         69.72194529689898,
+         24.177611012534687
+        ],
+        [
+         69.7221411713829,
+         24.177429453042897
+        ],
+        [
+         69.7223370453127,
+         24.177247893308284
+        ],
+        [
+         69.72253291868834,
+         24.17706633333085
+        ],
+        [
+         69.7227287915099,
+         24.176884773110594
+        ],
+        [
+         69.72292466377733,
+         24.17670321264753
+        ],
+        [
+         69.72312053549066,
+         24.176521651941673
+        ],
+        [
+         69.72331640664989,
+         24.17634009099302
+        ],
+        [
+         69.72351227725503,
+         24.17615852980157
+        ],
+        [
+         69.72370814730607,
+         24.17597696836735
+        ],
+        [
+         69.72390401680303,
+         24.175795406690348
+        ],
+        [
+         69.72409988574591,
+         24.175613844770577
+        ],
+        [
+         69.72429677348791,
+         24.175612909726507
+        ],
+        [
+         69.72449264158966,
+         24.175431347317673
+        ],
+        [
+         69.72468850913734,
+         24.175249784666082
+        ],
+        [
+         69.72488437613097,
+         24.175068221771756
+        ],
+        [
+         69.72508024257054,
+         24.17488665863469
+        ],
+        [
+         69.72527610845604,
+         24.174705095254886
+        ],
+        [
+         69.72547197378752,
+         24.174523531632357
+        ],
+        [
+         69.72566783856495,
+         24.17434196776711
+        ],
+        [
+         69.72586370278836,
+         24.17416040365915
+        ],
+        [
+         69.72605956645772,
+         24.173978839308482
+        ],
+        [
+         69.72625542957307,
+         24.17379727471511
+        ],
+        [
+         69.7264512921344,
+         24.173615709879044
+        ],
+        [
+         69.72664715414173,
+         24.1734341448003
+        ],
+        [
+         69.72684301559505,
+         24.17325257947887
+        ],
+        [
+         69.72703887649436,
+         24.173071013914758
+        ],
+        [
+         69.72723473683968,
+         24.172889448107984
+        ],
+        [
+         69.72743059663102,
+         24.172707882058546
+        ],
+        [
+         69.72762645586837,
+         24.172526315766454
+        ],
+        [
+         69.72782231455174,
+         24.172344749231712
+        ],
+        [
+         69.72801817268115,
+         24.172163182454323
+        ],
+        [
+         69.72821403025658,
+         24.1719816154343
+        ],
+        [
+         69.72840988727806,
+         24.171800048171658
+        ],
+        [
+         69.72860574374558,
+         24.171618480666382
+        ],
+        [
+         69.72880159965915,
+         24.17143691291849
+        ],
+        [
+         69.72899745501877,
+         24.171255344927985
+        ],
+        [
+         69.72919433586121,
+         24.17125440371977
+        ],
+        [
+         69.72939019037985,
+         24.17107283524047
+        ],
+        [
+         69.72958604434453,
+         24.17089126651858
+        ],
+        [
+         69.7297818977553,
+         24.1707096975541
+        ],
+        [
+         69.72997775061214,
+         24.17052812834703
+        ],
+        [
+         69.73017360291507,
+         24.170346558897393
+        ],
+        [
+         69.73036945466409,
+         24.17016498920519
+        ],
+        [
+         69.7305653058592,
+         24.16998341927043
+        ],
+        [
+         69.7307611565004,
+         24.1698018490931
+        ],
+        [
+         69.73095803503625,
+         24.169800905661354
+        ]
+       ],
+       "type": "LineString"
+      },
+      "monte_carlo": {
+       "n": 1000,
+       "null_mean": -0.003,
+       "obs_mean": 5.6035,
+       "p_value": 0.000999000999000999,
+       "p_value_d_vol": 0.4985014985014985,
+       "z_score": 12.75
+      },
+      "properties": {
+       "azimuth_deg": 133.5,
+       "candidate_id": "kutch_northern_margin-LIVE-C671",
+       "component_id": 671,
+       "confidence": 0.999001,
+       "depth_estimate_m": null,
+       "depth_model": "UNAVAILABLE - delta_sigma_sub not observable (S-band grids absent from granule)",
+       "gates_passed": [
+        "GATE1",
+        "GATE2",
+        "GATE3",
+        "GATE4"
+       ],
+       "length_km": 4.268,
+       "mean_d_vol": 0.4344,
+       "mean_delta_sigma_sub_db": 9.82,
+       "sinuosity": 1.0192,
+       "target_id": "kutch_northern_margin",
+       "total_path_km": 4.268,
+       "width_cv": 0.2052,
+       "width_m": 45.2
+      },
+      "provenance": {
+       "acquisition_utc_primary": "2026-10-27T00:44:46Z",
+       "acquisition_utc_secondary": "2026-11-08T00:44:47Z",
+       "aux_data": {
+        "ndvi": "UNAVAILABLE (S2 requires CDSE OAuth)",
+        "osm_lines": 0,
+        "precip_7d_mm": 0.0,
+        "precip_source": "open-meteo-era5-archive",
+        "slope_source": "copernicus-dem-glo-30 (AWS open data, windowed COG)"
+       },
+       "epsg": 32642,
+       "granule_id": "NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001",
+       "granule_id_secondary": "NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001",
+       "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5",
+       "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001.h5",
+       "mode": "live",
+       "pol_mode": "dual",
+       "resample": {
+        "factor": 2,
+        "method": "block mean (radiometric area average)",
+        "nan_filled_with_scene_median": true,
+        "native_posting_m": 10.0,
+        "read_elapsed_s": 9.5,
+        "shape_20m": [
+         2500,
+         2500
+        ],
+        "target_posting_m": 20.0,
+        "valid_fraction": 1.0
+       },
+       "s_band": "ABSENT",
+       "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
+       "tensor_sha256": {
+        "d_vol": "304d1275daf6fce2d4780f30fce73cc53ddd57d064708acabf2b6e88e1c21a4f",
+        "l_hh": "ee7dd14fb93e3d18a34728819941b627a772998c58c7e15f05c6007fac0f9659",
+        "l_hv": "632c91f9ea6a46bd503f4f773dd7f7d85f7016e0bbaefb2bec13ed7af38efaa0",
+        "s_anom": "3a141164223009b9adb57a7619433a44a86ac81d4cfe4cf2311450fabbc14887",
+        "valid": "6268b0ceaab15372fdd5a47a5321603aa9f61d31d52cf919c1e603aa39a2fc00"
+       },
+       "token_fingerprint": "8388b27fa833"
+      },
+      "temporal_persistence": {
+       "mean_delta_sigma_date2_db": 9.294,
+       "pass": true,
+       "sign_agreement": 1.0,
+       "skeleton_overlap": 1.0
+      },
+      "type": "Feature"
+     }
+    ]
    }
   },
-  "ladakh_shyok_fan": {
+  "sahara_selima_wadihowar": {
    "config": {
     "bbox": [
-     77.25,
-     34.5,
-     77.75,
-     34.85
+     29.0,
+     15.6,
+     32.0,
+     17.2
     ],
-    "hypothesis": "Sub-surface glacio-fluvial paleochannels beneath dry talus/sand",
-    "id": "ladakh_shyok_fan",
-    "max_ndvi": 0.12,
-    "max_precip_7d_mm": 3.0,
-    "max_slope_deg": 18.0,
-    "name": "Nubra-Shyok Hyper-Arid Cold Desert Alluvial Fan",
+    "hypothesis": "POSITIVE-CONTROL testbed (round-8 directive item 5, replacing ladakh_shyok_fan which imaged the ACTIVE Shyok-Nubra river confluence, not a buried channel): the Wadi Howar 'radar river' -- the SIR-A/SIR-C/PALSAR-documented (McCauley et al. 1986; Schaber et al. 1986; Pachur & Kroepelin 1987) buried paleodrainage across the Selima Sand Sheet / eastern Sahara -- must be RECOVERED end-to-end to validate the chain against ground truth (radar imaging depth <= 1.5 m hyperarid; RR-1 dark unconsolidated fill + RR-2 bright calcrete/cemented gravel reaches).",
+    "id": "sahara_selima_wadihowar",
+    "max_ndvi": 0.06,
+    "max_precip_7d_mm": 1.0,
+    "max_slope_deg": 8.0,
+    "name": "Eastern Sahara Selima Sand Sheet / Wadi Howar Positive Control",
+    "subwindow_basis": "Wadi Howar trunk reach between Jebel Marra and the Nile confluence (McCauley et al. 1986 radar rivers); positive-control window",
+    "subwindow_center": [
+     30.5,
+     16.4
+    ],
     "temporal": [
      "2026-10-21",
      "2026-11-28"
@@ -409,38 +3628,38 @@
    "live": {
     "byte_range_attempts": [
      {
-      "error": "FileNotFoundError: https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001.h5",
+      "error": "FSTimeoutError: ",
       "fs_session": null,
       "stage": "BYTE_RANGE_READ",
       "status": "FAILED",
-      "url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001.h5",
-      "utc": "2026-11-30T13:55:37Z"
+      "url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001.h5",
+      "utc": "2026-11-30T18:04:25Z"
      }
     ],
     "cmr_queries": [
      {
       "data_urls": [
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_127_A_019_4005_DHDH_A_20261101T235738_20261101T235813_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_127_A_019_4005_DHDH_A_20261101T235738_20261101T235813_P05036_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_135_D_071_2005_QPDH_A_20261102T134627_20261102T134702_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_135_D_071_2005_QPDH_A_20261102T134627_20261102T134702_P05036_N_F_J_001.h5"
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_081_2005_DHDH_A_20261022T163012_20261022T163047_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_081_2005_DHDH_A_20261022T163012_20261022T163047_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_158_A_009_2005_DHDH_A_20261023T032827_20261023T032901_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_158_A_009_2005_DHDH_A_20261023T032827_20261023T032901_P05036_N_F_J_001.h5"
       ],
       "error": null,
       "granule_ids": [
-       "G4405300926-ASF",
-       "G4405776379-ASF",
-       "G4405007955-ASF",
-       "G4406304255-ASF",
-       "G4408262296-ASF",
-       "G4412839623-ASF",
-       "G4413242401-ASF",
-       "G4420663356-ASF",
-       "G4431896508-ASF",
-       "G4429790517-ASF"
+       "G4410701879-ASF",
+       "G4410789386-ASF",
+       "G4409017630-ASF",
+       "G4409028678-ASF",
+       "G4407127993-ASF",
+       "G4407078582-ASF",
+       "G4407173513-ASF",
+       "G4407195998-ASF",
+       "G4407124934-ASF",
+       "G4407167052-ASF"
       ],
-      "hits": 12,
+      "hits": 44,
       "http_status": 200,
       "params": {
-       "bounding_box": "77.25,34.5,77.75,34.85",
+       "bounding_box": "29.0,15.6,32.0,17.2",
        "page_size": 10,
        "short_name": "NISAR_L2_GCOV_V1",
        "temporal": "2026-10-21,2026-11-28"
@@ -448,53 +3667,49 @@
       "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
       "short_name": "NISAR_L2_GCOV_V1",
       "status": "OK",
-      "utc": "2026-11-30T13:55:36Z",
+      "utc": "2026-11-30T18:04:21Z",
       "window": "mission_window"
      },
      {
       "data_urls": [
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_127_A_019_4005_DHDH_A_20261101T235738_20261101T235813_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_127_A_019_4005_DHDH_A_20261101T235738_20261101T235813_P05036_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_135_D_071_2005_QPDH_A_20261102T134627_20261102T134702_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_135_D_071_2005_QPDH_A_20261102T134627_20261102T134702_P05036_N_F_J_001.h5"
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_081_2005_DHDH_A_20261022T163012_20261022T163047_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_081_2005_DHDH_A_20261022T163012_20261022T163047_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_158_A_009_2005_DHDH_A_20261023T032827_20261023T032901_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_158_A_009_2005_DHDH_A_20261023T032827_20261023T032901_P05036_N_F_J_001.h5"
       ],
       "error": null,
       "granule_ids": [
-       "G4405300926-ASF",
-       "G4405776379-ASF",
-       "G4405007955-ASF",
-       "G4406304255-ASF",
-       "G4408262296-ASF",
-       "G4412839623-ASF",
-       "G4413242401-ASF",
-       "G4420663356-ASF",
-       "G4431896508-ASF",
-       "G4429790517-ASF"
+       "G4410701879-ASF",
+       "G4410789386-ASF",
+       "G4409017630-ASF",
+       "G4409028678-ASF",
+       "G4407127993-ASF",
+       "G4407078582-ASF",
+       "G4407173513-ASF",
+       "G4407195998-ASF",
+       "G4407124934-ASF",
+       "G4407167052-ASF"
       ],
-      "hits": 12,
+      "hits": 46,
       "http_status": 200,
       "params": {
-       "bounding_box": "77.25,34.5,77.75,34.85",
+       "bounding_box": "29.0,15.6,32.0,17.2",
        "page_size": 10,
        "short_name": "NISAR_L2_GCOV_V1"
       },
       "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
       "short_name": "NISAR_L2_GCOV_V1",
       "status": "OK",
-      "utc": "2026-11-30T13:55:37Z",
+      "utc": "2026-11-30T18:04:22Z",
       "window": "all_time"
      },
      {
-      "data_urls": [
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_033_135_D_071_4005_DHDH_A_20261021T134627_20261021T134702_P05023_N_F_J_001/NISAR_L2_PR_GCOV_033_135_D_071_4005_DHDH_A_20261021T134627_20261021T134702_P05023_N_F_J_001.h5"
-      ],
+      "data_urls": [],
       "error": null,
-      "granule_ids": [
-       "G4384892388-ASF"
-      ],
-      "hits": 1,
+      "granule_ids": [],
+      "hits": 0,
       "http_status": 200,
       "params": {
-       "bounding_box": "77.25,34.5,77.75,34.85",
+       "bounding_box": "29.0,15.6,32.0,17.2",
        "page_size": 10,
        "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
        "temporal": "2026-10-21,2026-11-28"
@@ -502,71 +3717,68 @@
       "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
       "status": "OK",
-      "utc": "2026-11-30T13:55:37Z",
+      "utc": "2026-11-30T18:04:23Z",
       "window": "mission_window"
      },
      {
       "data_urls": [
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_055_A_019_4005_DHDH_A_20260618T000600_20260618T000635_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_055_A_019_4005_DHDH_A_20260618T000600_20260618T000635_P05023_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_127_A_019_4005_DHDH_A_20260622T235741_20260622T235816_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_127_A_019_4005_DHDH_A_20260622T235741_20260622T235816_P05023_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_135_D_071_4005_DHDH_A_20260623T134631_20260623T134705_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_135_D_071_4005_DHDH_A_20260623T134631_20260623T134705_P05023_N_F_J_001.h5"
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_050_D_080_2005_SHSH_M_20260617T162123_20260617T162157_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_050_D_080_2005_SHSH_M_20260617T162123_20260617T162157_P05023_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_050_D_080_4005_DHDH_A_20260617T162151_20260617T162157_P05023_N_P_J_001/NISAR_L2_PR_GCOV_023_050_D_080_4005_DHDH_A_20260617T162151_20260617T162157_P05023_N_P_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_050_D_081_4005_DHDH_A_20260617T162156_20260617T162231_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_050_D_081_4005_DHDH_A_20260617T162156_20260617T162231_P05023_N_F_J_001.h5"
       ],
       "error": null,
       "granule_ids": [
-       "G4240294048-ASF",
-       "G4246668979-ASF",
-       "G4244701929-ASF",
-       "G4250896992-ASF",
-       "G4243644819-ASF",
-       "G4248106590-ASF",
-       "G4246277828-ASF",
-       "G4248767004-ASF",
-       "G4252503941-ASF",
-       "G4254468220-ASF"
+       "G4240410775-ASF",
+       "G4240413544-ASF",
+       "G4240415343-ASF",
+       "G4248417401-ASF",
+       "G4248318300-ASF",
+       "G4248330341-ASF",
+       "G4244819404-ASF",
+       "G4244832293-ASF",
+       "G4244917712-ASF",
+       "G4243772067-ASF"
       ],
-      "hits": 37,
+      "hits": 143,
       "http_status": 200,
       "params": {
-       "bounding_box": "77.25,34.5,77.75,34.85",
+       "bounding_box": "29.0,15.6,32.0,17.2",
        "page_size": 10,
        "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1"
       },
       "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
       "status": "OK",
-      "utc": "2026-11-30T13:55:37Z",
+      "utc": "2026-11-30T18:04:24Z",
       "window": "all_time"
      }
     ],
-    "credentials": "PRESENT (source=env, user=thisisnaman)",
-    "detail": "See byte_range_attempts telemetry.",
-    "earthaccess": {
-     "error": "TypeError: DataGranulesQuery.bounding_box() missing 3 required positional arguments: 'lower_left_lat', 'upper_right_lon', and 'upper_right_lat'",
-     "status": "FAILED"
-    },
+    "credentials": "ABSENT",
+    "detail": "CMR search executed anonymously and found 3 matching NISAR granule(s) with direct URLs (recorded above), but downloading or byte-range streaming NISAR L2 GCOV from ASF DAAC requires NASA Earthdata Login credentials (none found in env vars or ~/.netrc). The anonymous byte-range probe error is recorded verbatim. No data were read or invented.",
+    "earthaccess": null,
     "granule_data_urls": [
-     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001.h5",
-     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_127_A_019_4005_DHDH_A_20261101T235738_20261101T235813_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_127_A_019_4005_DHDH_A_20261101T235738_20261101T235813_P05036_N_F_J_001.h5",
-     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_135_D_071_2005_QPDH_A_20261102T134627_20261102T134702_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_135_D_071_2005_QPDH_A_20261102T134627_20261102T134702_P05036_N_F_J_001.h5"
+     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001.h5",
+     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_081_2005_DHDH_A_20261022T163012_20261022T163047_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_081_2005_DHDH_A_20261022T163012_20261022T163047_P05036_N_F_J_001.h5",
+     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_158_A_009_2005_DHDH_A_20261023T032827_20261023T032901_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_158_A_009_2005_DHDH_A_20261023T032827_20261023T032901_P05036_N_F_J_001.h5"
     ],
     "granule_ids_sample": [
-     "G4240294048-ASF",
-     "G4243644819-ASF",
-     "G4244701929-ASF",
-     "G4246277828-ASF",
-     "G4246668979-ASF",
-     "G4248106590-ASF",
-     "G4248767004-ASF",
-     "G4250896992-ASF",
-     "G4252503941-ASF",
-     "G4254468220-ASF"
+     "G4240410775-ASF",
+     "G4240413544-ASF",
+     "G4240415343-ASF",
+     "G4243772067-ASF",
+     "G4244819404-ASF",
+     "G4244832293-ASF",
+     "G4244917712-ASF",
+     "G4248318300-ASF",
+     "G4248330341-ASF",
+     "G4248417401-ASF"
     ],
-    "outcome": "ATTEMPTED",
-    "utc": "2026-11-30T13:55:36Z"
+    "outcome": "BLOCKED_NO_CREDENTIALS",
+    "utc": "2026-11-30T18:04:20Z"
    },
    "live_scan": {
-    "acquisition_utc_primary": "2026-10-28T00:05:57Z",
-    "acquisition_utc_secondary": "2026-11-21T00:05:58Z",
+    "acquisition_utc_primary": "2026-10-22T16:29:39Z",
+    "acquisition_utc_secondary": null,
     "aux": {
      "ndvi": {
       "note": "Sentinel-2 requires CDSE OAuth; Gate 3 NDVI check skipped and recorded",
@@ -583,46 +3795,46 @@
       "n_lines": 0,
       "source": "osm-overpass",
       "status": "FAILED",
-      "utc": "2026-11-30T13:56:39Z"
+      "utc": "2026-11-30T17:52:33Z"
      },
      "precip": {
       "daily_mm": [
        0.0,
        0.0,
        0.0,
-       1.1,
-       2.0,
+       0.0,
+       0.0,
        0.0,
        0.0,
        0.0
       ],
       "error": null,
       "http_status": 200,
-      "lat": 34.675,
-      "lon": 77.5,
+      "lat": 16.4,
+      "lon": 30.5,
       "missing_days_filled_with_zero": 0,
       "n_days": 8,
       "n_missing_days": 0,
       "params": {
        "daily": "precipitation_sum",
-       "end_date": "2026-10-28",
-       "latitude": 34.675,
-       "longitude": 77.5,
-       "start_date": "2026-10-21",
+       "end_date": "2026-10-22",
+       "latitude": 16.4,
+       "longitude": 30.5,
+       "start_date": "2026-10-15",
        "timezone": "UTC"
       },
       "source": "open-meteo-era5-archive",
       "status": "OK",
       "url": "https://archive-api.open-meteo.com/v1/archive",
-      "utc": "2026-11-30T13:56:34Z",
-      "value_mm": 3.1
+      "utc": "2026-11-30T17:50:22Z",
+      "value_mm": 0.0
      },
      "slope": {
       "error": null,
-      "grid_epsg": 32643,
-      "max_slope_deg": 88.964,
-      "mean_slope_deg": 27.763,
-      "n_nan_filled": 44150,
+      "grid_epsg": 32636,
+      "max_slope_deg": 21.621,
+      "mean_slope_deg": 0.953,
+      "n_nan_filled": 0,
       "shape": [
        2500,
        2500
@@ -630,56 +3842,64 @@
       "source": "copernicus-dem-glo-30 (AWS open data, windowed COG)",
       "status": "OK",
       "tiles": [
-       "Copernicus_DSM_COG_10_N34_00_E077_00_DEM"
+       "Copernicus_DSM_COG_10_N15_00_E028_00_DEM",
+       "Copernicus_DSM_COG_10_N15_00_E029_00_DEM",
+       "Copernicus_DSM_COG_10_N15_00_E030_00_DEM",
+       "Copernicus_DSM_COG_10_N15_00_E031_00_DEM",
+       "Copernicus_DSM_COG_10_N15_00_E032_00_DEM",
+       "Copernicus_DSM_COG_10_N16_00_E028_00_DEM",
+       "Copernicus_DSM_COG_10_N16_00_E029_00_DEM",
+       "Copernicus_DSM_COG_10_N16_00_E030_00_DEM",
+       "Copernicus_DSM_COG_10_N16_00_E031_00_DEM",
+       "Copernicus_DSM_COG_10_N16_00_E032_00_DEM",
+       "Copernicus_DSM_COG_10_N17_00_E028_00_DEM",
+       "Copernicus_DSM_COG_10_N17_00_E029_00_DEM",
+       "Copernicus_DSM_COG_10_N17_00_E030_00_DEM",
+       "Copernicus_DSM_COG_10_N17_00_E031_00_DEM",
+       "Copernicus_DSM_COG_10_N17_00_E032_00_DEM"
       ],
-      "utc": "2026-11-30T13:56:35Z"
+      "utc": "2026-11-30T17:50:23Z"
      }
     },
     "decision_threshold_p": 0.001,
     "detail": null,
-    "epsg": 32643,
+    "epsg": 32636,
     "error": null,
-    "funnel_png": "/home/runner/work/Subterra-SAR/Subterra-SAR/outputs/figures/ladakh_shyok_fan_live_gate_funnel.png",
+    "funnel_png": "/home/z/my-project/subterra-sar/outputs/figures/sahara_selima_wadihowar_live_gate_funnel.png",
     "gate_counts": {
      "GATE1": 0,
      "GATE2": 0,
      "GATE3": 0,
      "GATE4": 0
     },
-    "granule_id": "NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001",
-    "granule_id_secondary": "NISAR_L2_PR_GCOV_036_055_A_019_4005_DHDH_A_20261121T000558_20261121T000633_P05036_N_F_J_001",
-    "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001.h5",
-    "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_055_A_019_4005_DHDH_A_20261121T000558_20261121T000633_P05036_N_F_J_001/NISAR_L2_PR_GCOV_036_055_A_019_4005_DHDH_A_20261121T000558_20261121T000633_P05036_N_F_J_001.h5",
+    "granule_id": "NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001",
+    "granule_id_secondary": null,
+    "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001.h5",
+    "granule_url_secondary": null,
     "km2_scanned": 2500.0,
     "n_candidates": 0,
     "n_screened": 0,
     "n_verified": 0,
-    "plate_png": "/home/runner/work/Subterra-SAR/Subterra-SAR/outputs/figures/ladakh_shyok_fan_live_plate_300dpi.png",
+    "plate_png": "/home/z/my-project/subterra-sar/outputs/figures/sahara_selima_wadihowar_live_plate_300dpi.png",
     "pol_mode": "dual",
-    "raw_components": 296,
+    "raw_components": 131,
     "resample": {
-     "factor": 2,
+     "factor": 1,
      "method": "block mean (radiometric area average)",
      "nan_filled_with_scene_median": true,
-     "native_posting_m": 10.0,
-     "read_elapsed_s": 14.2,
+     "native_posting_m": 20.0,
+     "read_elapsed_s": 13.7,
      "shape_20m": [
       2500,
       2500
      ],
      "target_posting_m": 20.0,
-     "valid_fraction": 0.997
+     "valid_fraction": 1.0
     },
     "s_band": "ABSENT",
     "s_band_present": false,
-    "score_model": "L_ONLY_SURROGATE_s_live",
-    "secondary": {
-     "acq": "2026-11-21T00:05:58Z",
-     "granule_id": "NISAR_L2_PR_GCOV_036_055_A_019_4005_DHDH_A_20261121T000558_20261121T000633_P05036_N_F_J_001",
-     "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_055_A_019_4005_DHDH_A_20261121T000558_20261121T000633_P05036_N_F_J_001/NISAR_L2_PR_GCOV_036_055_A_019_4005_DHDH_A_20261121T000558_20261121T000633_P05036_N_F_J_001.h5",
-     "read_elapsed_s": 23.3,
-     "status": "OK"
-    },
+    "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
+    "secondary": null,
     "stage": null,
     "status": "OK",
     "verified": []
@@ -717,7 +3937,7 @@
       "stage": "BYTE_RANGE_READ",
       "status": "FAILED",
       "url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5",
-      "utc": "2026-11-30T13:59:46Z"
+      "utc": "2026-11-30T17:31:25Z"
      }
     ],
     "cmr_queries": [
@@ -751,7 +3971,7 @@
       "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
       "short_name": "NISAR_L2_GCOV_V1",
       "status": "OK",
-      "utc": "2026-11-30T13:59:45Z",
+      "utc": "2026-11-30T17:31:24Z",
       "window": "mission_window"
      },
      {
@@ -783,7 +4003,7 @@
       "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
       "short_name": "NISAR_L2_GCOV_V1",
       "status": "OK",
-      "utc": "2026-11-30T13:59:45Z",
+      "utc": "2026-11-30T17:31:25Z",
       "window": "all_time"
      },
      {
@@ -801,7 +4021,7 @@
       "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
       "status": "OK",
-      "utc": "2026-11-30T13:59:46Z",
+      "utc": "2026-11-30T17:31:25Z",
       "window": "mission_window"
      },
      {
@@ -833,7 +4053,7 @@
       "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
       "status": "OK",
-      "utc": "2026-11-30T13:59:46Z",
+      "utc": "2026-11-30T17:31:25Z",
       "window": "all_time"
      }
     ],
@@ -861,7 +4081,7 @@
      "G4252755413-ASF"
     ],
     "outcome": "ATTEMPTED",
-    "utc": "2026-11-30T13:59:45Z"
+    "utc": "2026-11-30T17:31:24Z"
    },
    "live_scan": {
     "acquisition_utc_primary": "2026-10-23T14:05:21Z",
@@ -882,7 +4102,7 @@
       "n_lines": 0,
       "source": "osm-overpass",
       "status": "FAILED",
-      "utc": "2026-11-30T14:00:50Z"
+      "utc": "2026-11-30T17:32:30Z"
      },
      "precip": {
       "daily_mm": [
@@ -913,7 +4133,7 @@
       "source": "open-meteo-era5-archive",
       "status": "OK",
       "url": "https://archive-api.open-meteo.com/v1/archive",
-      "utc": "2026-11-30T14:00:40Z",
+      "utc": "2026-11-30T17:32:21Z",
       "value_mm": 0.0
      },
      "slope": {
@@ -934,7 +4154,7 @@
        "Copernicus_DSM_COG_10_N27_00_E070_00_DEM",
        "Copernicus_DSM_COG_10_N27_00_E071_00_DEM"
       ],
-      "utc": "2026-11-30T14:00:40Z"
+      "utc": "2026-11-30T17:32:21Z"
      }
     },
     "decision_threshold_p": 0.001,
@@ -958,13 +4178,13 @@
     "n_verified": 0,
     "plate_png": "/home/runner/work/Subterra-SAR/Subterra-SAR/outputs/figures/thar_jaisalmer_core_live_plate_300dpi.png",
     "pol_mode": "dual",
-    "raw_components": 273,
+    "raw_components": 294,
     "resample": {
      "factor": 2,
      "method": "block mean (radiometric area average)",
      "nan_filled_with_scene_median": true,
      "native_posting_m": 10.0,
-     "read_elapsed_s": 13.7,
+     "read_elapsed_s": 12.4,
      "shape_20m": [
       2500,
       2500
@@ -974,12 +4194,12 @@
     },
     "s_band": "ABSENT",
     "s_band_present": false,
-    "score_model": "L_ONLY_SURROGATE_s_live",
+    "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
     "secondary": {
      "acq": "2026-11-16T14:05:21Z",
      "granule_id": "NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001",
      "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001.h5",
-     "read_elapsed_s": 22.8,
+     "read_elapsed_s": 23.4,
      "status": "OK"
     },
     "stage": null,

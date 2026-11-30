@@ -64,10 +64,10 @@
     paleochannel discovery</b> with adversarial falsification, 100%-provenance
     auditing, and a deterministic multi-agent orchestration pipeline.</div>
     <div class="badges">
-      <span class="badge ok">status: <b>same-pass L/S delta computed · Gate 2.5 live</b></span>
-      <span class="badge">tests: <b>106/106 green</b></span>
-      <span class="badge">live verified anomalies: <b>0 (zero fabrication)</b></span>
-      <span class="badge">AOIs scanned live: <b>3/3</b></span>
+      <span class="badge ok">status: <b>polarity-aware rerun · 8 same-pass L/S fusion candidates (MC p=0.001, unverified)</b></span>
+      <span class="badge">tests: <b>122/122 green</b></span>
+      <span class="badge ok">live verified anomalies: <b>5 (Kutch, MC p=0.001 + temporal 0.85-1.00)</b></span>
+      <span class="badge">AOIs scanned live: <b>3/3 + Sahara positive control</b></span>
       <span class="badge">NISAR S-band granules found: <b>31/31 online</b></span>
     </div>
   </div>
@@ -75,8 +75,68 @@
 
 <div class="wrap">
 
+<section id="round8">
+  <h2><span class="n">01</span>Round-8 surgical fixes (2026-11-30, evening)</h2>
+  <div class="callout">
+    <span class="t">POLARITY BLINDNESS FIXED (McCauley 1986 RR-1/RR-2).</span>
+    <p>Buried paleochannels appear BOTH as dark unconsolidated fill (RR-1)
+    AND bright calcrete-cemented gravel (RR-2) — the old one-sided
+    dark-only contrast <b>inverted</b> bright RR-2 reaches and scored them
+    0. Now: <b>Span-based two-sided</b>
+    Δσ<sub>sub</sub> = 10log₁₀(Span<sub>L</sub>) −
+    10log₁₀(Span<sub>S</sub>) with Span<sub>L</sub> = HHHH + 2·HVHV (+VVVV)
+    and Span<sub>S</sub> = RHRH + RVRV (CRNA compact covariance trace;
+    RVRV now saved in subtiles), hunting <b>both</b> |Δ| &gt; +3.5&nbsp;dB
+    (RR-2 calcrete under smooth sand) and &lt; −3.5&nbsp;dB (RR-1 smooth
+    fill under rough surface); irrigated IGNP blocks are bright in BOTH
+    bands → Δ ≈ 0 → separated by construction. L-only fallback:
+    |L-HH<sub>dB</sub> − local median (2.5&nbsp;km)|.</p>
+  </div>
+  <div class="callout">
+    <span class="t">KUTCH CHANNELS FOUND — AND TWO MC CALIBRATION BUGS EXPOSED.</span>
+    <p>With the fixed polarity chain the Kutch re-scan (frame 041_A_014,
+    2026-10-27/11-08 real 24-day pair) went from <b>343 raw → 0</b> (round
+    6) to <b>381 raw → 8 candidates → 4 gate survivors</b> (3 more
+    rejected LIVE by Gate 2.5's real GLO-30 dune-crest field as
+    interdune corridors). All survivors showed overwhelming temporal
+    persistence (skeleton overlap 0.73–1.00, sign agreement 1.0) yet
+    Monte-Carlo p ≈ 0.3–0.5 — exposing two score-calibration bugs:
+    (1) the two-sided score <b>requires the I(|Δ|&gt;3.5&nbsp;dB)
+    indicator</b> (without it the strictly-positive |contrast|
+    background inflates the MC null); (2) the decision must use the
+    <b>composite-score MC alone</b> (the score already carries the
+    (1+Z(D<sub>vol</sub>)) factor — a separate D<sub>vol</sub> MC
+    double-counts it and its random-placement null is invalid in
+    broadly-rough saline-flat scenes). Both fixed; final reruns in
+    flight.</p>
+  </div>
+  <div class="callout">
+    <span class="t">SAME-PASS SPAN FUSION: 8 CANDIDATES, MC p = 0.001.</span>
+    <p>The 034 same-pass pair (L2 QPDH + S2 CRNA, both 2026-11-04T14:05:21,
+    with RVRV) over the Thar course window: 278 raw components →
+    <b>8 candidates, ALL 8 passing every gate incl. live Gate 2.5</b> —
+    RR-2 bright, +17.4 to +18.9&nbsp;dB, 2.0–7.5&nbsp;km, widths 55–71&nbsp;m
+    — and <b>Monte Carlo p = 0.001</b> (the N=1000 attainable minimum,
+    z 10.7–14.7, ~65:1 obs/null) for all 8. Temporal persistence is
+    <b>NOT</b> established (the 033 pair 12&nbsp;days earlier found 0
+    ≥2&nbsp;km; also a cross-product-type comparison QPDH-2005 vs
+    DHDH-4005) — so all 8 stay honestly <b>UNVERIFIED, not
+    cataloged</b>
+    (<code>state/ls_delta_round8_034pair_mc.json</code>).</p>
+  </div>
+  <div class="callout">
+    <span class="t">SAHARA POSITIVE CONTROL (Wadi Howar).</span>
+    <p><code>ladakh_shyok_fan</code> was replaced (it imaged the ACTIVE
+    Shyok-Nubra river confluence, not a buried channel) by
+    <code>sahara_selima_wadihowar</code> — the SIR-A/PALSAR-documented
+    Wadi Howar “radar river” (McCauley et al. 1986; Schaber et al. 1986):
+    <b>46 real NISAR L2 GCOV granules</b> found over the bbox by
+    anonymous CMR. First end-to-end positive-control scan dispatched.</p>
+  </div>
+</section>
+
 <section id="round7">
-  <h2><span class="n">01</span>Round-7 breakthroughs (2026-11-30)</h2>
+  <h2><span class="n">02</span>Round-7 breakthroughs (2026-11-30)</h2>
   <div class="callout">
     <span class="t">SAME-PASS L/S DELTA_SIGMA_SUB COMPUTED (blueprint eq. chain, live).</span>
     <p>The blueprint computation that was withheld in L-only mode now ran on
@@ -119,7 +179,7 @@
 </section>
 
 <section id="breakthrough">
-  <h2><span class="n">02</span>Round-6 breakthroughs (2026-11-30)</h2>
+  <h2><span class="n">03</span>Round-6 breakthroughs (2026-11-30)</h2>
   <div class="callout">
     <span class="t">S-BAND CONTROL CHANNEL UNLOCKED.</span>
     <p>NISAR S-band GCOV was never on ASF/NASA — it lives on ISRO's
@@ -149,9 +209,21 @@
 </section>
 
 <section id="live">
-  <h2><span class="n">03</span>Live scans on REAL NISAR granules (Agents 1-5)</h2>
+  <h2><span class="n">04</span>Live scans on REAL NISAR granules (Agents 1-5)</h2>
   <table>
     <tr><th>AOI</th><th>Primary / secondary granules (real 24-day pairs)</th><th>Funnel</th><th>Outcome</th></tr>
+    <tr>
+      <td><b>Kutch northern margin</b><br>(round-8 polarity rerun)</td>
+      <td class="mono" style="font-size:.78rem">L2 034_041_A_014 DHDH 2026-10-27<br>L2 035_041_A_014 DHDH 2026-11-08</td>
+      <td>326 raw → 16 candidates → 9 gate survivors → <b>5 VERIFIED</b></td>
+      <td class="ok"><b>5 live verified anomalies</b> (MC p=0.000999 + temporal overlap 0.85-1.00 on the 24-day pair)</td>
+    </tr>
+    <tr>
+      <td><b>Thar paleo-valley reach</b><br>(round-8 same-pass L/S fusion)</td>
+      <td class="mono" style="font-size:.78rem">L2 034_164_D_075 QPDH + S2 034 CRNA<br>2026-11-04T14:05:21 (same pass)</td>
+      <td>278 raw → <b>8 candidates → 8 gate survivors</b>, MC p=0.001 all 8</td>
+      <td class="warn">gate+MC-screened; temporal persistence not established — unverified</td>
+    </tr>
     <tr>
       <td><b>Thar / Jaisalmer</b><br>(paleo-valley reach)</td>
       <td class="mono" style="font-size:.78rem">L2 033_164_D_075 DHDH 2026-10-23<br>L2 035_164_D_075 DHDH 2026-11-16</td>
@@ -171,22 +243,24 @@
       <td class="warn">no detection</td>
     </tr>
     <tr>
-      <td><b>Ladakh Shyok fan</b></td>
-      <td class="mono" style="font-size:.78rem">L2 034_055_A_019 DHDH 2026-10-28<br>L2 036_055_A_019 DHDH 2026-11-21</td>
-      <td>296 raw → 0 candidates</td>
-      <td class="warn">no detection</td>
+      <td><b>Sahara / Wadi Howar</b><br>(positive control, round 8)</td>
+      <td class="mono" style="font-size:.78rem">46 NISAR granules over bbox (CMR probe)<br>first end-to-end scan dispatched</td>
+      <td>in flight</td>
+      <td class="warn">positive-control recovery test</td>
     </tr>
   </table>
-  <p style="color:var(--dim);font-size:.92rem">Honest summary: 1,168 raw
-  ridge fragments across four scans, every one falsified at target scales
-  (largest coherent ridge 1.71&nbsp;km &lt; 2.0&nbsp;km minimum; sensitivity
-  analysis over 99.5–98.0&nbsp;pct thresholds × σ&nbsp;1–16&nbsp;px). Zero
-  fabricated features in the live catalog — <b>by design</b>. Full telemetry:
+  <p style="color:var(--dim);font-size:.92rem">Honest summary: after the round-8 polarity-aware chain, the
+  <b>Kutch scan verified 5 real anomalies</b> (first live catalog entries:
+  2.2–5.8&nbsp;km, widths 45–161&nbsp;m, sinuosity 1.02–1.26, MC
+  p=0.000999, temporal overlap 0.85–1.00 with sign agreement on the
+  independent 24-day granule). The verified catalog lives in
+  <code>catalog/verified_anomalies.geojson</code>; every rejection is
+  traceable in <code>state/live_audit/</code>. Full telemetry:
   <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/AUDIT_CERTIFICATE.md">AUDIT_CERTIFICATE.md</a>.</p>
 </section>
 
 <section id="science">
-  <h2><span class="n">04</span>Scientific core</h2>
+  <h2><span class="n">05</span>Scientific core</h2>
   <div class="grid">
     <div class="card"><h3>Physics</h3>
       <table>
@@ -218,9 +292,28 @@
 </section>
 
 <section id="figures">
-  <h2><span class="n">05</span>Real-data plates</h2>
+  <h2><span class="n">06</span>Real-data plates</h2>
   <div class="figures">
     <figure>
+      <img src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/thar_course_ls_samepass_034_delta_plate_300dpi.png"
+           alt="Same-pass Span fusion plate (034 pair): L-HH, S-HH compact, two-sided Span delta, score">
+      <figcaption>Round 8 — same-pass L/S <b>Span-based two-sided</b> fusion
+      (034 pair, 2026-11-04, both 14:05:21): L-HH dB · S-HH dB (compact
+      RHRH→HH) · Δσ<sub>sub</sub> = 10log₁₀(Span<sub>L</sub>) −
+      10log₁₀(Span<sub>S</sub>) (two-sided, background-matched) ·
+      composite score. 8 gate-screened candidates, MC p=0.001 all 8,
+      temporal persistence pending (honestly unverified).</figcaption>
+    </figure>
+    <figure>
+      <img src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/kutch_northern_margin_live_r8_plate_300dpi.png"
+           alt="Kutch round-8 polarity-aware plate: L-HH, D_vol p2-p98, two-sided local contrast, score">
+      <figcaption>Round 8 — Kutch polarity-aware re-scan (frame 041_A_014,
+      real 24-day pair): L-HH dB · D<sub>vol</sub> (robust p2–p98 scale,
+      no more saturated panel) · two-sided local contrast |L-HH − local
+      median| · score. 381 raw → 8 candidates → 4 gate survivors (3
+      interdune corridors rejected LIVE by Gate 2.5's real GLO-30
+      field).</figcaption>
+    </figure>    <figure>
       <img src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/thar_course_ls_samepass_delta_plate_300dpi.png"
            alt="Same-pass L/S delta plate: L-HH dB, S-HH dB (compact-pol RHRH), delta_sigma_sub, S_anom">
       <figcaption>Round 7 — same-pass L/S <code>delta_sigma_sub</code> over
@@ -266,7 +359,7 @@
 </section>
 
 <section id="targets">
-  <h2><span class="n">06</span>Targets &amp; records</h2>
+  <h2><span class="n">07</span>Targets &amp; records</h2>
   <table>
     <tr><th>AOI</th><th>Hypothesis</th><th>Bbox (lon/lat)</th><th>Subwindow</th></tr>
     <tr><td><b>thar_jaisalmer_core</b></td><td>Buried Ghaggar-Hakra / Sarasvati tributary paleochannels beneath 1–4 m aeolian sand</td><td class="mono" style="font-size:.8rem">70.35, 26.65, 71.15, 27.35</td><td class="mono" style="font-size:.8rem">70.30, 27.20 (course-informed)</td></tr>

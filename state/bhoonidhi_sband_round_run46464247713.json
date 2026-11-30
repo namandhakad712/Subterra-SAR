@@ -1,0 +1,208 @@
+{
+ "aoi_bbox": [
+  70.35,
+  26.65,
+  71.15,
+  27.35
+ ],
+ "census": {
+  "all": 33,
+  "online": 31
+ },
+ "census_file": "state/bhoonidhi_sband_census.json",
+ "collection": "NISAR_SSAR_GCOV",
+ "datetime_range": "2026-07-01T00:00:00Z/2026-11-30T23:59:59Z",
+ "download_selection": {
+  "missing_from_census": [],
+  "note": "explicit --item-ids honored (same-pass L+S pairing / frame selection)",
+  "requested": [
+   "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
+   "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001"
+  ],
+  "selected": [
+   "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
+   "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001"
+  ]
+ },
+ "downloads": [
+  {
+   "download": {
+    "attempts": 1,
+    "bytes": 12596970940,
+    "collection": "NISAR_SSAR_GCOV",
+    "endpoint": "/download",
+    "http": 200,
+    "item_id": "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
+    "seconds": 920.281,
+    "sha256": "cb883a9a85798ffef2d26a7d339fd3b7711637995d002e059f60aea4e268199a",
+    "utc": "2026-11-30T16:54:33Z"
+   },
+   "item_id": "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
+   "subtiles": {
+    "aoi_bbox": {
+     "epsg": 32642,
+     "granule_id": "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
+     "hh_db_p1_p99": [
+      -22.810919827996415,
+      -8.139012189287017
+     ],
+     "path": "data/bhoonidhi/NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001_aoi_bbox_subtile.npz",
+     "pol_mode": "compact",
+     "pol_note": "compact-pol covariance terms mapped: HH<-RHRH, HV<-RHRV, VV<-RVRV",
+     "sha256": "aacaa000a8660682bd8f080460dc1e9daf24f3d2f733a6761c84f0266b2f1974",
+     "shape": [
+      7935,
+      4211
+     ],
+     "status": "OK",
+     "valid_fraction": 0.2391697443174379
+    },
+    "course_subwindow": {
+     "epsg": 32642,
+     "granule_id": "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
+     "hh_db_p1_p99": [
+      -22.396617500797497,
+      -8.155911951332914
+     ],
+     "path": "data/bhoonidhi/NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001_course_subwindow_subtile.npz",
+     "pol_mode": "compact",
+     "pol_note": "compact-pol covariance terms mapped: HH<-RHRH, HV<-RHRV, VV<-RVRV",
+     "sha256": "a8e0a8715dc3fadc8e2e206824cb643a7128013db1b221d63f8a17aebbc734b7",
+     "shape": [
+      5000,
+      5000
+     ],
+     "status": "OK",
+     "valid_fraction": 0.91789908
+    }
+   }
+  },
+  {
+   "download": {
+    "attempts": 1,
+    "bytes": 3231384622,
+    "collection": "NISAR_SSAR_GCOV",
+    "endpoint": "/download",
+    "http": 200,
+    "item_id": "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001",
+    "seconds": 241.099,
+    "sha256": "ab0d5b48d22075d9df461937e52f39ca302d48ce490ca9871e1b1a9f2de2b025",
+    "utc": "2026-11-30T16:58:53Z"
+   },
+   "item_id": "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001",
+   "subtiles": {
+    "aoi_bbox": {
+     "epsg": 32642,
+     "granule_id": "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001",
+     "hh_db_p1_p99": [
+      -19.768445746469474,
+      -8.2813181391074
+     ],
+     "path": "data/bhoonidhi/NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001_aoi_bbox_subtile.npz",
+     "pol_mode": "compact",
+     "pol_note": "compact-pol covariance terms mapped: HH<-RHRH, HV<-RHRV, VV<-RVRV",
+     "sha256": "a4392dbe915cf2023e0f0180c2c58d335a4d01a42767f0585255e68c01be3830",
+     "shape": [
+      3968,
+      2106
+     ],
+     "status": "OK",
+     "valid_fraction": 0.2231919936893055
+    },
+    "course_subwindow": {
+     "epsg": 32642,
+     "granule_id": "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001",
+     "hh_db_p1_p99": [
+      -44.62107298563683,
+      -8.777749679591691
+     ],
+     "path": "data/bhoonidhi/NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001_course_subwindow_subtile.npz",
+     "pol_mode": "compact",
+     "pol_note": "compact-pol covariance terms mapped: HH<-RHRH, HV<-RHRV, VV<-RVRV",
+     "sha256": "88489959bdb5ae2d2b084ce3cd17d753e38f2abc5fe5cc61b699553e2d42ca73",
+     "shape": [
+      2500,
+      2500
+     ],
+     "status": "OK",
+     "valid_fraction": 0.90631872
+    }
+   }
+  }
+ ],
+ "extraction_windows": [
+  {
+   "center_lat": 27.2,
+   "center_lon": 70.3,
+   "half_m": 25000.0,
+   "label": "course_subwindow"
+  },
+  {
+   "center_lat": 27.0,
+   "center_lon": 70.75,
+   "half_m": 39674.73850906021,
+   "label": "aoi_bbox"
+  }
+ ],
+ "mode": "best-granule",
+ "status": "OK",
+ "target": "thar_jaisalmer_core",
+ "telemetry_redacted": [
+  {
+   "endpoint": "/auth/token",
+   "expires_in": 1200,
+   "http": 200,
+   "status": "OK",
+   "token_type": "Bearer",
+   "utc": "2026-11-30T16:39:08Z"
+  },
+  {
+   "collections": [
+    "NISAR_SSAR_GCOV"
+   ],
+   "endpoint": "/data/search",
+   "error": null,
+   "http": 200,
+   "pages": 1,
+   "returned": 33,
+   "status": "OK",
+   "utc": "2026-11-30T16:39:08Z"
+  },
+  {
+   "collections": [
+    "NISAR_SSAR_GCOV"
+   ],
+   "endpoint": "/data/search",
+   "error": null,
+   "http": 200,
+   "pages": 1,
+   "returned": 31,
+   "status": "OK",
+   "utc": "2026-11-30T16:39:10Z"
+  },
+  {
+   "attempts": 1,
+   "bytes": 12596970940,
+   "collection": "NISAR_SSAR_GCOV",
+   "endpoint": "/download",
+   "http": 200,
+   "item_id": "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
+   "seconds": 920.281,
+   "sha256": "cb883a9a85798ffef2d26a7d339fd3b7711637995d002e059f60aea4e268199a",
+   "utc": "2026-11-30T16:54:33Z"
+  },
+  {
+   "attempts": 1,
+   "bytes": 3231384622,
+   "collection": "NISAR_SSAR_GCOV",
+   "endpoint": "/download",
+   "http": 200,
+   "item_id": "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001",
+   "seconds": 241.099,
+   "sha256": "ab0d5b48d22075d9df461937e52f39ca302d48ce490ca9871e1b1a9f2de2b025",
+   "utc": "2026-11-30T16:58:53Z"
+  }
+ ],
+ "utc_end": "2026-11-30T16:58:57Z",
+ "utc_start": "2026-11-30T16:39:06Z"
+}

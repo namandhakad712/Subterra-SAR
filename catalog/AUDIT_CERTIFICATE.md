@@ -1,46 +1,34 @@
 # SUBTERRA-SAR AUDIT CERTIFICATE
 
-- Run ID: `subterra-73827f09`
-- Started (UTC): 2026-11-30T13:59:45Z
-- Finished (UTC): 2026-11-30T14:02:44Z
-- Software manifest SHA-256: `a82f9ca5233675b8519b205ebe4845ab771c46cb847911cdfbc3cf464e2aa7ca`
+- Run ID: `subterra-c3677054`
+- Started (UTC): 2026-11-30T18:04:20Z
+- Finished (UTC): 2026-11-30T18:06:56Z
+- Software manifest SHA-256: `dd3371395920680d12e2d29ea93d8c3747a2c06853278316f6e2f5f8697c1a19`
 - Random seed: None
 
 ## 1. Live-data ingestion telemetry (NASA CMR / ASF DAAC)
 
 ### kutch_northern_margin
 
-- Credentials: **PRESENT (source=env, user=thisisnaman)**
-- CMR `NISAR_L2_GCOV_V1` (temporal=2026-10-21,2026-11-28): status=OK, http=200, hits=16
-- CMR `NISAR_L2_GCOV_V1` (temporal=None): status=OK, http=200, hits=16
+- Credentials: **ABSENT**
+- Outcome: **None** — None
+
+### sahara_selima_wadihowar
+
+- Credentials: **ABSENT**
+- CMR `NISAR_L2_GCOV_V1` (temporal=2026-10-21,2026-11-28): status=OK, http=200, hits=44
+- CMR `NISAR_L2_GCOV_V1` (temporal=None): status=OK, http=200, hits=46
 - CMR `NISAR_L2_GCOV_PROVISIONAL_V1` (temporal=2026-10-21,2026-11-28): status=OK, http=200, hits=0
-- CMR `NISAR_L2_GCOV_PROVISIONAL_V1` (temporal=None): status=OK, http=200, hits=74
-- Matched granule: `G4271441806-ASF`
-- Matched granule: `G4271546584-ASF`
-- Matched granule: `G4275118786-ASF`
-- Matched granule: `G4275132929-ASF`
-- Matched granule: `G4275135193-ASF`
-- Direct granule URL: `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5`
-- Direct granule URL: `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001.h5`
-- Byte-range `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5`: FAILED `FileNotFoundError: https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5`
-- Outcome: **ATTEMPTED** — See byte_range_attempts telemetry.
-
-### ladakh_shyok_fan
-
-- Credentials: **PRESENT (source=env, user=thisisnaman)**
-- CMR `NISAR_L2_GCOV_V1` (temporal=2026-10-21,2026-11-28): status=OK, http=200, hits=12
-- CMR `NISAR_L2_GCOV_V1` (temporal=None): status=OK, http=200, hits=12
-- CMR `NISAR_L2_GCOV_PROVISIONAL_V1` (temporal=2026-10-21,2026-11-28): status=OK, http=200, hits=1
-- CMR `NISAR_L2_GCOV_PROVISIONAL_V1` (temporal=None): status=OK, http=200, hits=37
-- Matched granule: `G4240294048-ASF`
-- Matched granule: `G4243644819-ASF`
-- Matched granule: `G4244701929-ASF`
-- Matched granule: `G4246277828-ASF`
-- Matched granule: `G4246668979-ASF`
-- Direct granule URL: `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001.h5`
-- Direct granule URL: `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_127_A_019_4005_DHDH_A_20261101T235738_20261101T235813_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_127_A_019_4005_DHDH_A_20261101T235738_20261101T235813_P05036_N_F_J_001.h5`
-- Byte-range `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001.h5`: FAILED `FileNotFoundError: https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001.h5`
-- Outcome: **ATTEMPTED** — See byte_range_attempts telemetry.
+- CMR `NISAR_L2_GCOV_PROVISIONAL_V1` (temporal=None): status=OK, http=200, hits=143
+- Matched granule: `G4240410775-ASF`
+- Matched granule: `G4240413544-ASF`
+- Matched granule: `G4240415343-ASF`
+- Matched granule: `G4243772067-ASF`
+- Matched granule: `G4244819404-ASF`
+- Direct granule URL: `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001.h5`
+- Direct granule URL: `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_081_2005_DHDH_A_20261022T163012_20261022T163047_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_081_2005_DHDH_A_20261022T163012_20261022T163047_P05036_N_F_J_001.h5`
+- Byte-range `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001.h5`: FAILED `FSTimeoutError: `
+- Outcome: **BLOCKED_NO_CREDENTIALS** — CMR search executed anonymously and found 3 matching NISAR granule(s) with direct URLs (recorded above), but downloading or byte-range streaming NISAR L2 GCOV from ASF DAAC requires NASA Earthdata Login credentials (none found in env vars or ~/.netrc). The anonymous byte-range probe error is recorded verbatim. No data were read or invented.
 
 ### thar_jaisalmer_core
 
@@ -66,37 +54,40 @@
 - Status: **OK**
 - Primary granule: `NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001` (acq 2026-10-27T00:44:46Z)
 - Secondary granule (temporal persistence): `NISAR_L2_PR_GCOV_035_041_A_014_4005_DHDH_A_20261108T004447_20261108T004521_P05036_N_F_J_001` (acq 2026-11-08T00:44:47Z)
-- S-band grids: **ABSENT** — score model `L_ONLY_SURROGATE_s_live`, pol mode `dual`, EPSG:32642
+- S-band grids: **ABSENT** — score model `L_ONLY_TWO_SIDED_s_live (round-8)`, pol mode `dual`, EPSG:32642
 - Real aux data — precip 7d: 0.0 mm (open-meteo-era5-archive); slope: copernicus-dem-glo-30 (AWS open data, windowed COG); OSM lines: 0; NDVI: UNAVAILABLE
-- Detection funnel: 343 raw components -> 0 candidates -> 0 gate survivors -> **0 verified** (Monte Carlo p < 0.001)
+- Detection funnel: 326 raw components -> 16 candidates -> 9 gate survivors -> **5 verified** (Monte Carlo p < 0.001)
+- **LIVE VERIFIED kutch_northern_margin / kutch_northern_margin-LIVE-C049**: L=2.502 km, SI=1.1867, width=161.3 m, MC p=0.000999000999000999 (z=19.75), temporal overlap=0.8517, depth=n/a (S-band absent), first vertex [69.90159887807646, 24.329643837552748]
+- **LIVE VERIFIED kutch_northern_margin / kutch_northern_margin-LIVE-C266**: L=5.84 km, SI=1.1655, width=44.8 m, MC p=0.000999000999000999 (z=17.74), temporal overlap=1.0, depth=n/a (S-band absent), first vertex [69.57988295894471, 24.28623663894405]
+- **LIVE VERIFIED kutch_northern_margin / kutch_northern_margin-LIVE-C443**: L=2.22 km, SI=1.2575, width=88.5 m, MC p=0.000999000999000999 (z=16.6), temporal overlap=0.8908, depth=n/a (S-band absent), first vertex [69.65019777957583, 24.24007160128813]
+- **LIVE VERIFIED kutch_northern_margin / kutch_northern_margin-LIVE-C474**: L=4.454 km, SI=1.0158, width=47.3 m, MC p=0.000999000999000999 (z=16.62), temporal overlap=1.0, depth=n/a (S-band absent), first vertex [69.66745938097046, 24.2259075739185]
+- **LIVE VERIFIED kutch_northern_margin / kutch_northern_margin-LIVE-C671**: L=4.268 km, SI=1.0192, width=45.2 m, MC p=0.000999000999000999 (z=12.75), temporal overlap=1.0, depth=n/a (S-band absent), first vertex [69.70117451910922, 24.19595180260856]
 
-### ladakh_shyok_fan
+### sahara_selima_wadihowar
 
 - Status: **OK**
-- Primary granule: `NISAR_L2_PR_GCOV_034_055_A_019_4005_DHDH_A_20261028T000557_20261028T000632_P05036_N_F_J_001` (acq 2026-10-28T00:05:57Z)
-- Secondary granule (temporal persistence): `NISAR_L2_PR_GCOV_036_055_A_019_4005_DHDH_A_20261121T000558_20261121T000633_P05036_N_F_J_001` (acq 2026-11-21T00:05:58Z)
-- S-band grids: **ABSENT** — score model `L_ONLY_SURROGATE_s_live`, pol mode `dual`, EPSG:32643
-- Real aux data — precip 7d: 3.1 mm (open-meteo-era5-archive); slope: copernicus-dem-glo-30 (AWS open data, windowed COG); OSM lines: 0; NDVI: UNAVAILABLE
-- Detection funnel: 296 raw components -> 0 candidates -> 0 gate survivors -> **0 verified** (Monte Carlo p < 0.001)
+- Primary granule: `NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001` (acq 2026-10-22T16:29:39Z)
+- Secondary granule (temporal persistence): `None` (acq None)
+- S-band grids: **ABSENT** — score model `L_ONLY_TWO_SIDED_s_live (round-8)`, pol mode `dual`, EPSG:32636
+- Real aux data — precip 7d: 0.0 mm (open-meteo-era5-archive); slope: copernicus-dem-glo-30 (AWS open data, windowed COG); OSM lines: 0; NDVI: UNAVAILABLE
+- Detection funnel: 131 raw components -> 0 candidates -> 0 gate survivors -> **0 verified** (Monte Carlo p < 0.001)
 
 ### thar_jaisalmer_core
 
 - Status: **OK**
 - Primary granule: `NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001` (acq 2026-10-23T14:05:21Z)
 - Secondary granule (temporal persistence): `NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001` (acq 2026-11-16T14:05:21Z)
-- S-band grids: **ABSENT** — score model `L_ONLY_SURROGATE_s_live`, pol mode `dual`, EPSG:32642
+- S-band grids: **ABSENT** — score model `L_ONLY_TWO_SIDED_s_live (round-8)`, pol mode `dual`, EPSG:32642
 - Real aux data — precip 7d: 0.0 mm (open-meteo-era5-archive); slope: copernicus-dem-glo-30 (AWS open data, windowed COG); OSM lines: 0; NDVI: UNAVAILABLE
-- Detection funnel: 273 raw components -> 0 candidates -> 0 gate survivors -> **0 verified** (Monte Carlo p < 0.001)
+- Detection funnel: 294 raw components -> 0 candidates -> 0 gate survivors -> **0 verified** (Monte Carlo p < 0.001)
 
-## 1c. Round-7 records: same-pass L/S delta_sigma_sub, Gate 2.5 GLO-30 orientation field, S-band prior re-estimate
+## 1d. Round-8 records: polarity-aware two-sided reruns, same-pass Span fusion, MC calibration fixes
 
-- Same-pass L/S delta_sigma_sub (course subwindow, blueprint eq. chain): **OK**
-- L granule `NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001` (acq 2026-10-23T14:05:21Z) + S granule `NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001` (acq 2026-10-23T14:05:20Z, compact-pol RHRH->HH) — same pass, 1 s apart
-- Background matching (dimmest tercile) offset: -3.523 dB
-- Detection funnel: 123 raw components -> 0 candidates -> 0 gate survivors (honest no-detection if 0)
-- Indicator calibration: fixed -16 dB flags 0.187 of the filtered scene; scene-adaptive (2.5th pct) flags 0.025
-- Gate 2.5 orientation field (public Copernicus GLO-30, real DEM): valid fraction 0.8948, crest mode(s) [20.25] deg, wavelength 3837.8 m, 172 skeletonised crest lines
-- S-band DHNA in-scene stats (course subwindow): scene median **-13.569 dB** vs [UNVERIFIED] prior -18 dB — the prior is -4.43 dB too dark; indicator recalibrated scene-adaptive
+- Surgical fixes applied: polarity-aware two-sided Span/local contrast (McCauley 1986 RR-1/RR-2, +/-3.5 dB floor with scene-adaptive p97 indicator); 500 m valid-mask erosion + masked MAD/percentile stats; Kutch range-ramp detrend; collinear skeleton bridging (<=250 m, <=20 deg); masked Frangi threshold; MC decision on composite score; D_vol p2-p98 plates; CRNA subtiles save RVRV
+- kutch_northern_margin: 326 raw -> 16 candidates -> 9 gate survivors -> **5 verified** (score model L_ONLY_TWO_SIDED_s_live (round-8))
+- sahara_selima_wadihowar: 131 raw -> 0 candidates -> 0 gate survivors -> **0 verified** (score model L_ONLY_TWO_SIDED_s_live (round-8))
+- thar_jaisalmer_core: 294 raw -> 0 candidates -> 0 gate survivors -> **0 verified** (score model L_ONLY_TWO_SIDED_s_live (round-8))
+- Same-pass L/S Span fusion (034 pair, 2026-11-04, QPDH L + CRNA S with RVRV): 278 raw -> **8 gate-screened candidates** (RR-2 bright +17.4 to +18.9 dB, 2.0-7.5 km) -- Monte Carlo p = 0.001 (N=1000 attainable minimum, z 10.7-14.7) for ALL 8; temporal persistence NOT established (033 pair, 12 d earlier, found 0 ≥2 km; cross-product-type QPDH-2005 vs DHDH-4005 caveat) -- honestly UNVERIFIED, not cataloged
 
 ## 2. Synthetic validation campaign (NON-FLIGHT, machinery proof)
 
@@ -106,7 +97,7 @@
 
 ## 3. Verified catalog status
 
-- Live verified anomalies: **0** (None)
+- Live verified anomalies: **5** (LIVE_VERIFIED_FEATURES_PRESENT (n=5) — real NISAR granules (Kutch 041_A_014 24-day pair 2026-10-27/2026-11-08) through Gates 1-2.5-3-4 + Monte Carlo p<0.001 + multi-date temporal persistence, round-8 polarity-aware chain)
 
 ## 4. Invariant compliance
 
@@ -117,7 +108,7 @@
 
 ## 5. Blockers and required actions for the next round
 
-- thar_jaisalmer_core: NISAR S-band grids ABSENT from every matched granule (census state/ssar_census.json; 11/11 Thar granules) — live chain ran the L-only dual-pol surrogate; burial-depth inversion withheld (delta_sigma_sub unobservable)
+- sahara_selima_wadihowar: NISAR S-band grids ABSENT from every matched granule (census state/ssar_census.json; 11/11 Thar granules) — live chain ran the L-only dual-pol surrogate; burial-depth inversion withheld (delta_sigma_sub unobservable)
 - Overpass API (OSM) reachability is variable from the execution sandbox — Gate 1 OSM overlap check runs with real vectors when a mirror answers, otherwise the geometry-only straightness test applies and the substitution is logged per candidate
 - Sentinel-2 NDVI (Gate 3) requires CDSE OAuth — check skipped and recorded; Open-Meteo precipitation (real) and Copernicus DEM GLO-30 slope (real) are fetched live
 - No VLM API key configured — Gate 4 ran its deterministic surrogate (swath-seam + agricultural-grid spectral tests) and logged the substitution on every record
