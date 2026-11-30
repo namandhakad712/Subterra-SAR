@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import sys
 import traceback
@@ -93,7 +94,35 @@ def _h5_tree_sample(path, max_entries=60):
     return lines[:max_entries]
 
 
-def _extract_subtile(h5_path, aoi_bbox, out_npz):
+def _parse_center(text):
+    """'lon,lat' -> (lon, lat) floats, or None when absent/malformed."""
+    if not text or not isinstance(text, str):
+        return None
+    parts = [p.strip() for p in text.split(",")]
+    if len(parts) != 2:
+        return None
+    try:
+        return float(parts[0]), float(parts[1])
+    except ValueError:
+        return None
+
+
+def _windows_for(aoi, subwindow_center, half_m=25000.0):
+    """Extraction windows as (label, lon, lat, half_m) tuples: the course-
+    informed subwindow (when given) + the full AOI bbox."""
+    wins = []
+    if subwindow_center is not None:
+        wins.append(("course_subwindow", subwindow_center[0],
+                     subwindow_center[1], half_m))
+    wins.append(("aoi_bbox", (aoi[0] + aoi[2]) / 2.0,
+                 (aoi[1] + aoi[3]) / 2.0,
+                 max((aoi[2] - aoi[0]) * 111320.0
+                     * math.cos(math.radians((aoi[1] + aoi[3]) / 2.0)) / 2.0,
+                     (aoi[3] - aoi[1]) * 110540.0 / 2.0)))
+    return wins
+
+
+def _extract_subtile(h5_path, center_lon, center_lat, half_m, out_npz):
     """Read the S-band HH/HV grids over the AOI (WGS84 bbox -> grid CRS)
     and save a compressed NPZ + provenance info dict."""
     from pyproj import Transformer
@@ -105,10 +134,12 @@ def _extract_subtile(h5_path, aoi_bbox, out_npz):
         transformer = Transformer.from_crs(
             "EPSG:4326", f"EPSG:{reader.epsg}", always_xy=True)
         xs, ys = transformer.transform(
-            [aoi_bbox[0], aoi_bbox[2]], [aoi_bbox[1], aoi_bbox[3]])
-        xmin, xmax = min(xs), max(xs)
-        ymin, ymax = min(ys), max(ys)
-        data = reader.read_bbox((xmin, ymin, xmax, ymax))
+            [center_lon - 1e-3, center_lon + 1e-3],
+            [center_lat - 1e-3, center_lat + 1e-3])
+        del xs, ys  # zone sanity only
+        xc, yc = transformer.transform(center_lon, center_lat)
+        window = (xc - half_m, yc - half_m, xc + half_m, yc + half_m)
+        data = reader.read_bbox(window)
         np.savez_compressed(
             out_npz, HH=data["HH"], HV=data["HV"], x=data["x"], y=data["y"],
             epsg=np.int64(data["epsg"]), granule_id=data["granule_id"])
@@ -136,6 +167,14 @@ def main():
                         default="census-only")
     parser.add_argument("--date-start", default="2026-07-01")
     parser.add_argument("--date-end", default="2026-11-30")
+    parser.add_argument("--item-ids", default=None,
+                        help="comma-separated explicit Bhoonidhi item ids "
+                             "(best-granule mode); each must be Online=Y in "
+                             "the census (e.g. same-pass L+S frame picks)")
+    parser.add_argument("--subwindow-center", default=None,
+                        help="'lon,lat' course-informed subwindow centre; "
+                             "that 50x50 km window is extracted in addition "
+                             "to the full AOI bbox")
     parser.add_argument("--config", default=os.path.join(
         _ROOT, "configs", "targets.yaml"))
     args = parser.parse_args()
@@ -177,53 +216,97 @@ def main():
         round_rec["census"] = dict(census["counts"])
         round_rec["census_file"] = "state/bhoonidhi_sband_census.json"
 
-        if args.mode != "best-granule":
-            pass
-        elif not feats_online:
-            round_rec["download"] = {
-                "status": "NO_ONLINE_FEATURES",
-                "note": "census matched zero Online=Y items; nothing "
-                        "downloaded (zero fabrication)",
-            }
-        else:
-            best = _pick_best(feats_online, aoi)
-            if best is None:
-                round_rec["download"] = {"status": "NO_ONLINE_FEATURE"}
+        picks = []
+        if args.mode == "best-granule":
+            raw = (args.item_ids or "").strip()
+            ids = ([s.strip() for s in raw.split(",") if s.strip()]
+                   or None)
+            if ids:
+                by_id = {feat.get("id"): feat for feat in feats_all}
+                missing = []
+                for item_id in ids:
+                    feat = by_id.get(item_id)
+                    if feat is None:
+                        missing.append(item_id)
+                    elif str((feat.get("properties") or {}).get(
+                            "Online", "N")).upper() == "Y":
+                        picks.append(feat)
+                round_rec["download_selection"] = {
+                    "requested": ids,
+                    "selected": [f["id"] for f in picks],
+                    "missing_from_census": missing,
+                    "note": "explicit --item-ids honored "
+                            "(same-pass L+S pairing / frame selection)"}
+                if not picks:
+                    round_rec["download"] = {
+                        "status": "NO_REQUESTED_ONLINE_FEATURES",
+                        "note": "none of the requested item ids matched "
+                                "an Online=Y census feature"}
+            elif not feats_online:
+                round_rec["download"] = {
+                    "status": "NO_ONLINE_FEATURES",
+                    "note": "census matched zero Online=Y items; nothing "
+                            "downloaded (zero fabrication)",
+                }
             else:
-                item_id = best["id"]
-                data_dir = os.path.join(_ROOT, "data", "bhoonidhi")
-                os.makedirs(data_dir, exist_ok=True)
-                h5_path = os.path.join(data_dir, f"{item_id}.h5")
+                best = _pick_best(feats_online, aoi)
+                if best is None:
+                    round_rec["download"] = {"status": "NO_ONLINE_FEATURE"}
+                else:
+                    picks = [best]
+        center = _parse_center(args.subwindow_center)
+        if args.mode == "best-granule" and center is None \
+                and args.subwindow_center:
+            round_rec["subwindow_center_parse"] = {
+                "input": args.subwindow_center,
+                "status": "IGNORED_MALFORMED"}
+        windows = _windows_for(aoi, center)
+        round_rec["extraction_windows"] = [
+            {"label": w[0], "center_lon": w[1], "center_lat": w[2],
+             "half_m": w[3]} for w in windows]
+        for feat in picks:
+            item_id = feat["id"]
+            data_dir = os.path.join(_ROOT, "data", "bhoonidhi")
+            os.makedirs(data_dir, exist_ok=True)
+            h5_path = os.path.join(data_dir, f"{item_id}.h5")
+            entry = {"item_id": item_id}
+            round_rec.setdefault("downloads", []).append(entry)
+            try:
                 dl = client.download(item_id, NISAR_SSAR_GCOV, h5_path)
-                round_rec["download"] = dict(status="OK", **dl)
-                try:
-                    npz = h5_path[:-3] + "_subtile.npz"
-                    info = _extract_subtile(h5_path, aoi, npz)
-                    round_rec["subtile"] = dict(
-                        status="OK",
-                        path=os.path.relpath(npz, _ROOT), **info)
+                entry["download"] = dl
+                for label, clon, clat, half in windows:
+                    npz = os.path.join(
+                        data_dir,
+                        f"{item_id}_{label}_subtile.npz")
+                    info = _extract_subtile(h5_path, clon, clat, half, npz)
+                    entry.setdefault("subtiles", {})[label] = dict(
+                        status="OK", path=os.path.relpath(npz, _ROOT), **info)
                     manifest = {
                         "artifact": os.path.relpath(npz, _ROOT),
                         "utc": utc_now(),
                         "source": "bhoonidhi-api.nrsc.gov.in/download",
-                        "item_id": item_id, "collection": NISAR_SSAR_GCOV,
-                        "aoi_bbox": aoi,
-                        "mode": "NISAR S-band GCOV AOI subtile (HH/HV)",
+                        "item_id": item_id,
+                        "collection": NISAR_SSAR_GCOV,
+                        "window": label, "center_lon": clon,
+                        "center_lat": clat, "half_m": half,
+                        "mode": "NISAR S-band GCOV subtile (HH/HV)",
                         "sha256": info["sha256"],
                         "shape": info["shape"], "epsg": info["epsg"],
                         "granule_id": info["granule_id"],
                     }
                     with open(npz + ".manifest.json", "w") as fh:
                         json.dump(manifest, fh, indent=1, sort_keys=True)
-                except Exception as exc:  # noqa: BLE001
-                    round_rec["subtile"] = {
-                        "status": "FAILED",
-                        "error": f"{type(exc).__name__}: {exc}",
-                        "h5_tree_sample": _h5_tree_sample(h5_path),
-                    }
-                finally:
-                    if os.path.exists(h5_path):
-                        os.remove(h5_path)  # bounded runner disk
+            except Exception as exc:  # noqa: BLE001
+                entry["status"] = "FAILED"
+                entry["error"] = f"{type(exc).__name__}: {exc}"
+                if os.path.exists(h5_path):
+                    try:
+                        entry["h5_tree_sample"] = _h5_tree_sample(h5_path)
+                    except Exception:  # noqa: BLE001
+                        pass
+            finally:
+                if os.path.exists(h5_path):
+                    os.remove(h5_path)  # bounded runner disk
     except BhoonidhiError as exc:
         round_rec["status"] = "BHOO_ERROR"
         round_rec["error"] = {"code": exc.code,
@@ -243,7 +326,8 @@ def main():
         except Exception:  # noqa: BLE001
             pass
     print(json.dumps({key: round_rec.get(key)
-                      for key in ("status", "census", "download", "subtile")},
+                      for key in ("status", "census", "download",
+                                  "download_selection", "downloads")},
                      indent=1))
     sys.exit(0 if round_rec.get("status") == "OK" else 2)
 
