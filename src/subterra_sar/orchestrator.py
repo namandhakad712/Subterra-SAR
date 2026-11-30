@@ -744,12 +744,19 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
             l_hh_db = range_ramp_detrend(l_hh_db, mask=valid_e, degree=1)
             detrend_note = ("range_ramp_detrend degree=1 (Kutch 041_A_014 "
                             "SE moisture/incidence gradient)")
-        # round-8 item 1: TWO-SIDED local-background contrast
-        # |L_HH_dB - local_median(2.5 km)| -- BOTH RR-1 dark fill and RR-2
-        # bright calcrete score positively (McCauley et al. 1986)
+        # round-8 item 1: TWO-SIDED local-background contrast |L_HH_dB -
+        # local_median(2.5 km)| -- BOTH RR-1 dark fill and RR-2 bright
+        # calcrete score positively (McCauley et al. 1986).  Score =
+        # Z(|contrast|) * I(|contrast| > 3.5 dB) * (1 + Z(D_vol)) -- the
+        # indicator is ESSENTIAL: without it the strictly-positive
+        # |contrast| background inflates the Monte-Carlo null (random
+        # placements also land on positive z) and falsely rejects
+        # temporally-corroborated candidates (Kutch round-8 first run:
+        # p 0.26-0.50 with temporal overlap 0.78-0.98).
         contrast = two_sided_local_contrast_db(
             l_hh_db, valid_mask=valid_e, window_m=2500.0, pixel_m=20.0)
         score = (robust_zscore(contrast, mask=valid_e)
+                 * (contrast > 3.5)
                  * (1.0 + robust_zscore(d_vol, mask=valid_e)))
         score = np.where(valid_e, score, 0.0)
         contrast = np.where(valid_e, contrast, 0.0)
@@ -810,9 +817,11 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
             if target_cfg.get("detrend_range_ramp"):
                 l2db = range_ramp_detrend(l2db, mask=valid_e, degree=1)
             # round-8: two-sided local contrast on the second date too
+            # (indicator included -- see the primary-date note)
             contrast2 = two_sided_local_contrast_db(
                 l2db, valid_mask=valid_e, window_m=2500.0, pixel_m=20.0)
             score2 = (robust_zscore(contrast2, mask=valid_e)
+                      * (contrast2 > 3.5)
                       * (1.0 + robust_zscore(d_vol2, mask=valid_e)))
             score2 = np.where(valid_e, score2, 0.0)
             contrast2 = np.where(valid_e, contrast2, 0.0)
