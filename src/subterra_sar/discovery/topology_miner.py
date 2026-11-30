@@ -113,15 +113,166 @@ def _longest_path(g):
     return path, total
 
 
+def _endpoint_bearing(skel, r, c, chain_px=5):
+    """Local chain bearing (unit vector) walking INTO the component.
+
+    Robust to skeleton spurs: instead of a greedy first-neighbour walk
+    (which wanders onto short side-branches), a BFS from the endpoint
+    finds the FARTHEST pixel within 2*chain_px steps -- always along the
+    main chain (spurs are shorter) -- and its direction is returned.
+    ``skel`` is any object with .get((r, c), default) membership semantics.
+    """
+    from collections import deque
+    start = (r, c)
+    dist = {start: 0}
+    q = deque([start])
+    far, far_d = start, 0
+    while q:
+        cur = q.popleft()
+        if dist[cur] >= 2 * max(chain_px, 1):
+            continue
+        for dr in (-1, 0, 1):
+            for dc in (-1, 0, 1):
+                if not dr and not dc:
+                    continue
+                nxt = (cur[0] + dr, cur[1] + dc)
+                if nxt in dist:
+                    continue
+                if not skel.get(nxt, False):
+                    continue
+                dist[nxt] = dist[cur] + 1
+                if dist[nxt] > far_d:
+                    far, far_d = nxt, dist[nxt]
+                q.append(nxt)
+    if far == start:
+        return None
+    v = np.array([far[0] - r, far[1] - c], float)
+    n = np.hypot(*v)
+    return v / n if n > 0 else None
+
+
+def _bridge_collinear_components(mask, skel, labeled, pixel_size_m,
+                                 gap_m=250.0, bearing_deg=20.0,
+                                 chain_px=5):
+    """Link collinear skeleton endpoints across dune gaps (round-8).
+
+    Round-8 directive item 4: a ~50 km sinuous channel segmented by
+    transverse-dune crossings was being discarded as sub-2-km fragments.
+    Two components are bridged when their nearest endpoint pair is
+    <= gap_m apart AND the bridge vector aligns within bearing_deg with
+    BOTH endpoints' local chain bearings (a true collinear continuation).
+    Bridge pixels are drawn into mask + skeleton, then relabelled;
+    returns (mask, skel, labeled, n_comp, n_bridges).
+    """
+    from scipy.ndimage import label as ndlabel
+    from skimage.draw import line as draw_line
+
+    gap_px = float(gap_m) / float(pixel_size_m)
+    cos_tol = np.cos(np.deg2rad(float(bearing_deg)))
+    skel_set = {(int(r), int(c)) for r, c in zip(*np.nonzero(skel))}
+
+    comps = {}
+    rr, cc = np.nonzero(skel)
+    for r, c in zip(rr.tolist(), cc.tolist()):
+        comps.setdefault(int(labeled[r, c]), []).append((r, c))
+    endpoints = {}
+    for lab, pixels in comps.items():
+        sk = {(r, c) for r, c in pixels}
+        ends = []
+        for (r, c) in pixels:
+            nb = sum(1 for dr in (-1, 0, 1) for dc in (-1, 0, 1)
+                     if (dr or dc) and (r + dr, c + dc) in sk)
+            if nb == 1:
+                ends.append((r, c))
+        endpoints[lab] = ends
+
+    n_lab = len(comps)
+    if n_lab < 2:
+        return mask, skel, labeled, n_lab, 0
+
+    parent = {lab: lab for lab in comps}
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    bridges = []
+    labs = sorted(comps)
+    for i, la in enumerate(labs):
+        for lb in labs[i + 1:]:
+            best = None
+            for (ra, ca) in endpoints.get(la, []):
+                for (rb, cb) in endpoints.get(lb, []):
+                    d = np.hypot(rb - ra, cb - ca)
+                    if d <= gap_px and (best is None or d < best[0]):
+                        best = (d, ra, ca, rb, cb)
+            if best is None:
+                continue
+            _, ra, ca, rb, cb = best
+            # local chain bearings via a lightweight dict-view of skel
+            class _SkelView:
+                def get(self, p, default=None):
+                    return default if p not in skel_set else True
+            sv = _SkelView()
+            u_ab = np.array([rb - ra, cb - ca], float)
+            n_ab = np.hypot(*u_ab)
+            if n_ab == 0:
+                continue
+            u_ab /= n_ab
+            ba = _endpoint_bearing(sv, ra, ca, chain_px)
+            bb = _endpoint_bearing(sv, rb, cb, chain_px)
+            if ba is None or bb is None:
+                continue
+            # Collinear continuation: the bridge vector aligns with the
+            # endpoints' OUTWARD directions (= opposite of the inward
+            # chain bearings at A, aligned with B's inward bearing, since
+            # the bearings walk INTO their own components):
+            #   u_ab opposes A's inward bearing,
+            #   u_ab aligns with B's inward bearing.
+            if (float(np.dot(u_ab, ba)) > -cos_tol
+                    or float(np.dot(u_ab, bb)) < cos_tol):
+                continue
+            union(la, lb)
+            bridges.append((ra, ca, rb, cb))
+
+    if not bridges:
+        return mask, skel, labeled, n_lab, 0
+
+    mask = mask.copy()
+    skel = skel.copy()
+    for (ra, ca, rb, cb) in bridges:
+        rr, cc = draw_line(ra, ca, rb, cb)
+        mask[rr, cc] = True
+        skel[rr, cc] = True
+        skel_set.update(zip(rr.tolist(), cc.tolist()))
+    labeled, n_comp = ndlabel(mask, structure=np.ones((3, 3)))
+    # keep skeleton consistent with the relabelled mask
+    skel = skel & mask
+    return mask, skel, labeled, n_comp, len(bridges)
+
+
 def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
                   percentile=99.5, sigmas=(1, 2, 4, 8), closing_radius=2,
                   min_skeleton_path_km=1.5, min_candidate_length_km=2.0,
                   min_contrast_db=4.0, max_sinuosity=2.8,
-                  geo=None, prefix="TGT"):
+                  geo=None, prefix="TGT", valid_mask=None,
+                  bridge_gap_m=250.0, bridge_bearing_deg=20.0):
     """Full Agent 3 mining chain. Returns candidates + diagnostics.
 
     geo = {"x0", "y_top"} anchors the metric (north-up) frame; if omitted a
     local metric frame anchored at (0, rows*pixel_size_m) is used.
+
+    Round-8: valid_mask restricts the Frangi percentile threshold to
+    valid pixels (swath-edge no-data garbage must not steal the
+    threshold); bridge_gap_m/bridge_bearing_deg link collinear skeleton
+    endpoints across transverse-dune gaps BEFORE the min-length filters.
     """
     if not _HAVE_SKIMAGE:  # pragma: no cover
         raise ImportError("scikit-image is required for Frangi/skeletonize")
@@ -135,7 +286,15 @@ def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
         scale = 1.0
     resp = frangi(np.clip(s_anom / scale, 0.0, None),
                   sigmas=list(sigmas), black_ridges=False)
-    thr = np.percentile(resp, percentile)
+    if valid_mask is not None:
+        vm = np.asarray(valid_mask, bool)
+        vm = vm & np.isfinite(resp)
+        if vm.any():
+            thr = np.percentile(resp[vm], percentile)
+        else:
+            thr = np.percentile(resp, percentile)
+    else:
+        thr = np.percentile(resp, percentile)
     mask = resp > thr
     if closing_radius > 0:
         mask = binary_dilation(mask, structure=disk(closing_radius))
@@ -143,6 +302,13 @@ def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
 
     labeled, n_comp = label(mask, structure=_EIGHT)
     skel_all = skeletonize(mask)
+
+    n_bridges = 0
+    if bridge_gap_m and bridge_gap_m > 0 and n_comp > 1:
+        mask, skel_all, labeled, n_comp, n_bridges = \
+            _bridge_collinear_components(
+                mask, skel_all, labeled, pixel_size_m,
+                gap_m=bridge_gap_m, bearing_deg=bridge_bearing_deg)
 
     x0 = 0.0 if geo is None else float(geo["x0"])
     y_top = rows * pixel_size_m if geo is None else float(geo["y_top"])
@@ -156,6 +322,9 @@ def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
     skeleton_buffer_radius: dict[int, int] = {}
     prefilter_rejections: list[dict] = []
     raw_components = 0
+    bridged = {"n_bridges": int(n_bridges),
+               "gap_m": float(bridge_gap_m),
+               "bearing_deg": float(bridge_bearing_deg)}
 
     for comp_id in range(1, n_comp + 1):
         comp_mask = labeled == comp_id
@@ -239,9 +408,11 @@ def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
         "threshold_mask": mask,
         "skeleton": skel_all,
         "raw_components": raw_components,
+        "bridged": bridged,
         "prefilter_rejections": prefilter_rejections,
         "threshold_value": float(thr),
         "percentile": percentile,
+        "valid_mask_threshold": valid_mask is not None,
     }
 
 

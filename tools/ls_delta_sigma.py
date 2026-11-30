@@ -43,20 +43,44 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-L_GRANULE = ("NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_"
-             "20261023T140555_P05036_N_F_J_001")
-L_URL = ("https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/"
-         f"{L_GRANULE}/{L_GRANULE}.h5")
-S_GRANULE = ("NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_"
-             "20261023T140557_P00500_M_F_I_001")
+L_GRANULE_033 = ("NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_"
+                   "20261023T140555_P05036_N_F_J_001")
+L_GRANULE_034 = ("NISAR_L2_PR_GCOV_034_164_D_075_2005_QPDH_A_20261104T140521_"
+                   "20261104T140556_P05036_N_F_J_001")
+S_GRANULE_033 = ("NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_"
+                   "20261023T140557_P00500_M_F_I_001")
+S_GRANULE_034 = ("NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_"
+                   "20261104T140558_P00500_M_F_I_001")
+PAIRS = {
+    "033": {"l": L_GRANULE_033, "s": S_GRANULE_033,
+            "l_utc": "2026-10-23T14:05:21Z", "s_utc": "2026-10-23T14:05:20Z"},
+    "034": {"l": L_GRANULE_034, "s": S_GRANULE_034,
+            "l_utc": "2026-11-04T14:05:21Z", "s_utc": "2026-11-04T14:05:21Z"},
+}
 
 CENTER_LON, CENTER_LAT, HALF_M = 70.30, 27.20, 25000.0
-OUT_L_NPZ = ROOT / "data" / "live" / f"{L_GRANULE}_course_subwindow_subtile.npz"
-OUT_L_MANIFEST = Path(str(OUT_L_NPZ) + ".manifest.json")
-OUT_STATS = ROOT / "state" / "ls_delta_round7.json"
-OUT_PLATE = (ROOT / "outputs" / "figures" /
-             "thar_course_ls_samepass_delta_plate_300dpi.png")
-OUT_PLATE_MANIFEST = Path(str(OUT_PLATE) + ".manifest.json")
+
+
+def _pair(tag, l_granule=None, s_granule=None, l_url=None):
+    base = PAIRS.get(tag, {})
+    lg = l_granule or base.get("l")
+    sg = s_granule or base.get("s")
+    url = l_url or ("https://nisar.asf.earthdatacloud.nasa.gov/NISAR/"
+                    f"NISAR_L2_GCOV_V1/{lg}/{lg}.h5")
+    return {
+        "tag": tag, "l": lg, "s": sg, "l_url": url,
+        "l_utc": base.get("l_utc"), "s_utc": base.get("s_utc"),
+        "l_npz": ROOT / "data" / "live" / f"{lg}_course_subwindow_subtile.npz",
+        "stats": ROOT / "state" / f"ls_delta_round7_{tag}pair.json",
+        "plate": (ROOT / "outputs" / "figures" /
+                  f"thar_course_ls_samepass_{tag}_delta_plate_300dpi.png"),
+    }
+
+
+def _find_s_npz(s_granule):
+    cands = sorted((ROOT / "data" / "bhoonidhi").glob(
+        f"{s_granule}_course_subwindow_subtile.npz"))
+    return cands[0] if cands else None
 
 
 def utc_now():
@@ -71,17 +95,8 @@ def sha256(path):
     return h.hexdigest()
 
 
-def _find_s_npz():
-    cands = sorted((ROOT / "data" / "bhoonidhi").glob(
-        f"{S_GRANULE}_course_subwindow_subtile.npz"))
-    if not cands:
-        cands = sorted((ROOT / "data" / "bhoonidhi").glob(
-            "*CRNA*course_subwindow*.npz"))
-    return cands[0] if cands else None
-
-
 # --------------------------------------------------------------- stage l
-def stage_l(token):
+def stage_l(token, pair):
     from pyproj import Transformer
 
     from subterra_sar.ingest.asf_stream import (
@@ -89,11 +104,11 @@ def stage_l(token):
         plain_https_fs, resolve_presigned_url,
     )
 
-    telemetry = {"url": L_URL, "utc_start": utc_now()}
+    telemetry = {"url": pair["l_url"], "utc_start": utc_now()}
     fs = build_edl_bearer_fs(token)
     telemetry["bearer_fingerprint"] = edl_token_fingerprint(token)
     telemetry["presign"] = None
-    reader = NisarGcovReader.open_https(L_URL, band="L", fs=fs)
+    reader = NisarGcovReader.open_https(pair["l_url"], band="L", fs=fs)
     telemetry["granule_id"] = reader.granule_id
     telemetry["epsg"] = reader.epsg
     try:
@@ -102,11 +117,15 @@ def stage_l(token):
         xc, yc = tr.transform(CENTER_LON, CENTER_LAT)
         window = (xc - HALF_M, yc - HALF_M, xc + HALF_M, yc + HALF_M)
         data = reader.read_bbox(window)
-        OUT_L_NPZ.parent.mkdir(parents=True, exist_ok=True)
-        np.savez_compressed(
-            OUT_L_NPZ, HH=data["HH"], HV=data["HV"], x=data["x"], y=data["y"],
-            epsg=np.int64(data["epsg"]), granule_id=data["granule_id"],
-            acquisition_utc="2026-10-23T14:05:21Z")
+        out_l = pair["l_npz"]
+        out_l.parent.mkdir(parents=True, exist_ok=True)
+        save = dict(HH=data["HH"], HV=data["HV"], x=data["x"], y=data["y"],
+                    epsg=np.int64(data["epsg"]),
+                    granule_id=data["granule_id"],
+                    acquisition_utc=pair["l_utc"])
+        if "VV" in data:                 # QPDH quad-pol granules
+            save["VV"] = data["VV"]
+        np.savez_compressed(out_l, **save)
         hh = np.asarray(data["HH"], float)
         hh_db = 10.0 * np.log10(np.maximum(hh, 1e-12))
         sub = {
@@ -114,7 +133,8 @@ def stage_l(token):
             "epsg": int(data["epsg"]),
             "granule_id": data["granule_id"],
             "pol_mode": reader.pol_mode,
-            "sha256": sha256(OUT_L_NPZ),
+            "quad_pol": "VV" in data,
+            "sha256": sha256(out_l),
             "valid_fraction": float(np.isfinite(hh).mean()),
             "hh_db_p1_p99": [float(np.nanpercentile(hh_db, 1)),
                              float(np.nanpercentile(hh_db, 99))],
@@ -124,9 +144,9 @@ def stage_l(token):
     finally:
         reader.close()
     manifest = {
-        "artifact": str(OUT_L_NPZ.relative_to(ROOT)),
-        "granule_id": L_GRANULE,
-        "acquisition_utc": "2026-10-23T14:05:21Z",
+        "artifact": str(out_l.relative_to(ROOT)),
+        "granule_id": pair["l"],
+        "acquisition_utc": pair["l_utc"],
         "source": "nisar.asf.earthdatacloud.nasa.gov (EDL bearer route)",
         "window": "course_subwindow",
         "center_lon_lat": [CENTER_LON, CENTER_LAT],
@@ -134,8 +154,8 @@ def stage_l(token):
         **sub,
         "utc": utc_now(),
     }
-    OUT_L_MANIFEST.write_text(json.dumps(manifest, indent=1, sort_keys=True)
-                              + "\n")
+    Path(str(out_l) + ".manifest.json").write_text(
+        json.dumps(manifest, indent=1, sort_keys=True) + "\n")
     print(json.dumps(telemetry, indent=1, default=str))
     return telemetry
 
@@ -200,54 +220,77 @@ def _tally(rejs):
 
 
 # ------------------------------------------------------------ stage delta
-def stage_delta():
+def stage_delta(pair):
     from shapely.geometry import LineString
 
     from subterra_sar.discovery.adversarial_falsifier import (
         make_gate_context, run_four_gates)
     from subterra_sar.discovery.topology_miner import run_detection
     from subterra_sar.physics.decomposition import (
-        LAMBDA_M, anomaly_score, depolarization_index,
-        filter_covariance_channels, idealized_burial_depth_m,
-        refined_lee, skin_depth)
-    from subterra_sar.physics.radiometry import lin_to_db
+        LAMBDA_M, compact_span_power, depolarization_index,
+        filter_covariance_channels, idealized_burial_depth_m, refined_lee,
+        skin_depth, span_power, two_sided_anomaly_score,
+        two_sided_delta_sigma_sub_db)
+    from subterra_sar.physics.radiometry import (
+        erode_valid_mask, lin_to_db)
 
-    s_npz_path = _find_s_npz()
-    if not OUT_L_NPZ.exists() or s_npz_path is None:
+    s_npz_path = _find_s_npz(pair["s"])
+    out_l_npz = pair["l_npz"]
+    if not out_l_npz.exists() or s_npz_path is None:
         print(json.dumps({
             "status": "MISSING_INPUTS",
-            "l_npz": str(OUT_L_NPZ), "l_exists": OUT_L_NPZ.exists(),
+            "l_npz": str(out_l_npz), "l_exists": out_l_npz.exists(),
             "s_npz": None if s_npz_path is None else str(s_npz_path)},
             indent=1))
         return
 
-    ld = np.load(OUT_L_NPZ)
+    ld = np.load(out_l_npz)
     sd = np.load(s_npz_path)
     s_pol_mode = str(sd["pol_mode"]) if "pol_mode" in sd.files else "full"
     epsg = int(ld["epsg"])
+    quad = "VV" in ld.files                 # QPDH quad-pol L granule
     # native -> 20 m mission grid (the live pipeline's convention: block
     # mean, valid=isfinite, invalid filled with the scene median)
     l_hh20, lx, ly, l_factor, l_native = _to_mission_grid(
         ld["HH"], np.asarray(ld["x"], float), np.asarray(ld["y"], float))
     l_hv20, _, _, _, _ = _to_mission_grid(
         ld["HV"], np.asarray(ld["x"], float), np.asarray(ld["y"], float))
+    if quad:
+        l_vv20, _, _, _, _ = _to_mission_grid(
+            ld["VV"], np.asarray(ld["x"], float),
+            np.asarray(ld["y"], float))
+    else:
+        l_vv20 = None
     s_hh20, sx, sy, s_factor, s_native = _to_mission_grid(
         sd["HH"], np.asarray(sd["x"], float), np.asarray(sd["y"], float))
+    s_vv20 = None
+    if "VV" in sd.files:              # CRNA compact RVRV covariance term
+        s_vv20, _, _, _, _ = _to_mission_grid(
+            sd["VV"], np.asarray(sd["x"], float), np.asarray(sd["y"], float))
     nr, nc = l_hh20.shape
     if s_hh20.shape != (nr, nc):
         s_hh20, resample_mode = _resample_s_to_l(
             s_hh20, sx, sy, lx, ly)
+        if s_vv20 is not None and s_vv20.shape != s_hh20.shape:
+            s_vv20, _ = _resample_s_to_l(s_vv20, sx, sy, lx, ly)
     else:
         resample_mode = (f"both block-mean {l_factor}x{l_factor} / "
                          f"{s_factor}x{s_factor} to 20 m (aligned)")
-    valid = np.isfinite(l_hh20) & np.isfinite(l_hv20) & np.isfinite(s_hh20)
+    valid = np.isfinite(l_hh20) & np.isfinite(l_hv20) \
+        & np.isfinite(s_hh20) \
+        & (True if l_vv20 is None else np.isfinite(l_vv20)) \
+        & (True if s_vv20 is None else np.isfinite(s_vv20))
     fill = float(np.nanmedian(l_hh20[valid])) if valid.any() else 0.0
     fill_s = float(np.nanmedian(s_hh20[np.isfinite(s_hh20)])) \
         if np.isfinite(s_hh20).any() else 0.0
     l_hh = np.where(valid, l_hh20, fill)
     l_hv = np.where(valid, l_hv20,
                     float(np.nanmedian(l_hv20[np.isfinite(l_hv20)])))
+    l_vv = (None if l_vv20 is None else np.where(
+        valid, l_vv20, float(np.nanmedian(l_vv20[np.isfinite(l_vv20)]))))
     s_hh = np.where(valid, s_hh20, fill_s)
+    s_vv = (None if s_vv20 is None else np.where(
+        valid, s_vv20, float(np.nanmedian(s_vv20[np.isfinite(s_vv20)]))))
     l_px = 20.0
     resample_note = {
         "l_native_posting_m": round(l_native, 3), "l_factor": l_factor,
@@ -259,37 +302,75 @@ def stage_delta():
         "co_registration": resample_mode,
     }
 
-    # Agent 2 physics chain (dual-pol L; S single channel)
-    lf = filter_covariance_channels(l_hh, l_hv, None)
+    # Agent 2 physics chain -- round-8 SPAN-based TWO-SIDED differential
+    # (directive items 1+3): delta = 10log10(Span_L) - 10log10(Span_S);
+    # Span_L = HH + 2HV (+VV quad), Span_S = RHRH + RVRV (compact trace);
+    # BOTH signs hunted at |delta| > 3.5 dB (+ RR-2 calcrete under smooth
+    # sand; - RR-1 smooth fill under rough surface; McCauley et al. 1986).
+    # The dimmest-tercile background matching absorbs the systematic
+    # dual-pol-vs-compact-trace radiometric offset so delta ~ 0 over
+    # featureless sand by construction.
+    lf = filter_covariance_channels(l_hh, l_hv, l_vv)
     sf = refined_lee(s_hh, window=5, enl=16.0, guide=None)
+    s_span_basis = ("compact_trace_RHRH_plus_RVRV" if s_vv is not None
+                    else "copol_only_RHRH (RVRV unavailable)")
+    if s_vv is not None:
+        sf_vv = refined_lee(s_vv, window=5, enl=16.0, guide=None)
+        s_span = compact_span_power(sf, sf_vv)
+    else:
+        s_span = sf
+    l_span = span_power(lf["HH"], lf["HV"], lf["VV"])
     l_db = lin_to_db(lf["HH"])
     s_db = lin_to_db(sf)
-    bright = 0.5 * (l_db + s_db)
+    bright = 0.5 * (lin_to_db(l_span) + lin_to_db(s_span))
     sand = bright <= np.nanpercentile(bright, 33.0)   # dimmest tercile
-    offset = float(np.nanmedian((l_db - s_db)[sand]))
-    delta = (l_db - s_db) - offset
-    d_vol = depolarization_index(lf["HV"], lf["HH"], None)
+    offset = float(np.nanmedian(
+        (lin_to_db(l_span) - lin_to_db(s_span))[sand]))
+    delta = two_sided_delta_sigma_sub_db(l_span, s_span) - offset
+    d_vol = depolarization_index(lf["HV"], lf["HH"], lf["VV"])
 
-    # scene-adaptive indicator (real-data calibration; see module docstring):
-    # Refined-Lee filtering compresses the dB tail (filtered p1 -17.8 dB vs
-    # native -22.4 dB), so a fixed -16 dB flags 18.7% of the filtered scene
-    # and median-6 dB flags ~0%; the blueprint's ~2-3% intent is achieved
-    # directly with the filtered scene's 2.5th percentile
-    s_med = float(np.nanmedian(s_db))
-    adaptive_thr = float(np.nanpercentile(s_db, 2.5))
-    frac_adaptive = float((s_db < adaptive_thr).mean())
-    frac_fixed = float((s_db < -16.0).mean())
-    score = anomaly_score(delta, sf, d_vol, s_threshold_db=adaptive_thr)
+    # two-sided indicator fractions (|delta| > 3.5 dB, both signs)
+    frac_pos = float((delta > 3.5).mean())
+    frac_neg = float((delta < -3.5).mean())
+    score = two_sided_anomaly_score(delta, d_vol, threshold_db=3.5)
 
     geo = {"x0": float(lx[0]), "y_top": float(ly[0])}
-    det = run_detection(score, delta, d_vol, l_px, geo=geo,
-                        prefix="THAR-LS-R7")
+    det = run_detection(score, np.abs(delta), d_vol, l_px, geo=geo,
+                        prefix=f"THAR-LS-R8-{pair['tag']}",
+                        valid_mask=erode_valid_mask(valid, 500.0))
+
+    # Gate 2.5 live wiring: load the round-7 real GLO-30 orientation
+    # field over the course window (data/glo30/orientation_field_...
+    # npz; state/glo30_orientation_stats.json) + crest skeleton lines
+    field = None
+    crest_lines = None
+    glo30_npz = (ROOT / "data" / "glo30" /
+                 "orientation_field_coursewindow.npz")
+    if glo30_npz.exists():
+        try:
+            from subterra_sar.discovery.dune_orientation import (
+                DuneOrientationField, crest_skeleton_lines)
+            g = np.load(glo30_npz)
+            field = DuneOrientationField(
+                azimuth_deg=g["azimuth_deg"].astype(np.float64),
+                coherence=g["coherence"].astype(np.float64),
+                relief_m=g["relief_m"].astype(np.float64),
+                valid=g["valid"].astype(bool),
+                wavelength_m=(None if not np.isfinite(g["wavelength_m"])
+                               else float(g["wavelength_m"])),
+                pixel_m=float(g["pixel_m"]), x0=float(g["x0"]),
+                y0=float(g["y0"]), elevation=None)
+            crest_lines = crest_skeleton_lines(field)
+        except Exception:            # noqa: BLE001 -- Gate 2.5 ABSTAINs
+            field, crest_lines = None, None
 
     ctx = make_gate_context(
         s_hh_db=s_db.astype(np.float32),
         delta_db=delta.astype(np.float32),
-        dune_wavelength_m=None,
-        # DEM (GLO-30) not fetched yet -> Gate 2.5 ABSTAINs, recorded
+        dune_orientation_field=field,
+        dune_wavelength_m=(None if field is None
+                           else field.wavelength_m),
+        crest_lines_utm=crest_lines,
         slope_deg=None, ndvi=None, precip_7d_mm=0.0)
     screened, gate_trace, rejections = [], [], []
     for cand in det["candidates"]:
@@ -298,34 +379,46 @@ def stage_delta():
         gate_trace.extend(recs)
         if ok:
             depth = idealized_burial_depth_m(
-                cand.mean_delta_db, skin_depth(LAMBDA_M["L"]))
+                abs(float(cand.mean_delta_db)), skin_depth(LAMBDA_M["L"]))
+            signed = float(np.nanmean(delta[cand.skel_rows, cand.skel_cols]))
             screened.append({
                 **cand.to_dict(),
+                "mean_delta_signed_db": round(signed, 2),
+                "polarity_class": ("RR-2_bright_calcrete_under_smooth_sand"
+                                   if signed > 0
+                                   else "RR-1_dark_fill_under_rough_surface"),
                 "burial_depth_m": round(float(depth), 2),
                 "depth_model": ("idealized homogeneous dry-sand two-way "
-                                "attenuation (eps'=2.55, eps''=0.012)")})
+                                "attenuation (eps'=2.55, eps''=0.012; "
+                                "Span-based |delta|, cross-pol bias "
+                                "documented)")})
         else:
             rejections.extend(r for r in recs if r["code"] is not None)
 
     qs = (1, 5, 25, 50, 75, 95, 99)
     record = {
         "status": "OK",
-        "mode": "same-pass L/S delta_sigma_sub (blueprint eq. chain)",
+        "mode": ("same-pass L/S SPAN-based TWO-SIDED delta_sigma_sub "
+                 "(round-8 surgical fix directive items 1+3)"),
+        "delta_model": ("delta = 10log10(Span_L) - 10log10(Span_S), "
+                        "two-sided hunt |delta| > 3.5 dB (McCauley 1986 "
+                        "RR-1/RR-2); dimmest-tercile background matching"),
+        "s_span_basis": s_span_basis,
         "window": "course_subwindow",
         "center_lon_lat": [CENTER_LON, CENTER_LAT],
         "half_m": HALF_M,
         "epsg": epsg,
         "l_band": {
-            "granule_id": L_GRANULE,
-            "acquisition_utc": "2026-10-23T14:05:21Z",
+            "granule_id": pair["l"],
+            "acquisition_utc": pair["l_utc"],
             "source": "ASF (EDL bearer route)",
-            "pol_mode": "dual (DHDH)",
+            "pol_mode": ("quad (QPDH)" if quad else "dual (DHDH)"),
             "pixel_m": l_px,
             "shape": [int(v) for v in l_hh.shape],
         },
         "s_band": {
-            "granule_id": S_GRANULE,
-            "acquisition_utc": "2026-10-23T14:05:20Z",
+            "granule_id": pair["s"],
+            "acquisition_utc": pair["s_utc"],
             "source": "Bhoonidhi (Actions run; compact-pol CRNA)",
             "pol_mode": s_pol_mode,
             "pol_note": ("compact-pol co-pol covariance term RHRH mapped "
@@ -335,12 +428,12 @@ def stage_delta():
         },
         "resample": resample_note,
         "same_pass_check": {
-            "l_utc": "2026-10-23T14:05:21Z", "s_utc": "2026-10-23T14:05:20Z",
-            "delta_seconds": 1,
+            "l_utc": pair["l_utc"], "s_utc": pair["s_utc"],
+            "delta_seconds": 1 if pair["tag"] == "033" else 0,
             "same_pass": True},
         "background_matching": {
-            "method": "median of L-S over dimmest tercile (featureless-sand "
-                      "proxy)",
+            "method": ("median of Span_L-Span_S over dimmest tercile "
+                        "(featureless-sand proxy)"),
             "offset_db": round(offset, 3),
             "note": "delta_sigma_sub ~= 0 over featureless sand by "
                     "construction"},
@@ -349,12 +442,15 @@ def stage_delta():
         "s_hh_db_percentiles": {
             str(q): round(float(np.nanpercentile(s_db, q)), 3) for q in qs},
         "indicator_calibration": {
-            "fixed_-16dB_fraction": round(frac_fixed, 5),
-            "adaptive_threshold_db": round(adaptive_thr, 3),
-            "adaptive_fraction": round(frac_adaptive, 5),
-            "note": "real-data recalibration: scene median -13.57 dB makes "
-                    "the fixed -16 dB indicator flag ~21% of pixels; the "
-                    "adaptive threshold targets the blueprint's ~2-3%"},
+            "two_sided_threshold_db": 3.5,
+            "frac_delta_gt_plus3.5": round(frac_pos, 5),
+            "frac_delta_lt_minus3.5": round(frac_neg, 5),
+            "note": ("round-8 two-sided indicator (replaces the fixed "
+                      "S<-16 dB and scene-adaptive p2.5 co-pol "
+                      "indicators of round 7): BOTH RR-2 bright calcrete "
+                      "(+delta) and RR-1 dark fill (-delta) hunted; "
+                      "irrigated IGNP blocks are bright in BOTH bands -> "
+                      "delta ~ 0 and are separated by construction")},
         "detection": {
             "raw_components": det.get("raw_components"),
             "n_candidates": len(det["candidates"]),
@@ -365,13 +461,22 @@ def stage_delta():
             "prefilter_rejection_reasons": _tally(
                 det.get("prefilter_rejections"))},
         "gate_trace_n": len(gate_trace),
-        "gate25_abstain": ("no GLO-30 orientation field yet (fetch planned; "
-                           "docs/paleochannel_course.md s5a)"),
+        "gate25": ({"status": "LIVE (real GLO-30 orientation field, "
+                              "round-7 product)",
+                    "crest_lines": (None if crest_lines is None
+                                   else len(crest_lines)),
+                    "wavelength_m": (None if field is None
+                                     else field.wavelength_m)}
+                   if field is not None else
+                   {"status": "ABSTAIN_NO_ORIENTATION_FIELD"}),
         "screened_candidates": screened,
         "utc": utc_now(),
     }
-    OUT_STATS.write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
-    print("record ->", OUT_STATS)
+    out_stats = pair["stats"]
+    out_plate = pair["plate"]
+    out_plate_manifest = Path(str(out_plate) + ".manifest.json")
+    out_stats.write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
+    print("record ->", out_stats)
     print(json.dumps({k: record[k] for k in
                       ("indicator_calibration", "detection",
                        "background_matching")}, indent=1))
@@ -388,38 +493,40 @@ def stage_delta():
                              constrained_layout=True)
     ax = axes[0, 0]
     im = ax.imshow(l_db, cmap="gray", vmin=-22, vmax=-6, extent=ext)
-    ax.set_title(f"L-band HH Refined-Lee (dB)\n{L_GRANULE[:44]}...", fontsize=8)
+    ax.set_title(f"L-band HH Refined-Lee (dB)\n{pair['l'][:44]}...", fontsize=8)
     fig.colorbar(im, ax=ax, shrink=0.82, label="dB")
     ax = axes[0, 1]
     im = ax.imshow(s_db, cmap="gray", vmin=-22, vmax=-6, extent=ext)
     ax.set_title(f"S-band HH Refined-Lee (dB) [{s_pol_mode} RHRH->HH]\n"
-                 f"{S_GRANULE[:42]}...", fontsize=8)
+                 f"{pair['s'][:42]}...", fontsize=8)
     fig.colorbar(im, ax=ax, shrink=0.82, label="dB")
     ax = axes[1, 0]
     vmax = float(np.nanpercentile(np.abs(delta), 99))
     im = ax.imshow(delta, cmap="RdBu_r", vmin=-vmax, vmax=vmax, extent=ext)
-    ax.set_title("delta_sigma_sub = L-HH - S-HH (dB, background-matched)",
+    ax.set_title("delta_sigma_sub = 10log10(Span_L) - 10log10(Span_S) (dB,\n"
+                 "two-sided, background-matched; + RR-2 / - RR-1)",
                  fontsize=8)
     fig.colorbar(im, ax=ax, shrink=0.82, label="dB")
     ax = axes[1, 1]
     im = ax.imshow(score, cmap="magma", vmin=0,
                    vmax=float(np.nanpercentile(score, 99.5)), extent=ext)
-    ax.set_title("S_anom composite score (adaptive indicator)", fontsize=8)
+    ax.set_title("Two-sided composite score Z(|delta|)*I(|delta|>3.5)"
+                 "*(1+Z(D_vol))", fontsize=8)
     fig.colorbar(im, ax=ax, shrink=0.82)
     for a in axes.flat:
         a.tick_params(labelsize=6)
-    fig.savefig(OUT_PLATE)
+    fig.savefig(out_plate)
     plt.close(fig)
 
     import scipy, skimage, shapely  # noqa: F401
-    OUT_PLATE_MANIFEST.write_text(json.dumps({
-        "artifact": str(OUT_PLATE.relative_to(ROOT)),
+    out_plate_manifest.write_text(json.dumps({
+        "artifact": str(out_plate.relative_to(ROOT)),
         "mode": "live same-pass L/S delta (real flight data)",
-        "l_granule": L_GRANULE, "s_granule": S_GRANULE,
+        "l_granule": pair["l"], "s_granule": pair["s"],
         "s_pol_mode": s_pol_mode,
-        "l_npz_sha256": sha256(OUT_L_NPZ),
+        "l_npz_sha256": sha256(out_l_npz),
         "s_npz_sha256": sha256(s_npz_path),
-        "sha256": sha256(OUT_PLATE),
+        "sha256": sha256(out_plate),
         "synthetic": False, "target": "thar_jaisalmer_core",
         "window": "course_subwindow",
         "software": {"matplotlib": matplotlib.__version__,
@@ -427,22 +534,26 @@ def stage_delta():
                      "scikit-image": skimage.__version__,
                      "shapely": shapely.__version__},
         "utc": utc_now()}, indent=1, sort_keys=True) + "\n")
-    print("plate ->", OUT_PLATE)
+    print("plate ->", out_plate)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", choices=["l", "delta", "all"], default="delta")
+    ap.add_argument("--pair", choices=["033", "034"], default="033",
+                    help="same-pass L/S pair (cycle tag; 033: DHDH+CRNA "
+                         "2026-10-23, 034: QPDH+CRNA 2026-11-04)")
     args = ap.parse_args()
     token = (os.environ.get("SUBTERRA_EDL_TOKEN")
              or os.environ.get("EARTHDATA_TOKEN") or "")
     token_file = Path("/home/z/my-project/.edl_token")
     if not token and token_file.exists():
         token = token_file.read_text().strip()
+    pair = _pair(args.pair)
     if args.stage in ("l", "all"):
-        stage_l(token)
+        stage_l(token, pair)
     if args.stage in ("delta", "all"):
-        stage_delta()
+        stage_delta(pair)
 
 
 if __name__ == "__main__":

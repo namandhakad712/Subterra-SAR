@@ -27,15 +27,30 @@ targets:
     max_precip_7d_mm: 2.0
     max_slope_deg: 10.0
     temporal: ["2026-10-21", "2026-11-28"]
+    # Round-8 surgical fix directive item 2: the 041_A_014 frame carries a
+    # SE moisture/incidence gradient -- normalize it away with a degree-1
+    # 2-D polynomial range-ramp detrend BEFORE Frangi filtering.
+    detrend_range_ramp: true
 
-  - id: "ladakh_shyok_fan"
-    name: "Nubra-Shyok Hyper-Arid Cold Desert Alluvial Fan"
-    bbox: [77.25, 34.50, 77.75, 34.85]
-    hypothesis: "Sub-surface glacio-fluvial paleochannels beneath dry talus/sand"
-    max_ndvi: 0.12
-    max_precip_7d_mm: 3.0
-    max_slope_deg: 18.0
+  - id: "sahara_selima_wadihowar"
+    name: "Eastern Sahara Selima Sand Sheet / Wadi Howar Positive Control"
+    bbox: [29.0, 15.6, 32.0, 17.2]
+    hypothesis: >-
+      POSITIVE-CONTROL testbed (round-8 directive item 5, replacing
+      ladakh_shyok_fan which imaged the ACTIVE Shyok-Nubra river
+      confluence, not a buried channel): the Wadi Howar 'radar river' --
+      the SIR-A/SIR-C/PALSAR-documented (McCauley et al. 1986; Schaber et
+      al. 1986; Pachur & Kroepelin 1987) buried paleodrainage across the
+      Selima Sand Sheet / eastern Sahara -- must be RECOVERED end-to-end
+      to validate the chain against ground truth (radar imaging depth
+      <= 1.5 m hyperarid; RR-1 dark unconsolidated fill + RR-2 bright
+      calcrete/cemented gravel reaches).
+    max_ndvi: 0.06
+    max_precip_7d_mm: 1.0
+    max_slope_deg: 8.0
     temporal: ["2026-10-21", "2026-11-28"]
+    subwindow_center: [30.5, 16.4]
+    subwindow_basis: "Wadi Howar trunk reach between Jebel Marra and the Nile confluence (McCauley et al. 1986 radar rivers); positive-control window"
 
 # NISAR collections probed per target (validated + provisional short names)
 nisar_collections:

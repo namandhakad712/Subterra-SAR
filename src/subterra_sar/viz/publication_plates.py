@@ -141,21 +141,31 @@ def make_live_plate(scene, dec, det, result, out_path, dpi=300):
     fig.colorbar(im, ax=ax, shrink=0.75, label="dB")
 
     ax = axes[0, 1]
-    im = ax.imshow(dec["d_vol"], extent=extent, origin="upper",
-                   cmap="viridis", vmin=0, vmax=0.35)
-    ax.set_title(r"(b) Cross-pol fraction $D_{vol}$ (dual-pol)", fontsize=10)
+    # round-8: robust percentile scaling (p2-p98) instead of the hard
+    # 0.35 clip that saturated panel (b) solid yellow
+    dv = dec["d_vol"]
+    dv_max = float(np.nanpercentile(dv, 98))
+    if not np.isfinite(dv_max) or dv_max <= 0:
+        dv_max = 0.35
+    im = ax.imshow(dv, extent=extent, origin="upper",
+                   cmap="viridis", vmin=0, vmax=dv_max)
+    ax.set_title(r"(b) Cross-pol fraction $D_{vol}$ (dual-pol, p2-p98 scale)",
+                 fontsize=10)
     fig.colorbar(im, ax=ax, shrink=0.75, label="D_vol")
 
     ax = axes[1, 0]
     if dec.get("delta_sigma_sub_db") is not None:
         panel_c = dec["delta_sigma_sub_db"]
-        ax.set_title(r"(c) L-band subsurface $\Delta\sigma_{sub}$ (dB)",
-                     fontsize=10)
+        ax.set_title(r"(c) L-band subsurface $\Delta\sigma_{sub}$ (dB, "
+                     "Span-based two-sided)", fontsize=10)
         cmap_c, vmin_c, vmax_c = "RdBu_r", -6, 12
     else:
-        panel_c = dec["dark_contrast_db"]
-        ax.set_title("(c) Dark-contrast surrogate (dB, L-only mode)",
-                     fontsize=10)
+        # round-8: two-sided local-background contrast (BOTH RR-1 dark fill
+        # and RR-2 bright calcrete; McCauley et al. 1986)
+        panel_c = dec.get("two_sided_local_contrast_db",
+                          dec.get("dark_contrast_db"))
+        ax.set_title("(c) Two-sided local contrast |L-HH - local median| "
+                     "(dB, L-only)", fontsize=10)
         cmap_c, vmin_c, vmax_c = "magma", -2, 12
     im = ax.imshow(panel_c, extent=extent, origin="upper", cmap=cmap_c,
                    vmin=vmin_c, vmax=vmax_c)

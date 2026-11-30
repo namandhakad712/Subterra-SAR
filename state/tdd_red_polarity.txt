@@ -1,0 +1,10 @@
+../../.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_polarity_two_sided.py:23: in <module>
+    from subterra_sar.physics.decomposition import (
+E   ImportError: cannot import name 'compact_span_power' from 'subterra_sar.physics.decomposition' (/home/z/my-project/subterra-sar/src/subterra_sar/physics/decomposition.py)
+=========================== short test summary info ============================
+ERROR tests/test_polarity_two_sided.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.13s

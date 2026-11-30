@@ -146,10 +146,13 @@ def _extract_subtile(h5_path, center_lon, center_lat, half_m, out_npz):
         xc, yc = transformer.transform(center_lon, center_lat)
         window = (xc - half_m, yc - half_m, xc + half_m, yc + half_m)
         data = reader.read_bbox(window)
-        np.savez_compressed(
-            out_npz, HH=data["HH"], HV=data["HV"], x=data["x"], y=data["y"],
-            epsg=np.int64(data["epsg"]), granule_id=data["granule_id"],
-            pol_mode=reader.pol_mode)
+        save = dict(HH=data["HH"], HV=data["HV"], x=data["x"], y=data["y"],
+                    epsg=np.int64(data["epsg"]),
+                    granule_id=data["granule_id"],
+                    pol_mode=reader.pol_mode)
+        if "VV" in data:                # CRNA compact RVRV / full-pol VVVV
+            save["VV"] = data["VV"]
+        np.savez_compressed(out_npz, **save)
         with open(out_npz, "rb") as fh:
             sha = hashlib.sha256(fh.read()).hexdigest()
         hh = np.asarray(data["HH"], dtype=float)

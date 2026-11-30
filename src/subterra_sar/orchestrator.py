@@ -40,7 +40,10 @@ from .ingest.auxdata import (
 from .physics.decomposition import (
     LAMBDA_M, anomaly_score_l_only, depolarization_index,
     filter_covariance_channels, idealized_burial_depth_m, lin_to_db,
-    skin_depth, subsurface_decomposition,
+    skin_depth, subsurface_decomposition, two_sided_local_contrast_db,
+)
+from .physics.radiometry import (
+    erode_valid_mask, range_ramp_detrend, robust_zscore,
 )
 from .sim.synthetic_scene import make_validation_scene
 
@@ -712,6 +715,18 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
     url2, acq2 = sec.get("url"), sec.get("acq")
 
     # -- Agent 2: decomposition (blueprint or honest L-only surrogate) ------
+    # -- round-8 item 2: erode the valid mask 500 m inward; every
+    # percentile/MAD statistic below is computed strictly inside it ----
+    valid_e = erode_valid_mask(valid, 500.0, pixel_m=20.0)
+    tel["valid_mask_erosion"] = {
+        "erosion_m": 500.0, "pixel_m": 20.0,
+        "valid_fraction_before": round(float(valid.mean()), 4),
+        "valid_fraction_after": round(float(valid_e.mean()), 4),
+        "reason": ("GCOV swath boundaries and frame edges contaminate a "
+                    "~500 m fringe; the Thar 164_D_075 diagonal no-data "
+                    "swath edge was polluting MAD z-scores and stealing "
+                    "the 99.5th percentile threshold")}
+
     s_read_ok = False
     dec = None
     if s_band_present and s_hh is not None:
@@ -722,25 +737,40 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
         lf = filter_covariance_channels(hh_f, hv_f, None)
         d_vol = depolarization_index(lf["HV"], lf["HH"], None)
         l_hh_db = lin_to_db(lf["HH"])
-        score = anomaly_score_l_only(lf["HH"], d_vol)
-        contrast = float(np.nanmedian(l_hh_db)) - l_hh_db
+        detrend_note = None
+        if target_cfg.get("detrend_range_ramp"):
+            # round-8 item 2 (Kutch 041_A_014): remove the SE moisture /
+            # incidence range ramp BEFORE the contrast + Frangi filter
+            l_hh_db = range_ramp_detrend(l_hh_db, mask=valid_e, degree=1)
+            detrend_note = ("range_ramp_detrend degree=1 (Kutch 041_A_014 "
+                            "SE moisture/incidence gradient)")
+        # round-8 item 1: TWO-SIDED local-background contrast
+        # |L_HH_dB - local_median(2.5 km)| -- BOTH RR-1 dark fill and RR-2
+        # bright calcrete score positively (McCauley et al. 1986)
+        contrast = two_sided_local_contrast_db(
+            l_hh_db, valid_mask=valid_e, window_m=2500.0, pixel_m=20.0)
+        score = (robust_zscore(contrast, mask=valid_e)
+                 * (1.0 + robust_zscore(d_vol, mask=valid_e)))
+        score = np.where(valid_e, score, 0.0)
+        contrast = np.where(valid_e, contrast, 0.0)
         dec = {
             "pol_mode": pol_mode,
             "l_hh_db": l_hh_db.astype(np.float32),
             "d_vol": d_vol.astype(np.float32),
             "s_anom": score.astype(np.float32),
             "delta_sigma_sub_db": None, "s_hh_db": None,
-            "dark_contrast_db": contrast.astype(np.float32),
+            "two_sided_local_contrast_db": contrast.astype(np.float32),
+            "range_detrend": detrend_note,
         }
     if dec.get("delta_sigma_sub_db") is not None:
         score = dec["s_anom"]
         contrast = dec["delta_sigma_sub_db"]
-        contrast_label = "delta_sigma_sub_db"
-        score_model = "blueprint_s_anom"
+        contrast_label = "delta_sigma_sub_db (Span-based, two-sided)"
+        score_model = "SPAN_TWO_SIDED_s_anom (round-8)"
     else:
-        contrast_label = ("dark_contrast_db (L-only surrogate; positive = "
-                          "darker than scene median)")
-        score_model = "L_ONLY_SURROGATE_s_live"
+        contrast_label = ("two_sided_local_contrast_db (L-only surrogate; "
+                          "BOTH RR-1 dark and RR-2 bright, McCauley 1986)")
+        score_model = "L_ONLY_TWO_SIDED_s_live (round-8)"
 
     # -- Agent 3: detection --------------------------------------------------
     m = mining or {}
@@ -754,10 +784,11 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
         max_sinuosity=m.get("max_sinuosity", 2.8))
     geo = {"x0": float(x20[0]), "y_top": float(y20[0])}
     det1 = run_detection(score, contrast, dec["d_vol"], 20.0, geo=geo,
-                         prefix=f"{tid}-LIVE", **det_kwargs)
+                         prefix=f"{tid}-LIVE", valid_mask=valid_e,
+                         **det_kwargs)
     candidates, extra_rej = [], []
     for cand in det1["candidates"]:
-        inv_frac = float(1.0 - valid[cand.skel_rows, cand.skel_cols].mean())
+        inv_frac = float(1.0 - valid_e[cand.skel_rows, cand.skel_cols].mean())
         if inv_frac > 0.15:
             extra_rej.append({
                 "stage": "LIVE_PRE_FILTER", "gate": "GATE0",
@@ -775,11 +806,19 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
         try:
             lf2 = filter_covariance_channels(ing["hh2f"], ing["hv2f"], None)
             d_vol2 = depolarization_index(lf2["HV"], lf2["HH"], None)
-            score2 = anomaly_score_l_only(lf2["HH"], d_vol2)
             l2db = lin_to_db(lf2["HH"])
-            contrast2 = float(np.nanmedian(l2db)) - l2db
+            if target_cfg.get("detrend_range_ramp"):
+                l2db = range_ramp_detrend(l2db, mask=valid_e, degree=1)
+            # round-8: two-sided local contrast on the second date too
+            contrast2 = two_sided_local_contrast_db(
+                l2db, valid_mask=valid_e, window_m=2500.0, pixel_m=20.0)
+            score2 = (robust_zscore(contrast2, mask=valid_e)
+                      * (1.0 + robust_zscore(d_vol2, mask=valid_e)))
+            score2 = np.where(valid_e, score2, 0.0)
+            contrast2 = np.where(valid_e, contrast2, 0.0)
             det2 = run_detection(score2, contrast2, d_vol2, 20.0, geo=geo,
-                                 prefix=f"{tid}-LIVE-D2", **det_kwargs)
+                                 prefix=f"{tid}-LIVE-D2", valid_mask=valid_e,
+                                 **det_kwargs)
             dec2 = {"contrast": contrast2,
                     "granule_id": (meta.get("granule_secondary")
                                    or {}).get("id")}
