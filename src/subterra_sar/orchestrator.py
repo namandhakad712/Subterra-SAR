@@ -546,6 +546,31 @@ def _live_ingest(target_cfg, collections, root, tel, result, *,
             "hv2f": hv2f, "valid2": valid2, "slope": slope, "meta": meta}
 
 
+def _mission_center(target_cfg):
+    """Mission subwindow centre for live scans.
+
+    Explicit course-informed `subwindow_center: [lon, lat]` in the target
+    config wins (round 6: Kar 2020, PINSA 86:405, maps the buried
+    Saraswati paleo-valley ~25-45 km west of the Thar AOI centre);
+    otherwise the AOI bbox centre is used exactly as before. Returns
+    (lon, lat, source) with source in {"config", "aoi_center",
+    "aoi_center_invalid_subwindow_center_ignored"}.
+    """
+    bbox = [float(v) for v in target_cfg["bbox"]]
+    lat_c = (bbox[1] + bbox[3]) / 2.0
+    lon_c = (bbox[0] + bbox[2]) / 2.0
+    sub = target_cfg.get("subwindow_center")
+    if isinstance(sub, (list, tuple)) and len(sub) == 2:
+        try:
+            lon_c, lat_c = float(sub[0]), float(sub[1])
+            return lon_c, lat_c, "config"
+        except (TypeError, ValueError):
+            pass
+    if sub is not None:
+        return lon_c, lat_c, "aoi_center_invalid_subwindow_center_ignored"
+    return lon_c, lat_c, "aoi_center"
+
+
 def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
                   open_reader=None, request_fn=None, precip_fetch=None,
                   slope_fetch=None, osm_fetch=None, token=None,
@@ -565,13 +590,16 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
 
     tid = target_cfg["id"]
     bbox = [float(v) for v in target_cfg["bbox"]]
-    lat_c = (bbox[1] + bbox[3]) / 2.0
-    lon_c = (bbox[0] + bbox[2]) / 2.0
+    lon_c, lat_c, center_source = _mission_center(target_cfg)
     decision_p = float((verification or {}).get("p_value_max", 0.001))
     result = {"mode": "live", "target_id": tid, "status": "PENDING",
               "verified": [], "screened": [], "rejections": [],
               "decision_threshold_p": decision_p}
-    tel = {"mode": "live", "utc": utc_now(), "target_id": tid}
+    tel = {"mode": "live", "utc": utc_now(), "target_id": tid,
+           "subwindow": {"center_lon": lon_c, "center_lat": lat_c,
+                          "source": center_source,
+                          "half_m": float(subtile_half_m),
+                          "basis": target_cfg.get("subwindow_basis")}}
 
     root = Path(out_dir) if out_dir else None
     cache_npz = (root / "data" / "interim" / f"{tid}_live_ingest.npz"

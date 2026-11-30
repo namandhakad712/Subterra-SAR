@@ -10,6 +10,14 @@ targets:
     max_precip_7d_mm: 2.0
     max_slope_deg: 12.0
     temporal: ["2026-10-21", "2026-11-28"]
+    # Course-informed subwindow placement (round 6): Kar (2020, PINSA
+    # 86:405) maps the buried Saraswati paleo-valley through Anupgarh ->
+    # Khajuwala -> Tanot -> Shahgarh -> Umarkot; the Tanot-Shahgarh reach
+    # passes ~25-45 km WEST of the previous AOI-centre subwindow (70.75E,
+    # 27.0N). PRIMARY placement on that reach (waypoint-polyline
+    # interpolation; Kar 2020 Fig. 1 red-line geometry UNVERIFIED):
+    subwindow_center: [70.30, 27.20]
+    subwindow_basis: "Kar 2020 PINSA 86:405 Anupgarh-Khajuwala-Tanot-Shahgarh paleo-valley reach; waypoint-polyline interpolation"
 
   - id: "kutch_northern_margin"
     name: "Great Rann of Kutch Paleoshoreline & Allah Bund Margin"
