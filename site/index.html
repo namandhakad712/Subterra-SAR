@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SubTerra-SAR — NISAR subsurface paleochannel discovery</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#101a2e; --panel2:#0d1626; --ink:#e8eefc; --dim:#9db0d0;
+    --accent:#5ac8fa; --accent2:#7ee0a3; --warn:#ffd166; --line:#22304d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+  header{padding:54px 0 30px;border-bottom:1px solid var(--line);
+        background:linear-gradient(180deg,#0c1526 0%,var(--bg) 100%)}
+  h1{font-size:2.15rem;margin:0 0 6px;letter-spacing:.4px}
+  .sub{color:var(--dim);font-size:1.06rem;max-width:70ch}
+  .badges{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .badge{border:1px solid var(--line);background:var(--panel);border-radius:999px;
+         padding:4px 12px;font-size:.82rem;color:var(--dim)}
+  .badge b{color:var(--ink);font-weight:600}
+  .badge.ok b{color:var(--accent2)}
+  section{padding:34px 0 6px}
+  h2{font-size:1.28rem;margin:0 0 14px;color:var(--accent);
+     border-bottom:1px solid var(--line);padding-bottom:8px}
+  h2 .n{color:var(--dim);font-weight:400;margin-right:8px}
+  table{border-collapse:collapse;width:100%;font-size:.92rem}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--panel);color:var(--dim);font-weight:600;white-space:nowrap}
+  td code, p code{font-family:ui-monospace,Consolas,monospace;font-size:.86em;
+      background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 5px;
+      color:#c7e3ff;word-break:break-all}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .card h3{margin:0 0 8px;font-size:1.0rem;color:var(--ink)}
+  .card p{margin:6px 0;color:var(--dim);font-size:.92rem}
+  .callout{border:1px solid #1f4a37;background:#0f2118;border-radius:10px;
+           padding:14px 18px;margin:0 0 16px}
+  .callout .t{color:var(--accent2);font-weight:700}
+  .callout p{margin:6px 0 0;color:#cfe8d8;font-size:.95rem}
+  .figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+         padding:12px}
+  figure img{width:100%;height:auto;border-radius:6px;display:block}
+  figcaption{color:var(--dim);font-size:.82rem;margin-top:8px}
+  ul.plain{list-style:none;padding:0;margin:0}
+  ul.plain li{padding:5px 0 5px 22px;position:relative;color:var(--dim);font-size:.95rem}
+  ul.plain li::before{content:"–";position:absolute;left:4px;color:var(--accent)}
+  footer{margin-top:44px;padding:20px 0 34px;border-top:1px solid var(--line);
+         color:var(--dim);font-size:.86rem}
+  .mono{font-family:ui-monospace,Consolas,monospace}
+  .ok{color:var(--accent2);font-weight:600}
+  .warn{color:var(--warn);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>SubTerra-SAR</h1>
+    <div class="sub">Dual-frequency (L-band 24&nbsp;cm + S-band 9.4&nbsp;cm) <b>NISAR subsurface
+    paleochannel discovery</b> with adversarial falsification, 100%-provenance
+    auditing, and a deterministic multi-agent orchestration pipeline.</div>
+    <div class="badges">
+      <span class="badge ok">status: <b>live round complete · S-band channel unlocked</b></span>
+      <span class="badge">tests: <b>71/71 green</b></span>
+      <span class="badge">live verified anomalies: <b>0 (zero fabrication)</b></span>
+      <span class="badge">AOIs scanned live: <b>3/3</b></span>
+      <span class="badge">NISAR S-band granules found: <b>31/31 online</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section id="breakthrough">
+  <h2><span class="n">01</span>Round-6 breakthroughs (2026-11-30)</h2>
+  <div class="callout">
+    <span class="t">S-BAND CONTROL CHANNEL UNLOCKED.</span>
+    <p>NISAR S-band GCOV was never on ASF/NASA — it lives on ISRO's
+    <b>Bhoonidhi</b> portal. A telemetry-first API client
+    (<code>src/subterra_sar/ingest/bhoonidhi.py</code>, 12 offline tests) ran
+    an honest census on a GitHub Actions runner and found
+    <b>31/31 Online=Y</b> <code>NISAR_SSAR_GCOV</code> granules over the Thar
+    AOI, including <b>same-satellite-pass L+S pairs</b>: S2
+    <code>033_164_D_075</code> CRNA (2026-10-23T14:05:20) is the same pass as
+    validated L2 <code>033_164_D_075</code> DHDH (2026-10-23T14:05:21) —
+    native co-registered L/S for the blueprint's
+    <code>delta_sigma_sub</code> decomposition and the previously-withheld
+    burial-depth inversion.</p>
+  </div>
+  <div class="callout">
+    <span class="t">COURSE-INFORMED SUBWINDOW.</span>
+    <p>Kar (2020, PINSA 86:405) maps the buried Saraswati paleo-valley
+    (Anupgarh → Khajuwala → Tanot → Shahgarh → Umarkot) running
+    <b>~25-45 km west</b> of the original AOI-centre scan tile. The Thar
+    subwindow was re-placed onto the Tanot–Shahgarh reach
+    (<code>subwindow_center [70.30, 27.20]</code>) and the live scan
+    auto-switched to the covering frame <code>164_D_075</code> with a real
+    24-day temporal pair. Full waypoint table + the Gate-2.5
+    dune-crest-azimuth design: <a
+    href="https://github.com/namandhakad712/Subterra-SAR/blob/main/docs/paleochannel_course.md">docs/paleochannel_course.md</a>.</p>
+  </div>
+</section>
+
+<section id="live">
+  <h2><span class="n">02</span>Live scans on REAL NISAR granules (Agents 1-5)</h2>
+  <table>
+    <tr><th>AOI</th><th>Primary / secondary granules (real 24-day pairs)</th><th>Funnel</th><th>Outcome</th></tr>
+    <tr>
+      <td><b>Thar / Jaisalmer</b><br>(paleo-valley reach)</td>
+      <td class="mono" style="font-size:.78rem">L2 033_164_D_075 DHDH 2026-10-23<br>L2 035_164_D_075 DHDH 2026-11-16</td>
+      <td>273 raw → 0 candidates</td>
+      <td class="warn">no detection</td>
+    </tr>
+    <tr>
+      <td><b>Thar / Jaisalmer</b><br>(AOI centre, 2026-11-29)</td>
+      <td class="mono" style="font-size:.78rem">L2 034_063_D_075 DHDH 2026-10-28<br>L2 036_063_D_075 DHDH 2026-11-21</td>
+      <td>256 raw → 0 candidates</td>
+      <td class="warn">no detection</td>
+    </tr>
+    <tr>
+      <td><b>Kutch northern margin</b></td>
+      <td class="mono" style="font-size:.78rem">L2 034_041_A_014 DHDH 2026-10-27<br>L2 035_041_A_014 DHDH 2026-11-08</td>
+      <td>343 raw → 0 candidates</td>
+      <td class="warn">no detection</td>
+    </tr>
+    <tr>
+      <td><b>Ladakh Shyok fan</b></td>
+      <td class="mono" style="font-size:.78rem">L2 034_055_A_019 DHDH 2026-10-28<br>L2 036_055_A_019 DHDH 2026-11-21</td>
+      <td>296 raw → 0 candidates</td>
+      <td class="warn">no detection</td>
+    </tr>
+  </table>
+  <p style="color:var(--dim);font-size:.92rem">Honest summary: 1,168 raw
+  ridge fragments across four scans, every one falsified at target scales
+  (largest coherent ridge 1.71&nbsp;km &lt; 2.0&nbsp;km minimum; sensitivity
+  analysis over 99.5–98.0&nbsp;pct thresholds × σ&nbsp;1–16&nbsp;px). Zero
+  fabricated features in the live catalog — <b>by design</b>. Full telemetry:
+  <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/AUDIT_CERTIFICATE.md">AUDIT_CERTIFICATE.md</a>.</p>
+</section>
+
+<section id="science">
+  <h2><span class="n">03</span>Scientific core</h2>
+  <div class="grid">
+    <div class="card"><h3>Physics</h3>
+      <table>
+        <tr><th>Skin depth (dry sand)</th><td class="mono">δ_p = λ₀ / (2π ε″) — L: 3.18 m, S: 1.24 m</td></tr>
+        <tr><th>Subsurface differential</th><td class="mono">Δσ_sub = 10log₁₀(L_HH) − 10log₁₀(S_HH)</td></tr>
+        <tr><th>Dual-pol depolarization</th><td class="mono">D_vol,dp = 2·L_HV / (L_HH + 2·L_HV)</td></tr>
+        <tr><th>Burial depth (idealized)</th><td class="mono">d = Δσ·δ_p / 17.37</td></tr>
+      </table>
+    </div>
+    <div class="card"><h3>Adversarial falsification</h3>
+      <ul class="plain">
+        <li>G1 OSM infrastructure overlap</li>
+        <li>G2 Copernicus GLO-30 slope (real, windowed COG)</li>
+        <li>G3 Open-Meteo ERA5 precip + NDVI (logged substitutions)</li>
+        <li>G4 3-panel chip + VLM review (surrogate logged; orchestration-level
+            VLM review recorded on the real plate)</li>
+        <li>Monte Carlo truth audit (N=1000, p&lt;0.001) + real multi-date persistence</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Ingest engineering</h3>
+      <ul class="plain">
+        <li>EDL bearer-JWT route → ASF egress proxy mints presigned CloudFront URLs (HTTP 303)</li>
+        <li>24-way parallel byte-range chunk GETs, gzip+shuffle filter-mask decode (6&nbsp;GB files, 0 full downloads)</li>
+        <li>Frame-grouped AOI-coverage probes (nominal footprints ≠ valid masks)</li>
+        <li>Bhoonidhi STAC search + paced downloads (2/min; 412/429/404/504 contract)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="figures">
+  <h2><span class="n">04</span>Real-data plates</h2>
+  <div class="figures">
+    <figure>
+      <img src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/thar_jaisalmer_core_live_coursewin_plate_300dpi.png"
+           alt="Thar course-window live plate: L-HH dB, D_vol, dark-contrast surrogate, score">
+      <figcaption>Thar — course-informed subwindow (70.30E, 27.20N; frame
+      164_D_075; paleo-valley reach). 4-panel: L-HH dB · D_vol ·
+      dark-contrast surrogate · L-only score.</figcaption>
+    </figure>
+    <figure>
+      <img src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/kutch_northern_margin_live_plate_300dpi.png"
+           alt="Kutch live plate">
+      <figcaption>Kutch northern margin — frame 041_A_014, Rann of Kutch
+      paleoshoreline &amp; Allah Bund margin.</figcaption>
+    </figure>
+    <figure>
+      <img src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/ladakh_shyok_fan_live_plate_300dpi.png"
+           alt="Ladakh live plate">
+      <figcaption>Ladakh Nubra–Shyok hyper-arid alluvial fan — frame
+      055_A_019.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="targets">
+  <h2><span class="n">05</span>Targets &amp; records</h2>
+  <table>
+    <tr><th>AOI</th><th>Hypothesis</th><th>Bbox (lon/lat)</th><th>Subwindow</th></tr>
+    <tr><td><b>thar_jaisalmer_core</b></td><td>Buried Ghaggar-Hakra / Sarasvati tributary paleochannels beneath 1–4 m aeolian sand</td><td class="mono" style="font-size:.8rem">70.35, 26.65, 71.15, 27.35</td><td class="mono" style="font-size:.8rem">70.30, 27.20 (course-informed)</td></tr>
+    <tr><td><b>kutch_northern_margin</b></td><td>Buried distributary channels and coseismic uplift scarps</td><td class="mono" style="font-size:.8rem">69.40, 23.85, 70.20, 24.40</td><td class="mono" style="font-size:.8rem">AOI centre</td></tr>
+    <tr><td><b>ladakh_shyok_fan</b></td><td>Sub-surface glacio-fluvial paleochannels beneath dry talus/sand</td><td class="mono" style="font-size:.8rem">77.25, 34.50, 77.75, 34.85</td><td class="mono" style="font-size:.8rem">AOI centre</td></tr>
+  </table>
+  <p style="color:var(--dim);font-size:.92rem">Every artifact carries a
+  sidecar manifest (UTC, SHA-256, seed, EPSG, software hash). Machine
+  record: <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/state/run_manifest.json">state/run_manifest.json</a>
+  · S-band census: <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/state/bhoonidhi_sband_census.json">state/bhoonidhi_sband_census.json</a>
+  · Literature basis (31 verified sources): <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/docs/literature_review.md">docs/literature_review.md</a></p>
+</section>
+
+<footer class="wrap">
+  Project SubTerra-SAR · Agent-0 orchestration · every number on this page is
+  traceable to a committed record with SHA-256 provenance ·
+  <a href="https://github.com/namandhakad712/Subterra-SAR">github.com/namandhakad712/Subterra-SAR</a>
+  · <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf">preprint (PDF)</a>
+  · MIT license
+</footer>
+</div>
+</body>
+</html>
