@@ -243,6 +243,51 @@ def build_audit_certificate(run_manifest, path):
                      "live ingest attempt above).")
         lines.append("")
 
+    # -- round-7 records: same-pass L/S delta + Gate 2.5 live field ---------
+    r7 = run_manifest.get("round7") or {}
+    if any(r7.get(k) for k in ("ls_delta", "glo30_orientation",
+                               "sband_inscene")):
+        lines.append("## 1c. Round-7 records: same-pass L/S delta_sigma_sub, "
+                     "Gate 2.5 GLO-30 orientation field, S-band prior "
+                     "re-estimate")
+        lines.append("")
+        ls7 = r7.get("ls_delta") or {}
+        if ls7:
+            lines.append(f"- Same-pass L/S delta_sigma_sub (course subwindow, "
+                         f"blueprint eq. chain): **{ls7.get('status')}**")
+            lines.append(f"- L granule `{ls7.get('l_granule')}` (acq "
+                         f"{ls7.get('l_utc')}) + S granule "
+                         f"`{ls7.get('s_granule')}` (acq {ls7.get('s_utc')}, "
+                         f"compact-pol RHRH->HH) — same pass, "
+                         f"{ls7.get('delta_seconds')} s apart")
+            lines.append(f"- Background matching (dimmest tercile) offset: "
+                         f"{ls7.get('offset_db')} dB")
+            lines.append(f"- Detection funnel: {ls7.get('raw_components')} "
+                         f"raw components -> {ls7.get('n_candidates')} "
+                         f"candidates -> {ls7.get('n_screened')} gate "
+                         f"survivors (honest no-detection if 0)")
+            lines.append(f"- Indicator calibration: fixed -16 dB flags "
+                         f"{ls7.get('fixed_minus16_fraction')} of the "
+                         f"filtered scene; scene-adaptive (2.5th pct) flags "
+                         f"{ls7.get('adaptive_fraction')}")
+        g = r7.get("glo30_orientation") or {}
+        if g:
+            lines.append(f"- Gate 2.5 orientation field (public Copernicus "
+                         f"GLO-30, real DEM): valid fraction "
+                         f"{g.get('valid_fraction')}, crest mode(s) "
+                         f"{g.get('crest_azimuth_modes_deg')} deg, "
+                         f"wavelength {g.get('wavelength_m')} m, "
+                         f"{g.get('crest_skeleton_lines')} skeletonised "
+                         f"crest lines")
+        sb = r7.get("sband_inscene") or {}
+        if sb:
+            lines.append(f"- S-band DHNA in-scene stats (course subwindow): "
+                         f"scene median **{sb.get('scene_median_db')} dB** vs "
+                         f"[UNVERIFIED] prior -18 dB — the prior is "
+                         f"{sb.get('prior_delta_db')} dB too dark; indicator "
+                         f"recalibrated scene-adaptive")
+        lines.append("")
+
     lines.append("## 2. Synthetic validation campaign (NON-FLIGHT, machinery proof)")
     lines.append("")
     lines.append("| Target | km2 scanned | raw comps | candidates | G1 rej | G2 rej | G3 rej | G4 rej | verified | MC p (best) |")

@@ -64,8 +64,8 @@
     paleochannel discovery</b> with adversarial falsification, 100%-provenance
     auditing, and a deterministic multi-agent orchestration pipeline.</div>
     <div class="badges">
-      <span class="badge ok">status: <b>live round complete · S-band channel unlocked</b></span>
-      <span class="badge">tests: <b>71/71 green</b></span>
+      <span class="badge ok">status: <b>same-pass L/S delta computed · Gate 2.5 live</b></span>
+      <span class="badge">tests: <b>104/104 green</b></span>
       <span class="badge">live verified anomalies: <b>0 (zero fabrication)</b></span>
       <span class="badge">AOIs scanned live: <b>3/3</b></span>
       <span class="badge">NISAR S-band granules found: <b>31/31 online</b></span>
@@ -75,8 +75,51 @@
 
 <div class="wrap">
 
+<section id="round7">
+  <h2><span class="n">01</span>Round-7 breakthroughs (2026-11-30)</h2>
+  <div class="callout">
+    <span class="t">SAME-PASS L/S DELTA_SIGMA_SUB COMPUTED (blueprint eq. chain, live).</span>
+    <p>The blueprint computation that was withheld in L-only mode now ran on
+    REAL data: L2 <code>033_164_D_075</code> DHDH (2026-10-23T14:05:21, ASF
+    bearer byte-range) and S2 <code>033_164_D_075</code> CRNA
+    (2026-10-23T14:05:20, Bhoonidhi) — the <b>same NISAR pass 1&nbsp;s
+    apart</b> — over the course subwindow. Both native 10&nbsp;m grids
+    block-mean'd to the 20&nbsp;m mission grid, Refined-Lee filtered,
+    background-matched over the dimmest tercile (offset −3.52&nbsp;dB).
+    <b>No ≥2&nbsp;km candidates at the calibrated thresholds</b>
+    (123 raw components, all &lt;1.5&nbsp;km spurs) — an honest no-detection
+    with full funnel telemetry
+    (<code>state/ls_delta_round7.json</code>).</p>
+  </div>
+  <div class="callout">
+    <span class="t">REAL-DATA CALIBRATION CORRECTIONS.</span>
+    <p>(1) The [UNVERIFIED] −18&nbsp;dB S-band prior is now re-estimated from
+    real flight data: the S-band DHNA scene median over the course window is
+    <b>−13.57&nbsp;dB</b> (~4&nbsp;dB above the prior); the fixed
+    S&nbsp;&lt;&nbsp;−16&nbsp;dB indicator would flag <b>21%</b> of pixels,
+    not the intended 2–3% — the live indicator is now scene-adaptive
+    (filtered 2.5th percentile ⇒ 2.5%), both fractions recorded.
+    (2) Bhoonidhi <b>compact-pol CRNA products carry RHRH/RHRV/RVRV</b>
+    covariance terms, not HHHH/HVHV — the reader now maps them onto
+    HH/HV/VV (pol_mode="compact", recorded per subtile) after the round-6
+    12.6&nbsp;GB download failed extraction on exactly that mismatch.</p>
+  </div>
+  <div class="callout">
+    <span class="t">GATE 2.5 DUNE-CREST ALIGNMENT: LIVE ON REAL DEM.</span>
+    <p>The interdune-confounder gate (Gate-4 review's #1 false-positive
+    mechanism) is implemented (TDD, 21 tests) and wired live to the public
+    <b>Copernicus GLO-30</b> DEM (anonymous S3; flat tile keys, no release
+    prefix). Real course-window orientation field: <b>2.5&nbsp;M valid dune
+    pixels</b>, dominant crest mode <b>20.3°</b> (NNE-SSW) at 3.8&nbsp;km
+    wavelength, median relief 23&nbsp;m, 172 skeletonised crest lines. A
+    mapped N-S paleo-valley course sits ~20-45° off the crests — separable
+    from interdunes (Δ≈0-10°) exactly as designed
+    (<code>state/glo30_orientation_stats.json</code>).</p>
+  </div>
+</section>
+
 <section id="breakthrough">
-  <h2><span class="n">01</span>Round-6 breakthroughs (2026-11-30)</h2>
+  <h2><span class="n">02</span>Round-6 breakthroughs (2026-11-30)</h2>
   <div class="callout">
     <span class="t">S-BAND CONTROL CHANNEL UNLOCKED.</span>
     <p>NISAR S-band GCOV was never on ASF/NASA — it lives on ISRO's
@@ -106,7 +149,7 @@
 </section>
 
 <section id="live">
-  <h2><span class="n">02</span>Live scans on REAL NISAR granules (Agents 1-5)</h2>
+  <h2><span class="n">03</span>Live scans on REAL NISAR granules (Agents 1-5)</h2>
   <table>
     <tr><th>AOI</th><th>Primary / secondary granules (real 24-day pairs)</th><th>Funnel</th><th>Outcome</th></tr>
     <tr>
@@ -143,7 +186,7 @@
 </section>
 
 <section id="science">
-  <h2><span class="n">03</span>Scientific core</h2>
+  <h2><span class="n">04</span>Scientific core</h2>
   <div class="grid">
     <div class="card"><h3>Physics</h3>
       <table>
@@ -175,8 +218,31 @@
 </section>
 
 <section id="figures">
-  <h2><span class="n">04</span>Real-data plates</h2>
+  <h2><span class="n">05</span>Real-data plates</h2>
   <div class="figures">
+    <figure>
+      <img src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/thar_course_ls_samepass_delta_plate_300dpi.png"
+           alt="Same-pass L/S delta plate: L-HH dB, S-HH dB (compact-pol RHRH), delta_sigma_sub, S_anom">
+      <figcaption>Round 7 — same-pass L/S <code>delta_sigma_sub</code> over
+      the course subwindow: L2 + S2 <code>033_164_D_075</code> (1&nbsp;s
+      apart, 2026-10-23). L-HH dB · S-HH dB (compact-pol RHRH→HH) ·
+      background-matched Δσ<sub>sub</sub> · S_anom composite.</figcaption>
+    </figure>
+    <figure>
+      <img src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/thar_course_sband_dhna_plate_300dpi.png"
+           alt="S-band DHNA plate: HH dB, HV dB, HV/HH ratio, prior-vs-real histogram">
+      <figcaption>Round 7 — real S-band DHNA (<code>036_113_A_015</code>,
+      2026-11-25) course subwindow: HH · HV · HV/HH · histogram with the
+      [UNVERIFIED] −18&nbsp;dB prior vs the real −13.57&nbsp;dB scene
+      median (the calibration correction).</figcaption>
+    </figure>
+    <figure>
+      <img src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/thar_course_glo30_dune_orientation_plate_300dpi.png"
+           alt="GLO-30 dune orientation: elevation, crest azimuth x coherence, relief, coherence">
+      <figcaption>Round 7 — Gate 2.5 live orientation field from public
+      Copernicus GLO-30: elevation · crest azimuth × coherence (dominant
+      mode 20.3° NNE-SSW) · local relief · GST coherence.</figcaption>
+    </figure>
     <figure>
       <img src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/thar_jaisalmer_core_live_coursewin_plate_300dpi.png"
            alt="Thar course-window live plate: L-HH dB, D_vol, dark-contrast surrogate, score">
@@ -200,7 +266,7 @@
 </section>
 
 <section id="targets">
-  <h2><span class="n">05</span>Targets &amp; records</h2>
+  <h2><span class="n">06</span>Targets &amp; records</h2>
   <table>
     <tr><th>AOI</th><th>Hypothesis</th><th>Bbox (lon/lat)</th><th>Subwindow</th></tr>
     <tr><td><b>thar_jaisalmer_core</b></td><td>Buried Ghaggar-Hakra / Sarasvati tributary paleochannels beneath 1–4 m aeolian sand</td><td class="mono" style="font-size:.8rem">70.35, 26.65, 71.15, 27.35</td><td class="mono" style="font-size:.8rem">70.30, 27.20 (course-informed)</td></tr>

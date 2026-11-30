@@ -1,0 +1,50 @@
+{
+ "bbox": [
+  70.05,
+  26.98,
+  70.55,
+  27.43
+ ],
+ "coherence_median": 0.5518,
+ "crest_azimuth_modes_deg": [
+  20.25
+ ],
+ "crest_skeleton_lines": 172,
+ "dem_sha_note": "orientation field derives from the public GLO-30 mosaic; deterministic from bucket state",
+ "elevation_min_max_m": [
+  75.3,
+  246.4
+ ],
+ "grid": {
+  "epsg": 32642,
+  "pixel_m": 29.9831,
+  "shape": [
+   1679,
+   1669
+  ]
+ },
+ "kar2020_reality_check": {
+  "expected_channel_vs_crest_delta_deg": "20-45 (course doc s5)",
+  "interdune_delta_deg": "0-10 (by construction)",
+  "kar_claim": "AOI mixes NE-SW linear dunes with NW-SE transverse chains near Tanot (multi-phase field); mapped paleo-valley runs N-S/NNE-SSW, ~25-45 km west of the old AOI centre",
+  "measured_modes": [
+   20.25
+  ]
+ },
+ "mode_weight_fractions": [
+  1.0
+ ],
+ "relief_median_m": 23.24,
+ "relief_p90_m": 41.43,
+ "source": "s3://copernicus-dem-30m (anonymous)",
+ "status": "OK",
+ "tiles": [
+  "Copernicus_DSM_COG_10_N26_00_E070_00_DEM",
+  "Copernicus_DSM_COG_10_N27_00_E070_00_DEM"
+ ],
+ "utc": "2026-11-30T15:51:15Z",
+ "valid_fraction": 0.8948,
+ "valid_pixels": 2507577,
+ "wavelength_m": 3837.8,
+ "window": "course_subwindow"
+}

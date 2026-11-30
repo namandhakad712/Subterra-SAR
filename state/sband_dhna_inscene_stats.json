@@ -1,0 +1,56 @@
+{
+ "acquisition_utc": "2026-11-25T00:37:01Z",
+ "artifact": "data/bhoonidhi/NISAR_S2_UR_GCOV_036_113_A_015_3700_DHNA_A_20261125T003701_20261125T003738_P00500_M_F_I_001_course_subwindow_subtile.npz",
+ "center_lon_lat": [
+  70.3,
+  27.2
+ ],
+ "epsg": 32642,
+ "granule_id": "NISAR_S2_UR_GCOV_036_113_A_015_3700_DHNA_A_20261125T003701_20261125T003738_P00500_M_F_I_001",
+ "half_m": 25000.0,
+ "hh_db_percentiles": {
+  "1": -20.607,
+  "25": -15.6,
+  "5": -18.528,
+  "50": -13.569,
+  "75": -11.51,
+  "95": -8.321,
+  "99": -5.674
+ },
+ "hh_mean_db": -13.514,
+ "hv_db_percentiles": {
+  "1": -23.87,
+  "25": -19.16,
+  "5": -21.895,
+  "50": -17.312,
+  "75": -15.506,
+  "95": -12.951,
+  "99": -11.075
+ },
+ "hv_mean_db": -17.35,
+ "hv_over_hh_db": {
+  "median": -3.813,
+  "p5": -10.104,
+  "p95": 2.363
+ },
+ "indicator_pixel_fractions": {
+  "hh_lt_-16dB": 0.2096,
+  "hh_lt_-18dB": 0.07068,
+  "hh_lt_-20dB": 0.01665
+ },
+ "pixel_m": 10.0,
+ "prior_re_estimate": {
+  "finding": "Real S-band DHNA course-window scene median is -13.57 dB, ~4 dB above the [UNVERIFIED] -18 dB prior; the S<-16 dB indicator would flag 21.0% of pixels, not the intended 2-3%. Gate-1 S-band background must be estimated per-scene (median / low-half median), never from the stale prior.",
+  "lowhalf_median_db": -15.6,
+  "scene_median_db": -13.569,
+  "unverified_prior_db": -18.0
+ },
+ "sha256": "1f6c8741926208d3fa748718a93d565a9a77cac61d0559cfbf6fa8c4f6c9af1e",
+ "shape": [
+  5000,
+  5000
+ ],
+ "source": "bhoonidhi-api.nrsc.gov.in (Actions run 46435088087)",
+ "utc": "2026-11-30T15:06:21Z",
+ "window": "course_subwindow"
+}

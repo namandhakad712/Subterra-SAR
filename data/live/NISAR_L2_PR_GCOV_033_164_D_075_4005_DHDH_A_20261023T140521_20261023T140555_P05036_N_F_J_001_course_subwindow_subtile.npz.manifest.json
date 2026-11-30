@@ -1,0 +1,25 @@
+{
+ "acquisition_utc": "2026-10-23T14:05:21Z",
+ "artifact": "data/live/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001_course_subwindow_subtile.npz",
+ "center_lon_lat": [
+  70.3,
+  27.2
+ ],
+ "epsg": 32642,
+ "granule_id": "NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001",
+ "half_m": 25000.0,
+ "hh_db_p1_p99": [
+  -24.499259095017955,
+  -7.841936652455707
+ ],
+ "pol_mode": "full",
+ "sha256": "a147034ee4fc562c87a9c8bc92bab2829209f5fcd99f31c3dac73af039b691fc",
+ "shape": [
+  5000,
+  5000
+ ],
+ "source": "nisar.asf.earthdatacloud.nasa.gov (EDL bearer route)",
+ "utc": "2026-11-30T15:25:48Z",
+ "valid_fraction": 0.79162776,
+ "window": "course_subwindow"
+}

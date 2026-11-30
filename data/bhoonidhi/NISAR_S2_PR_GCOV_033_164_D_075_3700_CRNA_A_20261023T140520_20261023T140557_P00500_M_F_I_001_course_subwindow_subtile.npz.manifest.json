@@ -1,0 +1,19 @@
+{
+ "artifact": "data/bhoonidhi/NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001_course_subwindow_subtile.npz",
+ "center_lat": 27.2,
+ "center_lon": 70.3,
+ "collection": "NISAR_SSAR_GCOV",
+ "epsg": 32642,
+ "granule_id": "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
+ "half_m": 25000.0,
+ "item_id": "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
+ "mode": "NISAR S-band GCOV subtile (HH/HV)",
+ "sha256": "cd4e195e38d4ca214e606c566f1ba936659bddceff7bac0ee852f88e2cf5ab9d",
+ "shape": [
+  5000,
+  5000
+ ],
+ "source": "bhoonidhi-api.nrsc.gov.in/download",
+ "utc": "2026-11-30T15:19:12Z",
+ "window": "course_subwindow"
+}

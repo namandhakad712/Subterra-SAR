@@ -88,6 +88,16 @@
 - Real aux data — precip 7d: 0.0 mm (open-meteo-era5-archive); slope: copernicus-dem-glo-30 (AWS open data, windowed COG); OSM lines: 0; NDVI: UNAVAILABLE
 - Detection funnel: 273 raw components -> 0 candidates -> 0 gate survivors -> **0 verified** (Monte Carlo p < 0.001)
 
+## 1c. Round-7 records: same-pass L/S delta_sigma_sub, Gate 2.5 GLO-30 orientation field, S-band prior re-estimate
+
+- Same-pass L/S delta_sigma_sub (course subwindow, blueprint eq. chain): **OK**
+- L granule `NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001` (acq 2026-10-23T14:05:21Z) + S granule `NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001` (acq 2026-10-23T14:05:20Z, compact-pol RHRH->HH) — same pass, 1 s apart
+- Background matching (dimmest tercile) offset: -3.523 dB
+- Detection funnel: 123 raw components -> 0 candidates -> 0 gate survivors (honest no-detection if 0)
+- Indicator calibration: fixed -16 dB flags 0.187 of the filtered scene; scene-adaptive (2.5th pct) flags 0.025
+- Gate 2.5 orientation field (public Copernicus GLO-30, real DEM): valid fraction 0.8948, crest mode(s) [20.25] deg, wavelength 3837.8 m, 172 skeletonised crest lines
+- S-band DHNA in-scene stats (course subwindow): scene median **-13.569 dB** vs [UNVERIFIED] prior -18 dB — the prior is -4.43 dB too dark; indicator recalibrated scene-adaptive
+
 ## 2. Synthetic validation campaign (NON-FLIGHT, machinery proof)
 
 | Target | km2 scanned | raw comps | candidates | G1 rej | G2 rej | G3 rej | G4 rej | verified | MC p (best) |

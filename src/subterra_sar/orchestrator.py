@@ -575,7 +575,8 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
                   open_reader=None, request_fn=None, precip_fetch=None,
                   slope_fetch=None, osm_fetch=None, token=None,
                   subtile_half_m=25000.0, mining=None, gates=None,
-                  verification=None, stage="all", workers=24):
+                  verification=None, stage="all", workers=24,
+                  build_glo30_field=False):
     """REAL-data Agents 1-5 chain on live NISAR L2 GCOV granules.
 
     Zero-fabrication contract: every failure short-circuits with exact
@@ -802,10 +803,40 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
     delta_panel = dec.get("delta_sigma_sub_db")
     if delta_panel is None:
         delta_panel = contrast
+
+    # -- Gate 2.5 live wiring: GLO-30 dune-crest orientation field ---------
+    # Opt-in (build_glo30_field): fetches the public Copernicus GLO-30
+    # tiles over the target bbox, reprojects to the granule UTM grid at
+    # 30 m and builds the multi-scale GST orientation field (course doc
+    # s5a/s5b). Degrades honestly to ABSTAIN (Gate 2.5) on any failure.
+    field = None
+    glo30_tel = {"status": "DISABLED (opt-in via build_glo30_field)"}
+    if build_glo30_field:
+        try:
+            from .ingest.glo30 import glo30_tiles_for_bbox, \
+                orientation_field_from_glo30
+            field = orientation_field_from_glo30(
+                bbox, dst_epsg=int(epsg), dst_res_m=30.0)
+            glo30_tel = {
+                "status": "OK",
+                "source": "s3://copernicus-dem-30m (anonymous)",
+                "tiles": glo30_tiles_for_bbox(bbox),
+                "valid_fraction": round(float(field.valid.mean()), 4),
+                "wavelength_m": field.wavelength_m,
+                "note": ("settlement/irrigation masking deferred "
+                          "(course doc s5a; needs OSM vectors)"),
+            }
+        except Exception as exc:  # noqa: BLE001 -- degrade, never crash
+            field = None
+            glo30_tel = {"status": "UNAVAILABLE",
+                         "error": f"{type(exc).__name__}: {exc}"}
+
     ctx = make_gate_context(
         osm_lines_utm=osm_lines, slope_deg=slope, ndvi=None,
         precip_7d_mm=(precip if precip is not None else 0.0),
         s_hh_db=s_panel, delta_db=delta_panel,
+        dune_orientation_field=field,
+        dune_wavelength_m=(None if field is None else field.wavelength_m),
         dune_crest_azimuth_deg=None, epsg=epsg,
         max_slope_deg=target_cfg.get("max_slope_deg", 12.0),
         max_ndvi=target_cfg.get("max_ndvi", 0.14),
@@ -823,6 +854,7 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
         "delta_panel": contrast_label,
         "ndvi": "UNAVAILABLE (S2 requires CDSE OAuth)",
         "dune_crest_azimuth_deg": "UNAVAILABLE (no dune-crest layer)",
+        "glo30_orientation_field": glo30_tel,
         "osm_lines": len(osm_lines),
         "gate4_vlm": "DETERMINISTIC_SURROGATE_NO_VLM_API",
         "precip_substituted_0.0": precip is None,
@@ -1386,7 +1418,8 @@ class Orchestrator:
         print(f"[{utc_now()}] [{agent}] [{target}] {event}")
 
     # -- per-target run -----------------------------------------------------
-    def run_target(self, target_id, mode="auto", seed=42, live_stage="all"):
+    def run_target(self, target_id, mode="auto", seed=42, live_stage="all",
+                   build_glo30_field=False):
         cfg = next((t for t in self.config["targets"] if t["id"] == target_id),
                    None)
         if cfg is None:
@@ -1409,7 +1442,7 @@ class Orchestrator:
                 mining=self.config.get("mining"),
                 gates=self.config.get("gates"),
                 verification=self.config.get("verification"),
-                stage=live_stage)
+                stage=live_stage, build_glo30_field=build_glo30_field)
             report["live_scan"] = _jsonify(_summarize_live(ls))
             self._log(target_id, "AGENT1_5", "LIVE_SCAN_DONE", {
                 "status": ls.get("status"), "granule": ls.get("granule_id"),

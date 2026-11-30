@@ -1,0 +1,20 @@
+{
+ "acquisition_utc": "2026-11-25T00:37:01Z",
+ "artifact": "outputs/figures/thar_course_sband_dhna_plate_300dpi.png",
+ "granule_id": "NISAR_S2_UR_GCOV_036_113_A_015_3700_DHNA_A_20261125T003701_20261125T003738_P00500_M_F_I_001",
+ "mode": "live (real flight S-band, Bhoonidhi)",
+ "sha256": "24211ae6bc9311e04fa408fd4663848dccd2f5772a8a32d1e3b0e62397f98e4a",
+ "software": {
+  "matplotlib": "3.9.2",
+  "numpy": "2.1.3",
+  "scikit-image": "0.24.0",
+  "scipy": "1.14.1",
+  "shapely": "2.1.2"
+ },
+ "source_subtile": "data/bhoonidhi/NISAR_S2_UR_GCOV_036_113_A_015_3700_DHNA_A_20261125T003701_20261125T003738_P00500_M_F_I_001_course_subwindow_subtile.npz",
+ "source_subtile_sha256": "1f6c8741926208d3fa748718a93d565a9a77cac61d0559cfbf6fa8c4f6c9af1e",
+ "synthetic": false,
+ "target": "thar_jaisalmer_core",
+ "utc": "2026-11-30T15:06:30Z",
+ "window": "course_subwindow"
+}

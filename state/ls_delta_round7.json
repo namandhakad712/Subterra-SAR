@@ -1,0 +1,91 @@
+{
+ "background_matching": {
+  "method": "median of L-S over dimmest tercile (featureless-sand proxy)",
+  "note": "delta_sigma_sub ~= 0 over featureless sand by construction",
+  "offset_db": -3.523
+ },
+ "center_lon_lat": [
+  70.3,
+  27.2
+ ],
+ "delta_sigma_sub_db_percentiles": {
+  "1": -2.969,
+  "25": 0.282,
+  "5": -1.745,
+  "50": 1.399,
+  "75": 2.336,
+  "95": 4.522,
+  "99": 6.507
+ },
+ "detection": {
+  "n_candidates": 0,
+  "n_screened": 0,
+  "prefilter_rejection_reasons": {
+   "LENGTH_LT_2.0KM": 1,
+   "SPUR_LT_1.5KM": 122
+  },
+  "raw_components": 123,
+  "rejection_codes": [],
+  "rejections": 0
+ },
+ "epsg": 32642,
+ "gate25_abstain": "no GLO-30 orientation field yet (fetch planned; docs/paleochannel_course.md s5a)",
+ "gate_trace_n": 0,
+ "half_m": 25000.0,
+ "indicator_calibration": {
+  "adaptive_fraction": 0.025,
+  "adaptive_threshold_db": -17.392,
+  "fixed_-16dB_fraction": 0.187,
+  "note": "real-data recalibration: scene median -13.57 dB makes the fixed -16 dB indicator flag ~21% of pixels; the adaptive threshold targets the blueprint's ~2-3%"
+ },
+ "l_band": {
+  "acquisition_utc": "2026-10-23T14:05:21Z",
+  "granule_id": "NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001",
+  "pixel_m": 20.0,
+  "pol_mode": "dual (DHDH)",
+  "shape": [
+   2500,
+   2500
+  ],
+  "source": "ASF (EDL bearer route)"
+ },
+ "mode": "same-pass L/S delta_sigma_sub (blueprint eq. chain)",
+ "resample": {
+  "co_registration": "both block-mean 2x2 / 2x2 to 20 m (aligned)",
+  "l_factor": 2,
+  "l_native_posting_m": 10.0,
+  "method": "block mean (radiometric area average)",
+  "nan_filled_with_scene_median": true,
+  "s_factor": 2,
+  "s_native_posting_m": 10.0,
+  "target_posting_m": 20.0,
+  "valid_fraction": 0.7918
+ },
+ "s_band": {
+  "acquisition_utc": "2026-10-23T14:05:20Z",
+  "granule_id": "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
+  "pixel_m": 20.0,
+  "pol_mode": "compact",
+  "pol_note": "compact-pol co-pol covariance term RHRH mapped onto HH; background matching absorbs the systematic offset (caveat recorded)",
+  "source": "Bhoonidhi (Actions run; compact-pol CRNA)"
+ },
+ "s_hh_db_percentiles": {
+  "1": -17.838,
+  "25": -15.696,
+  "5": -16.999,
+  "50": -15.086,
+  "75": -14.414,
+  "95": -12.483,
+  "99": -10.118
+ },
+ "same_pass_check": {
+  "delta_seconds": 1,
+  "l_utc": "2026-10-23T14:05:21Z",
+  "s_utc": "2026-10-23T14:05:20Z",
+  "same_pass": true
+ },
+ "screened_candidates": [],
+ "status": "OK",
+ "utc": "2026-11-30T15:35:30Z",
+ "window": "course_subwindow"
+}

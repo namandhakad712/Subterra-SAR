@@ -1,0 +1,29 @@
+{
+ "bbox": [
+  70.05,
+  26.98,
+  70.55,
+  27.43
+ ],
+ "dem": {
+  "elevation_min_max_m": [
+   75.3,
+   246.4
+  ],
+  "epsg": 32642,
+  "pixel_m": 29.9831,
+  "shape": [
+   1679,
+   1669
+  ],
+  "tiles": [
+   "Copernicus_DSM_COG_10_N26_00_E070_00_DEM",
+   "Copernicus_DSM_COG_10_N27_00_E070_00_DEM"
+  ]
+ },
+ "field_npz": "data/glo30/orientation_field_coursewindow.npz",
+ "field_npz_sha256": "e1678949f191831591604ca8fb5ad286d9187f412d4e7ae005b00974e9dcbe4d",
+ "source": "s3://copernicus-dem-30m (anonymous AWS open data)",
+ "utc_end": "2026-11-30T15:51:17Z",
+ "utc_start": "2026-11-30T15:49:48Z"
+}

@@ -28,6 +28,9 @@ def main(argv=None):
                       help="live mode: ingest (network phase, writes "
                            "data/interim cache), science (from cache), or "
                            "all")
+    scan.add_argument("--glo30-field", action="store_true",
+                      help="build the Gate-2.5 GLO-30 dune-crest orientation "
+                           "field (public Copernicus DEM, anonymous S3)")
 
     audit = sub.add_parser("audit", help="Rebuild AUDIT_CERTIFICATE.md")
     audit.add_argument("--root", default=None)
@@ -38,7 +41,9 @@ def main(argv=None):
         from .orchestrator import Orchestrator
         orch = Orchestrator(config_path=args.config, root=args.root)
         report = orch.run_target(args.target, mode=args.mode, seed=args.seed,
-                                 live_stage=getattr(args, "stage", "all"))
+                                 live_stage=getattr(args, "stage", "all"),
+                                 build_glo30_field=getattr(
+                                     args, "glo30_field", False))
         orch._finalize()
         summary = {
             "target": args.target,

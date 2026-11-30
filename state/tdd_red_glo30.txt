@@ -1,0 +1,8 @@
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_glo30_dem.py:14: in <module>
+    from subterra_sar.ingest.glo30 import (
+E   ModuleNotFoundError: No module named 'subterra_sar.ingest.glo30'
+=========================== short test summary info ============================
+ERROR tests/test_glo30_dem.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.14s
