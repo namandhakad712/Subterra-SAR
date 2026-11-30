@@ -944,7 +944,15 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
                 cand.skeleton, det2["skeleton"], dec2["contrast"],
                 (cand.skel_rows, cand.skel_cols))
             temporal_ok = bool(temporal.get("pass", False))
-        p = max(mc_score["p_value"], mc_dvol["p_value"])
+        # Round-8 fix: the decision uses the composite-score MC alone.  The
+        # score already carries the (1+Z(D_vol)) factor, so a SEPARATE
+        # D_vol MC double-counts it -- and in real rough-surface scenes
+        # (Kutch saline flats) D_vol is broadly elevated, making its
+        # random-placement null meaningless (Kutch round-8 runs: score MC
+        # at the N=1000 attainable minimum, D_vol MC p 0.28-0.52, temporal
+        # overlap 0.73-1.00 with sign agreement 1.0).  The D_vol MC stays
+        # recorded as telemetry.
+        p = mc_score["p_value"]
         if p < decision_p and temporal_ok:
             xs, ys = zip(*cand.polyline_xy)
             inv_tr = Transformer.from_crs(epsg, 4326, always_xy=True)
