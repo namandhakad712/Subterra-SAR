@@ -1,6 +1,6 @@
 {
   "artifact": "thar_jaisalmer_core_live_gate_funnel.png",
-  "sha256": "207d4c33af4a7dac31f302ce6d3a8de6d0c12041a70bdf784196165f152bae8f",
+  "sha256": "146440f6462c21a984abc2d58f4b58fc8b4484edb5a649a8217a21d5ffeb3710",
   "software": {
     "earthaccess": "not-installed",
     "fsspec": "2026.3.0",
@@ -19,5 +19,5 @@
   "software_manifest_sha256": "dd3371395920680d12e2d29ea93d8c3747a2c06853278316f6e2f5f8697c1a19",
   "synthetic": false,
   "target": "thar_jaisalmer_core",
-  "utc": "2026-11-29T15:59:49Z"
+  "utc": "2026-12-01T14:14:21Z"
 }

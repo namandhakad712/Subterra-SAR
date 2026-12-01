@@ -17,6 +17,14 @@ from subterra_sar.discovery.topology_miner import (
     _bridge_collinear_components,
 )
 
+# These tests exercise BRIDGING and MASKED-PERCENTILE mechanics with
+# ruler-straight ridges; the round-9 natural-river geometry gates
+# (min_sinuosity 1.15 + zero-curvature/collinearity) are disabled per-call.
+# The geometry gates themselves are pinned in
+# tests/test_round9_physical_bandpass.py.
+NO_GEOMETRY = dict(min_sinuosity=1.0, min_curvature_std_deg=0.0,
+                  min_rms_perp_dev_m=0.0)
+
 PX = 20.0
 
 
@@ -47,7 +55,8 @@ def test_collinear_gap_is_bridged_into_one_candidate():
     d_vol = np.full(shape, 0.3)
     det = run_detection(score, delta, d_vol, PX, geo={"x0": 0.0, "y_top": 0.0},
                         percentile=99.0, min_skeleton_path_km=1.5,
-                        min_candidate_length_km=2.0, min_contrast_db=3.0)
+                        min_candidate_length_km=2.0, min_contrast_db=3.0,
+                        **NO_GEOMETRY)
     assert len(det["candidates"]) >= 1
     if len(det["candidates"]) >= 1:
         cand = det["candidates"][0]
@@ -65,7 +74,8 @@ def test_bearing_mismatch_is_not_bridged():
     d_vol = np.full(shape, 0.3)
     det = run_detection(score, delta, d_vol, PX, geo={"x0": 0.0, "y_top": 0.0},
                         percentile=99.0, min_skeleton_path_km=1.0,
-                        min_candidate_length_km=2.0, min_contrast_db=3.0)
+                        min_candidate_length_km=2.0, min_contrast_db=3.0,
+                        **NO_GEOMETRY)
     assert len(det["candidates"]) == 0
 
 
@@ -78,7 +88,8 @@ def test_gap_over_250m_is_not_bridged():
     d_vol = np.full(shape, 0.3)
     det = run_detection(score, delta, d_vol, PX, geo={"x0": 0.0, "y_top": 0.0},
                         percentile=99.0, min_skeleton_path_km=1.5,
-                        min_candidate_length_km=2.0, min_contrast_db=3.0)
+                        min_candidate_length_km=2.0, min_contrast_db=3.0,
+                        **NO_GEOMETRY)
     assert len(det["candidates"]) == 0
 
 
@@ -115,7 +126,7 @@ def test_percentile_threshold_strictly_inside_valid_mask():
     delta = score_garbage * 0.7              # contrast correlates with score
     kwargs = dict(geo={"x0": 0.0, "y_top": 0.0}, percentile=99.0,
                   min_skeleton_path_km=1.0, min_candidate_length_km=1.5,
-                  min_contrast_db=3.0)
+                  min_contrast_db=3.0, **NO_GEOMETRY)
     # WITHOUT the mask the garbage steals the 99th percentile threshold
     det_nomask = run_detection(score_garbage, delta, d_vol, PX, **kwargs)
     inside = [c for c in det_nomask["candidates"]

@@ -64,13 +64,21 @@ def erode_valid_mask(valid, erosion_m, pixel_m=20.0):
     return binary_erosion(v, disk(px))
 
 
-def range_ramp_detrend(img, mask=None, degree=1):
+def range_ramp_detrend(img, mask=None, degree=1, restore_median=True):
     """Remove a low-order 2-D polynomial surface (range ramp) from dB data.
 
     Round-8 Kutch fix: the 041_A_014 frame carries a SE moisture/incidence
     gradient; a degree-``degree`` polynomial surface is fitted (least
     squares, masked to valid pixels) and subtracted BEFORE Frangi
     filtering so the ridge-detection threshold is not stolen by the ramp.
+
+    Round-9 Kutch plot fix (directive item 4): ``restore_median=True``
+    re-adds the masked-input SCENE MEDIAN dB after the surface
+    subtraction.  Without it the detrended scene is centred ~0 dB (the
+    polynomial constant term removed the absolute baseline) and Panel (a)
+    of the 300-DPI plate -- a fixed -28..-8 dB gray scale -- clipped SOLID
+    WHITE.  All downstream statistics are shift-invariant (medians/
+    MADs/local-contrast), so only the display baseline changes.
     Returns the detrended image (NaN outside the mask when a mask is
     given).
     """
@@ -83,6 +91,7 @@ def range_ramp_detrend(img, mask=None, degree=1):
         return out
     ys, xs = np.nonzero(m)
     vals = arr[ys, xs]
+    med = float(np.median(vals)) if restore_median else 0.0
     terms = [np.ones_like(vals, dtype=np.float64)]
     if degree >= 1:
         terms += [xs, ys]
@@ -97,5 +106,5 @@ def range_ramp_detrend(img, mask=None, degree=1):
     if degree >= 2:
         pts += [xx * xx, xx * yy, yy * yy]
     surface = sum(c * p for c, p in zip(coef, pts))
-    out[m] = arr[m] - surface[m]
+    out[m] = arr[m] - surface[m] + med
     return out

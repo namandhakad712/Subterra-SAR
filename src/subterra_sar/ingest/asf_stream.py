@@ -391,3 +391,83 @@ def stream_granule_slice(url, bbox_utm, credentials=None, band="L", fs=None):
         telemetry["status"] = "FAILED"
         telemetry["error"] = f"{type(exc).__name__}: {exc}"
     return telemetry
+
+
+# ------------------------------------------- round-9 directive item 5
+# Strict same-radar-mode temporal pairing.  NISAR GCOV granules carry a
+# polarization/product-mode token (DHDH, QPDH, DHNA, CRNA, ...) in the
+# granule id, e.g. NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_....  A
+# DHDH (dual-pol HH/HV) scene and a QPDH (compact-pol hybrid) scene are
+# radiometrically DIFFERENT observations: cross-mode 12/24-day
+# "persistence" comparisons confound mode changes with real change, so
+# only DHDH<->DHDH or QPDH<->QPDH pairs may be compared -- never QPDH
+# against DHDH (round-9 directive item 5; the round-8 Thar fusion caveat
+# "cross-product-type QPDH-2005 vs DHDH-4005" made this binding).
+import re as _re
+
+_RADAR_MODE_RE = _re.compile(r"_(?:\d{4})_([A-Z]{4})_[A-Z]_")
+
+
+def radar_mode_token(granule_id_or_url):
+    """DHDH / QPDH / DHNA / CRNA / ... mode token, or None if absent."""
+    if not granule_id_or_url:
+        return None
+    m = _RADAR_MODE_RE.search(str(granule_id_or_url))
+    return m.group(1) if m else None
+
+
+def same_radar_mode(a, b):
+    """True only when BOTH granules carry the SAME mode token."""
+    ta, tb = radar_mode_token(a), radar_mode_token(b)
+    return ta is not None and tb is not None and ta == tb
+
+
+def _entry_mode(gid, url):
+    """Mode token from the granule id, falling back to its data URL."""
+    return radar_mode_token(gid) or radar_mode_token(url)
+
+
+def mode_bearing_id(*identifiers):
+    """First identifier whose text carries a NISAR mode token.
+
+    Real CMR entry ids are OPAQUE provider ids (G4410701879-ASF) with no
+    mode token; the granule name lives in the data URL. Callers that must
+    pass a single identifier to radar_mode_token/same_radar_mode/
+    select_secondary_same_mode should pass mode_bearing_id(gid, url)
+    instead of `gid or url` (a truthy token-less gid would mask the URL).
+    Returns None when NO identifier carries a token.
+    """
+    for ident in identifiers:
+        if ident and radar_mode_token(ident):
+            return ident
+    return None
+
+
+def select_secondary_same_mode(entries, primary_id, primary_acq):
+    """Pick the temporal-persistence secondary: same MODE, different DATE.
+
+    entries: [(gid, url, acq), ...] same-frame granules; primary_id the
+    selected primary granule id/url; primary_acq its acquisition date.
+    Newest first, but a different-DATE same-MODE granule always beats a
+    newer cross-MODE one; returns None when no same-mode different-date
+    granule exists (temporal persistence then records UNAVAILABLE -- an
+    honest no-pair, never a cross-mode comparison).
+    """
+    pmode = radar_mode_token(primary_id)
+    if pmode is None:
+        return None
+    mode_ok = []
+    for e in entries:
+        gid, url, acq = e
+        if _entry_mode(gid, url) != pmode:
+            continue
+        if primary_acq is not None and acq is not None \
+                and acq[:10] == primary_acq[:10]:
+            continue
+        mode_ok.append(e)
+    if not mode_ok:
+        return None
+    dated = [e for e in mode_ok if e[2]]
+    if dated:
+        return max(dated, key=lambda e: e[2])
+    return mode_ok[0]

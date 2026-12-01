@@ -16,8 +16,17 @@ targets:
     # passes ~25-45 km WEST of the previous AOI-centre subwindow (70.75E,
     # 27.0N). PRIMARY placement on that reach (waypoint-polyline
     # interpolation; Kar 2020 Fig. 1 red-line geometry UNVERIFIED):
-    subwindow_center: [70.30, 27.20]
-    subwindow_basis: "Kar 2020 PINSA 86:405 Anupgarh-Khajuwala-Tanot-Shahgarh paleo-valley reach; waypoint-polyline interpolation"
+    subwindow_center: [70.176, 27.208]
+    subwindow_basis: "Kar 2020 PINSA 86:405 Anupgarh-Khajuwala-Tanot-Shahgarh paleo-valley reach; round-9 re-centred on the western sand sheet: UTM-42N easting 616.5 km = centre of the sand-buried lowland corridor 605-628 km (the 70.30E round-6/8 centre sits at the corridor's EASTERN edge, 628.8 km, mostly on the limestone plateau)"
+    # round-9 directive item 4: focus strictly on the sand-buried lowland --
+    # the exposed eastern Jaisalmer limestone plateau (GLO-30 > 150 m) is
+    # masked out; mining keeps only the 75-150 m sand-buried lowland and
+    # the 605-628 km easting corridor of the western sand sheet.
+    elevation_band_m: [75.0, 150.0]
+    easting_band_km: [605.0, 628.0]
+    # round-9: Gate 3 + farm mask use the 3-YEAR-MAXIMUM Sentinel-2 NDVI
+    # (single-date NDVI misses fallow blocks); farm threshold 0.18.
+    max_ndvi: 0.18
 
   - id: "kutch_northern_margin"
     name: "Great Rann of Kutch Paleoshoreline & Allah Bund Margin"
@@ -30,11 +39,19 @@ targets:
     # Round-8 surgical fix directive item 2: the 041_A_014 frame carries a
     # SE moisture/incidence gradient -- normalize it away with a degree-1
     # 2-D polynomial range-ramp detrend BEFORE Frangi filtering.
+    # Round-9 item 4: the scene-median dB baseline is restored after the
+    # detrend so plate Panel (a) (fixed -28..-8 dB gray scale) renders
+    # instead of clipping solid white.
     detrend_range_ramp: true
+    # Round-9 item 4: mask open tidal mudflats below 3 m elevation (GLO-30)
+    # -- the ruler-straight bund/embankment false positives lived on the
+    # exposed Rann mudflat surface.
+    min_elevation_m: 3.0
+    max_ndvi: 0.18
 
   - id: "sahara_selima_wadihowar"
     name: "Eastern Sahara Selima Sand Sheet / Wadi Howar Positive Control"
-    bbox: [29.0, 15.6, 32.0, 17.2]
+    bbox: [30.4, 17.85, 31.1, 18.4]
     hypothesis: >-
       POSITIVE-CONTROL testbed (round-8 directive item 5, replacing
       ladakh_shyok_fan which imaged the ACTIVE Shyok-Nubra river
@@ -49,8 +66,22 @@ targets:
     max_precip_7d_mm: 1.0
     max_slope_deg: 8.0
     temporal: ["2026-10-21", "2026-11-28"]
-    subwindow_center: [30.5, 16.4]
-    subwindow_basis: "Wadi Howar trunk reach between Jebel Marra and the Nile confluence (McCauley et al. 1986 radar rivers); positive-control window"
+    # Round-9 repositioning (evidence-driven): the round-8 subwindow
+    # (30.5E, 16.4N) sat on no documented reach (SAR census: no ENE
+    # lineation; 131+ raw components all spurs). Geography pinned from the
+    # literature: the wadi runs ~1000 km from Jebel Marra to its Nile
+    # mouth at 18.199N, 30.741E (Wikipedia/Wikidata), past the Gala Abu
+    # Ahmed / UNESCO tentative site (18.057N, 30.949E) -- the LOWER wadi
+    # at 18.0-18.2N is the archaeologically documented reach (Jesse &
+    # Keding; Pachur & Kroepelin 1987). GLO-30 over the mid-course (2026-
+    # 12-01, audit) additionally found a 163.5-km smooth corridor
+    # (SI 1.31) from (29.13E, 16.65N) to (30.16E, 17.20N) whose SAR
+    # window carried only one bright in-band ENE fragment. The verified
+    # choice: centre on the lower-wadi mouth reach -- frame 057_A_010
+    # (2005/4005 DHDH, 2026-10-28/11-09/11-21) covers it with 12/24-day
+    # same-mode pairs.
+    subwindow_center: [30.70, 18.15]
+    subwindow_basis: "Lower Wadi Howar reach documented by the Nile-mouth coordinates (18.199N, 30.741E; Wikipedia/Wikidata) and the Gala Abu Ahmed UNESCO tentative site (18.057N, 30.949E); Pachur & Kroepelin 1987; Jesse & Keding Lower Wadi Howar archaeology. Positive-control window on the wadi's ENE lower course"
 
 # NISAR collections probed per target (validated + provisional short names)
 nisar_collections:
@@ -67,23 +98,36 @@ physics:
 
 # Detection parameters (Agent 3)
 mining:
-  # 20 m pixels: sigma 1-16 px scans channel widths ~20-320 m, covering the
-  # literature-observed 200-500 m Sarasvati/Ghaggar-Hakra paleochannel widths
-  # (see docs/literature_review.md + state/live_pass1_note.md: pass 1 with
-  # sigmas [1,2,4,8] scanned only 20-160 m and falsified every fragment).
-  frangi_sigmas: [1, 2, 4, 8, 16]
+  # 20 m pixels: sigma scans channel widths ~20 m (sigma 1) up to ~1280 m
+  # (sigma 64).  Round-9 (positive-control-calibrated): the Sahara PC
+  # recovered its 63-98 m calcrete lineations at sigma <= 8, but the Thar
+  # western-sand-sheet buried channels (Kar 2020 Tanot-Shahgarh reach)
+  # only assemble at the 640-1280 m scales (80-m census, 2026-12-01: in-
+  # band +5.0..+6.5 dB NE-trending 2-6 km components at sigma 8-16 on an
+  # 80-m grid == sigma 32-64 at 20 m); sigma <= 16 (<= 320 m) sees only
+  # their dune-streak substructure and fragments (229 spurs <= 1.49 km).
+  frangi_sigmas: [1, 2, 4, 8, 16, 32, 64]
   threshold_percentile: 99.5
   closing_radius_px: 2
   min_skeleton_path_km: 1.5     # spur prune
   min_candidate_length_km: 2.0
   max_sinuosity: 2.8
   min_contrast_db: 4.0
+  # Round-9 directive item 3: natural-river geometry.  min_sinuosity up
+  # from 1.02 (the round-8 Kutch catalog entries at SI 1.016/1.019 were
+  # ruler-straight border embankment/salt-bund segments); non-zero
+  # curvature variance + the collinearity bound (a ruler-straight
+  # digitization stays within ~1 px / 15 m RMS of its best-fit line)
+  # deterministically reject fences, canal linings and bunds.
+  min_sinuosity: 1.15
+  min_curvature_std_deg: 0.05
+  min_rms_perp_dev_m: 15.0
 
 # Falsification gates (Agent 4)
 gates:
   osm_buffer_m: 100
   osm_overlap_reject: 0.15
-  straight_sinuosity: 1.04
+  straight_sinuosity: 1.15   # round-9 item 3 (was 1.02/1.04)
   straight_width_cv: 0.12
   ridge_alignment_deg: 10.0
   ridge_min_slope_deg: 8.0

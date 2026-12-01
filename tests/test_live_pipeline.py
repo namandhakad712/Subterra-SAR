@@ -94,18 +94,25 @@ def _write_fake_gcov(path, date_tag, seed=7, shift_px=0):
     y = 3240000.0 + 5.0 + np.arange(n)[::-1] * 10.0  # descending northing
 
     rows = np.arange(n)
-    centre = (200 + shift_px + 0.00055 * (rows - 400.0) ** 2
-              + 55.0 * np.sin(2.0 * np.pi * rows / 620.0))
+    # round-9: sinuous enough (SI ~ 1.4) to pass the natural-river
+    # geometry gate (min_sinuosity 1.15 + non-zero curvature variance +
+    # the collinearity bound), and wide enough to keep the Frangi ridge
+    # connected under the 99.5th percentile threshold
+    centre = (200 + shift_px + 0.0016 * (rows - 400.0) ** 2
+              + 110.0 * np.sin(2.0 * np.pi * rows / 500.0))
     centre = np.clip(centre, 40, n - 40)
 
     hh = rng.gamma(16.0, 1.0 / 16.0, (n, n)) * 0.03
     hv = rng.gamma(16.0, 1.0 / 16.0, (n, n)) * 0.0015
     chan = np.zeros((n, n), dtype=bool)
     for i, c in enumerate(centre):
-        w = int(6 + 3 * np.sin(2.0 * np.pi * i / 300.0))  # variable width
+        w = int(9 + 4 * np.sin(2.0 * np.pi * i / 300.0))  # variable width
         lo, hi = int(max(0, c - w)), int(min(n, c + w + 1))
         chan[i, lo:hi] = True
-    hh[chan] = rng.gamma(16.0, 1.0 / 16.0, int(chan.sum())) * 0.003
+    # round-9: channel contrast 7 dB (INSIDE the physical dry-sand
+    # penetration band 3.5-9.5 dB); the pre-round-9 10 dB was
+    # dihedral-bright and is band-rejected
+    hh[chan] = rng.gamma(16.0, 1.0 / 16.0, int(chan.sum())) * 0.006
     hv[chan] = rng.gamma(16.0, 1.0 / 16.0, int(chan.sum())) * 0.0004
     hh[:40, :40] = np.nan  # swath-edge no-data corner
 
@@ -116,8 +123,12 @@ def _write_fake_gcov(path, date_tag, seed=7, shift_px=0):
         g.create_dataset("xCoordinates", data=x)
         g.create_dataset("yCoordinates", data=y)
         g.create_dataset("projection", data=32642)
+        # round-9: granule id carries the real product/mode token pattern
+        # (_4005_DHDH_A_) so the same-mode temporal-pairing selector
+        # accepts the two dates as a DHDH<->DHDH pair
         f.create_dataset("/science/LSAR/identification/granuleId",
-                         data=np.bytes_(f"NISAR_L2_PR_GCOV_TEST_{date_tag}_DHDH_A_F"))
+                         data=np.bytes_(
+                             f"NISAR_L2_PR_GCOV_TEST_4005_DHDH_A_{date_tag}"))
     return chan
 
 
@@ -200,11 +211,14 @@ def test_run_live_scan_end_to_end_offline(tmp_path, monkeypatch):
         status_code = 200
         headers = {"CMR-Hits": "2"}
         def json(self):
+            # round-9: real CMR entry ids carry the granule name with the
+            # product/mode token (_4005_DHDH_A_), which the same-mode
+            # temporal-pairing selector (directive item 5) requires
             return {"feed": {"entry": [
-                {"id": "G-TEST-1", "links": [
-                    {"href": str(g1), "rel": "data"}]},
-                {"id": "G-TEST-2", "links": [
-                    {"href": str(g2), "rel": "data"}]},
+                {"id": "NISAR_L2_PR_GCOV_TEST_4005_DHDH_A_20261023T140521",
+                 "links": [{"href": str(g1), "rel": "data"}]},
+                {"id": "NISAR_L2_PR_GCOV_TEST_4005_DHDH_A_20261116T140521",
+                 "links": [{"href": str(g2), "rel": "data"}]},
             ]}}
 
     cfg = {"id": "thar_test", "bbox": bbox, "max_ndvi": 0.14,
@@ -232,9 +246,12 @@ def test_run_live_scan_end_to_end_offline(tmp_path, monkeypatch):
     assert 20.0 < lat < 40.0
     prov = feat["provenance"]
     assert prov["mode"] == "live"
-    assert prov["granule_id"].startswith("NISAR_L2_PR_GCOV_TEST_20261023")
+    assert prov["granule_id"].startswith("NISAR_L2_PR_GCOV_TEST_4005_DHDH_A_20261023")
     assert prov["granule_id_secondary"].startswith(
-        "NISAR_L2_PR_GCOV_TEST_20261116")
+        "NISAR_L2_PR_GCOV_TEST_4005_DHDH_A_20261116")
+    # round-9 item 5: same-radar-mode temporal pairing provenance
+    assert prov["temporal_persistence"]["mode_pair"] == ["DHDH", "DHDH"]
+    assert prov["temporal_persistence"]["same_radar_mode"] is True
     assert prov["s_band"] == "ABSENT"
     assert prov["pol_mode"] == "dual"
     assert prov["token_fingerprint"]
@@ -270,9 +287,13 @@ def test_run_live_scan_stage_ingest_then_science(tmp_path, monkeypatch):
         status_code = 200
         headers = {"CMR-Hits": "2"}
         def json(self):
+            # round-9: entry ids carry the granule name + mode token
+            # (_4005_DHDH_A_) for the same-mode pairing selector
             return {"feed": {"entry": [
-                {"id": "G-TEST-1", "links": [{"href": str(g1), "rel": "data"}]},
-                {"id": "G-TEST-2", "links": [{"href": str(g2), "rel": "data"}]},
+                {"id": "NISAR_L2_PR_GCOV_TEST_4005_DHDH_A_20261023T140521",
+                 "links": [{"href": str(g1), "rel": "data"}]},
+                {"id": "NISAR_L2_PR_GCOV_TEST_4005_DHDH_A_20261116T140521",
+                 "links": [{"href": str(g2), "rel": "data"}]},
             ]}}
 
     def cmr_request_fn(url, params=None):
@@ -297,6 +318,9 @@ def test_run_live_scan_stage_ingest_then_science(tmp_path, monkeypatch):
     assert r2["telemetry"]["ingest_cache"] == "LOADED"
     assert len(r2["verified"]) >= 1
     prov = r2["verified"][0]["provenance"]
-    assert prov["granule_id"].startswith("NISAR_L2_PR_GCOV_TEST_20261023")
+    assert prov["granule_id"].startswith("NISAR_L2_PR_GCOV_TEST_4005_DHDH_A_20261023")
     assert prov["granule_id_secondary"].startswith(
-        "NISAR_L2_PR_GCOV_TEST_20261116")
+        "NISAR_L2_PR_GCOV_TEST_4005_DHDH_A_20261116")
+    # round-9 item 5: same-radar-mode temporal pairing provenance
+    assert prov["temporal_persistence"]["mode_pair"] == ["DHDH", "DHDH"]
+    assert prov["temporal_persistence"]["same_radar_mode"] is True

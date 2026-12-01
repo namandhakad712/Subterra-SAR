@@ -318,6 +318,71 @@ def build_audit_certificate(run_manifest, path):
                          "caveat) -- honestly UNVERIFIED, not cataloged")
         lines.append("")
 
+    # -- round-9 records: dihedral purge + PC recovery + frozen re-runs ----
+    r9 = run_manifest.get("round9") or {}
+    if any(r9.get(k) for k in ("fixes", "purge", "positive_control",
+                               "same_mode_pairs", "thar_frozen_rerun")):
+        lines.append("## 1e. Round-9 records: man-made reflector purge, "
+                     "same-mode pairing, Wadi Howar positive control, "
+                     "frozen-parameter re-runs")
+        lines.append("")
+        if r9.get("fixes"):
+            lines.append("Directive fixes executed:")
+            for fx in r9["fixes"]:
+                lines.append(f"- {fx}")
+            lines.append("")
+        pg = r9.get("purge") or {}
+        if pg:
+            lines.append("Catalog purge (Gate-1/Geometry calibration):")
+            for cid in pg.get("purged") or []:
+                lines.append(f"- **PURGED** `{cid}`")
+            for cid in pg.get("retained") or []:
+                lines.append(f"- RETAINED `{cid}`")
+            if pg.get("superseded"):
+                lines.append(f"- SUPERSEDED: {pg['superseded']}")
+            if pg.get("thar_round8_dihedral_candidates"):
+                lines.append(f"- Thar round-8 candidates: "
+                             f"{pg['thar_round8_dihedral_candidates']}")
+            lines.append("")
+        smp = r9.get("same_mode_pairs") or {}
+        if smp:
+            lines.append("Strict same-mode temporal pairs (DHDH<->DHDH / "
+                         "QPDH<->QPDH only, never cross-mode):")
+            for tid, pair in smp.items():
+                lines.append(f"- {tid}: {pair}")
+            lines.append("")
+        pc = r9.get("positive_control") or {}
+        if pc:
+            lines.append(f"**POSITIVE CONTROL {pc.get('status')}** — "
+                         f"{pc.get('target')}")
+            for ev in pc.get("repositioning_evidence") or []:
+                lines.append(f"- Repositioning evidence: {ev}")
+            for f9 in pc.get("features") or []:
+                lines.append(
+                    f"- PC FEATURE `{f9.get('candidate_id')}`: "
+                    f"{f9.get('span')}, SI={f9.get('sinuosity')}, "
+                    f"dSig={f9.get('dSig_db')} dB, mode_pair="
+                    f"{f9.get('mode_pair')}, MC p={f9.get('mc_p')}")
+            if pc.get("verdict"):
+                lines.append(f"- Verdict: {pc['verdict']}")
+            lines.append("")
+        tf = r9.get("thar_frozen_rerun") or {}
+        if tf:
+            lines.append(f"Thar western sand sheet frozen re-run — "
+                         f"**{tf.get('status')}** ({tf.get('funnel')})")
+            for k9 in ("dihedral_band_pass", "scene_masks", "near_miss"):
+                if tf.get(k9):
+                    lines.append(f"- {k9}: {tf[k9]}")
+            lines.append("")
+        fp = r9.get("frozen_parameters") or {}
+        if fp:
+            lines.append("Frozen parameters (positive-control-validated): "
+                         f"`{json.dumps(fp, sort_keys=True)}`")
+            lines.append("")
+        for plate in r9.get("plates") or []:
+            lines.append(f"- 300-DPI plate: `{plate}`")
+        lines.append("")
+
     lines.append("## 2. Synthetic validation campaign (NON-FLIGHT, machinery proof)")
     lines.append("")
     lines.append("| Target | km2 scanned | raw comps | candidates | G1 rej | G2 rej | G3 rej | G4 rej | verified | MC p (best) |")

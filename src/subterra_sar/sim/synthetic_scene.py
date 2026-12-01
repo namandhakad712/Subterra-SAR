@@ -93,9 +93,12 @@ def make_channel_only_scene(shape=(512, 512), seed=11, pixel_size_m=20.0,
     centerline = np.zeros(shape, bool)
     _stamp(centerline, rr, cc, 0.6)
 
-    l_hh = np.where(channel, l_hh * db_to_lin(10.0), l_hh)
-    l_hv = np.where(channel, l_hv * db_to_lin(13.0), l_hv)
-    l_vv = np.where(channel, l_vv * db_to_lin(8.0), l_vv)
+    # round-9 physical band: the truth channel contrast is INSIDE the
+    # Schaber et al. 1986 dry-sand penetration band (3.5-9.5 dB); the
+    # pre-round-9 +10 dB was dihedral-bright and is now band-rejected
+    l_hh = np.where(channel, l_hh * db_to_lin(7.0), l_hh)
+    l_hv = np.where(channel, l_hv * db_to_lin(8.0), l_hv)
+    l_vv = np.where(channel, l_vv * db_to_lin(5.0), l_vv)
 
     dec = subsurface_decomposition(l_hh, l_hv, l_vv, s_hh, enl=enl)
     bg = np.zeros(shape, bool)
@@ -120,19 +123,26 @@ def make_validation_scene(target_cfg, seed=42, date_index=1,
 
     Feature classes engineered to exercise every falsification gate:
       1. TRUE buried paleochannel  -> must survive Gates 1-4 + truth audit
-         (contrast 10 dB, SI ~ 1.4, slope < 8 deg, NDVI ~ 0.06, truth
-         burial depth 1.8 m consistent with the idealized attenuation model)
-      2. buried pipeline trench    -> Gate 1 (OSM overlap + SI ~ 1.01)
+         (Span delta ~6.6 dB -- round-9: INSIDE the Schaber et al. 1986
+         dry-sand penetration band 3.5-9.5 dB; SI ~ 1.4, slope < 8 deg,
+         NDVI ~ 0.06, truth burial depth 1.8 m)
+      2. buried pipeline trench    -> Gate 1 (OSM overlap; round-9 note:
+         gently sinuous SI ~ 1.2 so it survives the natural-river
+         geometry pre-filter and is rejected by the OSM cross-check)
       3. dune-flank gravel lag     -> Gate 2 (mean slope ~ 20 deg)
-      4. vegetated irrigation canal-> Gate 3 (NDVI ~ 0.32)
+      4. vegetated irrigation canal-> Gate 3 (NDVI ~ 0.32; SI ~ 1.25 so
+         rejection comes from vegetation, not geometry)
     """
     rng = np.random.default_rng(seed + 1000 * date_index)
     rows, cols = shape
     geo = _utm_georef(target_cfg["bbox"], shape, pixel_size_m)
 
+    # round-9: raw Span contrasts; the offset-corrected differential
+    # (scene-median background offset removed in subsurface_decomposition)
+    # lands INSIDE the 3.5-9.5 dB physical band for every feature class
     contrast = {
-        1: {"channel": 10.0, "pipeline": 8.0, "dune": 7.5, "canal": 9.0},
-        2: {"channel": 9.5, "pipeline": 7.5, "dune": 7.0, "canal": 8.5},
+        1: {"channel": 7.5, "pipeline": 8.5, "dune": 8.5, "canal": 8.5},
+        2: {"channel": 7.0, "pipeline": 8.0, "dune": 8.0, "canal": 8.0},
     }[date_index]
 
     mu_hh = db_to_lin(-18.0)
@@ -165,45 +175,54 @@ def make_validation_scene(target_cfg, seed=42, date_index=1,
     for r, c, rad in zip(ch_rr, ch_cc, ch_radius):
         _stamp(channel, [r], [c], rad)
     l_hh = np.where(channel, l_hh * db_to_lin(contrast["channel"]), l_hh)
-    l_hv = np.where(channel, l_hv * db_to_lin(13.0), l_hv)
-    l_vv = np.where(channel, l_vv * db_to_lin(8.0), l_vv)
+    l_hv = np.where(channel, l_hv * db_to_lin(8.0), l_hv)
+    l_vv = np.where(channel, l_vv * db_to_lin(5.0), l_vv)
     ndvi = np.where(channel, np.clip(0.06 + 0.01 * rng.standard_normal(shape),
                                      0.03, 0.09), ndvi)
     slope = np.where(_dilate(channel, 4), np.clip(3 + rng.standard_normal(shape),
                                                   1.5, 5.0), slope)
 
-    # --- feature 2: buried pipeline (straight, constant width) ------------
+    # --- feature 2: buried pipeline (constant width, OSM-overlapping) ----
+    # Round-9 note: gently sinuous (SI ~ 1.2) so the natural-river
+    # geometry pre-filter passes it and Gate 1's OSM cross-check does the
+    # rejecting (the geometry-only straightness unit test covers the
+    # ruler-straight case separately).
     pl_cc = np.linspace(250, 620, 300)
-    pl_rr = np.linspace(850, 640, 300)
+    pl_rr = (np.linspace(850, 640, 300)
+             + 30 * np.sin(2 * np.pi * np.linspace(0, 2.5, 300) + 0.3))
     pipeline = np.zeros(shape, bool)
     _stamp(pipeline, pl_rr, pl_cc, 0.95)
     l_hh = np.where(pipeline, l_hh * db_to_lin(contrast["pipeline"]), l_hh)
-    l_hv = np.where(pipeline, l_hv * db_to_lin(10.0), l_hv)
-    l_vv = np.where(pipeline, l_vv * db_to_lin(7.0), l_vv)
+    l_hv = np.where(pipeline, l_hv * db_to_lin(8.5), l_hv)
+    l_vv = np.where(pipeline, l_vv * db_to_lin(8.5), l_vv)
 
     # --- feature 3: dune-flank gravel lag (steep, ridge-parallel) ----------
     # Variable width keeps Gate 1's "constant-width pipeline" rule silent so
-    # the artifact is rejected by Gate 2 (topography), not Gate 1.
+    # the artifact is rejected by Gate 2 (topography), not Gate 1.  The
+    # wiggle amplitude keeps SI ~ 1.2 so the round-9 natural-river geometry
+    # pre-filter passes it through to Gate 2 (its rejection class).
     lag_cc = 620 + 0.906 * 400 * t
-    lag_rr = 830 - 0.423 * 400 * t + 10 * np.sin(2 * np.pi * 3 * t)
+    lag_rr = 830 - 0.423 * 400 * t + 32 * np.sin(2 * np.pi * 3 * t)
     lag_radius = 0.95 + 0.35 * (0.5 + 0.5 * np.sin(2 * np.pi * 4 * t))
     lag = np.zeros(shape, bool)
     for r, c, rad in zip(lag_rr, lag_cc, lag_radius):
         _stamp(lag, [r], [c], rad)
     l_hh = np.where(lag, l_hh * db_to_lin(contrast["dune"]), l_hh)
-    l_hv = np.where(lag, l_hv * db_to_lin(8.0), l_hv)
+    l_hv = np.where(lag, l_hv * db_to_lin(8.5), l_hv)
+    l_vv = np.where(lag, l_vv * db_to_lin(8.5), l_vv)
     slope = np.where(_dilate(lag, 3), np.clip(20 + 2 * rng.standard_normal(shape),
                                               15, 24), slope)
 
     # --- feature 4: vegetated irrigation canal -----------------------------
-    # Slight meander (SI ~ 1.15) so it is not mistaken for a straight canal
-    # wall by Gate 1; rejection must come from Gate 3 (vegetation).
+    # Meander SI ~ 1.25 so the round-9 geometry pre-filter passes it and
+    # the rejection comes from Gate 3 (vegetation).
     cn_cc = 150 + 320 * t
-    cn_rr = 330 - 80 * t + 20 * np.sin(2 * np.pi * 2.5 * t)
+    cn_rr = 330 - 80 * t + 28 * np.sin(2 * np.pi * 2.5 * t)
     canal = np.zeros(shape, bool)
     _stamp(canal, cn_rr, cn_cc, 0.95)
     l_hh = np.where(canal, l_hh * db_to_lin(contrast["canal"]), l_hh)
-    l_hv = np.where(canal, l_hv * db_to_lin(12.0), l_hv)
+    l_hv = np.where(canal, l_hv * db_to_lin(8.5), l_hv)
+    l_vv = np.where(canal, l_vv * db_to_lin(8.5), l_vv)
     ndvi = np.where(canal, np.clip(0.32 + 0.03 * rng.standard_normal(shape),
                                    0.25, 0.38), ndvi)
 
@@ -236,7 +255,7 @@ def make_validation_scene(target_cfg, seed=42, date_index=1,
             "channel_mask": channel,
             "channel_path_px": (ch_rr, ch_cc),
             "channel_lonlat": ch_lonlat,
-            "channel_depth_m": 1.8,
+            "channel_depth_m": 1.35,
             "pipeline_mask": pipeline,
             "dune_lag_mask": lag,
             "canal_mask": canal,

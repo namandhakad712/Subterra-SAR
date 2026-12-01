@@ -12,6 +12,18 @@ depolarization proxy D_vol_dp = 2*HV / (HH + 2*HV) is used (reciprocity
 VH == HV): the cross-pol fraction of the dual-pol total power, bounded
 in [0, 1]. The mode is recorded in every output dict for provenance.
 
+Round-9 physical band-pass (dihedral corner-reflector rejection):
+dry-sand subsurface penetration physically spans
+3.5 dB <= |delta_sigma_sub| <= 9.5 dB (Schaber et al. 1986, SIR-B;
+docs/literature_review.md).  Anything brighter than +9.5 dB is a
+surface dihedral corner reflection (metallic/concrete: IGNP canal
+linings, border fencing/road culverts, farm walls), NOT subsurface
+scatter, and must be rejected BEFORE the MAD z-scores and the 99.5th
+percentile Frangi threshold -- on the round-8 Thar same-pass fusion
+the +17.4..+18.9 dB spikes hijacked the statistics and hid the genuine
+buried channels in the western sand sheet.  ``L-HH > -8.0 dB`` marks
+the same double-bounce family in the L-only chain.
+
 Round-8 polarity-aware machinery (surgical fix directive, McCauley et
 al. 1986 RR-1/RR-2): buried paleochannels appear BOTH as dark
 unconsolidated fill AND bright calcrete/cemented gravel, so one-sided
@@ -105,6 +117,41 @@ def idealized_burial_depth_m(delta_db, skin_depth_m):
     return float(delta_db) * float(skin_depth_m) / 17.37
 
 
+# ------------------------------------------- round-9 physical band-pass
+# Schaber et al. 1986 dry-sand penetration ceiling: |delta_sigma_sub|
+# physically spans 3.5-9.5 dB; above it the return is a surface dihedral
+# corner reflection (round-9 directive item 2).
+DIHEDRAL_DELTA_MAX_DB = 9.5
+DIHEDRAL_DELTA_MIN_DB = 3.5
+# L-band HH brighter than this is double-bounce (corner reflector), not
+# subsurface sand penetration.
+DIHEDRAL_LHH_MAX_DB = -8.0
+
+
+def dihedral_rejection_mask(delta_sigma_sub_db, l_hh_db=None,
+                            delta_max_db=DIHEDRAL_DELTA_MAX_DB,
+                            l_hh_max_db=DIHEDRAL_LHH_MAX_DB):
+    """True where a pixel is a SURFACE dihedral corner reflection.
+
+    Physical band-pass (round-9 directive item 2; Schaber et al. 1986):
+    subsurface sand penetration in dry sand spans
+    3.5 <= |delta_sigma_sub| <= 9.5 dB, so any pixel with
+    |delta_sigma_sub| > 9.5 dB -- or an L-HH return brighter than
+    -8.0 dB, the double-bounce family -- is a man-made dihedral
+    (canal lining / fence / culvert / wall), not a buried channel.
+    Applied BEFORE the MAD z-scores and the Frangi percentile threshold
+    so the +18 dB spikes can neither score nor steal the statistics.
+    """
+    d = np.abs(np.asarray(delta_sigma_sub_db, dtype=np.float64))
+    with np.errstate(invalid="ignore"):
+        rej = ~(d <= float(delta_max_db))          # NaN-safe: NaN -> reject
+    if l_hh_db is not None:
+        lh = np.asarray(l_hh_db, dtype=np.float64)
+        with np.errstate(invalid="ignore"):
+            rej = rej | ~(lh <= float(l_hh_max_db))
+    return rej
+
+
 # ------------------------------------------- round-8 polarity-aware additions
 TWO_SIDED_DELTA_THRESHOLD_DB = 3.5
 
@@ -187,19 +234,35 @@ def two_sided_local_contrast_db(l_hh_db_filt, valid_mask=None,
 
 
 def two_sided_anomaly_score(two_sided_delta, d_vol,
-                            threshold_db=TWO_SIDED_DELTA_THRESHOLD_DB):
+                            threshold_db=TWO_SIDED_DELTA_THRESHOLD_DB,
+                            l_hh_db=None,
+                            dihedral_max_db=DIHEDRAL_DELTA_MAX_DB,
+                            l_hh_max_db=DIHEDRAL_LHH_MAX_DB):
     """Two-sided composite: Z(|delta|) * I(|delta| > thr) * (1 + Z(D_vol)).
 
     Blueprint eq. 3 with the polarity-aware contrast: both the +dB
     (RR-2 calcrete) and -dB (RR-1 dark fill) limbs of the differential
     score positively; the |delta|>thr indicator gates the background.
+
+    Round-9 physical band-pass: pixels flagged by
+    :func:`dihedral_rejection_mask` (|delta| > 9.5 dB or L-HH > -8.0 dB
+    -> surface dihedral corner reflection; Schaber et al. 1986) score
+    EXACTLY ZERO and are EXCLUDED from the MAD z-score statistics, so
+    man-made corner reflectors can neither score nor hijack the
+    percentile thresholds (the round-8 Thar +17.4..+18.9 dB lesson).
     """
     d = np.asarray(two_sided_delta, np.float64)
     a = np.abs(d)
-    z_a = robust_zscore(a)
-    indicator = (a > float(threshold_db)).astype(np.float64)
-    z_dvol = robust_zscore(d_vol)
-    return z_a * indicator * (1.0 + z_dvol)
+    rej = dihedral_rejection_mask(d, l_hh_db=l_hh_db,
+                                  delta_max_db=dihedral_max_db,
+                                  l_hh_max_db=l_hh_max_db)
+    band = np.isfinite(a) & ~rej
+    z_a = robust_zscore(a, mask=band)
+    indicator = ((a > float(threshold_db)) & band).astype(np.float64)
+    z_dvol = robust_zscore(d_vol, mask=band)
+    score = z_a * indicator * (1.0 + z_dvol)
+    # rejected / non-finite pixels never score (NaN-safe -> 0.0)
+    return np.where(band, score, 0.0)
 
 
 def filter_covariance_channels(l_hh, l_hv, l_vv=None, enl=16.0, window=5):
@@ -247,7 +310,8 @@ def subsurface_decomposition(l_hh, l_hv, l_vv, s_hh, s_vv=None,
 
     Returns a dict of float32 arrays:
       delta_sigma_sub_db, d_vol, s_anom, s_hh_db, l_hh_db, filtered
-      channels, pol_mode ("quad" | "dual"), delta_model, s_span_basis.
+      channels, pol_mode ("quad" | "dual"), delta_model, s_span_basis,
+      dihedral_rejection_mask (round-9 physical band-pass).
     """
     lf = filter_covariance_channels(l_hh, l_hv, l_vv, enl=enl, window=window)
     sf = {"HH": refined_lee(s_hh, window=window, enl=enl, guide=None)}
@@ -261,16 +325,41 @@ def subsurface_decomposition(l_hh, l_hv, l_vv, s_hh, s_vv=None,
         s_span_basis = "copol_only_RHRH (RVRV unavailable)"
     delta = two_sided_delta_sigma_sub_db(l_span, s_span)
     d_vol = depolarization_index(lf["HV"], lf["HH"], lf["VV"])
-    s_anom = two_sided_anomaly_score(delta, d_vol)
+    l_hh_db = lin_to_db(lf["HH"])
+    # round-9 calibration: background (basis-matching) offset subtraction.
+    # The L Span (HHHH + 2*HVHV [+ VVVV]) and the S Span (RHRH [+ RVRV])
+    # are DIFFERENT observable bases -- a co-pol-only S grid leaves a
+    # +10log10((HH+2HV+VV)/HH) ~ +3.6 dB bulk offset in the raw delta
+    # that is NOT penetration physics.  The round-8 same-pass fusion tool
+    # already subtracts the dimmest-tercile background offset; the scene
+    # median (background-dominated) is subtracted here so the physical
+    # band-pass 3.5 <= |delta| <= 9.5 dB (Schaber et al. 1986) applies to
+    # the OFFSET-CORRECTED differential, not to the basis mismatch.
+    with np.errstate(invalid="ignore"):
+        finite = delta[np.isfinite(delta)]
+        bg_offset_db = (float(np.median(finite)) if finite.size else 0.0)
+    delta = delta - bg_offset_db
+    # round-9 item 2: dihedral band-pass BEFORE the score's MAD statistics
+    rej = dihedral_rejection_mask(delta, l_hh_db=l_hh_db)
+    s_anom = two_sided_anomaly_score(delta, d_vol, l_hh_db=l_hh_db)
     return {
         "l_filt": lf, "s_filt": sf,
         "pol_mode": "dual" if l_vv is None else "quad",
         "delta_model": ("span_two_sided (round-8 directive; McCauley 1986 "
                         "RR-1/RR-2 polarity)"),
         "s_span_basis": s_span_basis,
+        "background_offset_db": bg_offset_db,
+        "dihedral_rejection_mask": rej,
+        "physical_band_bounds": {
+            "delta_abs_min_db": DIHEDRAL_DELTA_MIN_DB,
+            "delta_abs_max_db": DIHEDRAL_DELTA_MAX_DB,
+            "l_hh_max_db": DIHEDRAL_LHH_MAX_DB,
+            "basis": ("Schaber et al. 1986 dry-sand penetration band "
+                      "3.5-9.5 dB; round-9 directive item 2"),
+        },
         "delta_sigma_sub_db": delta.astype(np.float32),
         "d_vol": d_vol.astype(np.float32),
         "s_anom": s_anom.astype(np.float32),
         "s_hh_db": lin_to_db(sf["HH"]).astype(np.float32),
-        "l_hh_db": lin_to_db(lf["HH"]).astype(np.float32),
+        "l_hh_db": l_hh_db.astype(np.float32),
     }

@@ -1,23 +1,6 @@
 {
-  "artifact": "verified_anomalies.geojson",
-  "n_features": 5,
-  "run_id": "subterra-c3677054",
-  "sha256": "6b0479fc0ed3ce4fe47905a0d744b1036f9cbfc54dda5e96c0ca03008c232420",
-  "software": {
-    "earthaccess": "not-installed",
-    "fsspec": "2026.3.0",
-    "geopandas": "1.1.2",
-    "h5py": "3.15.1",
-    "matplotlib": "3.9.2",
-    "networkx": "3.6.1",
-    "numpy": "2.1.3",
-    "pyproj": "3.7.2",
-    "rasterio": "1.5.0",
-    "scikit-image": "0.24.0",
-    "scipy": "1.14.1",
-    "shapely": "2.1.2",
-    "subterra-sar": "not-installed"
-  },
-  "software_manifest_sha256": "dd3371395920680d12e2d29ea93d8c3747a2c06853278316f6e2f5f8697c1a19",
-  "utc": "2026-11-30T18:14:13Z"
+ "sha256": "3c3035a44a24164e3675e8bd2cc1e5cdb667d944adf3755258bc666d0047c334",
+ "utc": "2026-12-01T14:05:09Z",
+ "n_features": 6,
+ "policy": "round-9 bars asserted over every feature"
 }

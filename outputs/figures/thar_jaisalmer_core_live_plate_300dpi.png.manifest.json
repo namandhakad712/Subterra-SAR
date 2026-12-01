@@ -1,7 +1,7 @@
 {
   "artifact": "thar_jaisalmer_core_live_plate_300dpi.png",
   "mode": "live",
-  "sha256": "cfbed78f7f0e6de1fc982cbde4f8d9558d8ce531fa7af79bae83b9d0a9ceaea4",
+  "sha256": "799799b015d2569196019584bd43623dc89cc5e7357caa3e1e8bbc845ddd64e3",
   "software": {
     "earthaccess": "not-installed",
     "fsspec": "2026.3.0",
@@ -20,5 +20,5 @@
   "software_manifest_sha256": "dd3371395920680d12e2d29ea93d8c3747a2c06853278316f6e2f5f8697c1a19",
   "synthetic": false,
   "target": "thar_jaisalmer_core",
-  "utc": "2026-11-29T15:59:49Z"
+  "utc": "2026-12-01T14:14:21Z"
 }

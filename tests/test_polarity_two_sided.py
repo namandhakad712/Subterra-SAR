@@ -138,13 +138,27 @@ def test_range_ramp_detrend_removes_se_gradient():
     img = ramp + rng.normal(0, 0.2, (H, W))
     img[80:84, 40:120] += 6.0                   # the target channel
     det = range_ramp_detrend(img, degree=1)
-    assert abs(float(np.nanmean(det))) < 0.2        # ramp removed
-    assert float(np.nanstd(det)) < 1.0             # variance collapsed
-    assert det[80:84, 40:120].max() > 4.0           # channel preserved
+    # round-9: the scene median dB baseline is RESTORED (Panel (a) fix --
+    # the round-8 behaviour centred the detrended scene ~0 dB and the
+    # fixed -28..-8 dB gray scale clipped solid white).  The restored
+    # median is the MASKED-INPUT scene median (the ramp itself shifts it
+    # off the nominal -15 dB centre).
+    assert float(np.nanmedian(det)) == pytest.approx(float(np.median(img)),
+                                                     abs=0.3)
+    # the ramp itself is removed (no residual range trend)
+    col_means = np.nanmean(det, axis=0)
+    assert abs(float(col_means[-1] - col_means[0])) < 1.0
+    assert float(np.nanstd(det)) < 1.2          # variance collapsed
+    # the channel is preserved (RELATIVE to the restored absolute baseline)
+    assert det[80:84, 40:120].max() > float(np.median(img)) + 4.0
+    # legacy (pre-round-9) behaviour keeps the near-zero-centred residual
+    det_nomed = range_ramp_detrend(img, degree=1, restore_median=False)
+    assert abs(float(np.nanmean(det_nomed))) < 0.2
     # masked fit: garbage far outside must not bias the ramp
     img2 = img.copy()
     img2[:, 170:] = 40.0
     m2 = np.zeros((H, W), bool)
     m2[:, :170] = True
     det2 = range_ramp_detrend(img2, mask=m2, degree=1)
-    assert abs(float(np.nanmean(det2[:, :170]))) < 0.3
+    assert abs(float(np.nanmean(det2[:, :170]))
+               - float(np.median(img2[:, :170]))) < 0.3

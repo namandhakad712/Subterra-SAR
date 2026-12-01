@@ -84,14 +84,15 @@ def test_monte_carlo_p_below_001(validation_run):
 def test_verified_feature_depth_estimate(validation_run):
     v = validation_run["verified"][0]
     depth = v["properties"]["depth_estimate_m"]
-    # Injected truth depth 1.8 m (+10 dB L-HH contrast).  The round-8
-    # SPAN-based delta_sigma_sub also folds in the channel's rough-bed
-    # cross-pol contribution (lit-review physics: HV contrast +13 dB
-    # exceeds HH so D_vol rises), so the Span differential measures ~13 dB
-    # and the idealized depth estimate carries a positive bias
-    # (~1.9-2.5 m).  The bias is documented in the round-8 record, not
-    # hidden; the estimator stays a first-order idealization.
-    assert depth == pytest.approx(2.2, abs=0.5)  # injected truth depth 1.8 m
+    # Round-9: injected truth channel contrast +7.5 dB HH (INSIDE the
+    # Schaber 1986 physical band 3.5-9.5 dB) -> injected truth depth
+    # 1.35 m (d = dB * delta_p / 17.37 = 7.5 * 3.18 / 17.37).  The SPAN
+    # differential folds in the cross-pol/VV contributions of the rough
+    # gravel bed, so the recovered Span delta (~6.4 dB) and the idealized
+    # depth estimate (~1.2 m) carry a small negative bias vs the HH-only
+    # injection; the estimator stays a first-order idealization and the
+    # bias is documented, not hidden.
+    assert depth == pytest.approx(1.2, abs=0.4)  # injected truth depth 1.35 m
 
 
 def test_rejection_audit_records_complete(validation_run):

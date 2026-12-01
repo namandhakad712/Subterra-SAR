@@ -30,15 +30,18 @@ from .discovery.topology_miner import candidates_to_geojson, run_detection
 from .ingest.asf_stream import (
     NisarGcovReader, build_edl_bearer_fs, cmr_granule_pairs,
     cmr_granule_query, edl_token_fingerprint, get_earthdata_credentials,
-    get_edl_bearer_token, plain_https_fs, resolve_presigned_url,
-    stream_granule_slice,
+    get_edl_bearer_token, mode_bearing_id, plain_https_fs,
+    radar_mode_token, resolve_presigned_url, same_radar_mode,
+    select_secondary_same_mode, stream_granule_slice,
 )
 from .ingest.parallel_chunk_reader import parallel_read_bbox
 from .ingest.auxdata import (
-    fetch_copernicus_slope, fetch_osm_lines, fetch_precip_7d_mm,
+    FARM_NDVI_MAX_THRESHOLD, fetch_copernicus_slope, fetch_ndvi_multiyear_max,
+    fetch_osm_lines, fetch_precip_7d_mm,
 )
 from .physics.decomposition import (
-    LAMBDA_M, anomaly_score_l_only, depolarization_index,
+    DIHEDRAL_DELTA_MAX_DB, DIHEDRAL_LHH_MAX_DB, LAMBDA_M,
+    anomaly_score_l_only, depolarization_index, dihedral_rejection_mask,
     filter_covariance_channels, idealized_burial_depth_m, lin_to_db,
     skin_depth, subsurface_decomposition, two_sided_local_contrast_db,
 )
@@ -48,6 +51,81 @@ from .physics.radiometry import (
 from .sim.synthetic_scene import make_validation_scene
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+# ----------------------------------------------------------------------
+# round-9 directive item 4: scene-level masks (farm / elevation / easting)
+def apply_round9_scene_masks(valid, x_axis, target_cfg, ndvi_max=None,
+                             dem_m=None):
+    """Apply the round-9 target masks to the eroded valid mask.
+
+    * multi-year-max NDVI farm mask: max_ndvi > 0.18 (FARM_NDVI_MAX_
+      THRESHOLD) -- fallow agricultural blocks are bare on any single date
+      but the 3-year MAX catches any crop cycle,
+    * elevation_band_m [min, max] (Thar sand-basin: keep the sand-buried
+      lowland 75-150 m; the exposed eastern Jaisalmer limestone plateau
+      > 150 m is masked out),
+    * min_elevation_m (Kutch: open tidal mudflats below 3 m are masked),
+    * easting_band_km [min, max] (the Thar sand-buried lowland corridor,
+      UTM easting 605-628 km).
+
+    dem_m / ndvi_max are grids on the mission 20 m frame (rows = len(y),
+    cols = len(x_axis)); any missing input leaves its mask inactive and
+    the telemetry records the substitution honestly.
+    Returns (valid_mask, telemetry).
+    """
+    tel = {}
+    v = np.asarray(valid, bool).copy()
+    if ndvi_max is not None:
+        farm = np.asarray(ndvi_max) > FARM_NDVI_MAX_THRESHOLD
+        tel["farm_mask_ndvi_multiyear_max"] = {
+            "threshold": FARM_NDVI_MAX_THRESHOLD,
+            "masked_fraction": round(float(farm[v].mean())
+                                     if v.any() else float(farm.mean()), 5),
+        }
+        v = v & ~farm
+    band = target_cfg.get("elevation_band_m")
+    if band is not None:
+        if dem_m is None:
+            tel["elevation_band_mask"] = {
+                "status": "UNAVAILABLE (DEM fetch failed; band not applied)",
+                "band_m": list(band)}
+        else:
+            from .ingest.glo30 import elevation_band_mask as _ebm
+            in_band = _ebm(dem_m, min_m=band[0], max_m=band[1])
+            tel["elevation_band_mask"] = {
+                "band_m": list(band),
+                "kept_fraction": round(float(in_band[v].mean())
+                                       if v.any() else float(in_band.mean()), 5),
+            }
+            v = v & in_band
+    min_elev = target_cfg.get("min_elevation_m")
+    if min_elev is not None:
+        if dem_m is None:
+            tel["min_elevation_mask"] = {
+                "status": "UNAVAILABLE (DEM fetch failed; band not applied)",
+                "min_m": min_elev}
+        else:
+            from .ingest.glo30 import elevation_band_mask as _ebm2
+            above = _ebm2(dem_m, min_m=min_elev, max_m=None)
+            tel["min_elevation_mask"] = {
+                "min_m": min_elev,
+                "kept_fraction": round(float(above[v].mean())
+                                       if v.any() else float(above.mean()), 5),
+            }
+            v = v & above
+    east = target_cfg.get("easting_band_km")
+    if east is not None:
+        cols_ok = ((np.asarray(x_axis, float) / 1000.0 >= float(east[0]))
+                   & (np.asarray(x_axis, float) / 1000.0 <= float(east[1])))
+        col_mask = np.broadcast_to(cols_ok[None, :], v.shape)
+        tel["easting_band_mask"] = {
+            "band_km": list(east),
+            "n_columns_kept": int(cols_ok.sum()),
+        }
+        v = v & col_mask
+    tel["valid_fraction_after_round9_masks"] = round(float(v.mean()), 5)
+    return v, tel
 
 
 def _jsonify(obj):
@@ -271,11 +349,17 @@ def _live_ingest(target_cfg, collections, root, tel, result, *,
         return d, sb, pres.split("/")[2]
 
     # -- Agent 1a: CMR discovery -------------------------------------------
+    # round-9 item 5: page_size must cover the FULL granule inventory over
+    # the bbox (the Sahara PC window carries 44+ hits); with the default
+    # page_size=10 the later same-mode dates (e.g. the 2026-11-15
+    # 035_151_D_080_2005_DHDH partner of the 2026-10-22 primary) never
+    # enter the frame group, and the same-mode temporal selector honestly
+    # but wrongly records "no same-mode secondary".
     pairs = []
     for short_name in collections:
         found, qtel = cmr_granule_pairs(
             short_name, bbox, target_cfg.get("temporal"),
-            request_fn=request_fn)
+            page_size=200, request_fn=request_fn)
         tel.setdefault("cmr_queries", []).append(qtel)
         pairs.extend(found)
     uniq, seen = [], set()
@@ -359,20 +443,38 @@ def _live_ingest(target_cfg, collections, root, tel, result, *,
         return None
 
     # primary = the probed covering granule (reader already open);
-    # secondary = newest different-date granule in the same frame
+    # secondary = newest DIFFERENT-DATE granule in the same frame with the
+    # SAME radar mode (round-9 directive item 5: strict same-mode temporal
+    # pairing -- DHDH<->DHDH or QPDH<->QPDH only, never a cross-mode
+    # QPDH-vs-DHDH "persistence" comparison, which confounds the product
+    # mode with real ground change)
     gid1, url1, acq1 = selected[0]
     gid2 = url2 = acq2 = None
-    dated = sorted([e for e in selected[1:] if e[2]],
-                   key=lambda e: e[2], reverse=True)
-    for gid, url, acq in dated:
-        if acq1 is None or acq[:10] != acq1[:10]:
-            gid2, url2, acq2 = gid, url, acq
-            break
-    if gid2 is None and len(selected) > 1:
-        gid2, url2, acq2 = selected[1]
-    tel["granules"] = {"primary": url1, "secondary": url2,
-                       "n_matched_unique": len(uniq),
-                       "frames_probed": len(probes)}
+    # CMR entry ids are opaque provider ids (G...-ASF): the mode token
+    # lives in the granule name embedded in the DATA URL, so every mode
+    # call must go through mode_bearing_id(gid, url), never `gid or url`
+    # (a truthy token-less gid would mask the URL and void the pairing)
+    pid1 = mode_bearing_id(gid1, url1) or url1
+    mode1 = radar_mode_token(pid1)
+    same_mode = [e for e in selected[1:]
+                 if same_radar_mode(mode_bearing_id(e[0], e[1]) or "", pid1)]
+    skipped_cross_mode = [
+        e[1].rsplit("/", 1)[-1] for e in selected[1:]
+        if not same_radar_mode(mode_bearing_id(e[0], e[1]) or "", pid1)]
+    picked = select_secondary_same_mode(selected[1:], pid1, acq1)
+    if picked is not None:
+        gid2, url2, acq2 = picked
+    tel["granules"] = {
+        "primary": url1, "secondary": url2,
+        "n_matched_unique": len(uniq),
+        "frames_probed": len(probes),
+        "primary_radar_mode": mode1,
+        "secondary_radar_mode": (radar_mode_token(mode_bearing_id(gid2, url2))
+                                 if gid2 else None),
+        "same_mode_enforced": True,
+        "cross_mode_skipped": skipped_cross_mode[:6],
+        "n_same_mode_candidates": len(same_mode),
+    }
 
     # -- mission window in the covering frame's CRS (<= 0.5 deg subtile) ---
     fwd = Transformer.from_crs(4326, epsg, always_xy=True)
@@ -576,7 +678,7 @@ def _mission_center(target_cfg):
 
 def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
                   open_reader=None, request_fn=None, precip_fetch=None,
-                  slope_fetch=None, osm_fetch=None, token=None,
+                  slope_fetch=None, osm_fetch=None, ndvi_fetch=None, token=None,
                   subtile_half_m=25000.0, mining=None, gates=None,
                   verification=None, stage="all", workers=24,
                   build_glo30_field=False):
@@ -713,6 +815,7 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
             tel.setdefault(k, meta["telemetry"][k])
     sec = meta.get("granule_secondary") or {}
     url2, acq2 = sec.get("url"), sec.get("acq")
+    gid2 = sec.get("id")
 
     # -- Agent 2: decomposition (blueprint or honest L-only surrogate) ------
     # -- round-8 item 2: erode the valid mask 500 m inward; every
@@ -727,52 +830,138 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
                     "swath edge was polluting MAD z-scores and stealing "
                     "the 99.5th percentile threshold")}
 
+    # -- round-9 item 4: scene masks (multi-year-max NDVI farm mask,
+    # GLO-30 sand-basin elevation band / mudflat floor, easting corridor) --
+    from pyproj import Transformer as _Tr2
+    _inv2 = _Tr2.from_crs(int(epsg), 4326, always_xy=True)
+    w_lon2, n_lat2 = _inv2.transform(float(x20[0]), float(y20[0]))
+    e_lon2, s_lat2 = _inv2.transform(float(x20[-1]), float(y20[-1]))
+    win_bbox_2 = [min(w_lon2, e_lon2), min(s_lat2, n_lat2),
+                  max(w_lon2, e_lon2), max(s_lat2, n_lat2)]
+    ndvi_max_grid = None
+    if ndvi_fetch is not None:
+        try:
+            # UTM window bbox of the mission grid (x ascending, y
+            # descending raster rows -> [west, south, east, north])
+            utm_bbox = [float(x20[0]), float(y20[-1]),
+                        float(x20[-1]), float(y20[0])]
+            ndvi_max_grid, ndvi_tel = ndvi_fetch(utm_bbox, int(epsg),
+                                                  hh_f.shape)
+            tel["ndvi_multiyear_max"] = ndvi_tel
+        except Exception as exc:  # noqa: BLE001 -- degrade, never crash
+            ndvi_max_grid = None
+            tel["ndvi_multiyear_max"] = {
+                "status": "UNAVAILABLE",
+                "error": f"{type(exc).__name__}: {exc}"}
+    else:
+        tel["ndvi_multiyear_max"] = {
+            "status": "NOT_CONFIGURED (ndvi_fetch absent)"}
+    dem_grid = None
+    if (target_cfg.get("elevation_band_m") is not None
+            or target_cfg.get("min_elevation_m") is not None):
+        try:
+            from .ingest.glo30 import glo30_elevation_on_grid
+            dem_grid, dem_tel = glo30_elevation_on_grid(
+                win_bbox_2, x20, y20, int(epsg))
+            tel["glo30_elevation"] = dem_tel
+        except Exception as exc:  # noqa: BLE001 -- degrade, never crash
+            dem_grid = None
+            tel["glo30_elevation"] = {
+                "status": "UNAVAILABLE",
+                "error": f"{type(exc).__name__}: {exc}"}
+    valid_e, masks_tel = apply_round9_scene_masks(
+        valid_e, x20, target_cfg, ndvi_max=ndvi_max_grid, dem_m=dem_grid)
+    tel["round9_scene_masks"] = masks_tel
+
     s_read_ok = False
     dec = None
+    valid_band = None
     if s_band_present and s_hh is not None:
         dec = subsurface_decomposition(hh_f, hv_f, vv, s_hh)
         s_read_ok = True
-        tel["s_band"] = {"status": "PRESENT_AND_READ"}
+        tel["s_band"] = {"status": "PRESENT_AND_READ",
+                          "background_offset_db": round(
+                              float(dec.get("background_offset_db", 0.0)), 3)}
+        # round-9 item 2: the physical band-pass mask (|delta|>9.5 dB or
+        # L-HH>-8 dB -> surface dihedral) gates the Frangi percentile
+        # threshold + every MAD statistic via the detection valid mask
+        valid_band = valid_e & ~dec["dihedral_rejection_mask"]
+        tel["dihedral_band_pass"] = {
+            "delta_abs_max_db": DIHEDRAL_DELTA_MAX_DB,
+            "l_hh_max_db": DIHEDRAL_LHH_MAX_DB,
+            "rejected_fraction_of_valid": round(
+                float(dec["dihedral_rejection_mask"][valid_e].mean())
+                if valid_e.any() else 0.0, 5),
+            "basis": ("Schaber et al. 1986 dry-sand penetration band "
+                      "3.5-9.5 dB; round-9 directive item 2")}
     if not s_read_ok:
         lf = filter_covariance_channels(hh_f, hv_f, None)
         d_vol = depolarization_index(lf["HV"], lf["HH"], None)
-        l_hh_db = lin_to_db(lf["HH"])
+        l_hh_db_raw = lin_to_db(lf["HH"])
+        l_hh_db = l_hh_db_raw
         detrend_note = None
         if target_cfg.get("detrend_range_ramp"):
             # round-8 item 2 (Kutch 041_A_014): remove the SE moisture /
-            # incidence range ramp BEFORE the contrast + Frangi filter
-            l_hh_db = range_ramp_detrend(l_hh_db, mask=valid_e, degree=1)
-            detrend_note = ("range_ramp_detrend degree=1 (Kutch 041_A_014 "
-                            "SE moisture/incidence gradient)")
+            # incidence range ramp BEFORE the contrast + Frangi filter;
+            # round-9 item 4: the scene MEDIAN dB baseline is restored so
+            # Panel (a) of the 300-DPI plate (fixed -28..-8 dB gray
+            # scale) renders instead of clipping solid white
+            l_hh_db = range_ramp_detrend(l_hh_db, mask=valid_e, degree=1,
+                                          restore_median=True)
+            detrend_note = ("range_ramp_detrend degree=1, scene-median "
+                            "baseline restored (Kutch 041_A_014 SE "
+                            "moisture/incidence gradient; round-9 panel "
+                            "fix)")
         # round-8 item 1: TWO-SIDED local-background contrast |L_HH_dB -
         # local_median(2.5 km)| -- BOTH RR-1 dark fill and RR-2 bright
-        # calcrete score positively (McCauley et al. 1986).  Score =
-        # Z(|contrast|) * I(|contrast| > thr) * (1 + Z(D_vol)).  thr is
-        # SCENE-ADAPTIVE: max(3.5 dB, 97th pct of |contrast| inside the
-        # eroded valid mask).  The 3.5 dB floor follows the directive; on
-        # scenes with broadly-elevated |contrast| (Kutch rough saline
-        # flats) a fixed 3.5 dB gates a large area, the Monte-Carlo null
-        # then has no power (random placements also score -- observed
-        # p 0.28-0.52 despite temporal overlap 0.73-1.00 with sign
-        # agreement 1.0).  The 97th percentile keeps the blueprint's
-        # original ~2-3% indicator selectivity (same principle as the
-        # round-7 S-band indicator recalibration).
+        # calcrete score positively (McCauley et al. 1986).
         contrast = two_sided_local_contrast_db(
             l_hh_db, valid_mask=valid_e, window_m=2500.0, pixel_m=20.0)
-        ind_thr = max(3.5, float(np.nanpercentile(contrast[valid_e], 97.0)))
+        # round-9 item 2: hard physical band-pass BEFORE the MAD z-scores
+        # / indicator threshold / Frangi percentile: surface dihedral
+        # corner reflectors (|contrast| > 9.5 dB or L-HH > -8.0 dB --
+        # canal linings, border fencing, farm walls) are masked out so
+        # they can neither score nor hijack the 99.5th percentile
+        rej_dihedral = dihedral_rejection_mask(contrast, l_hh_db=l_hh_db_raw)
+        valid_band = valid_e & ~rej_dihedral
+        tel["dihedral_band_pass"] = {
+            "delta_abs_max_db": DIHEDRAL_DELTA_MAX_DB,
+            "l_hh_max_db": DIHEDRAL_LHH_MAX_DB,
+            "rejected_fraction_of_valid": round(
+                float(rej_dihedral[valid_e].mean()) if valid_e.any() else 0.0,
+                5),
+            "basis": ("Schaber et al. 1986 dry-sand penetration band "
+                      "3.5-9.5 dB; round-9 directive item 2")}
+        # thr is SCENE-ADAPTIVE: max(3.5 dB, 97th pct of |contrast| inside
+        # the eroded valid mask AND the physical band).  The 3.5 dB floor
+        # follows the directive; on scenes with broadly-elevated |contrast|
+        # (Kutch rough saline flats) a fixed 3.5 dB gates a large area, the
+        # Monte-Carlo null then has no power (random placements also score
+        # -- observed p 0.28-0.52 despite temporal overlap 0.73-1.00 with
+        # sign agreement 1.0).  The 97th percentile keeps the blueprint's
+        # original ~2-3% indicator selectivity.
+        if valid_band.any():
+            ind_thr = max(3.5, float(np.nanpercentile(
+                contrast[valid_band], 97.0)))
+        else:  # honest degenerate fallback
+            ind_thr = 3.5
         tel["indicator_threshold_db"] = {
             "floor_db": 3.5,
-            "scene_p97_db": round(float(
-                np.nanpercentile(contrast[valid_e], 97.0)), 3),
+            "scene_p97_db_in_band": round(float(
+                np.nanpercentile(contrast[valid_band], 97.0))
+                if valid_band.any() else float("nan"), 3),
             "applied_db": round(ind_thr, 3),
-            "fraction_gated": round(float((contrast > ind_thr).mean()), 5),
-            "basis": ("max(3.5 dB floor, 97th pct of |local contrast|; "
-                      "blueprint ~2-3% indicator selectivity")}
-        score = (robust_zscore(contrast, mask=valid_e)
+            "fraction_gated_in_band": round(float(
+                (contrast[valid_band] > ind_thr).mean())
+                if valid_band.any() else 0.0, 5),
+            "basis": ("max(3.5 dB floor, 97th pct of |local contrast| "
+                      "inside eroded valid + physical band; blueprint "
+                      "~2-3% indicator selectivity")}
+        score = (robust_zscore(contrast, mask=valid_band)
                  * (contrast > ind_thr)
-                 * (1.0 + robust_zscore(d_vol, mask=valid_e)))
-        score = np.where(valid_e, score, 0.0)
-        contrast = np.where(valid_e, contrast, 0.0)
+                 * (1.0 + robust_zscore(d_vol, mask=valid_band)))
+        score = np.where(valid_band, score, 0.0)
+        contrast = np.where(valid_band, contrast, 0.0)
         dec = {
             "pol_mode": pol_mode,
             "l_hh_db": l_hh_db.astype(np.float32),
@@ -781,6 +970,7 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
             "delta_sigma_sub_db": None, "s_hh_db": None,
             "two_sided_local_contrast_db": contrast.astype(np.float32),
             "range_detrend": detrend_note,
+            "dihedral_rejection_mask": rej_dihedral,
         }
     if dec.get("delta_sigma_sub_db") is not None:
         score = dec["s_anom"]
@@ -801,14 +991,21 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
         min_skeleton_path_km=m.get("min_skeleton_path_km", 1.5),
         min_candidate_length_km=m.get("min_candidate_length_km", 2.0),
         min_contrast_db=m.get("min_contrast_db", 4.0),
-        max_sinuosity=m.get("max_sinuosity", 2.8))
+        max_sinuosity=m.get("max_sinuosity", 2.8),
+        # round-9 item 3: natural-river geometry gates
+        min_sinuosity=m.get("min_sinuosity", 1.15),
+        min_curvature_std_deg=m.get("min_curvature_std_deg", 0.05),
+        min_rms_perp_dev_m=m.get("min_rms_perp_dev_m", 15.0))
     geo = {"x0": float(x20[0]), "y_top": float(y20[0])}
+    # round-9 item 2: the detection valid mask carries the physical
+    # band-pass (dihedral) mask so the 99.5th percentile Frangi threshold
+    # is computed strictly inside physically-plausible pixels
     det1 = run_detection(score, contrast, dec["d_vol"], 20.0, geo=geo,
-                         prefix=f"{tid}-LIVE", valid_mask=valid_e,
+                         prefix=f"{tid}-LIVE", valid_mask=valid_band,
                          **det_kwargs)
     candidates, extra_rej = [], []
     for cand in det1["candidates"]:
-        inv_frac = float(1.0 - valid_e[cand.skel_rows, cand.skel_cols].mean())
+        inv_frac = float(1.0 - valid_band[cand.skel_rows, cand.skel_cols].mean())
         if inv_frac > 0.15:
             extra_rej.append({
                 "stage": "LIVE_PRE_FILTER", "gate": "GATE0",
@@ -826,22 +1023,32 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
         try:
             lf2 = filter_covariance_channels(ing["hh2f"], ing["hv2f"], None)
             d_vol2 = depolarization_index(lf2["HV"], lf2["HH"], None)
-            l2db = lin_to_db(lf2["HH"])
+            l2db_raw = lin_to_db(lf2["HH"])
+            l2db = l2db_raw
             if target_cfg.get("detrend_range_ramp"):
-                l2db = range_ramp_detrend(l2db, mask=valid_e, degree=1)
+                l2db = range_ramp_detrend(l2db, mask=valid_e, degree=1,
+                                          restore_median=True)
             # round-8: two-sided local contrast on the second date too
-            # (scene-adaptive indicator -- same rule as the primary date)
+            # (scene-adaptive indicator -- same rule as the primary date);
+            # round-9 item 2: SAME physical band-pass (dihedral rejection)
+            # and item 5: the second date is a SAME-RADAR-MODE granule by
+            # construction (select_secondary_same_mode) -- recorded in
+            # every temporal-persistence result below
             contrast2 = two_sided_local_contrast_db(
                 l2db, valid_mask=valid_e, window_m=2500.0, pixel_m=20.0)
+            rej2 = dihedral_rejection_mask(contrast2, l_hh_db=l2db_raw)
+            valid_band2 = valid_e & ~rej2
             ind_thr2 = max(
-                3.5, float(np.nanpercentile(contrast2[valid_e], 97.0)))
-            score2 = (robust_zscore(contrast2, mask=valid_e)
+                3.5, float(np.nanpercentile(
+                    contrast2[valid_band2], 97.0))
+                if valid_band2.any() else 3.5)
+            score2 = (robust_zscore(contrast2, mask=valid_band2)
                       * (contrast2 > ind_thr2)
-                      * (1.0 + robust_zscore(d_vol2, mask=valid_e)))
-            score2 = np.where(valid_e, score2, 0.0)
-            contrast2 = np.where(valid_e, contrast2, 0.0)
+                      * (1.0 + robust_zscore(d_vol2, mask=valid_band2)))
+            score2 = np.where(valid_band2, score2, 0.0)
+            contrast2 = np.where(valid_band2, contrast2, 0.0)
             det2 = run_detection(score2, contrast2, d_vol2, 20.0, geo=geo,
-                                 prefix=f"{tid}-LIVE-D2", valid_mask=valid_e,
+                                 prefix=f"{tid}-LIVE-D2", valid_mask=valid_band2,
                                  **det_kwargs)
             dec2 = {"contrast": contrast2,
                     "granule_id": (meta.get("granule_secondary")
@@ -855,9 +1062,13 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
     # -- auxiliary data provenance (fetched during ingest; see cache meta) --
     tel["aux"] = {
         "precip": precip_tel, "slope": slope_tel, "osm": osm_tel,
-        "ndvi": {"status": "UNAVAILABLE",
-                 "note": ("Sentinel-2 requires CDSE OAuth; Gate 3 NDVI "
-                          "check skipped and recorded")}}
+        "ndvi": (tel.get("ndvi_multiyear_max")
+                  if ndvi_max_grid is not None else {
+                      "status": "UNAVAILABLE",
+                      "note": ("3-year-max Sentinel-2 NDVI fetch "
+                               "unavailable; Gate 3 NDVI check skipped "
+                               "and recorded (round-9: multi-year max, "
+                               "threshold 0.18)")})}
 
     g = gates or {}
     s_panel = dec.get("s_hh_db")
@@ -907,7 +1118,11 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
                          "error": f"{type(exc).__name__}: {exc}"}
 
     ctx = make_gate_context(
-        osm_lines_utm=osm_lines, slope_deg=slope, ndvi=None,
+        osm_lines_utm=osm_lines, slope_deg=slope,
+        # round-9 item 4: Gate 3 now consumes the 3-YEAR-MAXIMUM NDVI
+        # (single-date NDVI misses fallow farm blocks); threshold per
+        # target (0.18 = the farm-mask threshold)
+        ndvi=ndvi_max_grid,
         precip_7d_mm=(precip if precip is not None else 0.0),
         s_hh_db=s_panel, delta_db=delta_panel,
         dune_orientation_field=field,
@@ -918,7 +1133,7 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
         max_precip_7d_mm=target_cfg.get("max_precip_7d_mm", 2.0),
         osm_buffer_m=g.get("osm_buffer_m", 100),
         osm_overlap_reject=g.get("osm_overlap_reject", 0.15),
-        straight_sinuosity=g.get("straight_sinuosity", 1.04),
+        straight_sinuosity=g.get("straight_sinuosity", 1.15),
         straight_width_cv=g.get("straight_width_cv", 0.12),
         ridge_alignment_deg=g.get("ridge_alignment_deg", 10.0),
         ridge_min_slope_deg=g.get("ridge_min_slope_deg", 8.0),
@@ -927,7 +1142,9 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
         "s_hh_panel": ("s_band_hh" if dec.get("s_hh_db") is not None
                        else "L_HH_dB (substituted: S-band absent)"),
         "delta_panel": contrast_label,
-        "ndvi": "UNAVAILABLE (S2 requires CDSE OAuth)",
+        "ndvi": ("multiyear_max (3-year Sentinel-2 max via earth-search "
+                 "STAC, threshold 0.18)" if ndvi_max_grid is not None
+                 else "UNAVAILABLE (fetch failed; Gate 3 skipped+recorded)"),
         "dune_crest_azimuth_deg": "UNAVAILABLE (no dune-crest layer)",
         "glo30_orientation_field": glo30_tel,
         "osm_lines": len(osm_lines),
@@ -971,6 +1188,16 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
                 cand.skeleton, det2["skeleton"], dec2["contrast"],
                 (cand.skel_rows, cand.skel_cols))
             temporal_ok = bool(temporal.get("pass", False))
+            # round-9 item 5: same-radar-mode pairing provenance -- the
+            # secondary granule is guaranteed same-mode by construction
+            # (select_secondary_same_mode); record the pair for audit
+            temporal["mode_pair"] = [
+                radar_mode_token(granule_id) or radar_mode_token(url1),
+                (radar_mode_token(mode_bearing_id(gid2, url2))
+                 if gid2 else None)]
+            temporal["same_radar_mode"] = bool(
+                gid2 is not None and same_radar_mode(
+                    mode_bearing_id(gid2, url2) or "", granule_id or url1))
         # Round-8 fix: the decision uses the composite-score MC alone.  The
         # score already carries the (1+Z(D_vol)) factor, so a SEPARATE
         # D_vol MC double-counts it -- and in real rough-surface scenes
@@ -1021,6 +1248,9 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
                     "granule_url_secondary": url2,
                     "acquisition_utc_primary": acq1,
                     "acquisition_utc_secondary": acq2,
+                    # round-9 item 5: same-radar-mode temporal pairing,
+                    # nested here for audit (mode_pair + same_radar_mode)
+                    "temporal_persistence": temporal,
                     "s_band": "PRESENT" if s_read_ok else "ABSENT",
                     "score_model": score_model,
                     "pol_mode": dec.get("pol_mode", pol_mode),

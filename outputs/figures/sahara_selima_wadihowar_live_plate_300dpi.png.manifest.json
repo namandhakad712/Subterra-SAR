@@ -1,7 +1,7 @@
 {
   "artifact": "sahara_selima_wadihowar_live_plate_300dpi.png",
   "mode": "live",
-  "sha256": "4721a4f9435d3823af512a7e5735fd2811d7f6776674fd1db8941866c6978939",
+  "sha256": "ac7d08d7cf5a235e2e97bc847bf3ccf9c70ff7e5ff1388996232a3c0096ff094",
   "software": {
     "earthaccess": "not-installed",
     "fsspec": "2026.3.0",
@@ -20,5 +20,5 @@
   "software_manifest_sha256": "dd3371395920680d12e2d29ea93d8c3747a2c06853278316f6e2f5f8697c1a19",
   "synthetic": false,
   "target": "sahara_selima_wadihowar",
-  "utc": "2026-11-30T18:06:56Z"
+  "utc": "2026-12-01T14:10:00Z"
 }

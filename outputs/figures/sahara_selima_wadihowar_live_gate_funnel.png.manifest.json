@@ -1,6 +1,6 @@
 {
   "artifact": "sahara_selima_wadihowar_live_gate_funnel.png",
-  "sha256": "1f839a7b49908ee7464154ddaf28ea7fc006f8d3875d1729ae9673691884e55e",
+  "sha256": "33c7f97b8457e8fa73672a7537d10868d91b62152dbb589b22d5ef00334f5e44",
   "software": {
     "earthaccess": "not-installed",
     "fsspec": "2026.3.0",
@@ -19,5 +19,5 @@
   "software_manifest_sha256": "dd3371395920680d12e2d29ea93d8c3747a2c06853278316f6e2f5f8697c1a19",
   "synthetic": false,
   "target": "sahara_selima_wadihowar",
-  "utc": "2026-11-30T18:06:56Z"
+  "utc": "2026-12-01T14:10:00Z"
 }

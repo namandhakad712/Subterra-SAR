@@ -205,3 +205,164 @@ def fetch_osm_lines(bbox, grid_epsg, timeout=25):
         tel["status"] = "FAILED"
         tel["error"] = f"{type(exc).__name__}: {exc}"
         return [], tel
+
+
+# ------------------------------------------------- round-9 directive item 4
+# Multi-year MAX Sentinel-2 NDVI farm mask.  Single-date NDVI misses
+# fallow agricultural blocks that are bare on the acquisition date; the
+# 3-year pixel-wise MAX catches any crop cycle, so irrigated/fallow farm
+# blocks (and their walls/canals) are masked deterministically at
+# max_ndvi > 0.18 (round-9 directive: "3-year maximum Sentinel-2 NDVI >
+# 0.18, not single-date NDVI").
+EARTH_SEARCH_STAC = "https://earth-search.aws.element84.com/v1/search"
+FARM_NDVI_MAX_THRESHOLD = 0.18
+_NDVI_EPS = 1e-12
+
+
+def ndvi_from_bands(red, nir):
+    """NDVI = (NIR - RED) / (NIR + RED) (nan-safe elementwise)."""
+    r = np.asarray(red, dtype=np.float64)
+    n = np.asarray(nir, dtype=np.float64)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return (n - r) / (n + r + _NDVI_EPS)
+
+
+def ndvi_multiyear_max(bands_list):
+    """Pixel-wise MAX NDVI over a list of (red, nir) date grids.
+
+    Returns None when the list is empty (honest UNAVAILABLE downstream).
+    """
+    if not bands_list:
+        return None
+    out = None
+    for red, nir in bands_list:
+        nd = ndvi_from_bands(red, nir)
+        nd = np.where(np.isfinite(nd), nd, -1.0)
+        out = nd if out is None else np.maximum(out, nd)
+    return out
+
+
+def _default_stac_search(bbox, year, limit, timeout=30):
+    """Anonymous Element84 earth-search STAC query (Sentinel-2 L2A COGs).
+
+    Returns a list of {"id", "datetime", "red", "nir"} asset-URL dicts,
+    least-cloudy first (the STAC sort order).
+    """
+    import json
+    import urllib.request
+
+    body = json.dumps({
+        "collections": ["sentinel-2-l2a"],
+        "bbox": [float(bbox[0]), float(bbox[1]), float(bbox[2]), float(bbox[3])],
+        "datetime": f"{year}-01-01T00:00:00Z/{year}-12-31T23:59:59Z",
+        "limit": int(limit),
+        "query": {"eo:cloud_cover": {"lt": 20}},
+        "sortby": [{"field": "properties.eo:cloud_cover", "direction": "asc"}],
+    }).encode()
+    req = urllib.request.Request(
+        EARTH_SEARCH_STAC, data=body, method="POST",
+        headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        data = json.loads(resp.read().decode())
+    items = []
+    for feat in data.get("features", []):
+        assets = feat.get("assets", {})
+        red = (assets.get("red") or {}).get("href")
+        nir = (assets.get("nir08") or assets.get("nir") or {}).get("href")
+        if red and nir:
+            items.append({"id": feat.get("id"),
+                          "datetime": feat.get("properties", {}).get("datetime"),
+                          "red": red, "nir": nir})
+    return items
+
+
+def _read_ndvi_asset(item, bbox_utm, epsg, out_shape, timeout=60):
+    """Windowed B04/B08 read reprojected onto the mission grid.
+
+    Returns (red, nir) float arrays of out_shape, or raises (caller
+    degrades that date to unavailable).
+    """
+    from rasterio import windows
+    from rasterio.transform import from_bounds
+    from rasterio.vrt import WarpedVRT
+    from rasterio.warp import Resampling, reproject
+
+    from pyproj import Transformer
+    tr = Transformer.from_crs(int(epsg), 4326, always_xy=True)
+    lons = [bbox_utm[0], bbox_utm[0], bbox_utm[2], bbox_utm[2]]
+    lats = [bbox_utm[1], bbox_utm[3], bbox_utm[1], bbox_utm[3]]
+    w, s, e, n = tr.transform(lons, lats)
+    dst_transform = from_bounds(
+        bbox_utm[0], bbox_utm[1], bbox_utm[2], bbox_utm[3],
+        out_shape[1], out_shape[0])
+
+    def _grab(url):
+        with rasterio_open(url) as src:
+            with WarpedVRT(src, crs=f"EPSG:{int(epsg)}",
+                           transform=dst_transform,
+                           width=out_shape[1], height=out_shape[0],
+                           resampling=Resampling.bilinear) as vrt:
+                return vrt.read(1).astype(np.float64)
+
+    return _grab(item["red"]), _grab(item["nir"])
+
+
+def rasterio_open(url):
+    """Lazy import wrapper (kept module-level for test monkeypatching)."""
+    import rasterio
+    return rasterio.open(f"/vsicurl/{url}")
+
+
+def fetch_ndvi_multiyear_max(bbox_utm, epsg, out_shape,
+                             years=(2024, 2025, 2026),
+                             max_items_per_year=4,
+                             item_fetch=None, asset_reader=None):
+    """3-year maximum Sentinel-2 NDVI on the mission grid (best-effort).
+
+    Returns (ndvi_max, telemetry); ndvi_max is None when nothing could be
+    read (the caller records Gate 3 UNAVAILABLE honestly).  item_fetch /
+    asset_reader are injectable for offline tests.
+    """
+    item_fetch = item_fetch or _default_stac_search
+    asset_reader = asset_reader or _read_ndvi_asset
+    tel = {"status": "PENDING",
+           "source": ("Element84 earth-search STAC + sentinel-cogs "
+                      "(anonymous, no CDSE OAuth)"),
+           "years": list(years), "items_per_year": int(max_items_per_year)}
+    try:
+        from pyproj import Transformer
+        tr = Transformer.from_crs(int(epsg), 4326, always_xy=True)
+        lons = [bbox_utm[0], bbox_utm[0], bbox_utm[2], bbox_utm[2]]
+        lats = [bbox_utm[1], bbox_utm[3], bbox_utm[1], bbox_utm[3]]
+        w, s, e, n = tr.transform(lons, lats)
+        bbox_lonlat = [min(w, e), min(s, n), max(w, e), max(s, n)]
+
+        bands, used = [], []
+        for year in years:
+            items = item_fetch(bbox_lonlat, year, max_items_per_year)
+            tel.setdefault("items_found", {})[str(year)] = len(items)
+            for item in items:
+                try:
+                    red, nir = asset_reader(item, bbox_utm, epsg, out_shape)
+                    bands.append((red, nir))
+                    used.append({"id": item.get("id"),
+                                 "datetime": item.get("datetime")})
+                except Exception as exc:  # noqa: BLE001
+                    tel.setdefault("read_errors", []).append(
+                        f"{item.get('id')}: {type(exc).__name__}")
+        tel["dates_used"] = used
+        mx = ndvi_multiyear_max(bands)
+        if mx is None:
+            tel["status"] = "UNAVAILABLE"
+            tel["note"] = "no Sentinel-2 items readable for the bbox/years"
+            return None, tel
+        tel["status"] = "OK"
+        tel["n_dates"] = len(used)
+        tel["max_ndvi_p99"] = round(float(np.nanpercentile(mx, 99)), 4)
+        tel["farm_fraction_gt_0p18"] = round(
+            float((mx > FARM_NDVI_MAX_THRESHOLD).mean()), 5)
+        return mx, tel
+    except Exception as exc:  # noqa: BLE001
+        tel["status"] = "UNAVAILABLE"
+        tel["error"] = f"{type(exc).__name__}: {exc}"
+        return None, tel

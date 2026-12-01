@@ -152,3 +152,55 @@ __all__ = [
     "glo30_tile_name", "glo30_tiles_for_bbox", "fetch_glo30_utm",
     "orientation_field_from_glo30", "GLO30_BUCKET", "GLO30_SOURCE",
 ]
+
+
+# ------------------------------------------- round-9 directive item 4 masks
+def elevation_band_mask(dem_m, min_m=None, max_m=None):
+    """True where the GLO-30 elevation lies inside [min_m, max_m] (metres).
+
+    Round-9 sand-basin / mudflat masks (directive item 4):
+      * Thar sand-basin: keep the sand-buried lowland (75-150 m; the
+        exposed eastern Jaisalmer limestone plateau > 150 m is masked
+        out so mining focuses strictly on the sand sheet),
+      * Kutch: mask open tidal mudflats below 3 m elevation.
+    NaN-safe: non-finite DEM pixels are OUTSIDE the band.
+    """
+    d = np.asarray(dem_m, dtype=np.float64)
+    with np.errstate(invalid="ignore"):
+        ok = np.isfinite(d)
+        if min_m is not None:
+            ok &= (d >= float(min_m))
+        if max_m is not None:
+            ok &= (d <= float(max_m))
+    return ok
+
+
+def glo30_elevation_on_grid(bbox, x, y, epsg, reader=None):
+    """GLO-30 elevation sampled onto the 20 m mission grid (x, y axes).
+
+    Fetches the bbox GLO-30 mosaic in ``epsg`` (30 m) and bilinearly
+    samples it onto the given axis centres (x: easting, y: northing --
+    DESCENDING, raster row order).  Returns (dem, telemetry) with NaN
+    outside the DEM coverage; the reader is injectable for offline tests.
+    """
+    from scipy.interpolate import RegularGridInterpolator
+
+    dem, meta = fetch_glo30_utm(bbox, reader=reader, dst_epsg=int(epsg),
+                                dst_res_m=30.0)
+    xs = np.asarray(x, dtype=np.float64)
+    ys = np.asarray(y, dtype=np.float64)
+    gx = meta["x0"] + (np.arange(dem.shape[1]) + 0.5) * meta["pixel_m"]
+    gy = meta["y_top"] - (np.arange(dem.shape[0]) + 0.5) * meta["pixel_m"]
+    interp = RegularGridInterpolator(
+        (gy[::-1], gx), dem[::-1, :], bounds_error=False, fill_value=np.nan)
+    xm, ym = np.meshgrid(xs, ys)
+    pts = np.stack([ym.ravel(), xm.ravel()], axis=1)
+    out = interp(pts).reshape(ys.size, xs.size)
+    tel = {
+        "source": GLO30_SOURCE,
+        "tiles": meta["tiles"],
+        "dem_pixel_m": meta["pixel_m"],
+        "grid_shape": [int(ys.size), int(xs.size)],
+        "valid_fraction": round(float(np.isfinite(out).mean()), 4),
+    }
+    return out.astype(np.float32), tel

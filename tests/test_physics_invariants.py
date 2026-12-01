@@ -100,8 +100,9 @@ def test_delta_sigma_sub_and_anomaly_score_isolate_channel():
                                  scene["l_vv_filt"])
     s_anom = anomaly_score(delta, scene["s_hh_filt"], d_vol)
     ch, bg = scene["channel_mask"], scene["background_mask"]
-    # Injected contrast is +10 dB; recovered mean must be close
-    assert delta[ch].mean() == pytest.approx(10.0, abs=1.0)
+    # Injected contrast is +7 dB (round-9 physical band 3.5-9.5 dB);
+    # recovered mean must be close
+    assert delta[ch].mean() == pytest.approx(7.0, abs=1.0)
     assert delta[bg].mean() == pytest.approx(0.0, abs=0.5)
     assert s_anom[ch].mean() > 20.0          # strong positive anomaly
     assert np.median(s_anom[bg]) < 1.0       # background stays near zero

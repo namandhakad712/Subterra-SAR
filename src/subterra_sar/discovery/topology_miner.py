@@ -3,6 +3,16 @@
 Multi-scale Frangi vesselness -> percentile threshold -> morphological closing
 -> 1-px skeletons -> networkx spatial graphs -> spur pruning -> geometric
 candidate metrics (path length, sinuosity, width, subsurface contrast).
+
+Round-9 natural-river geometry gates (directive item 3): a buried
+paleochannel is a fluvial feature, so straight-line anthropogenic
+infrastructure (border fences, IGNP canal linings, salt-works bunds,
+road culverts) is rejected deterministically:
+  * min_sinuosity = 1.15 (up from 1.02 -- the round-8 Kutch catalog
+    entries at SI 1.016/1.019 were ruler-straight embankment segments),
+  * non-zero curvature variance along the skeleton (a river meanders;
+    a fence/canal/bund has ~zero heading-change variance and
+    ~zero perpendicular deviation from its best-fit straight line).
 """
 from __future__ import annotations
 
@@ -50,6 +60,10 @@ class Candidate:
     azimuth_deg: float
     polyline_xy: list                # metric-frame [(x, y), ...]
     path_px: list = field(default_factory=list)
+    # round-9 Gate-1/Geometry audit metrics (natural-river discrimination)
+    curvature_std_deg: float = 0.0
+    rms_perp_dev_m: float = 0.0
+    max_perp_dev_m: float = 0.0
 
     def to_dict(self):
         return {
@@ -63,6 +77,9 @@ class Candidate:
             "width_m": float(round(self.width_m, 1)),
             "width_cv": float(round(self.width_cv, 4)),
             "azimuth_deg": float(round(self.azimuth_deg, 1)),
+            "curvature_std_deg": float(round(self.curvature_std_deg, 4)),
+            "rms_perp_dev_m": float(round(self.rms_perp_dev_m, 1)),
+            "max_perp_dev_m": float(round(self.max_perp_dev_m, 1)),
         }
 
 
@@ -258,10 +275,55 @@ def _bridge_collinear_components(mask, skel, labeled, pixel_size_m,
     return mask, skel, labeled, n_comp, len(bridges)
 
 
+def longest_path_geometry(pts, station_m=100.0):
+    """Natural-river geometry metrics along a metric-frame longest path.
+
+    Round-9 Gate-1/Geometry audit metrics (directive item 3):
+      sinuosity          = path_length / end-to-end chord
+      curvature_std_deg  = std of heading changes between consecutive
+                           ~station_m stations (a meandering river
+                           varies; a fence/canal/bund is ~constant)
+      rms/max_perp_dev_m = perpendicular deviation from the total-least-
+                           squares (PCA) best-fit straight line (a ruler-
+                           straight digitization deviates < ~1 pixel)
+    """
+    p = np.asarray(pts, dtype=np.float64)
+    if p.shape[0] < 3:
+        return {"sinuosity": 1.0, "curvature_std_deg": 0.0,
+                "rms_perp_dev_m": 0.0, "max_perp_dev_m": 0.0}
+    seg = np.hypot(*(p[1:] - p[:-1]).T)
+    path = float(seg.sum())
+    chord = float(np.hypot(*(p[-1] - p[0])))
+    sinuosity = path / chord if chord > 0 else 1.0
+    # station the path at ~station_m intervals for heading changes
+    cum = np.concatenate([[0.0], np.cumsum(seg)])
+    n_station = max(int(path // station_m), 2)
+    targets = np.linspace(0.0, path, n_station + 1)
+    sx = np.interp(targets, cum, p[:, 0])
+    sy = np.interp(targets, cum, p[:, 1])
+    headings = np.degrees(np.arctan2(np.diff(sy), np.diff(sx)))
+    dh = (np.diff(headings) + 180.0) % 360.0 - 180.0
+    curvature_std = float(np.std(dh)) if dh.size else 0.0
+    # total-least-squares best-fit line perpendicular deviations
+    q = p - p.mean(axis=0)
+    cov = q.T @ q
+    evals, evecs = np.linalg.eigh(cov)
+    perp = evecs[:, np.argmin(evals)]
+    dev = np.abs(q @ perp)
+    return {
+        "sinuosity": float(sinuosity),
+        "curvature_std_deg": float(curvature_std),
+        "rms_perp_dev_m": float(np.sqrt((dev ** 2).mean())),
+        "max_perp_dev_m": float(dev.max()),
+    }
+
+
 def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
                   percentile=99.5, sigmas=(1, 2, 4, 8), closing_radius=2,
                   min_skeleton_path_km=1.5, min_candidate_length_km=2.0,
                   min_contrast_db=4.0, max_sinuosity=2.8,
+                  min_sinuosity=1.15, min_curvature_std_deg=0.05,
+                  min_rms_perp_dev_m=15.0,
                   geo=None, prefix="TGT", valid_mask=None,
                   bridge_gap_m=250.0, bridge_bearing_deg=20.0):
     """Full Agent 3 mining chain. Returns candidates + diagnostics.
@@ -273,6 +335,16 @@ def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
     valid pixels (swath-edge no-data garbage must not steal the
     threshold); bridge_gap_m/bridge_bearing_deg link collinear skeleton
     endpoints across transverse-dune gaps BEFORE the min-length filters.
+
+    Round-9 (directive item 3): natural-river geometry gates --
+    min_sinuosity (default 1.15, up from the 1.02 straight_sinuosity
+    Gate-1 heuristic) plus the non-zero-curvature-variance requirement
+    (min_curvature_std_deg at ~100 m stations, OR the staircase-safe
+    collinearity bound min_rms_perp_dev_m: a ruler-straight border
+    fence / canal lining / salt bund digitization stays within ~1 px
+    (<= 15 m RMS) of its best-fit straight line; a real meander deviates
+    tens to hundreds of metres) reject straight anthropogenic lines
+    deterministically, BEFORE any gate runs.
     """
     if not _HAVE_SKIMAGE:  # pragma: no cover
         raise ImportError("scikit-image is required for Frangi/skeletonize")
@@ -352,6 +424,10 @@ def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
         (xa, ya), (xb, yb) = pts[0], pts[-1]
         euclid = float(np.hypot(xb - xa, yb - ya))
         sinuosity = (longest_px * pixel_size_m / euclid) if euclid > 0 else 99.0
+        geom = longest_path_geometry(pts)
+        curvature_std_deg = geom["curvature_std_deg"]
+        rms_perp_dev_m = geom["rms_perp_dev_m"]
+        max_perp_dev_m = geom["max_perp_dev_m"]
 
         dist = distance_transform_edt(comp_mask)
         half_w = float(dist[sr, sc].mean())
@@ -369,6 +445,8 @@ def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
             mean_delta_db=mean_delta, mean_d_vol=mean_dvol,
             width_m=width_m, width_cv=width_cv, azimuth_deg=azimuth,
             polyline_xy=pts, path_px=[(int(sr[n]), int(sc[n])) for n in path_nodes],
+            curvature_std_deg=curvature_std_deg,
+            rms_perp_dev_m=rms_perp_dev_m, max_perp_dev_m=max_perp_dev_m,
         )
 
         if length_km < min_candidate_length_km:
@@ -390,6 +468,44 @@ def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
                 "stage": "PRE_FILTER", "code": "SINUOSITY_GT_%.1f" % max_sinuosity,
                 "candidate_id": cid,
                 "metrics": {"sinuosity": round(sinuosity, 3)}, "utc": utc_now(),
+            })
+            continue
+        # round-9 item 3: natural-river geometry -- ruler-straight
+        # anthropogenic lines (fences / canal linings / salt bunds) are
+        # deterministically rejected before any gate runs
+        if sinuosity < min_sinuosity:
+            prefilter_rejections.append({
+                "stage": "PRE_FILTER",
+                "code": "STRAIGHT_GEOMETRY_SINUOSITY_LT_%.2f" % min_sinuosity,
+                "candidate_id": cid,
+                "metrics": {"sinuosity": round(sinuosity, 4),
+                            "curvature_std_deg": round(curvature_std_deg, 4),
+                            "rms_perp_dev_m": round(rms_perp_dev_m, 1),
+                            "max_perp_dev_m": round(max_perp_dev_m, 1)},
+                "utc": utc_now(),
+            })
+            continue
+        # round-9 item 3: non-zero curvature variance / collinearity --
+        # a ruler-straight line has ~zero heading-change variance AND
+        # stays within ~1 px of its best-fit straight line (the Kutch
+        # embankment entries: RMS perp dev 6-7 m vs 39-49 m for the
+        # retained sinuous reaches)
+        collinear = (
+            (min_curvature_std_deg > 0
+             and curvature_std_deg < min_curvature_std_deg)
+            or (min_rms_perp_dev_m > 0
+                and rms_perp_dev_m < min_rms_perp_dev_m))
+        if collinear:
+            prefilter_rejections.append({
+                "stage": "PRE_FILTER", "code": "ZERO_CURVATURE_VARIANCE",
+                "candidate_id": cid,
+                "metrics": {"sinuosity": round(sinuosity, 4),
+                            "curvature_std_deg": round(curvature_std_deg, 4),
+                            "rms_perp_dev_m": round(rms_perp_dev_m, 1),
+                            "max_perp_dev_m": round(max_perp_dev_m, 1),
+                            "thresholds": {"min_curvature_std_deg": min_curvature_std_deg,
+                                           "min_rms_perp_dev_m": min_rms_perp_dev_m}},
+                "utc": utc_now(),
             })
             continue
 

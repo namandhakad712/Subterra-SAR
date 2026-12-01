@@ -1,24 +1,24 @@
 {
- "artifact": "outputs/figures/kutch_northern_margin_live_plate_300dpi.png",
- "mode": "live",
- "sha256": "f5e22da4edbe7909746d802169c147543607683d85942877807940402069b246",
- "software": {
-  "earthaccess": "1.0.0",
-  "fsspec": "2026.9.0",
-  "geopandas": "1.2.0",
-  "h5py": "3.16.0",
-  "matplotlib": "3.11.2",
-  "networkx": "3.7",
-  "numpy": "2.5.5",
-  "pyproj": "3.8.0",
-  "rasterio": "1.5.2",
-  "scikit-image": "0.26.0",
-  "scipy": "1.18.1",
-  "shapely": "2.2.0",
-  "subterra-sar": "0.1.0"
- },
- "software_manifest_sha256": "a82f9ca5233675b8519b205ebe4845ab771c46cb847911cdfbc3cf464e2aa7ca",
- "synthetic": false,
- "target": "kutch_northern_margin",
- "utc": "2026-11-30T13:59:00Z"
+  "artifact": "kutch_northern_margin_live_plate_300dpi.png",
+  "mode": "live",
+  "sha256": "e201d0aed9de81a424480e0f1e39818c8d330235c29b1e03e3fb3e3c5e809d9a",
+  "software": {
+    "earthaccess": "not-installed",
+    "fsspec": "2026.3.0",
+    "geopandas": "1.1.2",
+    "h5py": "3.15.1",
+    "matplotlib": "3.9.2",
+    "networkx": "3.6.1",
+    "numpy": "2.1.3",
+    "pyproj": "3.7.2",
+    "rasterio": "1.5.0",
+    "scikit-image": "0.24.0",
+    "scipy": "1.14.1",
+    "shapely": "2.1.2",
+    "subterra-sar": "not-installed"
+  },
+  "software_manifest_sha256": "dd3371395920680d12e2d29ea93d8c3747a2c06853278316f6e2f5f8697c1a19",
+  "synthetic": false,
+  "target": "kutch_northern_margin",
+  "utc": "2026-12-01T14:19:04Z"
 }

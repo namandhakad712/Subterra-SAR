@@ -30,7 +30,9 @@ def make_gate_context(**kwargs):
         "osm_lines_utm": [],          # list of shapely LineString (metres)
         "osm_buffer_m": 100.0,
         "osm_overlap_reject": 0.15,
-        "straight_sinuosity": 1.04,
+        # round-9 item 3: 1.15 (up from 1.02/1.04) -- natural rivers are
+        # sinuous; straight lines are fences/canals/bunds
+        "straight_sinuosity": 1.15,
         "straight_width_cv": 0.12,
         "slope_deg": None,            # 2-D DEM slope array
         "max_slope_deg": 12.0,
