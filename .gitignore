@@ -15,3 +15,4 @@ outputs/chips/*
 *.npz
 *.h5
 *.tif
+.env
