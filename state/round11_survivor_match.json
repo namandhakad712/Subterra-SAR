@@ -1,0 +1,77 @@
+{
+ "all_reviewed_in_round10": true,
+ "conclusion": "the round-11 survivor set is the round-10 chip set to within 0.9% footprint IoU, so 100% of round-11 survivors carry a completed six-panel multimodal review (all rejected)",
+ "method": "0.004 deg buffered-polyline IoU between the 8 round-11 screened candidates and the 8 round-10 chips",
+ "min_iou": 0.9912,
+ "n_matched": 8,
+ "n_round11": 8,
+ "rows": [
+  {
+   "iou": 1.0,
+   "round10_chip_reviewed": true,
+   "round10_id": "THAR-LS-R8-034-C981",
+   "round10_verdict": "reject",
+   "round11_id": "THAR-LS-R8-034-C1006"
+  },
+  {
+   "iou": 1.0,
+   "round10_chip_reviewed": true,
+   "round10_id": "THAR-LS-R8-034-C1119",
+   "round10_verdict": "reject",
+   "round11_id": "THAR-LS-R8-034-C1146"
+  },
+  {
+   "iou": 0.9912,
+   "round10_chip_reviewed": true,
+   "round10_id": "THAR-LS-R8-034-C1256",
+   "round10_verdict": "reject",
+   "round11_id": "THAR-LS-R8-034-C1285"
+  },
+  {
+   "iou": 1.0,
+   "round10_chip_reviewed": true,
+   "round10_id": "THAR-LS-R8-034-C1360",
+   "round10_verdict": "reject",
+   "round11_id": "THAR-LS-R8-034-C1390"
+  },
+  {
+   "iou": 1.0,
+   "round10_chip_reviewed": true,
+   "round10_id": "THAR-LS-R8-034-C1493",
+   "round10_verdict": "reject",
+   "round11_id": "THAR-LS-R8-034-C1524"
+  },
+  {
+   "iou": 1.0,
+   "round10_chip_reviewed": true,
+   "round10_id": "THAR-LS-R8-034-C1872",
+   "round10_verdict": "reject",
+   "round11_id": "THAR-LS-R8-034-C1914"
+  },
+  {
+   "iou": 0.9985,
+   "round10_chip_reviewed": true,
+   "round10_id": "THAR-LS-R8-034-C2606",
+   "round10_verdict": "reject",
+   "round11_id": "THAR-LS-R8-034-C2652"
+  },
+  {
+   "iou": 1.0,
+   "round10_chip_reviewed": true,
+   "round10_id": "THAR-LS-R8-034-C3031",
+   "round10_verdict": "reject",
+   "round11_id": "THAR-LS-R8-034-C3089"
+  }
+ ],
+ "utc": "2026-12-02T00:00:00Z",
+ "verdicts": {
+  "THAR-LS-R8-034-C1006": "reject",
+  "THAR-LS-R8-034-C1146": "reject",
+  "THAR-LS-R8-034-C1285": "reject",
+  "THAR-LS-R8-034-C1390": "reject",
+  "THAR-LS-R8-034-C1524": "reject",
+  "THAR-LS-R8-034-C1914": "reject",
+  "THAR-LS-R8-034-C2652": "reject",
+  "THAR-LS-R8-034-C3089": "reject"
+ }
+}

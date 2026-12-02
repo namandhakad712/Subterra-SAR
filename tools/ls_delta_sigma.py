@@ -77,6 +77,53 @@ GEOMETRY_ONLY = False
 # Sentinel-2 NDVI, Open-Meteo precipitation) instead of running with an empty
 # gate context
 LIVE_GATES = False
+# round-11: R10M18 mesoscale high-pass.  FALSIFIED by the positive control
+# (4/4 -> 1/4 recovered at 800 m; 2/4 at 4 km), so it ships DISABLED and is
+# opt-in only: --highpass-sigma 40
+HIGHPASS_SIGMA_PX = 0.0
+# round-11 confound guards.  Also falsified by the same control (all guards
+# 0/4, shoulder+aspect 2/4, pruning alone 0/4), so they ship OFF and are
+# opt-in only: --guards.  See state/round11_controls.json.
+CONFOUND_GUARDS = {
+    "prune_barb_m": 0.0,
+    "shoulder_offset_m": 160.0,
+    "shoulder_max_asym_db": 0.0,
+    "min_aspect_ratio": 0.0,
+}
+GUARD_PRESET = {
+    "prune_barb_m": 200.0,
+    "shoulder_offset_m": 160.0,
+    "shoulder_max_asym_db": 2.0,
+    "min_aspect_ratio": 3.0,
+}
+
+
+def _osm_fetch_local_first(bbox, epsg):
+    """Gate 1 inputs: local Geofabrik extract first, Overpass only as fallback.
+
+    Round 10 left Gate 1 as INCOMPLETE_INPUTS because every Overpass mirror was
+    unreachable.  The local extract makes the check deterministic; the
+    telemetry records which source actually answered.
+    """
+    from subterra_sar.ingest.auxdata import fetch_osm_lines
+    from subterra_sar.ingest.osm_local import (extract_paths,
+                                              fetch_osm_lines_local)
+    pbf = extract_paths()
+    if pbf:
+        lines, tel = fetch_osm_lines_local(bbox, epsg)
+        if tel.get("status") == "OK":
+            tel["fallback_used"] = False
+            return lines, tel
+    try:
+        lines, tel = fetch_osm_lines(bbox, epsg)
+    except Exception as exc:                     # noqa: BLE001
+        return [], {"source": "osm-overpass", "status": "FAILED",
+                    "error": f"{type(exc).__name__}: {exc}",
+                    "fallback_used": True,
+                    "local_extracts": [str(p) for p in pbf]}
+    tel["fallback_used"] = True
+    tel["local_extracts"] = [str(p) for p in pbf]
+    return lines, tel
 
 
 def _render_gate4_chips(pair, det, screened, lf, s_db, delta, lx, ly, epsg,
@@ -362,6 +409,7 @@ def stage_delta(pair):
     from subterra_sar.discovery.adversarial_falsifier import (
         make_gate_context, run_four_gates)
     from subterra_sar.discovery.topology_miner import run_detection
+    from subterra_sar.discovery.symmetry import mesoscale_highpass
     from subterra_sar.physics.decomposition import (
         LAMBDA_M, compact_span_power, depolarization_index,
         dihedral_rejection_mask, filter_covariance_channels,
@@ -487,16 +535,50 @@ def stage_delta(pair):
         "valid_fraction_after": round(float(valid_band.mean()), 4),
         "basis": "Schaber et al. 1986 dry-sand band 3.5-9.5 dB; round-9 item 2",
     }
-    score = two_sided_anomaly_score(delta, d_vol, threshold_db=3.5,
+    # ------------------------------------------------------------ round 11
+    # R10M18 mesoscale high-pass: subtract the >=800 m structure of the
+    # differential field BEFORE Frangi.  Round 10 rejected 8 of 8 chips and one
+    # of them (C3031) carried +7.58 dB -- inside the band -- purely because the
+    # scene-scale gradient is itself a ridge generator.  The band-pass is
+    # applied to the RAW delta (man-made corners are still excluded); the
+    # mining field is the high-passed residual.
+    hp_sigma_px = float(HIGHPASS_SIGMA_PX)
+    if hp_sigma_px > 0:
+        delta_hp, delta_bg = mesoscale_highpass(delta, valid_mask=valid_band,
+                                                sigma_px=hp_sigma_px)
+    else:
+        # round 11: the positive control falsified the high-pass at 800 m and
+        # at 4 km (4/4 -> 1/4 and 2/4 recovered), so it can be disabled and the
+        # raw differential mined unchanged (round-10 behaviour)
+        delta_hp = np.where(valid_band, delta, np.nan)
+        delta_bg = np.full_like(delta, np.nan)
+    small = np.isfinite(delta_hp)
+    mining_delta = np.where(small, delta_hp, 0.0)
+    hp_tel = {
+        "sigma_px": hp_sigma_px,
+        "sigma_m": round(hp_sigma_px * l_px, 1),
+        "method": "delta_hp = delta - gaussian(delta, sigma) [nan-aware]",
+        "raw_delta_p99_abs_db": round(float(np.nanpercentile(
+            np.abs(delta[valid_band]), 99.0)) if valid_band.any() else 0.0, 3),
+        "hp_p99_abs_db": round(float(np.nanpercentile(
+            np.abs(delta_hp[small]), 99.0)) if small.any() else 0.0, 3),
+        "valid_fraction": round(float(small.mean()), 4),
+    }
+    score = two_sided_anomaly_score(mining_delta, d_vol, threshold_db=3.5,
                                     l_hh_db=l_db_full)
-    score = np.where(valid_band, score, 0.0)
+    score = np.where(valid_band & small, score, 0.0)
 
     geo = {"x0": float(lx[0]), "y_top": float(ly[0])}
     from pyproj import Transformer as _TrGeo
     inv_tr = _TrGeo.from_crs(int(epsg), 4326, always_xy=True)
-    det = run_detection(score, np.abs(delta), d_vol, l_px, geo=geo,
+    det = run_detection(score, np.abs(mining_delta), d_vol, l_px, geo=geo,
                         prefix=f"THAR-LS-R8-{pair['tag']}",
-                        valid_mask=valid_band)
+                        valid_mask=valid_band | small,
+                        raw_delta_db=delta,
+                        prune_barb_m=CONFOUND_GUARDS["prune_barb_m"],
+                        shoulder_offset_m=CONFOUND_GUARDS["shoulder_offset_m"],
+                        shoulder_max_asym_db=CONFOUND_GUARDS["shoulder_max_asym_db"],
+                        min_aspect_ratio=CONFOUND_GUARDS["min_aspect_ratio"])
 
     # Gate 2.5 live wiring: load the round-7 real GLO-30 orientation
     # field over the course window (data/glo30/orientation_field_...
@@ -535,7 +617,7 @@ def stage_delta(pair):
     if LIVE_GATES:
         from subterra_sar.ingest.auxdata import (
             fetch_copernicus_slope, fetch_ndvi_multiyear_max,
-            fetch_osm_lines, fetch_precip_7d_mm)
+            fetch_precip_7d_mm)
         from pyproj import Transformer as _TrGates
         inv_g = _TrGates.from_crs(int(epsg), 4326, always_xy=True)
         gw_lon, gn_lat = inv_g.transform(float(lx[0]), float(ly[0]))
@@ -554,7 +636,7 @@ def stage_delta(pair):
             gate_inputs["slope"] = {"status": "FAILED",
                                     "error": f"{type(exc).__name__}: {exc}"}
         try:
-            osm_g, osm_tel = fetch_osm_lines(win_bbox, int(epsg))
+            osm_g, osm_tel = _osm_fetch_local_first(win_bbox, int(epsg))
             gate_kwargs["osm_lines_utm"] = osm_g
             gate_inputs["osm"] = osm_tel
         except Exception as exc:                 # noqa: BLE001
@@ -690,6 +772,17 @@ def stage_delta(pair):
             "note": "delta_sigma_sub ~= 0 over featureless sand by "
                     "construction"},
         "round9_band_pass": band_tel,
+        "round11_highpass": hp_tel,
+        "round11_confound_guards": {
+            **{k: float(v) for k, v in CONFOUND_GUARDS.items()},
+            "enabled": bool(any(CONFOUND_GUARDS.values())),
+            "applied": det.get("confound_guards"),
+            "note": ("R10M18: the mesoscale high-pass removes the scene-scale "
+                     "gradient that produced 8 of 8 round-10 artefacts; the "
+                     "shoulder gate rejects step edges, the aspect gate rejects "
+                     "closed pans, and barbs < 200 m are pruned before the "
+                     "geometry gates"),
+        },
         "delta_sigma_sub_db_percentiles": {
             str(q): round(float(np.nanpercentile(delta, q)), 3) for q in qs},
         "s_hh_db_percentiles": {
@@ -708,6 +801,7 @@ def stage_delta(pair):
             "raw_components": det.get("raw_components"),
             "n_candidates": len(det["candidates"]),
             "n_screened": len(screened),
+            "n_barbs_pruned": det.get("n_barbs_pruned"),
             "rejections": len(rejections),
             "rejection_codes": sorted({r["code"] for r in rejections
                                        if r.get("code")}),
@@ -857,11 +951,23 @@ def main():
                     help="fetch the REAL Gate 1/2/3 inputs (OSM vectors, "
                          "GLO-30 slope, 3-yr-max Sentinel-2 NDVI, Open-Meteo "
                          "precipitation) instead of an empty gate context")
+    ap.add_argument("--highpass-sigma", type=float, default=0.0,
+                    help="opt-in mesoscale high-pass sigma in pixels; round-11 "
+                         "measured 800 m (40 px) as falsified by the Wadi Howar "
+                         "control, so the default is 0 (disabled)")
+    ap.add_argument("--guards", action="store_true",
+                    help="enable the round-11 shoulder / depression / barb "
+                         "guards (falsified by the same control; diagnostic use)")
+    ap.add_argument("--no-guards", action="store_true",
+                    help=argparse.SUPPRESS)
     args = ap.parse_args()
     set_round(args.round)
     global WITH_CHIPS
     globals()["WITH_CHIPS"] = bool(args.chips or args.stage == "chips")
     globals()["LIVE_GATES"] = bool(args.live_gates)
+    globals()["HIGHPASS_SIGMA_PX"] = float(args.highpass_sigma)
+    if args.guards and not args.no_guards:
+        CONFOUND_GUARDS.update(GUARD_PRESET)
     if args.center:
         parts = [p.strip() for p in args.center.split(",")]
         if len(parts) != 2:

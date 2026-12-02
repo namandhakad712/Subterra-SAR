@@ -233,3 +233,35 @@ Round-10 limitations (recorded, not hidden):
 - Sentinel-2 NDVI (Gate 3) requires CDSE OAuth — check skipped and recorded; Open-Meteo precipitation (real) and Copernicus DEM GLO-30 slope (real) are fetched live
 - No VLM API key configured — Gate 4 ran its deterministic surrogate (swath-seam + agricultural-grid spectral tests) and logged the substitution on every record
 - ISRO Bhoonidhi S-band access not configured — Sentinel-1 C-band fallback path is implemented but untested against live STAC
+
+<!-- ROUND11:BEGIN -->
+
+## Round 11 — operators falsified, Gate 1 localised
+
+- Generated: 2026-12-02T15:20:45Z
+
+- Round status: **OPERATORS_FALSIFIED** — the R10M18 mesoscale high-pass and the three confound guards were tested against the frozen Wadi Howar positive control and every variant recovers fewer than 4/4; they ship disabled (opt-in).
+
+**Positive control ladder** (4/4 required, p < 0.001):
+
+| variant | recovered |
+| --- | --- |
+| baseline_round9_chain | 4/4 |
+| highpass_800m | 1/4 |
+| highpass_800m_plus_guards | 0/4 |
+| highpass_4km_plus_guards | 2/4 |
+| guards_all | 0/4 |
+| shoulder_plus_aspect | 2/4 |
+
+- Accepted operators: ['baseline_round9_chain']
+- Rejected operators: ['highpass_800m', 'highpass_800m_plus_guards', 'highpass_4km_plus_guards', 'guards_all', 'shoulder_plus_aspect']
+
+**Gate 1** now reads Geofabrik extracts locally with a coverage check: the Thar window returns **233 OSM lines** ({'barrier': 6, 'canal': 99, 'pipeline': 1, 'road': 127}); the western-zone extract reaches only 25.45 N and is therefore not valid for Thar (rule R11M4).
+
+**Priority 1** reproduced the round-10 funnel exactly (295 raw → 11 → 3 Gate-3 rejections → 8 screened) and the 8 survivors match the 8 already-reviewed chips at IoU 0.991-1.0; all were rejected in the six-panel review.
+
+**Control B / sweep** were not executed and are recorded as NO_COVERAGE / NOT_EXECUTED with the evidence attached (state/round11_record.json).
+
+**Catalog**: unchanged at 6 features, all depth null.
+
+<!-- ROUND11:END -->

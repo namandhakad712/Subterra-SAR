@@ -65,7 +65,7 @@
     auditing, and a deterministic multi-agent orchestration pipeline.</div>
     <div class="badges">
       <span class="badge ok">status: <b>round 10 · same-pass L+S under round-9 band-pass · 11 MC-significant, 0 new catalog entries</b></span>
-      <span class="badge">tests: <b>213 collected / 213 passed</b></span>
+      <span class="badge">tests: <b>240 collected / 240 passed</b></span>
       <span class="badge ok">live verified anomalies: <b>6 (catalog unchanged; round 10 added none)</b></span>
       <span class="badge">AOIs scanned live: <b>3/3 + Sahara positive control</b></span>
       <span class="badge">NISAR S-band granules found: <b>31/31 online</b></span>
@@ -77,6 +77,27 @@
 
 <section id="round10">
   <h2><span class="n">01</span>Round-10 local dual-band validation (2026-12-01)</h2>
+  <div class="callout">
+    <span class="t">ROUND 11: THE GUARDS WERE FALSIFIED BY THE POSITIVE CONTROL — GATE 1 WAS NOT.</span>
+    <p>The R10M18 mesoscale high-pass (800&nbsp;m) and three geometry guards
+    (barb pruning, ±160&nbsp;m shoulder symmetry, closed-depression aspect) were
+    tested against the frozen Wadi Howar control <b>before</b> any discovery
+    use. Round-9 chain: <b>4/4</b> segments at p &lt; 0.001. High-pass
+    <b>1/4</b>; all guards <b>0/4</b>; 4&nbsp;km high-pass <b>2/4</b>;
+    shoulder+aspect <b>2/4</b>. Every operator is <b>rejected and ships
+    disabled</b> — a buried channel and a step edge are not separable by these
+    operators at the frozen thresholds (<code>R11M1</code>–<code>R11M3</code>).
+    Gate 1 is now <b>local and deterministic</b>: Geofabrik extracts with a
+    per-query coverage check return <b>233 OSM lines</b> for the Thar window
+    (127 roads, 99 canals, 6 barriers, 1 pipeline) where round 10 had none, and
+    an extract that does not reach the AOI is a loud
+    <code>BBOX_OUTSIDE_EXTRACT</code> instead of a false clean pass
+    (<code>R11M4</code>). Priority 1 reproduced the funnel exactly and its 8
+    survivors are the 8 already-rejected chips (IoU 0.991–1.0). Control B
+    (published GPR target at 71.05E) has <b>no S-band coverage</b> in the 034
+    granule, and no same-mode L+S pair exists for the requested frames — so the
+    Saraswati sweep is <b>not executed</b>, with the blockers recorded.</p>
+  </div>
   <div class="callout">
     <span class="t">SAME-PASS L+S UNDER THE ROUND-9 BAND-PASS: 11 MC-SIGNIFICANT, 0 CATALOGED.</span>
     <p>Fusion re-executed on Thar frame <code>164_D_075</code>: L2
@@ -99,8 +120,8 @@
     inspected and every one was rejected</b> as interdune-corridor / Δσ-gradient
     artifacts — no candidate survives, and no abstention is counted as a pass.
     Even the strongest one (<b>+7.58 dB</b>, fully inside the band) was a
-    gradient edge, so round 11 must high-pass the Δσ field before mining
-    (open rule <code>R10M18</code>).</p>
+    gradient edge — round 11 testable-hypothesised a high-pass on that basis
+    (<code>R10M18</code>) and then <b>falsified it</b> on the positive control.</p>
   </div>
   <div class="callout">
     <span class="t">CROSS-DATE CHECK: 12 DAYS EARLIER, NOTHING REPRODUCES.</span>
@@ -136,7 +157,7 @@
     <code>state/memory/</code> under the <b>PASS_WADI_HOWAR</b> evolution gate
     (round 9, 2026-12-01). Agent 7 verified <b>1/4</b> literature bounds from
     bibliographic metadata; the rest stay <code>[UNVERIFIED]</code> pending
-    full-text extraction. Tests: <b>213 collected / 213 passed</b>.</p>
+    full-text extraction. Tests: <b>240 collected / 240 passed</b>.</p>
   </div>
 </section>
 

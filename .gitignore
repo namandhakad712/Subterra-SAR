@@ -20,3 +20,6 @@ outputs/chips/*
 *.h5
 *.tif
 .env
+# round-11 Gate 1: local Geofabrik OSM extract (223 MB, rebuilt by tools/osm_extract_download.py)
+data/aux/osm/
+!data/aux/**/.gitkeep

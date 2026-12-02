@@ -4,6 +4,35 @@ Dual-frequency (L-band 24 cm + S-band 9.4 cm) **NISAR subsurface paleochannel
 discovery** with adversarial falsification, 100%-provenance auditing, and a
 deterministic multi-agent orchestration pipeline.
 
+> **Mission status (updated 2026-12-02, ROUND 11 — CONFOUND GUARDS
+> FALSIFIED, GATE 1 LOCALISED):** round 11 built the R10M18 mesoscale
+> high-pass (800 m) and three deterministic guards (skeleton barb pruning,
+> bilateral shoulder symmetry at ±160 m, closed-depression aspect) and then
+> tested them against the **frozen Wadi Howar positive control** before using
+> them: the round-9 chain recovers **4/4** documented segments at p < 0.001,
+> the 800 m high-pass **1/4**, the full guard set **0/4**, the 4 km variant
+> **2/4**, and shoulder+aspect alone **2/4**. Every operator is therefore
+> **rejected** and ships disabled (opt-in flags only) — a real buried channel
+> and the round-10 step-edge artefacts are not separable by these
+> frequency/geometry operators at the frozen thresholds (`R11M1`-`R11M3`).
+> The other upgrade is accepted: **Gate 1 now runs locally and
+> deterministically** from Geofabrik extracts with a per-query coverage check,
+> returning **233 OSM lines** (127 roads, 99 canals, 6 barriers, 1 pipeline)
+> for the Thar window where round 10 had none — and the extract's coverage
+> bug (western-zone ends at 25.45 N) is now a loud `BBOX_OUTSIDE_EXTRACT`
+> rather than a false clean pass (`R11M4`). Priority 1 reproduced the round-10
+> funnel exactly (295 raw → 11 → 3 Gate-3 rejections → 8 screened) and the 8
+> survivors are **geometrically identical** (IoU 0.991-1.0) to the 8 chips
+> already rejected in the six-panel review, so 100% of survivors are visually
+> covered. **Control B could not run**: the same-pass 034 CRNA granule returns
+> a **zero-column** subtile at the published GPR target (71.05E) — no S-band
+> coverage. The cadence census settles the temporal question: no same-mode
+> L+S pair exists for `164_D_075` (no S-band on the 035 date) or `113_A_015`
+> (single L granule, and its footprint does not even contain the Saraswati
+> box); frame `084_A_016` is the runnable route. The thin-sand sweep is
+> therefore **NOT_EXECUTED** with its three blockers recorded, and the catalog
+> stays at **6 features**, all depths null.
+>
 > **Mission status (updated 2026-12-01, ROUND 10 — LOCAL DUAL-BAND
 > VALIDATION):** Priority 1 executed the **same-pass L+S fusion on Thar
 > 164_D_075** (L2 `034_164_D_075` QPDH + S2 `034_164_D_075` CRNA, both
@@ -44,8 +73,8 @@ deterministic multi-agent orchestration pipeline.
 > store is initialised** at `state/memory/` under the `PASS_WADI_HOWAR`
 > evolution gate (round 9, 2026-12-01), and **Agent 7 verified 1/4
 > literature bounds** from bibliographic metadata (full-text extraction
-> still pending; `docs/verified_claims.jsonl`). **Tests: 213 collected /
-> 213 passed** (`outputs/pytest_report.txt`). The verified catalog still
+> still pending; `docs/verified_claims.jsonl`). **Tests: 240 collected /
+> 240 passed** (`outputs/pytest_report.txt`). The verified catalog still
 > holds **6 features — round 10 added none**; the round-10 limitations are
 > recorded, not hidden.
 

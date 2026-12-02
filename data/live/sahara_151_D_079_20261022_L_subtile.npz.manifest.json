@@ -1,0 +1,26 @@
+{
+ "artifact": "data\\live\\sahara_151_D_079_20261022_L_subtile.npz",
+ "band": "L",
+ "center_lon_lat": [
+  30.7,
+  18.15
+ ],
+ "epsg": 32636,
+ "granule_id": "NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001",
+ "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001.h5",
+ "half_m": 25000.0,
+ "hh_db_p1_p99": [
+  -27.634953281861772,
+  -7.037199712449813
+ ],
+ "pol_mode": "full",
+ "quad_pol": false,
+ "sha256": "0165050894a72c762aea7decb1078effc9fd7c7a31e0e81a1a143fc311de3358",
+ "shape": [
+  2500,
+  2500
+ ],
+ "token_fingerprint": "91acea3bc627",
+ "utc": "2026-12-02T13:19:16Z",
+ "valid_fraction": 0.99961616
+}

@@ -13,6 +13,17 @@ road culverts) is rejected deterministically:
   * non-zero curvature variance along the skeleton (a river meanders;
     a fence/canal/bund has ~zero heading-change variance and
     ~zero perpendicular deviation from its best-fit straight line).
+
+Round-11 R10M18 confound guards (symmetry.py), all optional and OFF by
+default so the frozen round-9/10 behaviour is unchanged unless requested:
+  * prune_barb_m -- "centipede" lateral spurs shorter than 200 m are removed
+    from the skeleton before the geometry gates (they inflate path length
+    and bend the trunk);
+  * min_aspect_ratio -- a closed interdune pan is compact (aspect < 3.0) and
+    is rejected as a depression rather than mined as a reach;
+  * shoulder_max_asym_db -- the two shoulders at +/-shoulder_offset_m normal
+    to the smoothed trunk must agree within 2 dB on raw_delta_db; a
+    scene-scale step edge (C1119/C3031) does not.
 """
 from __future__ import annotations
 
@@ -21,6 +32,9 @@ from datetime import datetime, timezone
 
 import numpy as np
 from scipy.ndimage import binary_dilation, distance_transform_edt, label
+
+from .symmetry import (aspect_ratio, footprint_aspect, prune_barbs,
+                       shoulder_asymmetry_db)
 
 try:
     import networkx as nx
@@ -64,6 +78,13 @@ class Candidate:
     curvature_std_deg: float = 0.0
     rms_perp_dev_m: float = 0.0
     max_perp_dev_m: float = 0.0
+    # round-11 R10M18 confound-guard metrics
+    aspect: float = 0.0
+    shoulder_left_db: float = float("nan")
+    shoulder_right_db: float = float("nan")
+    shoulder_asym_db: float = float("nan")
+    shoulder_status: str = "UNKNOWN"
+    n_barbs_pruned: int = 0
 
     def to_dict(self):
         return {
@@ -80,6 +101,15 @@ class Candidate:
             "curvature_std_deg": float(round(self.curvature_std_deg, 4)),
             "rms_perp_dev_m": float(round(self.rms_perp_dev_m, 1)),
             "max_perp_dev_m": float(round(self.max_perp_dev_m, 1)),
+            "aspect": float(round(self.aspect, 3)),
+            "shoulder_left_db": (None if not np.isfinite(self.shoulder_left_db)
+                                 else float(round(self.shoulder_left_db, 2))),
+            "shoulder_right_db": (None if not np.isfinite(self.shoulder_right_db)
+                                  else float(round(self.shoulder_right_db, 2))),
+            "shoulder_asym_db": (None if not np.isfinite(self.shoulder_asym_db)
+                                 else float(round(self.shoulder_asym_db, 2))),
+            "shoulder_status": str(self.shoulder_status),
+            "n_barbs_pruned": int(self.n_barbs_pruned),
         }
 
 
@@ -325,7 +355,10 @@ def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
                   min_sinuosity=1.15, min_curvature_std_deg=0.05,
                   min_rms_perp_dev_m=15.0,
                   geo=None, prefix="TGT", valid_mask=None,
-                  bridge_gap_m=250.0, bridge_bearing_deg=20.0):
+                  bridge_gap_m=250.0, bridge_bearing_deg=20.0,
+                  raw_delta_db=None, prune_barb_m=None,
+                  shoulder_offset_m=160.0, shoulder_max_asym_db=None,
+                  min_aspect_ratio=None):
     """Full Agent 3 mining chain. Returns candidates + diagnostics.
 
     geo = {"x0", "y_top"} anchors the metric (north-up) frame; if omitted a
@@ -394,9 +427,20 @@ def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
     skeleton_buffer_radius: dict[int, int] = {}
     prefilter_rejections: list[dict] = []
     raw_components = 0
+    n_barbs_total = 0
+    raw_delta = (np.asarray(delta_db, np.float64) if raw_delta_db is None
+                 else np.asarray(raw_delta_db, np.float64))
     bridged = {"n_bridges": int(n_bridges),
                "gap_m": float(bridge_gap_m),
                "bearing_deg": float(bridge_bearing_deg)}
+    confound_guards = {
+        "prune_barb_m": float(prune_barb_m or 0.0),
+        "shoulder_offset_m": float(shoulder_offset_m or 0.0),
+        "shoulder_max_asym_db": float(shoulder_max_asym_db or 0.0),
+        "min_aspect_ratio": float(min_aspect_ratio or 0.0),
+        "shoulder_field": ("raw_delta_db" if raw_delta_db is not None
+                           else "delta_db"),
+    }
 
     for comp_id in range(1, n_comp + 1):
         comp_mask = labeled == comp_id
@@ -404,6 +448,14 @@ def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
             continue
         raw_components += 1
         skel = skel_all & comp_mask
+        n_barbs = 0
+        if prune_barb_m and prune_barb_m > 0:
+            skel, n_barbs = prune_barbs(skel, pixel_size_m,
+                                        min_len_m=prune_barb_m)
+            if n_barbs == 0:
+                n_barbs = 0
+        if skel.sum() == 0:
+            continue
         sr, sc = np.nonzero(skel)
         if sr.size < 2:
             continue
@@ -438,6 +490,11 @@ def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
         azimuth = float(np.degrees(np.arctan2(xb - xa, yb - ya)) % 180.0)
 
         cid = f"{prefix}-C{comp_id:03d}"
+        footprint_area_m2 = float(comp_mask.sum()) * pixel_size_m ** 2
+        aspect = footprint_aspect(length_km * 1000.0, footprint_area_m2)
+        shoulder = shoulder_asymmetry_db(
+            raw_delta, [(int(sr[n]), int(sc[n])) for n in path_nodes],
+            pixel_m=pixel_size_m, offset_m=shoulder_offset_m or 160.0)
         cand = Candidate(
             component_id=comp_id, candidate_id=cid,
             skel_rows=sr, skel_cols=sc, mask=comp_mask, skeleton=skel,
@@ -447,7 +504,15 @@ def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
             polyline_xy=pts, path_px=[(int(sr[n]), int(sc[n])) for n in path_nodes],
             curvature_std_deg=curvature_std_deg,
             rms_perp_dev_m=rms_perp_dev_m, max_perp_dev_m=max_perp_dev_m,
+            aspect=aspect,
+            shoulder_left_db=shoulder["left_db"],
+            shoulder_right_db=shoulder["right_db"],
+            shoulder_asym_db=shoulder["asym_db"],
+            shoulder_status=("MEASURED" if np.isfinite(shoulder["asym_db"])
+                             else "UNKNOWN"),
+            n_barbs_pruned=int(n_barbs),
         )
+        n_barbs_total += int(n_barbs)
 
         if length_km < min_candidate_length_km:
             prefilter_rejections.append({
@@ -509,6 +574,41 @@ def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
             })
             continue
 
+        # round-11 R10M18 guard 1: a closed interdune pan is compact, not a
+        # reach.  aspect = length / width; pans are round/oval (< 3.0).
+        if min_aspect_ratio and min_aspect_ratio > 0 \
+                and aspect < float(min_aspect_ratio):
+            prefilter_rejections.append({
+                "stage": "CONFOUND_GUARD",
+                "code": "CLOSED_DEPRESSION_ASPECT_LT_%.1f" % min_aspect_ratio,
+                "candidate_id": cid,
+                "metrics": {"aspect": round(aspect, 3),
+                            "length_km": round(length_km, 3),
+                            "footprint_area_km2": round(footprint_area_m2 / 1e6, 4),
+                            "width_m": round(width_m, 1),
+                            "sinuosity": round(sinuosity, 4)},
+                "utc": utc_now(),
+            })
+            continue
+        # round-11 R10M18 guard 2: bilateral shoulder symmetry.  A buried
+        # channel is a local anomaly with matching shoulders; a scene-scale
+        # step edge (C1119/C3031) puts one shoulder on the bright plateau.
+        if (shoulder_max_asym_db and shoulder_max_asym_db > 0
+                and np.isfinite(cand.shoulder_asym_db)
+                and cand.shoulder_asym_db > float(shoulder_max_asym_db)):
+            prefilter_rejections.append({
+                "stage": "CONFOUND_GUARD",
+                "code": "ASYMMETRIC_SHOULDER_GT_%.1fDB" % shoulder_max_asym_db,
+                "candidate_id": cid,
+                "metrics": {"shoulder_left_db": round(cand.shoulder_left_db, 2),
+                            "shoulder_right_db": round(cand.shoulder_right_db, 2),
+                            "shoulder_asym_db": round(cand.shoulder_asym_db, 2),
+                            "offset_m": float(shoulder_offset_m or 160.0),
+                            "sinuosity": round(sinuosity, 4)},
+                "utc": utc_now(),
+            })
+            continue
+
         candidates.append(cand)
         # Buffer by estimated half-width (+1 px registration tolerance) for
         # footprint-level IoU comparisons.
@@ -524,6 +624,8 @@ def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
         "threshold_mask": mask,
         "skeleton": skel_all,
         "raw_components": raw_components,
+        "n_barbs_pruned": int(n_barbs_total),
+        "confound_guards": confound_guards,
         "bridged": bridged,
         "prefilter_rejections": prefilter_rejections,
         "threshold_value": float(thr),

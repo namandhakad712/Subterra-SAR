@@ -1,0 +1,1587 @@
+{
+ "conclusion": "164_D_075 (Thar): L band carries exactly 3 granules in 2026-10-01..2026-12-31 -- 033 DHDH 2026-10-23, 034 QPDH 2026-11-04, 035 DHDH 2026-11-16 (no 032, no 036; both gaps re-queried and returned 0 hits). A same-mode L pair DOES exist: 033<->035, both DHDH, 24 days apart. Same-pass S-band exists on 2026-10-23, 2026-11-04 (CRNA) but NOT on 2026-11-16: the Bhoonidhi NISAR_SSAR_GCOV series for frame 164_D_075 in this window is 2026-10-11, 2026-10-23, 2026-11-04, 2026-11-28, and two targeted 2026-11-12..11-20 re-queries returned 0 granules. ANSWER for 164_D_075: NO -- the requested same-mode L+S pair at ~24 d cannot be formed, because the 033 date has L+S while the 035 date has L only (S_BAND_ABSENT); a 24-day L+S comparison would be cross-mode or cross-date. The compact-pol route is closed too: 034 QPDH is the only QPDH L granule for this frame in the window (036 exists only in S-band, and no L 036 was returned for 164_D_075), so 034<->036 QPDH+S2 is NO as well. 113_A_015 (Saraswati claim): CMR returns exactly ONE L granule for this frame in the window (035 DHDH 2026-11-13), confirmed by a name-pattern query plus two date-restricted gap checks, so there is no second L date and no same-mode L pair at any interval. Its same-pass S-band counterpart on 2026-11-13 does exist (NISAR_S2_UR_GCOV_035_113_A_015_3700_DHNA_A_20261113T003701, DHNA), i.e. one L+S date only. ANSWER for 113_A_015: NO -- no L pair exists at all, so neither 12- nor 24-day same-mode dual-band persistence is possible. Secondary fact (evidence, not a substitute): the stated Saraswati subwindow 72.2-73.35E/28.45-29.25N is NOT inside frame 113_A_015's footprint (its 035 granule polygon spans 69.50-72.64E / 25.35-28.09N, i.e. the box lies NE of the swath edge); that box is intersected by frames 012_A_016, 063_D_074, 084_A_016, 135_D_074 instead, and of those, frames 012_A_016, 084_A_016 carry same-mode DHDH L dates with a same-frame, same-date S-band granule on BOTH dates (12-day spacing) -- see saraswati_aoi_cross_check, which is the runnable candidate if the Saraswati corridor is to be pursued.",
+ "dataset": "NISAR_L2_GCOV_V1",
+ "frames": {
+  "113_A_015": {
+   "aoi": {
+    "bbox": [
+     72.2,
+     28.45,
+     73.35,
+     29.25
+    ],
+    "center_lon_lat": null,
+    "label": "Saraswati / Ghaggar thin-sand corridor"
+   },
+   "l_dates_by_mode": {
+    "DHDH": [
+     "2026-11-13"
+    ]
+   },
+   "l_gap_checks": [
+    {
+     "granule_ids": [],
+     "hits": 0,
+     "temporal": [
+      "2026-10-01T00:00:00Z",
+      "2026-11-12T23:59:59Z"
+     ]
+    },
+    {
+     "granule_ids": [],
+     "hits": 0,
+     "temporal": [
+      "2026-11-14T00:00:00Z",
+      "2026-12-31T23:59:59Z"
+     ]
+    }
+   ],
+   "l_granules": [
+    {
+     "cycle": "035",
+     "frame": "113_A_015",
+     "granule_id": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_113_A_015_4005_DHDH_A_20261113T003701_20261113T003736_P05036_N_F_J_001",
+     "mode": "DHDH",
+     "start_utc": "2026-11-13T00:37:01.000Z"
+    }
+   ],
+   "same_pass": [
+    {
+     "date": "2026-11-13",
+     "l_granule": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_113_A_015_4005_DHDH_A_20261113T003701_20261113T003736_P05036_N_F_J_001",
+     "mode": "DHDH",
+     "s_granule": "NISAR_S2_UR_GCOV_035_113_A_015_3700_DHNA_A_20261113T003701_20261113T003737_P00500_M_F_I_001",
+     "s_mode": "DHNA"
+    }
+   ],
+   "sband": {
+    "attempts": 1,
+    "datetime_range": "2026-10-01T00:00:00Z/2026-12-31T23:59:59Z",
+    "error": null,
+    "granules": [
+     {
+      "cycle": "037",
+      "datetime": "2026-11-30T00:29:16Z",
+      "frame": "012_A_016",
+      "granule_id": "NISAR_S2_PR_GCOV_037_012_A_016_3700_DHNA_A_20261130T002916_20261130T002952_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "037",
+      "datetime": "2026-11-30T00:28:42Z",
+      "frame": "012_A_015",
+      "granule_id": "NISAR_S2_PR_GCOV_037_012_A_015_3700_DHNA_A_20261130T002842_20261130T002919_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "036",
+      "datetime": "2026-11-28T14:05:56Z",
+      "frame": "164_D_076",
+      "granule_id": "NISAR_S2_PR_GCOV_036_164_D_076_2500_CRNA_A_20261128T140556_20261128T140633_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "036",
+      "datetime": "2026-11-28T14:05:22Z",
+      "frame": "164_D_075",
+      "granule_id": "NISAR_S2_PR_GCOV_036_164_D_075_2500_CRNA_A_20261128T140522_20261128T140559_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "036",
+      "datetime": "2026-11-28T14:04:49Z",
+      "frame": "164_D_074",
+      "granule_id": "NISAR_S2_PR_GCOV_036_164_D_074_2500_CRNA_A_20261128T140449_20261128T140525_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "036",
+      "datetime": "2026-11-25T00:37:35Z",
+      "frame": "113_A_016",
+      "granule_id": "NISAR_S2_UR_GCOV_036_113_A_016_3700_DHNA_A_20261125T003735_20261125T003812_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "036",
+      "datetime": "2026-11-25T00:37:01Z",
+      "frame": "113_A_015",
+      "granule_id": "NISAR_S2_UR_GCOV_036_113_A_015_3700_DHNA_A_20261125T003701_20261125T003738_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "036",
+      "datetime": "2026-11-25T00:36:28Z",
+      "frame": "113_A_014",
+      "granule_id": "NISAR_S2_UR_GCOV_036_113_A_014_3700_DHNA_A_20261125T003628_20261125T003704_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "036",
+      "datetime": "2026-11-20T00:45:54Z",
+      "frame": "041_A_016",
+      "granule_id": "NISAR_S2_PR_GCOV_036_041_A_016_3700_DHNA_A_20261120T004554_20261120T004631_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "036",
+      "datetime": "2026-11-20T00:45:20Z",
+      "frame": "041_A_015",
+      "granule_id": "NISAR_S2_PR_GCOV_036_041_A_015_3700_DHNA_A_20261120T004520_20261120T004557_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "036",
+      "datetime": "2026-11-20T00:44:47Z",
+      "frame": "041_A_014",
+      "granule_id": "NISAR_S2_PR_GCOV_036_041_A_014_3700_DHNA_A_20261120T004447_20261120T004523_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "036",
+      "datetime": "2026-11-18T00:29:15Z",
+      "frame": "012_A_016",
+      "granule_id": "NISAR_S2_UR_GCOV_036_012_A_016_3700_DHNA_A_20261118T002915_20261118T002952_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "036",
+      "datetime": "2026-11-18T00:28:41Z",
+      "frame": "012_A_015",
+      "granule_id": "NISAR_S2_UR_GCOV_036_012_A_015_3700_DHNA_A_20261118T002841_20261118T002918_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "036",
+      "datetime": "2026-11-18T00:28:08Z",
+      "frame": "012_A_014",
+      "granule_id": "NISAR_S2_UR_GCOV_036_012_A_014_3700_DHNA_A_20261118T002808_20261118T002844_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "035",
+      "datetime": "2026-11-13T00:37:34Z",
+      "frame": "113_A_016",
+      "granule_id": "NISAR_S2_UR_GCOV_035_113_A_016_3700_DHNA_A_20261113T003734_20261113T003811_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "035",
+      "datetime": "2026-11-13T00:37:01Z",
+      "frame": "113_A_015",
+      "granule_id": "NISAR_S2_UR_GCOV_035_113_A_015_3700_DHNA_A_20261113T003701_20261113T003737_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "035",
+      "datetime": "2026-11-13T00:36:27Z",
+      "frame": "113_A_014",
+      "granule_id": "NISAR_S2_UR_GCOV_035_113_A_014_3700_DHNA_A_20261113T003627_20261113T003704_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "035",
+      "datetime": "2026-11-08T00:45:53Z",
+      "frame": "041_A_016",
+      "granule_id": "NISAR_S2_PR_GCOV_035_041_A_016_3700_DHNA_A_20261108T004553_20261108T004630_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "035",
+      "datetime": "2026-11-08T00:45:20Z",
+      "frame": "041_A_015",
+      "granule_id": "NISAR_S2_PR_GCOV_035_041_A_015_3700_DHNA_A_20261108T004520_20261108T004556_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "035",
+      "datetime": "2026-11-08T00:44:46Z",
+      "frame": "041_A_014",
+      "granule_id": "NISAR_S2_PR_GCOV_035_041_A_014_3700_DHNA_A_20261108T004446_20261108T004523_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "035",
+      "datetime": "2026-11-06T00:29:14Z",
+      "frame": "012_A_016",
+      "granule_id": "NISAR_S2_UR_GCOV_035_012_A_016_3700_DHNA_A_20261106T002914_20261106T002951_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "035",
+      "datetime": "2026-11-06T00:28:41Z",
+      "frame": "012_A_015",
+      "granule_id": "NISAR_S2_UR_GCOV_035_012_A_015_3700_DHNA_A_20261106T002841_20261106T002918_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "035",
+      "datetime": "2026-11-06T00:28:07Z",
+      "frame": "012_A_014",
+      "granule_id": "NISAR_S2_UR_GCOV_035_012_A_014_3700_DHNA_A_20261106T002807_20261106T002844_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "034",
+      "datetime": "2026-11-04T14:05:55Z",
+      "frame": "164_D_076",
+      "granule_id": "NISAR_S2_PR_GCOV_034_164_D_076_2500_CRNA_A_20261104T140555_20261104T140631_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "034",
+      "datetime": "2026-11-04T14:05:21Z",
+      "frame": "164_D_075",
+      "granule_id": "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "034",
+      "datetime": "2026-11-04T14:04:47Z",
+      "frame": "164_D_074",
+      "granule_id": "NISAR_S2_PR_GCOV_034_164_D_074_2500_CRNA_A_20261104T140447_20261104T140524_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "034",
+      "datetime": "2026-11-01T00:37:34Z",
+      "frame": "113_A_016",
+      "granule_id": "NISAR_S2_UR_GCOV_034_113_A_016_3700_DHNA_A_20261101T003734_20261101T003811_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "034",
+      "datetime": "2026-11-01T00:37:00Z",
+      "frame": "113_A_015",
+      "granule_id": "NISAR_S2_UR_GCOV_034_113_A_015_3700_DHNA_A_20261101T003700_20261101T003737_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "034",
+      "datetime": "2026-11-01T00:36:27Z",
+      "frame": "113_A_014",
+      "granule_id": "NISAR_S2_UR_GCOV_034_113_A_014_3700_DHNA_A_20261101T003627_20261101T003703_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "034",
+      "datetime": "2026-10-27T00:45:53Z",
+      "frame": "041_A_016",
+      "granule_id": "NISAR_S2_PR_GCOV_034_041_A_016_3700_DHNA_A_20261027T004553_20261027T004630_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "034",
+      "datetime": "2026-10-27T00:45:19Z",
+      "frame": "041_A_015",
+      "granule_id": "NISAR_S2_PR_GCOV_034_041_A_015_3700_DHNA_A_20261027T004519_20261027T004556_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "034",
+      "datetime": "2026-10-27T00:44:46Z",
+      "frame": "041_A_014",
+      "granule_id": "NISAR_S2_PR_GCOV_034_041_A_014_3700_DHNA_A_20261027T004446_20261027T004523_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "033",
+      "datetime": "2026-10-23T14:05:54Z",
+      "frame": "164_D_076",
+      "granule_id": "NISAR_S2_PR_GCOV_033_164_D_076_3700_CRNA_A_20261023T140554_20261023T140631_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "033",
+      "datetime": "2026-10-23T14:05:20Z",
+      "frame": "164_D_075",
+      "granule_id": "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "033",
+      "datetime": "2026-10-23T14:04:47Z",
+      "frame": "164_D_074",
+      "granule_id": "NISAR_S2_PR_GCOV_033_164_D_074_3700_CRNA_A_20261023T140447_20261023T140524_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "033",
+      "datetime": "2026-10-20T00:37:33Z",
+      "frame": "113_A_016",
+      "granule_id": "NISAR_S2_PR_GCOV_033_113_A_016_3700_DHNA_A_20261020T003733_20261020T003810_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "033",
+      "datetime": "2026-10-20T00:37:00Z",
+      "frame": "113_A_015",
+      "granule_id": "NISAR_S2_PR_GCOV_033_113_A_015_3700_DHNA_A_20261020T003700_20261020T003736_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "033",
+      "datetime": "2026-10-20T00:36:26Z",
+      "frame": "113_A_014",
+      "granule_id": "NISAR_S2_PR_GCOV_033_113_A_014_3700_DHNA_A_20261020T003626_20261020T003703_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "033",
+      "datetime": "2026-10-15T00:45:53Z",
+      "frame": "041_A_016",
+      "granule_id": "NISAR_S2_PR_GCOV_033_041_A_016_3700_DHNA_A_20261015T004553_20261015T004629_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "033",
+      "datetime": "2026-10-15T00:45:19Z",
+      "frame": "041_A_015",
+      "granule_id": "NISAR_S2_PR_GCOV_033_041_A_015_3700_DHNA_A_20261015T004519_20261015T004556_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "033",
+      "datetime": "2026-10-15T00:44:45Z",
+      "frame": "041_A_014",
+      "granule_id": "NISAR_S2_PR_GCOV_033_041_A_014_3700_DHNA_A_20261015T004445_20261015T004522_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "032",
+      "datetime": "2026-10-11T14:05:54Z",
+      "frame": "164_D_076",
+      "granule_id": "NISAR_S2_PR_GCOV_032_164_D_076_2500_CRNA_A_20261011T140554_20261011T140630_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "032",
+      "datetime": "2026-10-11T14:05:20Z",
+      "frame": "164_D_075",
+      "granule_id": "NISAR_S2_PR_GCOV_032_164_D_075_2500_CRNA_A_20261011T140520_20261011T140557_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "032",
+      "datetime": "2026-10-11T14:04:46Z",
+      "frame": "164_D_074",
+      "granule_id": "NISAR_S2_PR_GCOV_032_164_D_074_2500_CRNA_A_20261011T140446_20261011T140523_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "032",
+      "datetime": "2026-10-08T00:37:33Z",
+      "frame": "113_A_016",
+      "granule_id": "NISAR_S2_PR_GCOV_032_113_A_016_3700_DHNA_A_20261008T003733_20261008T003810_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "032",
+      "datetime": "2026-10-08T00:36:59Z",
+      "frame": "113_A_015",
+      "granule_id": "NISAR_S2_PR_GCOV_032_113_A_015_3700_DHNA_A_20261008T003659_20261008T003736_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "032",
+      "datetime": "2026-10-08T00:36:26Z",
+      "frame": "113_A_014",
+      "granule_id": "NISAR_S2_PR_GCOV_032_113_A_014_3700_DHNA_A_20261008T003626_20261008T003702_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "032",
+      "datetime": "2026-10-04T13:57:34Z",
+      "frame": "063_D_076",
+      "granule_id": "NISAR_S2_PR_GCOV_032_063_D_076_2500_CRNA_A_20261004T135734_20261004T135752_P00500_M_P_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "032",
+      "datetime": "2026-10-04T13:57:01Z",
+      "frame": "063_D_075",
+      "granule_id": "NISAR_S2_PR_GCOV_032_063_D_075_2500_CRNA_A_20261004T135701_20261004T135737_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "032",
+      "datetime": "2026-10-04T13:56:27Z",
+      "frame": "063_D_074",
+      "granule_id": "NISAR_S2_PR_GCOV_032_063_D_074_2500_CRNA_A_20261004T135627_20261004T135704_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "032",
+      "datetime": "2026-10-03T00:45:52Z",
+      "frame": "041_A_016",
+      "granule_id": "NISAR_S2_PR_GCOV_032_041_A_016_3700_DHNA_A_20261003T004552_20261003T004629_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "032",
+      "datetime": "2026-10-03T00:45:19Z",
+      "frame": "041_A_015",
+      "granule_id": "NISAR_S2_PR_GCOV_032_041_A_015_3700_DHNA_A_20261003T004519_20261003T004556_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "032",
+      "datetime": "2026-10-03T00:44:45Z",
+      "frame": "041_A_014",
+      "granule_id": "NISAR_S2_PR_GCOV_032_041_A_014_3700_DHNA_A_20261003T004445_20261003T004522_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     }
+    ],
+    "note": "53 NISAR_SSAR_GCOV feature(s); Online flag recorded per granule but NOT used to filter",
+    "query_bbox": [
+     69.3,
+     25.2,
+     72.7,
+     28.2
+    ],
+    "status": "OK"
+   },
+   "sband_absent_on_l_dates": [],
+   "sband_targeted_checks": []
+  },
+  "164_D_075": {
+   "aoi": {
+    "bbox": [
+     70.35,
+     26.65,
+     71.15,
+     27.35
+    ],
+    "center_lon_lat": [
+     70.176,
+     27.208
+    ],
+    "label": "Thar Jaisalmer course subwindow"
+   },
+   "l_dates_by_mode": {
+    "DHDH": [
+     "2026-10-23",
+     "2026-11-16"
+    ],
+    "QPDH": [
+     "2026-11-04"
+    ]
+   },
+   "l_gap_checks": [
+    {
+     "granule_ids": [],
+     "hits": 0,
+     "temporal": [
+      "2026-10-01T00:00:00Z",
+      "2026-10-22T23:59:59Z"
+     ]
+    },
+    {
+     "granule_ids": [],
+     "hits": 0,
+     "temporal": [
+      "2026-11-20T00:00:00Z",
+      "2026-12-31T23:59:59Z"
+     ]
+    }
+   ],
+   "l_granules": [
+    {
+     "cycle": "033",
+     "frame": "164_D_075",
+     "granule_id": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001",
+     "mode": "DHDH",
+     "start_utc": "2026-10-23T14:05:21.000Z"
+    },
+    {
+     "cycle": "034",
+     "frame": "164_D_075",
+     "granule_id": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_164_D_075_2005_QPDH_A_20261104T140521_20261104T140556_P05036_N_F_J_001",
+     "mode": "QPDH",
+     "start_utc": "2026-11-04T14:05:21.000Z"
+    },
+    {
+     "cycle": "035",
+     "frame": "164_D_075",
+     "granule_id": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001",
+     "mode": "DHDH",
+     "start_utc": "2026-11-16T14:05:21.000Z"
+    }
+   ],
+   "same_pass": [
+    {
+     "date": "2026-10-23",
+     "l_granule": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001",
+     "mode": "DHDH",
+     "s_granule": "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
+     "s_mode": "CRNA"
+    },
+    {
+     "date": "2026-11-04",
+     "l_granule": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_164_D_075_2005_QPDH_A_20261104T140521_20261104T140556_P05036_N_F_J_001",
+     "mode": "QPDH",
+     "s_granule": "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001",
+     "s_mode": "CRNA"
+    }
+   ],
+   "sband": {
+    "attempts": 1,
+    "datetime_range": "2026-10-01T00:00:00Z/2026-12-31T23:59:59Z",
+    "error": null,
+    "granules": [
+     {
+      "cycle": "036",
+      "datetime": "2026-11-28T14:05:22Z",
+      "frame": "164_D_075",
+      "granule_id": "NISAR_S2_PR_GCOV_036_164_D_075_2500_CRNA_A_20261128T140522_20261128T140559_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "036",
+      "datetime": "2026-11-28T14:04:49Z",
+      "frame": "164_D_074",
+      "granule_id": "NISAR_S2_PR_GCOV_036_164_D_074_2500_CRNA_A_20261128T140449_20261128T140525_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "036",
+      "datetime": "2026-11-25T00:37:01Z",
+      "frame": "113_A_015",
+      "granule_id": "NISAR_S2_UR_GCOV_036_113_A_015_3700_DHNA_A_20261125T003701_20261125T003738_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "035",
+      "datetime": "2026-11-13T00:37:01Z",
+      "frame": "113_A_015",
+      "granule_id": "NISAR_S2_UR_GCOV_035_113_A_015_3700_DHNA_A_20261113T003701_20261113T003737_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "034",
+      "datetime": "2026-11-04T14:05:21Z",
+      "frame": "164_D_075",
+      "granule_id": "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "034",
+      "datetime": "2026-11-04T14:04:47Z",
+      "frame": "164_D_074",
+      "granule_id": "NISAR_S2_PR_GCOV_034_164_D_074_2500_CRNA_A_20261104T140447_20261104T140524_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "034",
+      "datetime": "2026-11-01T00:37:00Z",
+      "frame": "113_A_015",
+      "granule_id": "NISAR_S2_UR_GCOV_034_113_A_015_3700_DHNA_A_20261101T003700_20261101T003737_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "033",
+      "datetime": "2026-10-23T14:05:20Z",
+      "frame": "164_D_075",
+      "granule_id": "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "033",
+      "datetime": "2026-10-23T14:04:47Z",
+      "frame": "164_D_074",
+      "granule_id": "NISAR_S2_PR_GCOV_033_164_D_074_3700_CRNA_A_20261023T140447_20261023T140524_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "033",
+      "datetime": "2026-10-20T00:37:00Z",
+      "frame": "113_A_015",
+      "granule_id": "NISAR_S2_PR_GCOV_033_113_A_015_3700_DHNA_A_20261020T003700_20261020T003736_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "032",
+      "datetime": "2026-10-11T14:05:20Z",
+      "frame": "164_D_075",
+      "granule_id": "NISAR_S2_PR_GCOV_032_164_D_075_2500_CRNA_A_20261011T140520_20261011T140557_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "032",
+      "datetime": "2026-10-11T14:04:46Z",
+      "frame": "164_D_074",
+      "granule_id": "NISAR_S2_PR_GCOV_032_164_D_074_2500_CRNA_A_20261011T140446_20261011T140523_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "032",
+      "datetime": "2026-10-08T00:36:59Z",
+      "frame": "113_A_015",
+      "granule_id": "NISAR_S2_PR_GCOV_032_113_A_015_3700_DHNA_A_20261008T003659_20261008T003736_P00500_M_F_I_001",
+      "mode": "DHNA",
+      "online": "Y"
+     },
+     {
+      "cycle": "032",
+      "datetime": "2026-10-04T13:57:01Z",
+      "frame": "063_D_075",
+      "granule_id": "NISAR_S2_PR_GCOV_032_063_D_075_2500_CRNA_A_20261004T135701_20261004T135737_P00500_M_F_I_001",
+      "mode": "CRNA",
+      "online": "Y"
+     }
+    ],
+    "note": "14 NISAR_SSAR_GCOV feature(s); Online flag recorded per granule but NOT used to filter",
+    "query_bbox": [
+     70.35,
+     26.65,
+     71.15,
+     27.35
+    ],
+    "status": "OK"
+   },
+   "sband_absent_on_l_dates": [
+    {
+     "date": "2026-11-16",
+     "mode": "DHDH"
+    }
+   ],
+   "sband_targeted_checks": [
+    {
+     "bbox": [
+      70.35,
+      26.65,
+      71.15,
+      27.35
+     ],
+     "datetime_range": "2026-11-12T00:00:00Z/2026-11-20T23:59:59Z",
+     "frames_returned": [
+      "113_A_015"
+     ],
+     "granules_of_frame": [],
+     "label": "thar_midnov",
+     "n": 1,
+     "status": "OK"
+    },
+    {
+     "bbox": [
+      67.5,
+      25.3,
+      70.6,
+      28.1
+     ],
+     "datetime_range": "2026-11-12T00:00:00Z/2026-11-20T23:59:59Z",
+     "frames_returned": [
+      "041_A_014",
+      "041_A_015",
+      "041_A_016",
+      "113_A_014",
+      "113_A_015",
+      "113_A_016",
+      "142_A_014",
+      "142_A_015",
+      "142_A_016"
+     ],
+     "granules_of_frame": [],
+     "label": "f164_midnov",
+     "n": 9,
+     "status": "OK"
+    }
+   ]
+  }
+ },
+ "provenance": {
+  "aoi_coverage_check": [
+   {
+    "aoi_bbox": [
+     70.35,
+     26.65,
+     71.15,
+     27.35
+    ],
+    "aoi_covered_by_target_frame": true,
+    "frame": "164_D_075",
+    "frames_returned_by_aoi_bbox_query": [
+     "041_A_015",
+     "063_D_075",
+     "113_A_015",
+     "164_D_075"
+    ],
+    "target_frame_l_footprints": [
+     [
+      25.4357,
+      67.4424,
+      28.1736,
+      70.5625
+     ],
+     [
+      25.4602,
+      67.4186,
+      28.147,
+      70.5504
+     ],
+     [
+      25.4656,
+      67.4207,
+      28.2115,
+      70.5714
+     ]
+    ]
+   },
+   {
+    "aoi_bbox": [
+     72.2,
+     28.45,
+     73.35,
+     29.25
+    ],
+    "aoi_covered_by_target_frame": false,
+    "frame": "113_A_015",
+    "frames_returned_by_aoi_bbox_query": [
+     "012_A_016",
+     "063_D_074",
+     "084_A_016",
+     "135_D_074"
+    ],
+    "target_frame_l_footprints": [
+     [
+      25.3514,
+      69.4979,
+      28.0934,
+      72.6366
+     ]
+    ]
+   }
+  ],
+  "bhoonidhi_auth": {
+   "authenticated": true,
+   "credentials_source": ".env",
+   "error": null
+  },
+  "bhoonidhi_queries": {
+   "f113_footprint": {
+    "attempts": 1,
+    "bbox": [
+     69.3,
+     25.2,
+     72.7,
+     28.2
+    ],
+    "datetime_range": "2026-10-01T00:00:00Z/2026-12-31T23:59:59Z",
+    "error": null,
+    "label": "f113_footprint",
+    "note": "53 NISAR_SSAR_GCOV feature(s); Online flag recorded per granule but NOT used to filter",
+    "status": "OK"
+   },
+   "f164_midnov": {
+    "attempts": 1,
+    "bbox": [
+     67.5,
+     25.3,
+     70.6,
+     28.1
+    ],
+    "datetime_range": "2026-11-12T00:00:00Z/2026-11-20T23:59:59Z",
+    "error": null,
+    "label": "f164_footprint_20261112_20261120",
+    "note": "9 NISAR_SSAR_GCOV feature(s); Online flag recorded per granule but NOT used to filter",
+    "status": "OK"
+   },
+   "saraswati_aoi": {
+    "attempts": 1,
+    "bbox": [
+     72.2,
+     28.45,
+     73.35,
+     29.25
+    ],
+    "datetime_range": "2026-10-01T00:00:00Z/2026-12-31T23:59:59Z",
+    "error": null,
+    "label": "saraswati_aoi",
+    "note": "9 NISAR_SSAR_GCOV feature(s); Online flag recorded per granule but NOT used to filter",
+    "status": "OK"
+   },
+   "thar_aoi": {
+    "attempts": 1,
+    "bbox": [
+     70.35,
+     26.65,
+     71.15,
+     27.35
+    ],
+    "datetime_range": "2026-10-01T00:00:00Z/2026-12-31T23:59:59Z",
+    "error": null,
+    "label": "thar_aoi",
+    "note": "14 NISAR_SSAR_GCOV feature(s); Online flag recorded per granule but NOT used to filter",
+    "status": "OK"
+   },
+   "thar_midnov": {
+    "attempts": 1,
+    "bbox": [
+     70.35,
+     26.65,
+     71.15,
+     27.35
+    ],
+    "datetime_range": "2026-11-12T00:00:00Z/2026-11-20T23:59:59Z",
+    "error": null,
+    "label": "thar_aoi_20261112_20261120",
+    "note": "1 NISAR_SSAR_GCOV feature(s); Online flag recorded per granule but NOT used to filter",
+    "status": "OK"
+   }
+  },
+  "edl_token_present": true,
+  "helpers_used": [
+   "src/subterra_sar/ingest/asf_stream.py::cmr_granule_pairs (paginated through its request_fn hook) + radar_mode_token + get_edl_bearer_token(env_file='.env')",
+   "src/subterra_sar/ingest/bhoonidhi.py::BhoonidhiClient.authenticate / search_nisar_sband / logout",
+   "tools/bhoonidhi_sband_round.py (credential-from-.env pattern; no value logged)",
+   "tools/nisar_l_subtile.py (L2 GCOV granule naming/URL pattern)",
+   "state/bhoonidhi_sband_census.json (round-10 census format)"
+  ],
+  "queries": [
+   {
+    "bbox": [
+     70.35,
+     26.65,
+     71.15,
+     27.35
+    ],
+    "dataset": "NISAR_L2_GCOV_V1",
+    "id": "cmr_aoi_bbox_164_D_075",
+    "telemetry": {
+     "error": null,
+     "extra_params": {},
+     "hits": 10,
+     "http_status": 200,
+     "pages": 1,
+     "params": {
+      "bounding_box": "70.35,26.65,71.15,27.35",
+      "page_size": 200,
+      "short_name": "NISAR_L2_GCOV_V1",
+      "temporal": "2026-10-01T00:00:00Z,2026-12-31T23:59:59Z"
+     },
+     "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+     "returned": 10,
+     "short_name": "NISAR_L2_GCOV_V1",
+     "status": "OK",
+     "utc": "2026-12-02T12:40:01Z"
+    },
+    "temporal": [
+     "2026-10-01T00:00:00Z",
+     "2026-12-31T23:59:59Z"
+    ]
+   },
+   {
+    "dataset": "NISAR_L2_GCOV_V1",
+    "id": "cmr_readable_name_164_D_075",
+    "readable_granule_name": "*_164_D_075_*",
+    "telemetry": {
+     "error": null,
+     "extra_params": {
+      "options[readable_granule_name][pattern]": "true",
+      "readable_granule_name": "*_164_D_075_*"
+     },
+     "hits": 3,
+     "http_status": 200,
+     "pages": 1,
+     "params": {
+      "bounding_box": "60.0,20.0,80.0,35.0",
+      "page_size": 200,
+      "short_name": "NISAR_L2_GCOV_V1",
+      "temporal": "2026-10-01T00:00:00Z,2026-12-31T23:59:59Z"
+     },
+     "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+     "returned": 3,
+     "short_name": "NISAR_L2_GCOV_V1",
+     "status": "OK",
+     "utc": "2026-12-02T12:40:02Z"
+    },
+    "temporal": [
+     "2026-10-01T00:00:00Z",
+     "2026-12-31T23:59:59Z"
+    ]
+   },
+   {
+    "dataset": "NISAR_L2_GCOV_V1",
+    "id": "cmr_sband_name_probe",
+    "note": "does this CMR dataset carry any S-band (NISAR_S2_*) granule at all?",
+    "readable_granule_name": "NISAR_S2_*",
+    "telemetry": {
+     "error": null,
+     "extra_params": {
+      "options[readable_granule_name][pattern]": "true",
+      "readable_granule_name": "NISAR_S2_*"
+     },
+     "hits": 0,
+     "http_status": 200,
+     "pages": 1,
+     "params": {
+      "bounding_box": "60.0,20.0,80.0,35.0",
+      "page_size": 200,
+      "short_name": "NISAR_L2_GCOV_V1",
+      "temporal": "2026-10-01T00:00:00Z,2026-12-31T23:59:59Z"
+     },
+     "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+     "returned": 0,
+     "short_name": "NISAR_L2_GCOV_V1",
+     "status": "OK",
+     "utc": "2026-12-02T12:40:13Z"
+    },
+    "temporal": [
+     "2026-10-01T00:00:00Z",
+     "2026-12-31T23:59:59Z"
+    ]
+   },
+   {
+    "dataset": "NISAR_L2_GCOV_V1",
+    "id": "cmr_gap_check_164_D_075_2026-10-01",
+    "readable_granule_name": "*_164_D_075_*",
+    "telemetry": {
+     "error": null,
+     "extra_params": {
+      "options[readable_granule_name][pattern]": "true",
+      "readable_granule_name": "*_164_D_075_*"
+     },
+     "hits": 0,
+     "http_status": 200,
+     "pages": 1,
+     "params": {
+      "bounding_box": "60.0,20.0,80.0,35.0",
+      "page_size": 200,
+      "short_name": "NISAR_L2_GCOV_V1",
+      "temporal": "2026-10-01T00:00:00Z,2026-10-22T23:59:59Z"
+     },
+     "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+     "returned": 0,
+     "short_name": "NISAR_L2_GCOV_V1",
+     "status": "OK",
+     "utc": "2026-12-02T12:40:14Z"
+    },
+    "temporal": [
+     "2026-10-01T00:00:00Z",
+     "2026-10-22T23:59:59Z"
+    ]
+   },
+   {
+    "dataset": "NISAR_L2_GCOV_V1",
+    "id": "cmr_gap_check_164_D_075_2026-11-20",
+    "readable_granule_name": "*_164_D_075_*",
+    "telemetry": {
+     "error": null,
+     "extra_params": {
+      "options[readable_granule_name][pattern]": "true",
+      "readable_granule_name": "*_164_D_075_*"
+     },
+     "hits": 0,
+     "http_status": 200,
+     "pages": 1,
+     "params": {
+      "bounding_box": "60.0,20.0,80.0,35.0",
+      "page_size": 200,
+      "short_name": "NISAR_L2_GCOV_V1",
+      "temporal": "2026-11-20T00:00:00Z,2026-12-31T23:59:59Z"
+     },
+     "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+     "returned": 0,
+     "short_name": "NISAR_L2_GCOV_V1",
+     "status": "OK",
+     "utc": "2026-12-02T12:40:27Z"
+    },
+    "temporal": [
+     "2026-11-20T00:00:00Z",
+     "2026-12-31T23:59:59Z"
+    ]
+   },
+   {
+    "bbox": [
+     72.2,
+     28.45,
+     73.35,
+     29.25
+    ],
+    "dataset": "NISAR_L2_GCOV_V1",
+    "id": "cmr_aoi_bbox_113_A_015",
+    "telemetry": {
+     "error": null,
+     "extra_params": {},
+     "hits": 13,
+     "http_status": 200,
+     "pages": 1,
+     "params": {
+      "bounding_box": "72.2,28.45,73.35,29.25",
+      "page_size": 200,
+      "short_name": "NISAR_L2_GCOV_V1",
+      "temporal": "2026-10-01T00:00:00Z,2026-12-31T23:59:59Z"
+     },
+     "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+     "returned": 13,
+     "short_name": "NISAR_L2_GCOV_V1",
+     "status": "OK",
+     "utc": "2026-12-02T12:40:37Z"
+    },
+    "temporal": [
+     "2026-10-01T00:00:00Z",
+     "2026-12-31T23:59:59Z"
+    ]
+   },
+   {
+    "dataset": "NISAR_L2_GCOV_V1",
+    "id": "cmr_readable_name_113_A_015",
+    "readable_granule_name": "*_113_A_015_*",
+    "telemetry": {
+     "error": null,
+     "extra_params": {
+      "options[readable_granule_name][pattern]": "true",
+      "readable_granule_name": "*_113_A_015_*"
+     },
+     "hits": 1,
+     "http_status": 200,
+     "pages": 1,
+     "params": {
+      "bounding_box": "60.0,20.0,80.0,35.0",
+      "page_size": 200,
+      "short_name": "NISAR_L2_GCOV_V1",
+      "temporal": "2026-10-01T00:00:00Z,2026-12-31T23:59:59Z"
+     },
+     "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+     "returned": 1,
+     "short_name": "NISAR_L2_GCOV_V1",
+     "status": "OK",
+     "utc": "2026-12-02T12:40:38Z"
+    },
+    "temporal": [
+     "2026-10-01T00:00:00Z",
+     "2026-12-31T23:59:59Z"
+    ]
+   },
+   {
+    "bbox": [
+     69.3,
+     25.2,
+     72.7,
+     28.2
+    ],
+    "dataset": "NISAR_L2_GCOV_V1",
+    "id": "cmr_footprint_bbox_113_A_015",
+    "telemetry": {
+     "error": null,
+     "extra_params": {},
+     "hits": 54,
+     "http_status": 200,
+     "pages": 1,
+     "params": {
+      "bounding_box": "69.3,25.2,72.7,28.2",
+      "page_size": 200,
+      "short_name": "NISAR_L2_GCOV_V1",
+      "temporal": "2026-10-01T00:00:00Z,2026-12-31T23:59:59Z"
+     },
+     "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+     "returned": 54,
+     "short_name": "NISAR_L2_GCOV_V1",
+     "status": "OK",
+     "utc": "2026-12-02T12:40:49Z"
+    },
+    "temporal": [
+     "2026-10-01T00:00:00Z",
+     "2026-12-31T23:59:59Z"
+    ]
+   },
+   {
+    "dataset": "NISAR_L2_GCOV_V1",
+    "id": "cmr_sband_name_probe",
+    "note": "does this CMR dataset carry any S-band (NISAR_S2_*) granule at all?",
+    "readable_granule_name": "NISAR_S2_*",
+    "telemetry": {
+     "error": null,
+     "extra_params": {
+      "options[readable_granule_name][pattern]": "true",
+      "readable_granule_name": "NISAR_S2_*"
+     },
+     "hits": 0,
+     "http_status": 200,
+     "pages": 1,
+     "params": {
+      "bounding_box": "60.0,20.0,80.0,35.0",
+      "page_size": 200,
+      "short_name": "NISAR_L2_GCOV_V1",
+      "temporal": "2026-10-01T00:00:00Z,2026-12-31T23:59:59Z"
+     },
+     "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+     "returned": 0,
+     "short_name": "NISAR_L2_GCOV_V1",
+     "status": "OK",
+     "utc": "2026-12-02T12:40:50Z"
+    },
+    "temporal": [
+     "2026-10-01T00:00:00Z",
+     "2026-12-31T23:59:59Z"
+    ]
+   },
+   {
+    "dataset": "NISAR_L2_GCOV_V1",
+    "id": "cmr_gap_check_113_A_015_2026-10-01",
+    "readable_granule_name": "*_113_A_015_*",
+    "telemetry": {
+     "error": null,
+     "extra_params": {
+      "options[readable_granule_name][pattern]": "true",
+      "readable_granule_name": "*_113_A_015_*"
+     },
+     "hits": 0,
+     "http_status": 200,
+     "pages": 1,
+     "params": {
+      "bounding_box": "60.0,20.0,80.0,35.0",
+      "page_size": 200,
+      "short_name": "NISAR_L2_GCOV_V1",
+      "temporal": "2026-10-01T00:00:00Z,2026-11-12T23:59:59Z"
+     },
+     "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+     "returned": 0,
+     "short_name": "NISAR_L2_GCOV_V1",
+     "status": "OK",
+     "utc": "2026-12-02T12:40:51Z"
+    },
+    "temporal": [
+     "2026-10-01T00:00:00Z",
+     "2026-11-12T23:59:59Z"
+    ]
+   },
+   {
+    "dataset": "NISAR_L2_GCOV_V1",
+    "id": "cmr_gap_check_113_A_015_2026-11-14",
+    "readable_granule_name": "*_113_A_015_*",
+    "telemetry": {
+     "error": null,
+     "extra_params": {
+      "options[readable_granule_name][pattern]": "true",
+      "readable_granule_name": "*_113_A_015_*"
+     },
+     "hits": 0,
+     "http_status": 200,
+     "pages": 1,
+     "params": {
+      "bounding_box": "60.0,20.0,80.0,35.0",
+      "page_size": 200,
+      "short_name": "NISAR_L2_GCOV_V1",
+      "temporal": "2026-11-14T00:00:00Z,2026-12-31T23:59:59Z"
+     },
+     "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+     "returned": 0,
+     "short_name": "NISAR_L2_GCOV_V1",
+     "status": "OK",
+     "utc": "2026-12-02T12:41:02Z"
+    },
+    "temporal": [
+     "2026-11-14T00:00:00Z",
+     "2026-12-31T23:59:59Z"
+    ]
+   },
+   {
+    "bbox": [
+     72.2,
+     28.45,
+     73.35,
+     29.25
+    ],
+    "dataset": "NISAR_L2_GCOV_V1",
+    "id": "cmr_saraswati_aoi_all_frames",
+    "telemetry": {
+     "error": null,
+     "extra_params": {},
+     "hits": 13,
+     "http_status": 200,
+     "pages": 1,
+     "params": {
+      "bounding_box": "72.2,28.45,73.35,29.25",
+      "page_size": 200,
+      "short_name": "NISAR_L2_GCOV_V1",
+      "temporal": "2026-10-01T00:00:00Z,2026-12-31T23:59:59Z"
+     },
+     "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+     "returned": 13,
+     "short_name": "NISAR_L2_GCOV_V1",
+     "status": "OK",
+     "utc": "2026-12-02T12:41:29Z"
+    },
+    "temporal": [
+     "2026-10-01T00:00:00Z",
+     "2026-12-31T23:59:59Z"
+    ]
+   }
+  ],
+  "sband_geometry_caveat": "Bhoonidhi returns granule bboxes ordered [west, north, east, south] and its bbox filter returns a non-discriminating superset (the Saraswati box query also returned 164_D_07x Thar granules), so S-band same-pass is asserted on exact FRAME TOKEN + UTC DATE match, not on the STAC bbox. For Thar the S-band geometry is independently confirmed by the round-10 download of NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA (state/depth_inversion_round10_kutch.json sibling round-10 Thar run).",
+  "sband_source": "Bhoonidhi STAC collection NISAR_SSAR_GCOV; CMR dataset NISAR_L2_GCOV_V1 carries no NISAR_S2_* granule names at all (see cmr_sband_name_probe)",
+  "secrets_in_output": false
+ },
+ "same_mode_pairs": [
+  {
+   "a": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001",
+   "b": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001",
+   "days_apart": 24,
+   "frame": "164_D_075",
+   "mode": "DHDH"
+  }
+ ],
+ "same_pass_pairs": [
+  {
+   "date": "2026-10-23",
+   "frame": "164_D_075",
+   "l_granule": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001",
+   "mode": "DHDH",
+   "s_granule": "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
+   "s_mode": "CRNA"
+  },
+  {
+   "date": "2026-11-04",
+   "frame": "164_D_075",
+   "l_granule": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_164_D_075_2005_QPDH_A_20261104T140521_20261104T140556_P05036_N_F_J_001",
+   "mode": "QPDH",
+   "s_granule": "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001",
+   "s_mode": "CRNA"
+  },
+  {
+   "date": "2026-11-13",
+   "frame": "113_A_015",
+   "l_granule": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_113_A_015_4005_DHDH_A_20261113T003701_20261113T003736_P05036_N_F_J_001",
+   "mode": "DHDH",
+   "s_granule": "NISAR_S2_UR_GCOV_035_113_A_015_3700_DHNA_A_20261113T003701_20261113T003737_P00500_M_F_I_001",
+   "s_mode": "DHNA"
+  }
+ ],
+ "saraswati_aoi_cross_check": {
+  "aoi_bbox": [
+   72.2,
+   28.45,
+   73.35,
+   29.25
+  ],
+  "frames": {
+   "012_A_016": {
+    "l_dates": [
+     {
+      "date": "2026-10-25",
+      "granule_id": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_012_A_016_4005_DHDH_A_20261025T002915_20261025T002949_P05036_N_F_J_001",
+      "mode": "DHDH"
+     },
+     {
+      "date": "2026-11-06",
+      "granule_id": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_012_A_016_4005_DHDH_A_20261106T002915_20261106T002950_P05036_N_F_J_001",
+      "mode": "DHDH"
+     },
+     {
+      "date": "2026-11-18",
+      "granule_id": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_012_A_016_4005_DHDH_A_20261118T002916_20261118T002950_P05036_N_F_J_001",
+      "mode": "DHDH"
+     },
+     {
+      "date": "2026-11-18",
+      "granule_id": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_012_A_016_4005_DHDH_A_20261118T002916_20261118T002950_P05036_N_F_J_002",
+      "mode": "DHDH"
+     }
+    ],
+    "modes": [
+     "DHDH"
+    ],
+    "same_mode_pairs": [
+     {
+      "a": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_012_A_016_4005_DHDH_A_20261025T002915_20261025T002949_P05036_N_F_J_001",
+      "b": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_012_A_016_4005_DHDH_A_20261106T002915_20261106T002950_P05036_N_F_J_001",
+      "days_apart": 12,
+      "mode": "DHDH"
+     },
+     {
+      "a": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_012_A_016_4005_DHDH_A_20261025T002915_20261025T002949_P05036_N_F_J_001",
+      "b": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_012_A_016_4005_DHDH_A_20261118T002916_20261118T002950_P05036_N_F_J_001",
+      "days_apart": 24,
+      "mode": "DHDH"
+     },
+     {
+      "a": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_012_A_016_4005_DHDH_A_20261106T002915_20261106T002950_P05036_N_F_J_001",
+      "b": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_012_A_016_4005_DHDH_A_20261118T002916_20261118T002950_P05036_N_F_J_001",
+      "days_apart": 12,
+      "mode": "DHDH"
+     }
+    ],
+    "same_pass": [
+     {
+      "date": "2026-11-06",
+      "l_granule": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_012_A_016_4005_DHDH_A_20261106T002915_20261106T002950_P05036_N_F_J_001",
+      "mode": "DHDH",
+      "s_granule": "NISAR_S2_UR_GCOV_035_012_A_016_3700_DHNA_A_20261106T002914_20261106T002951_P00500_M_F_I_001",
+      "s_mode": "DHNA"
+     },
+     {
+      "date": "2026-11-18",
+      "l_granule": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_012_A_016_4005_DHDH_A_20261118T002916_20261118T002950_P05036_N_F_J_001",
+      "mode": "DHDH",
+      "s_granule": "NISAR_S2_UR_GCOV_036_012_A_016_3700_DHNA_A_20261118T002915_20261118T002952_P00500_M_F_I_001",
+      "s_mode": "DHNA"
+     },
+     {
+      "date": "2026-11-18",
+      "l_granule": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_012_A_016_4005_DHDH_A_20261118T002916_20261118T002950_P05036_N_F_J_002",
+      "mode": "DHDH",
+      "s_granule": "NISAR_S2_UR_GCOV_036_012_A_016_3700_DHNA_A_20261118T002915_20261118T002952_P00500_M_F_I_001",
+      "s_mode": "DHNA"
+     }
+    ],
+    "sband_absent_dates": [
+     {
+      "date": "2026-10-25",
+      "mode": "DHDH"
+     }
+    ]
+   },
+   "063_D_074": {
+    "l_dates": [
+     {
+      "date": "2026-10-28",
+      "granule_id": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_063_D_074_4005_DHDH_A_20261028T135628_20261028T135703_P05036_N_F_J_001",
+      "mode": "DHDH"
+     },
+     {
+      "date": "2026-11-09",
+      "granule_id": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_063_D_074_4005_DHDH_A_20261109T135628_20261109T135703_P05036_N_F_J_001",
+      "mode": "DHDH"
+     },
+     {
+      "date": "2026-11-21",
+      "granule_id": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_063_D_074_4005_DHDH_A_20261121T135629_20261121T135704_P05036_N_F_J_001",
+      "mode": "DHDH"
+     }
+    ],
+    "modes": [
+     "DHDH"
+    ],
+    "same_mode_pairs": [
+     {
+      "a": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_063_D_074_4005_DHDH_A_20261028T135628_20261028T135703_P05036_N_F_J_001",
+      "b": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_063_D_074_4005_DHDH_A_20261109T135628_20261109T135703_P05036_N_F_J_001",
+      "days_apart": 12,
+      "mode": "DHDH"
+     },
+     {
+      "a": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_063_D_074_4005_DHDH_A_20261028T135628_20261028T135703_P05036_N_F_J_001",
+      "b": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_063_D_074_4005_DHDH_A_20261121T135629_20261121T135704_P05036_N_F_J_001",
+      "days_apart": 24,
+      "mode": "DHDH"
+     },
+     {
+      "a": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_063_D_074_4005_DHDH_A_20261109T135628_20261109T135703_P05036_N_F_J_001",
+      "b": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_063_D_074_4005_DHDH_A_20261121T135629_20261121T135704_P05036_N_F_J_001",
+      "days_apart": 12,
+      "mode": "DHDH"
+     }
+    ],
+    "same_pass": [],
+    "sband_absent_dates": [
+     {
+      "date": "2026-10-28",
+      "mode": "DHDH"
+     },
+     {
+      "date": "2026-11-09",
+      "mode": "DHDH"
+     },
+     {
+      "date": "2026-11-21",
+      "mode": "DHDH"
+     }
+    ]
+   },
+   "084_A_016": {
+    "l_dates": [
+     {
+      "date": "2026-10-30",
+      "granule_id": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_084_A_016_4005_DHDH_A_20261030T002055_20261030T002130_P05036_N_F_J_001",
+      "mode": "DHDH"
+     },
+     {
+      "date": "2026-11-11",
+      "granule_id": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_084_A_016_4005_DHDH_A_20261111T002056_20261111T002130_P05036_N_F_J_001",
+      "mode": "DHDH"
+     },
+     {
+      "date": "2026-11-23",
+      "granule_id": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_084_A_016_4005_DHDH_A_20261123T002056_20261123T002131_P05036_N_F_J_001",
+      "mode": "DHDH"
+     }
+    ],
+    "modes": [
+     "DHDH"
+    ],
+    "same_mode_pairs": [
+     {
+      "a": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_084_A_016_4005_DHDH_A_20261030T002055_20261030T002130_P05036_N_F_J_001",
+      "b": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_084_A_016_4005_DHDH_A_20261111T002056_20261111T002130_P05036_N_F_J_001",
+      "days_apart": 12,
+      "mode": "DHDH"
+     },
+     {
+      "a": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_084_A_016_4005_DHDH_A_20261030T002055_20261030T002130_P05036_N_F_J_001",
+      "b": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_084_A_016_4005_DHDH_A_20261123T002056_20261123T002131_P05036_N_F_J_001",
+      "days_apart": 24,
+      "mode": "DHDH"
+     },
+     {
+      "a": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_084_A_016_4005_DHDH_A_20261111T002056_20261111T002130_P05036_N_F_J_001",
+      "b": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_084_A_016_4005_DHDH_A_20261123T002056_20261123T002131_P05036_N_F_J_001",
+      "days_apart": 12,
+      "mode": "DHDH"
+     }
+    ],
+    "same_pass": [
+     {
+      "date": "2026-10-30",
+      "l_granule": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_084_A_016_4005_DHDH_A_20261030T002055_20261030T002130_P05036_N_F_J_001",
+      "mode": "DHDH",
+      "s_granule": "NISAR_S2_UR_GCOV_034_084_A_016_3700_DHNA_A_20261030T002055_20261030T002132_P00500_M_F_I_001",
+      "s_mode": "DHNA"
+     },
+     {
+      "date": "2026-11-11",
+      "l_granule": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_084_A_016_4005_DHDH_A_20261111T002056_20261111T002130_P05036_N_F_J_001",
+      "mode": "DHDH",
+      "s_granule": "NISAR_S2_UR_GCOV_035_084_A_016_3700_DHNA_A_20261111T002055_20261111T002132_P00500_M_F_I_001",
+      "s_mode": "DHNA"
+     },
+     {
+      "date": "2026-11-23",
+      "l_granule": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_084_A_016_4005_DHDH_A_20261123T002056_20261123T002131_P05036_N_F_J_001",
+      "mode": "DHDH",
+      "s_granule": "NISAR_S2_UR_GCOV_036_084_A_016_3700_DHNA_A_20261123T002056_20261123T002133_P00500_N_F_I_001",
+      "s_mode": "DHNA"
+     }
+    ],
+    "sband_absent_dates": []
+   },
+   "135_D_074": {
+    "l_dates": [
+     {
+      "date": "2026-11-02",
+      "granule_id": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_135_D_074_4005_DHDH_A_20261102T134808_20261102T134843_P05036_N_F_J_001",
+      "mode": "DHDH"
+     },
+     {
+      "date": "2026-11-14",
+      "granule_id": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_135_D_074_4005_DHDH_A_20261114T134809_20261114T134844_P05036_N_F_J_001",
+      "mode": "DHDH"
+     },
+     {
+      "date": "2026-11-26",
+      "granule_id": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_135_D_074_4005_DHDH_A_20261126T134810_20261126T134844_P05036_N_F_J_001",
+      "mode": "DHDH"
+     }
+    ],
+    "modes": [
+     "DHDH"
+    ],
+    "same_mode_pairs": [
+     {
+      "a": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_135_D_074_4005_DHDH_A_20261102T134808_20261102T134843_P05036_N_F_J_001",
+      "b": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_135_D_074_4005_DHDH_A_20261114T134809_20261114T134844_P05036_N_F_J_001",
+      "days_apart": 12,
+      "mode": "DHDH"
+     },
+     {
+      "a": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_135_D_074_4005_DHDH_A_20261102T134808_20261102T134843_P05036_N_F_J_001",
+      "b": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_135_D_074_4005_DHDH_A_20261126T134810_20261126T134844_P05036_N_F_J_001",
+      "days_apart": 24,
+      "mode": "DHDH"
+     },
+     {
+      "a": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_135_D_074_4005_DHDH_A_20261114T134809_20261114T134844_P05036_N_F_J_001",
+      "b": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_135_D_074_4005_DHDH_A_20261126T134810_20261126T134844_P05036_N_F_J_001",
+      "days_apart": 12,
+      "mode": "DHDH"
+     }
+    ],
+    "same_pass": [],
+    "sband_absent_dates": [
+     {
+      "date": "2026-11-02",
+      "mode": "DHDH"
+     },
+     {
+      "date": "2026-11-14",
+      "mode": "DHDH"
+     },
+     {
+      "date": "2026-11-26",
+      "mode": "DHDH"
+     }
+    ]
+   }
+  },
+  "note": "The Saraswati subwindow box is NOT inside frame 113_A_015's footprint (CMR geometry). These are the L frames that actually intersect it, with their cadence."
+ },
+ "temporal": [
+  "2026-10-01T00:00:00Z",
+  "2026-12-31T23:59:59Z"
+ ],
+ "utc": "2026-12-02T12:41:29Z"
+}

@@ -1,0 +1,63 @@
+{
+ "accepted": false,
+ "block_factor": 1,
+ "candidates": [],
+ "control": "A_lower_wadi_howar_151_D_079",
+ "detection": {
+  "confound_guard_rejections": {},
+  "n_barbs_pruned": 546,
+  "n_candidates": 0,
+  "prefilter_rejection_reasons": {
+   "CONTRAST_LT_4DB": 5,
+   "LENGTH_LT_2.0KM": 6,
+   "SPUR_LT_1.5KM": 126,
+   "STRAIGHT_GEOMETRY_SINUOSITY_LT_1.15": 1
+  },
+  "raw_components": 263
+ },
+ "epsg": 32636,
+ "expected_control_features": [
+  {
+   "candidate_id": "sahara_selima_wadihowar-LIVE-C1220",
+   "delta_db": 6.39,
+   "sinuosity": 1.2506
+  },
+  {
+   "candidate_id": "sahara_selima_wadihowar-LIVE-C1430",
+   "delta_db": 6.78,
+   "sinuosity": 1.4134
+  },
+  {
+   "candidate_id": "sahara_selima_wadihowar-LIVE-C1808",
+   "delta_db": 6.77,
+   "sinuosity": 1.1713
+  },
+  {
+   "candidate_id": "sahara_selima_wadihowar-LIVE-C2325",
+   "delta_db": 6.93,
+   "sinuosity": 1.6617
+  }
+ ],
+ "granule": "sahara_151_D_079_20261022_L_subtile.npz",
+ "guards": {
+  "min_aspect_ratio": 3.0,
+  "prune_barb_m": 200.0,
+  "shoulder_max_asym_db": 2.0,
+  "shoulder_offset_m": 160.0
+ },
+ "highpass": {
+  "sigma_m": 800.0,
+  "sigma_px": 40.0
+ },
+ "indicator_threshold_db": 3.5,
+ "n_expected": 4,
+ "n_recovered_at_p001": 0,
+ "native_posting_m": 20.0,
+ "note": "Control A is the round-9 positive control re-run under the round-11 high-pass + guards.  A guard that removes real buried segments is rejected; the threshold is never re-tuned to make it pass.",
+ "npz": "data\\live\\sahara_151_D_079_20261022_L_subtile.npz",
+ "pixel_m": 20.0,
+ "recovered_candidate_ids": [],
+ "utc": "2026-12-02T13:31:12Z",
+ "valid_fraction": 0.9833,
+ "verdict": "FAIL_WADI_HOWAR_ROUND11_GUARD_NOT_ACCEPTED"
+}

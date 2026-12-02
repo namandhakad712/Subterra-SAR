@@ -5412,5 +5412,64 @@
     "verified": []
    }
   }
+ },
+ "round11": {
+  "utc": "2026-12-02T15:20:45Z",
+  "status": "OPERATORS_FALSIFIED (the R10M18 high-pass and all three confound guards were tested against the frozen Wadi Howar positive control and every variant recovers fewer than 4/4; guards ship disabled) ; GATE1_LOCALISED (Geofabrik extracts, coverage-checked; Thar window 233 OSM lines, 0 incomplete gate inputs) ; P1_REPRODUCED (295 raw -> 11 -> 3 Gate-3 rejected -> 8 screened, geometrically identical to the 8 already-inspected round-10 chips) ; CONTROL_B_NO_COVERAGE (the 034 S-band granule has no data at the GPR AOI) ; SWEEP_NOT_EXECUTED (no same-mode L+S pair exists for the requested frames/frames that cover the corridors) ; 0 new catalog entries",
+  "positive_control": {
+   "artifact": "state/round11_controls.json",
+   "verdicts": {
+    "baseline_round9_chain": "ACCEPTED",
+    "guards_all": "REJECTED",
+    "highpass_4km_plus_guards": "REJECTED",
+    "highpass_800m": "REJECTED",
+    "highpass_800m_plus_guards": "REJECTED",
+    "shoulder_plus_aspect": "REJECTED"
+   }
+  },
+  "gate1": {
+   "status": "ENABLED",
+   "extracts": [
+    {
+     "zone": "northern-zone",
+     "bounds": [
+      69.17,
+      23.05,
+      80.17,
+      36.14
+     ],
+     "sha256": "9576b3378ec4cfd0bdf43912f4a8a655bc5f4116db849191c23f417ba75e006f"
+    },
+    {
+     "zone": "western-zone",
+     "bounds": [
+      67.3,
+      14.37,
+      80.91,
+      25.45
+     ],
+     "note": "does NOT cover Thar (25.45 N ceiling)"
+    }
+   ],
+   "thar_window_n_lines": 233,
+   "thar_window_classes": {
+    "barrier": 6,
+    "canal": 99,
+    "pipeline": 1,
+    "road": 127
+   },
+   "source": "osm-geofabrik-local",
+   "fallback_used": false,
+   "regression": "R11M4 (extract coverage must be checked)"
+  },
+  "priority1": {
+   "raw_components": 295,
+   "n_candidates": 11,
+   "gate3_rejected": 3,
+   "n_screened": 8
+  },
+  "control_b": "NO_COVERAGE",
+  "sweep": "NOT_EXECUTED",
+  "catalog_changed": false
  }
 }

@@ -1,0 +1,112 @@
+{
+ "accepted": false,
+ "block_factor": 1,
+ "candidates": [
+  {
+   "aspect": 30.231,
+   "candidate_id": "SAHARA-R11-C1220",
+   "length_km": 6.801,
+   "matches_control": {
+    "candidate_id": "sahara_selima_wadihowar-LIVE-C1220",
+    "delta_db": 6.39,
+    "overlap_fraction": 1.0,
+    "sinuosity": 1.2506
+   },
+   "mean_contrast_db": 6.39,
+   "p_value": 0.000999000999000999,
+   "recovers_control_at_p001": true,
+   "shoulder_asym_db": 0.99,
+   "sinuosity": 1.2506
+  },
+  {
+   "aspect": 28.834,
+   "candidate_id": "SAHARA-R11-C1430",
+   "length_km": 3.198,
+   "matches_control": {
+    "candidate_id": "sahara_selima_wadihowar-LIVE-C1430",
+    "delta_db": 6.78,
+    "overlap_fraction": 1.0,
+    "sinuosity": 1.4134
+   },
+   "mean_contrast_db": 6.78,
+   "p_value": 0.000999000999000999,
+   "recovers_control_at_p001": true,
+   "shoulder_asym_db": 0.4,
+   "sinuosity": 1.4134
+  },
+  {
+   "aspect": 13.303,
+   "candidate_id": "SAHARA-R11-C1466",
+   "length_km": 2.308,
+   "matches_control": null,
+   "mean_contrast_db": 6.06,
+   "p_value": 0.000999000999000999,
+   "recovers_control_at_p001": false,
+   "shoulder_asym_db": 1.68,
+   "sinuosity": 1.337
+  }
+ ],
+ "control": "A_lower_wadi_howar_151_D_079",
+ "detection": {
+  "confound_guard_rejections": {
+   "ASYMMETRIC_SHOULDER_GT_2.0DB": 4
+  },
+  "n_barbs_pruned": 0,
+  "n_candidates": 3,
+  "prefilter_rejection_reasons": {
+   "ASYMMETRIC_SHOULDER_GT_2.0DB": 4,
+   "LENGTH_LT_2.0KM": 19,
+   "SPUR_LT_1.5KM": 289,
+   "STRAIGHT_GEOMETRY_SINUOSITY_LT_1.15": 1
+  },
+  "raw_components": 316
+ },
+ "epsg": 32636,
+ "expected_control_features": [
+  {
+   "candidate_id": "sahara_selima_wadihowar-LIVE-C1220",
+   "delta_db": 6.39,
+   "sinuosity": 1.2506
+  },
+  {
+   "candidate_id": "sahara_selima_wadihowar-LIVE-C1430",
+   "delta_db": 6.78,
+   "sinuosity": 1.4134
+  },
+  {
+   "candidate_id": "sahara_selima_wadihowar-LIVE-C1808",
+   "delta_db": 6.77,
+   "sinuosity": 1.1713
+  },
+  {
+   "candidate_id": "sahara_selima_wadihowar-LIVE-C2325",
+   "delta_db": 6.93,
+   "sinuosity": 1.6617
+  }
+ ],
+ "granule": "sahara_151_D_079_20261022_L_subtile.npz",
+ "guards": {
+  "min_aspect_ratio": 3.0,
+  "prune_barb_m": 0.0,
+  "shoulder_max_asym_db": 2.0,
+  "shoulder_offset_m": 160.0
+ },
+ "highpass": {
+  "sigma_m": 0.0,
+  "sigma_px": 0.0
+ },
+ "indicator_threshold_db": 5.17,
+ "n_expected": 4,
+ "n_recovered_at_p001": 2,
+ "native_posting_m": 20.0,
+ "note": "Control A is the round-9 positive control re-run under the round-11 high-pass + guards.  A guard that removes real buried segments is rejected; the threshold is never re-tuned to make it pass.",
+ "npz": "data\\live\\sahara_151_D_079_20261022_L_subtile.npz",
+ "pixel_m": 20.0,
+ "recovered_candidate_ids": [
+  "sahara_selima_wadihowar-LIVE-C1220",
+  "sahara_selima_wadihowar-LIVE-C1430"
+ ],
+ "utc": "2026-12-02T14:24:55Z",
+ "valid_fraction": 0.9833,
+ "verdict": "FAIL_WADI_HOWAR_ROUND11_GUARD_NOT_ACCEPTED"
+}

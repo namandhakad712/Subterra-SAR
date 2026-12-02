@@ -6,12 +6,12 @@
   27.35
  ],
  "census": {
-  "all": 24,
-  "online": 24
+  "all": 33,
+  "online": 33
  },
- "census_file": "state/bhoonidhi_sband_census.json",
+ "census_file": "state\\bhoonidhi_sband_census.json",
  "collection": "NISAR_SSAR_GCOV",
- "datetime_range": "2026-09-01T00:00:00Z/2026-11-30T23:59:59Z",
+ "datetime_range": "2026-07-01T00:00:00Z/2026-11-30T23:59:59Z",
  "download_selection": {
   "missing_from_census": [],
   "note": "explicit --item-ids honored (same-pass L+S pairing / frame selection)",
@@ -32,9 +32,9 @@
     "http": 200,
     "item_id": "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001",
     "resumed_from_bytes": 0,
-    "seconds": 1561.079,
+    "seconds": 2067.944,
     "sha256": "ab0d5b48d22075d9df461937e52f39ca302d48ce490ca9871e1b1a9f2de2b025",
-    "utc": "2026-12-01T17:46:39Z"
+    "utc": "2026-12-02T15:05:25Z"
    },
    "item_id": "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001",
    "subtiles": {
@@ -60,27 +60,27 @@
      "epsg": 32642,
      "granule_id": "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001",
      "hh_db_p1_p99": [
-      -46.23255038378551,
-      -9.663175051827457
+      NaN,
+      NaN
      ],
      "path": "data\\bhoonidhi\\NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001_course_subwindow_subtile.npz",
      "pol_mode": "compact",
      "pol_note": "compact-pol covariance terms mapped: HH<-RHRH, HV<-RHRV, VV<-RVRV",
-     "sha256": "81e041733cc6079d8fc78a95ca995347accb4a1e70b50d5e61575a7c2fc64647",
+     "sha256": "2bb99f16bd807edca897e2c5cbe96a5dd10ad486f985fffd0317a356ed46c29e",
      "shape": [
       2500,
-      2500
+      0
      ],
      "status": "OK",
-     "valid_fraction": 1.0
+     "valid_fraction": NaN
     }
    }
   }
  ],
  "extraction_windows": [
   {
-   "center_lat": 27.208,
-   "center_lon": 70.176,
+   "center_lat": 27.05,
+   "center_lon": 71.05,
    "half_m": 25000.0,
    "label": "course_subwindow"
   },
@@ -101,7 +101,7 @@
    "http": 200,
    "status": "OK",
    "token_type": "Bearer",
-   "utc": "2026-12-01T17:20:35Z"
+   "utc": "2026-12-02T14:30:48Z"
   },
   {
    "collections": [
@@ -111,9 +111,9 @@
    "error": null,
    "http": 200,
    "pages": 1,
-   "returned": 24,
+   "returned": 33,
    "status": "OK",
-   "utc": "2026-12-01T17:20:35Z"
+   "utc": "2026-12-02T14:30:48Z"
   },
   {
    "collections": [
@@ -123,9 +123,9 @@
    "error": null,
    "http": 200,
    "pages": 1,
-   "returned": 24,
+   "returned": 33,
    "status": "OK",
-   "utc": "2026-12-01T17:20:37Z"
+   "utc": "2026-12-02T14:30:52Z"
   },
   {
    "attempts": 1,
@@ -135,11 +135,11 @@
    "http": 200,
    "item_id": "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001",
    "resumed_from_bytes": 0,
-   "seconds": 1561.079,
+   "seconds": 2067.944,
    "sha256": "ab0d5b48d22075d9df461937e52f39ca302d48ce490ca9871e1b1a9f2de2b025",
-   "utc": "2026-12-01T17:46:39Z"
+   "utc": "2026-12-02T15:05:25Z"
   }
  ],
- "utc_end": "2026-12-01T17:46:47Z",
- "utc_start": "2026-12-01T17:20:31Z"
+ "utc_end": "2026-12-02T15:05:33Z",
+ "utc_start": "2026-12-02T14:30:47Z"
 }

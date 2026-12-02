@@ -1,0 +1,210 @@
+{
+ "accepted_operators": [
+  "baseline_round9_chain"
+ ],
+ "baseline_recovered": 4,
+ "conclusion": "Every round-11 operator fails the frozen positive control: the 800 m mesoscale high-pass recovers 1/4, the full guard set 0/4, shoulder+aspect 2/4 and the 4 km variant 2/4, against 4/4 for the round-9 chain. The Thar artefacts and the Wadi Howar channels are not separable by these frequency/geometry operators at the frozen thresholds, so the guards ship DISABLED (opt-in) and no round-11 discovery is promoted.",
+ "control": "A_lower_wadi_howar_151_D_079",
+ "criterion": "recover 4/4 documented segments at p < 0.001; a variant that recovers fewer is rejected and is never re-tuned until it passes",
+ "granule": "NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001",
+ "n_expected": 4,
+ "note": "This is a falsification, not a tuning problem: the acceptance criterion was recorded before the variants were run.",
+ "rejected_operators": [
+  "highpass_800m",
+  "highpass_800m_plus_guards",
+  "highpass_4km_plus_guards",
+  "guards_all",
+  "shoulder_plus_aspect"
+ ],
+ "utc": "2026-12-02T15:11:07Z",
+ "variants": [
+  {
+   "accepted": true,
+   "artifact": "state/round11_control_a_baseline_noguard.json",
+   "confound_guard_rejections": {},
+   "guards": {
+    "min_aspect_ratio": 0.0,
+    "prune_barb_m": 0.0,
+    "shoulder_max_asym_db": 0.0
+   },
+   "highpass": {
+    "sigma_m": 0.0,
+    "sigma_px": 0.0
+   },
+   "n_barbs_pruned": 0,
+   "n_candidates": 7,
+   "n_expected": 4,
+   "n_recovered_at_p001": 4,
+   "prefilter_rejection_reasons": {
+    "LENGTH_LT_2.0KM": 19,
+    "SPUR_LT_1.5KM": 289,
+    "STRAIGHT_GEOMETRY_SINUOSITY_LT_1.15": 1
+   },
+   "raw_components": 316,
+   "recovered_ids": [
+    "sahara_selima_wadihowar-LIVE-C1220",
+    "sahara_selima_wadihowar-LIVE-C1430",
+    "sahara_selima_wadihowar-LIVE-C1808",
+    "sahara_selima_wadihowar-LIVE-C2325"
+   ],
+   "variant": "baseline_round9_chain"
+  },
+  {
+   "accepted": false,
+   "artifact": "state/round11_control_a_highpass_only.json",
+   "confound_guard_rejections": {},
+   "guards": {
+    "min_aspect_ratio": 0.0,
+    "prune_barb_m": 0.0,
+    "shoulder_max_asym_db": 0.0
+   },
+   "highpass": {
+    "sigma_m": 800.0,
+    "sigma_px": 40.0
+   },
+   "n_barbs_pruned": 0,
+   "n_candidates": 1,
+   "n_expected": 4,
+   "n_recovered_at_p001": 1,
+   "prefilter_rejection_reasons": {
+    "CONTRAST_LT_4DB": 7,
+    "LENGTH_LT_2.0KM": 14,
+    "SPUR_LT_1.5KM": 241
+   },
+   "raw_components": 263,
+   "recovered_ids": [
+    "sahara_selima_wadihowar-LIVE-C2325"
+   ],
+   "variant": "highpass_800m"
+  },
+  {
+   "accepted": false,
+   "artifact": "state/round11_control_a_wadi_howar.json",
+   "confound_guard_rejections": {},
+   "guards": {
+    "min_aspect_ratio": 3.0,
+    "prune_barb_m": 200.0,
+    "shoulder_max_asym_db": 2.0,
+    "shoulder_offset_m": 160.0
+   },
+   "highpass": {
+    "sigma_m": 800.0,
+    "sigma_px": 40.0
+   },
+   "n_barbs_pruned": 546,
+   "n_candidates": 0,
+   "n_expected": 4,
+   "n_recovered_at_p001": 0,
+   "prefilter_rejection_reasons": {
+    "CONTRAST_LT_4DB": 5,
+    "LENGTH_LT_2.0KM": 6,
+    "SPUR_LT_1.5KM": 126,
+    "STRAIGHT_GEOMETRY_SINUOSITY_LT_1.15": 1
+   },
+   "raw_components": 263,
+   "recovered_ids": [],
+   "variant": "highpass_800m_plus_guards"
+  },
+  {
+   "accepted": false,
+   "artifact": "state/round11_control_a_hp200.json",
+   "confound_guard_rejections": {
+    "ASYMMETRIC_SHOULDER_GT_2.0DB": 2
+   },
+   "guards": {
+    "min_aspect_ratio": 3.0,
+    "prune_barb_m": 200.0,
+    "shoulder_max_asym_db": 2.0,
+    "shoulder_offset_m": 160.0
+   },
+   "highpass": {
+    "sigma_m": 4000.0,
+    "sigma_px": 200.0
+   },
+   "n_barbs_pruned": 921,
+   "n_candidates": 3,
+   "n_expected": 4,
+   "n_recovered_at_p001": 2,
+   "prefilter_rejection_reasons": {
+    "ASYMMETRIC_SHOULDER_GT_2.0DB": 2,
+    "LENGTH_LT_2.0KM": 11,
+    "SPUR_LT_1.5KM": 151,
+    "STRAIGHT_GEOMETRY_SINUOSITY_LT_1.15": 1
+   },
+   "raw_components": 300,
+   "recovered_ids": [
+    "sahara_selima_wadihowar-LIVE-C1430",
+    "sahara_selima_wadihowar-LIVE-C2325"
+   ],
+   "variant": "highpass_4km_plus_guards"
+  },
+  {
+   "accepted": false,
+   "artifact": "state/round11_control_a_guards_only.json",
+   "confound_guard_rejections": {},
+   "guards": {
+    "min_aspect_ratio": 3.0,
+    "prune_barb_m": 200.0,
+    "shoulder_max_asym_db": 2.0,
+    "shoulder_offset_m": 160.0
+   },
+   "highpass": {
+    "sigma_m": 0.0,
+    "sigma_px": 0.0
+   },
+   "n_barbs_pruned": 1092,
+   "n_candidates": 1,
+   "n_expected": 4,
+   "n_recovered_at_p001": 0,
+   "prefilter_rejection_reasons": {
+    "LENGTH_LT_2.0KM": 12,
+    "SPUR_LT_1.5KM": 168,
+    "STRAIGHT_GEOMETRY_SINUOSITY_LT_1.15": 1
+   },
+   "raw_components": 316,
+   "recovered_ids": [],
+   "variant": "guards_all"
+  },
+  {
+   "accepted": false,
+   "artifact": "state/round11_control_a_shoulder_aspect.json",
+   "confound_guard_rejections": {
+    "ASYMMETRIC_SHOULDER_GT_2.0DB": 4
+   },
+   "guards": {
+    "min_aspect_ratio": 3.0,
+    "prune_barb_m": 0.0,
+    "shoulder_max_asym_db": 2.0,
+    "shoulder_offset_m": 160.0
+   },
+   "highpass": {
+    "sigma_m": 0.0,
+    "sigma_px": 0.0
+   },
+   "n_barbs_pruned": 0,
+   "n_candidates": 3,
+   "n_expected": 4,
+   "n_recovered_at_p001": 2,
+   "prefilter_rejection_reasons": {
+    "ASYMMETRIC_SHOULDER_GT_2.0DB": 4,
+    "LENGTH_LT_2.0KM": 19,
+    "SPUR_LT_1.5KM": 289,
+    "STRAIGHT_GEOMETRY_SINUOSITY_LT_1.15": 1
+   },
+   "raw_components": 316,
+   "recovered_ids": [
+    "sahara_selima_wadihowar-LIVE-C1220",
+    "sahara_selima_wadihowar-LIVE-C1430"
+   ],
+   "variant": "shoulder_plus_aspect"
+  }
+ ],
+ "verdicts": {
+  "baseline_round9_chain": "ACCEPTED",
+  "guards_all": "REJECTED",
+  "highpass_4km_plus_guards": "REJECTED",
+  "highpass_800m": "REJECTED",
+  "highpass_800m_plus_guards": "REJECTED",
+  "shoulder_plus_aspect": "REJECTED"
+ }
+}

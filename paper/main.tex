@@ -151,11 +151,28 @@ withheld rather than published as a depth; the four Wadi Howar
 positive-control features have no S-band coverage (Bhoonidhi NO RESULTS FOUND
 for that AOI, while control bboxes return granules in the same session).
 
+\paragraph{Round 11: the confound guards were falsified.} The round-10
+artefacts motivated a mesoscale high-pass
+($\Delta\sigma_{\mathrm{hp}} = \Delta\sigma - G_{800\,\mathrm{m}} *
+\Delta\sigma$) and three geometry guards (skeleton-barb pruning, $\pm160$~m
+bilateral shoulder symmetry, closed-depression aspect). Tested against the
+frozen lower-Wadi-Howar positive control, which recovers \(4/4\) documented
+segments at \(p<0.001\) under the round-9 chain, every variant recovers fewer:
+the \(800\)~m high-pass \(1/4\), the full guard set \(0/4\), a \(4\)~km
+high-pass \(2/4\), and shoulder-plus-aspect \(2/4\). The operators are
+therefore rejected and ship disabled (opt-in only), because a buried channel
+in a dune field and a scene-scale step edge are not separable by frequency or
+cross-sectional symmetry at these thresholds. By contrast Gate~1 is now
+deterministic and local: a coverage-checked Geofabrik extract supplies
+\(233\) OSM vectors for the Thar window where the remote service supplied
+none, and an extract that does not reach the AOI fails loudly rather than
+passing with zero features.
+
 \section{Reproducibility}
 Every artifact carries a sidecar manifest (UTC timestamp, SHA-256, EPSG,
 random seed, granule IDs, package-version hash). The complete pipeline is
 re-run with \texttt{subterra-sar scan --target thar\_jaisalmer\_core}; the
-test suite (\texttt{pytest -v}) reports 213 collected / 213 passed
+test suite (\texttt{pytest -v}) reports 240 collected / 240 passed
 (\texttt{outputs/pytest\_report.txt}) and passes offline on synthetic radar
 tensors.
 

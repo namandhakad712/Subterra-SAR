@@ -215,6 +215,83 @@ mistakes:
       candidate stays unverified and out of the catalog.
     status: open
 
+  - id: R11M1
+    round: 11
+    title: "The 800 m mesoscale high-pass destroys the Wadi Howar positive control"
+    detail: >
+      R10M18 proposed delta_hp = delta - gaussian(delta, 40 px = 800 m) to
+      remove the scene-scale gradient behind the round-10 artefacts.  On the
+      frozen positive control (151_D_079, 2026-10-22, lower Wadi Howar) it
+      recovers 1/4 documented segments at p < 0.001 (baseline 4/4); at a 4 km
+      sigma it recovers 2/4.  The L-only contrast is ALREADY a 2.5 km
+      local-median high-pass, so a second Gaussian removes the channel's own
+      low-frequency contrast rather than a separable gradient.
+    lesson: >
+      "Removes the artefacts" is only half of a guard's acceptance test: a
+      confound filter is not admissible until it also preserves the positive
+      control.  Frequency separation cannot distinguish a scene-scale ramp from
+      a broad buried channel, so the high-pass is rejected (kept only behind an
+      explicit flag).
+    regression_gate: >
+      tools/round11_control_a.py records the ladder (baseline 4/4, 800 m 1/4,
+      4 km 2/4) in state/round11_controls.json; ls_delta_sigma.py defaults to
+      --highpass-sigma 0 and only enables the high-pass on request.
+    status: open
+
+  - id: R11M2
+    round: 11
+    title: "Bilateral shoulder symmetry rejects real dune-field channels"
+    detail: >
+      The +/-160 m shoulder gate (reject |median(left) - median(right)| > 2 dB)
+      keeps 2/4 Wadi Howar segments: measured shoulder asymmetry on the true
+      segments is 0.4-1.7 dB, and four components of the correct geometry were
+      rejected at > 2 dB.  In a dune field one bank is genuinely under sand and
+      the other exposed, so a symmetric cross-section is the exception.
+    lesson: >
+      Cross-sectional symmetry is a property of the SURFACE, not of burial: the
+      step-edge confound and a real channel overlap in asymmetry, so this
+      operator cannot be used as a rejection gate at 2 dB (it may still be
+      reported as a per-candidate diagnostic).
+    regression_gate: >
+      state/round11_controls.json (variant shoulder_aspect_only: 2/4);
+      CONFOUND_GUARDS defaults to 0.0 in tools/ls_delta_sigma.py.
+    status: open
+
+  - id: R11M3
+    round: 11
+    title: "Skeleton barb pruning deletes the load-bearing spurs"
+    detail: >
+      Pruning lateral barbs < 200 m (1092 px on the Wadi Howar scene) drops the
+      control from 4/4 to 0/4: in a dune-fragmented field the spurs are what
+      connect fragments across the dunes and keep the bridged path above the
+      1.5 km / 2 km length floors.  The "centipede" is load-bearing.
+    lesson: >
+      A spur is not always noise: before pruning, test whether the pruned path
+      still carries the documented control; if pruning removes the connection
+      that makes a reach detectable, it must stay off.
+    regression_gate: >
+      state/round11_controls.json (variant guards_all: 0/4); prune_barb_m is a
+      per-call option, never a default.
+    status: open
+
+  - id: R11M4
+    round: 11
+    title: "A Geofabrik 'zone' extract does not necessarily cover the target AOI"
+    detail: >
+      The western-zone extract spans lat 14.37-25.45 and does NOT contain the
+      Thar desert (27.2 N).  Reading it for the Thar window returned zero
+      features with status OK -- a clean-looking Gate 1 pass with no data at
+      all, which is exactly the R10M17 failure mode.  Rajasthan lives in
+      northern-zone (bounds reach 30+ N).
+    lesson: >
+      A local extract must be coverage-checked against the requested bbox; an
+      uncovered bbox is INCOMPLETE_INPUTS, and the extract's bounds belong in
+      the gate telemetry.
+    regression_gate: >
+      osm_local.extract_bounds/_covers/pick_extract + BBOX_OUTSIDE_EXTRACT
+      status; tests/test_osm_local_round11.py pins the uncovered-bbox case.
+    status: closed
+
 invariants_non_negotiable:
   - "ZERO_HALLUCINATION / 100% provenance: every artifact carries a SHA-256 sidecar manifest (UTC, seeds, EPSG, software hash); synthetic artifacts prefixed SYNTHETIC-."
   - "ADVERSARIAL_FALSIFICATION: every candidate passes Gates 1-4 (and 2.5 when an orientation field is present) with a per-candidate JSONL rejection audit before the truth test."

@@ -1,0 +1,329 @@
+{
+ "artifacts": [
+  "state/round11_controls.json",
+  "state/round11_cadence_census.json",
+  "state/ls_delta_round11_034pair.json",
+  "state/round11_survivor_match.json",
+  "state/gate4_visual_review.jsonl",
+  "data/aux/osm/northern-zone-latest.osm.pbf (gitignored)",
+  "data/aux/osm/western-zone-latest.osm.pbf (gitignored)"
+ ],
+ "cadence_census": {
+  "artifact": "state/round11_cadence_census.json",
+  "conclusion": "no same-mode L+S pair exists: the DHDH 033<->035 pair has no S-band granule on 2026-11-16, and 034 (the only QPDH date) has no second QPDH date; 113_A_015 holds a single L granule and does not cover the requested Saraswati box. The runnable route is frame 084_A_016 (L 2026-10-30/11-11/11-23, each with a same-date DHNA granule).",
+  "frame_113_A_015": null,
+  "frame_164_D_075": null
+ },
+ "catalog": {
+  "changed": false,
+  "n_features": 6,
+  "note": "no candidate passed the full chain; the catalog still holds 6 features, all depth_estimate_m null"
+ },
+ "control_b_gpr_target": {
+  "artifact": "data/bhoonidhi/*034_164_D_075*course_subwindow_subtile.npz",
+  "center": [
+   71.05,
+   27.05
+  ],
+  "evidence": "the same-pass 034 CRNA granule was re-queried at that centre and the extracted window has shape (2500, 0): the granule footprint ends west of 71.05E, so no S-band pixels exist at the GPR AOI. A different granule (new frame) is required.",
+  "status": "NO_COVERAGE",
+  "target": "thar_jaisalmer_ne_gpr"
+ },
+ "gate1_local_osm": {
+  "extracts": [
+   {
+    "bounds": [
+     69.17,
+     23.05,
+     80.17,
+     36.14
+    ],
+    "sha256": "9576b3378ec4cfd0bdf43912f4a8a655bc5f4116db849191c23f417ba75e006f",
+    "zone": "northern-zone"
+   },
+   {
+    "bounds": [
+     67.3,
+     14.37,
+     80.91,
+     25.45
+    ],
+    "note": "does NOT cover Thar (25.45 N ceiling)",
+    "zone": "western-zone"
+   }
+  ],
+  "fallback_used": false,
+  "regression": "R11M4 (extract coverage must be checked)",
+  "source": "osm-geofabrik-local",
+  "status": "ENABLED",
+  "thar_window_classes": {
+   "barrier": 6,
+   "canal": 99,
+   "pipeline": 1,
+   "road": 127
+  },
+  "thar_window_n_lines": 233
+ },
+ "limitations": [
+  "The 800 m high-pass and the guard set are falsified on the positive control and ship disabled; they remain implemented and unit-tested.",
+  "Control B (GPR-verified Thar target) could not run: no S-band coverage at 71.05E in the 034 granule.",
+  "The Control-B probe re-extracted the local 034 CRNA subwindow at 71.05E, so data/bhoonidhi/*034_164_D_075*course_subwindow_subtile.npz is now a 0-column product; rebuilding the 50 km Thar window needs the granule again (tools/bhoonidhi_sband_round.py --subwindow-center 70.176,27.208). The .npz files are gitignored, so the archived records and the tracked manifests are unaffected.",
+  "The thin-sand sweep was not executed: no same-mode L+S pair exists for the requested frames, and the two corridors need new granules.",
+  "Gate 1 now runs locally and deterministically, but a Geofabrik zone extract is only valid where its bounds reach: coverage is checked per query (R11M4).",
+  "The 11 Gate-3 rejections and 8 survivors are a single-date fusion: no temporal persistence, so nothing is catalog-eligible."
+ ],
+ "memory": {
+  "closed": [
+   "R11M4"
+  ],
+  "new_rules": [
+   "R11M1",
+   "R11M2",
+   "R11M3",
+   "R11M4"
+  ],
+  "open": [
+   "R10M10",
+   "R10M15",
+   "R10M18",
+   "R11M1",
+   "R11M2",
+   "R11M3"
+  ]
+ },
+ "positive_control": {
+  "accepted_operators": [
+   "baseline_round9_chain"
+  ],
+  "artifact": "state/round11_controls.json",
+  "baseline_recovered": 4,
+  "conclusion": "Every round-11 operator fails the frozen positive control: the 800 m mesoscale high-pass recovers 1/4, the full guard set 0/4, shoulder+aspect 2/4 and the 4 km variant 2/4, against 4/4 for the round-9 chain. The Thar artefacts and the Wadi Howar channels are not separable by these frequency/geometry operators at the frozen thresholds, so the guards ship DISABLED (opt-in) and no round-11 discovery is promoted.",
+  "ladder": [
+   {
+    "guards": {
+     "min_aspect_ratio": 0.0,
+     "prune_barb_m": 0.0,
+     "shoulder_max_asym_db": 0.0
+    },
+    "highpass": {
+     "sigma_m": 0.0,
+     "sigma_px": 0.0
+    },
+    "n_barbs_pruned": 0,
+    "n_candidates": 7,
+    "n_recovered_at_p001": 4,
+    "variant": "baseline_round9_chain"
+   },
+   {
+    "guards": {
+     "min_aspect_ratio": 0.0,
+     "prune_barb_m": 0.0,
+     "shoulder_max_asym_db": 0.0
+    },
+    "highpass": {
+     "sigma_m": 800.0,
+     "sigma_px": 40.0
+    },
+    "n_barbs_pruned": 0,
+    "n_candidates": 1,
+    "n_recovered_at_p001": 1,
+    "variant": "highpass_800m"
+   },
+   {
+    "guards": {
+     "min_aspect_ratio": 3.0,
+     "prune_barb_m": 200.0,
+     "shoulder_max_asym_db": 2.0,
+     "shoulder_offset_m": 160.0
+    },
+    "highpass": {
+     "sigma_m": 800.0,
+     "sigma_px": 40.0
+    },
+    "n_barbs_pruned": 546,
+    "n_candidates": 0,
+    "n_recovered_at_p001": 0,
+    "variant": "highpass_800m_plus_guards"
+   },
+   {
+    "guards": {
+     "min_aspect_ratio": 3.0,
+     "prune_barb_m": 200.0,
+     "shoulder_max_asym_db": 2.0,
+     "shoulder_offset_m": 160.0
+    },
+    "highpass": {
+     "sigma_m": 4000.0,
+     "sigma_px": 200.0
+    },
+    "n_barbs_pruned": 921,
+    "n_candidates": 3,
+    "n_recovered_at_p001": 2,
+    "variant": "highpass_4km_plus_guards"
+   },
+   {
+    "guards": {
+     "min_aspect_ratio": 3.0,
+     "prune_barb_m": 200.0,
+     "shoulder_max_asym_db": 2.0,
+     "shoulder_offset_m": 160.0
+    },
+    "highpass": {
+     "sigma_m": 0.0,
+     "sigma_px": 0.0
+    },
+    "n_barbs_pruned": 1092,
+    "n_candidates": 1,
+    "n_recovered_at_p001": 0,
+    "variant": "guards_all"
+   },
+   {
+    "guards": {
+     "min_aspect_ratio": 3.0,
+     "prune_barb_m": 0.0,
+     "shoulder_max_asym_db": 2.0,
+     "shoulder_offset_m": 160.0
+    },
+    "highpass": {
+     "sigma_m": 0.0,
+     "sigma_px": 0.0
+    },
+    "n_barbs_pruned": 0,
+    "n_candidates": 3,
+    "n_recovered_at_p001": 2,
+    "variant": "shoulder_plus_aspect"
+   }
+  ],
+  "n_expected": 4,
+  "rejected_operators": [
+   "highpass_800m",
+   "highpass_800m_plus_guards",
+   "highpass_4km_plus_guards",
+   "guards_all",
+   "shoulder_plus_aspect"
+  ],
+  "verdicts": {
+   "baseline_round9_chain": "ACCEPTED",
+   "guards_all": "REJECTED",
+   "highpass_4km_plus_guards": "REJECTED",
+   "highpass_800m": "REJECTED",
+   "highpass_800m_plus_guards": "REJECTED",
+   "shoulder_plus_aspect": "REJECTED"
+  }
+ },
+ "priority1_thar_034": {
+  "artifact": "state/ls_delta_round11_034pair.json",
+  "funnel": {
+   "gate3_rejected": 3,
+   "n_candidates": 11,
+   "n_screened": 8,
+   "raw_components": 295
+  },
+  "gate_completeness": {
+   "n_gate_records": 52,
+   "n_incomplete_inputs": 0,
+   "note": "INCOMPLETE_INPUTS means a gate lacked its input product (e.g. no NDVI); it is recorded rather than converted into a pass value"
+  },
+  "gate_inputs": {
+   "ndvi": "OK",
+   "osm": "OK",
+   "precip": "OK",
+   "slope": "OK"
+  },
+  "survivor_match_to_round10_review": {
+   "all_reviewed_in_round10": true,
+   "conclusion": "the round-11 survivor set is the round-10 chip set to within 0.9% footprint IoU, so 100% of round-11 survivors carry a completed six-panel multimodal review (all rejected)",
+   "method": "0.004 deg buffered-polyline IoU between the 8 round-11 screened candidates and the 8 round-10 chips",
+   "min_iou": 0.9912,
+   "n_matched": 8,
+   "n_round11": 8,
+   "rows": [
+    {
+     "iou": 1.0,
+     "round10_chip_reviewed": true,
+     "round10_id": "THAR-LS-R8-034-C981",
+     "round10_verdict": "reject",
+     "round11_id": "THAR-LS-R8-034-C1006"
+    },
+    {
+     "iou": 1.0,
+     "round10_chip_reviewed": true,
+     "round10_id": "THAR-LS-R8-034-C1119",
+     "round10_verdict": "reject",
+     "round11_id": "THAR-LS-R8-034-C1146"
+    },
+    {
+     "iou": 0.9912,
+     "round10_chip_reviewed": true,
+     "round10_id": "THAR-LS-R8-034-C1256",
+     "round10_verdict": "reject",
+     "round11_id": "THAR-LS-R8-034-C1285"
+    },
+    {
+     "iou": 1.0,
+     "round10_chip_reviewed": true,
+     "round10_id": "THAR-LS-R8-034-C1360",
+     "round10_verdict": "reject",
+     "round11_id": "THAR-LS-R8-034-C1390"
+    },
+    {
+     "iou": 1.0,
+     "round10_chip_reviewed": true,
+     "round10_id": "THAR-LS-R8-034-C1493",
+     "round10_verdict": "reject",
+     "round11_id": "THAR-LS-R8-034-C1524"
+    },
+    {
+     "iou": 1.0,
+     "round10_chip_reviewed": true,
+     "round10_id": "THAR-LS-R8-034-C1872",
+     "round10_verdict": "reject",
+     "round11_id": "THAR-LS-R8-034-C1914"
+    },
+    {
+     "iou": 0.9985,
+     "round10_chip_reviewed": true,
+     "round10_id": "THAR-LS-R8-034-C2606",
+     "round10_verdict": "reject",
+     "round11_id": "THAR-LS-R8-034-C2652"
+    },
+    {
+     "iou": 1.0,
+     "round10_chip_reviewed": true,
+     "round10_id": "THAR-LS-R8-034-C3031",
+     "round10_verdict": "reject",
+     "round11_id": "THAR-LS-R8-034-C3089"
+    }
+   ],
+   "utc": "2026-12-02T00:00:00Z",
+   "verdicts": {
+    "THAR-LS-R8-034-C1006": "reject",
+    "THAR-LS-R8-034-C1146": "reject",
+    "THAR-LS-R8-034-C1285": "reject",
+    "THAR-LS-R8-034-C1390": "reject",
+    "THAR-LS-R8-034-C1524": "reject",
+    "THAR-LS-R8-034-C1914": "reject",
+    "THAR-LS-R8-034-C2652": "reject",
+    "THAR-LS-R8-034-C3089": "reject"
+   }
+  },
+  "visual_review": "100% of the 8 round-11 survivors are geometrically identical (IoU 0.991-1.0) to the 8 chips that received a full six-panel multimodal review in round 10; all 8 were rejected there as interdune / gradient-edge artefacts (state/gate4_visual_review.jsonl)"
+ },
+ "round": 11,
+ "status": "OPERATORS_FALSIFIED (the R10M18 high-pass and all three confound guards were tested against the frozen Wadi Howar positive control and every variant recovers fewer than 4/4; guards ship disabled) ; GATE1_LOCALISED (Geofabrik extracts, coverage-checked; Thar window 233 OSM lines, 0 incomplete gate inputs) ; P1_REPRODUCED (295 raw -> 11 -> 3 Gate-3 rejected -> 8 screened, geometrically identical to the 8 already-inspected round-10 chips) ; CONTROL_B_NO_COVERAGE (the 034 S-band granule has no data at the GPR AOI) ; SWEEP_NOT_EXECUTED (no same-mode L+S pair exists for the requested frames/frames that cover the corridors) ; 0 new catalog entries",
+ "sweep": {
+  "corridors": [
+   "thar_khajuwala_anupgarh",
+   "thar_jaisalmer_corridor"
+  ],
+  "reasons": [
+   "no same-mode L+S 24-day pair exists for 164_D_075 (S-band missing on the 035 date) or for 113_A_015 (single L granule)",
+   "the jaisalmer corridor lies outside the 034 S-band footprint (0-column subtile) and outside the cached Thar course window",
+   "the khajuwala corridor is only covered by frame 084_A_016, whose L+S pairs would need ~2.5 GB of new downloads",
+   "the round-11 guards that were meant to make the sweep trustworthy were falsified by Control A"
+  ],
+  "status": "NOT_EXECUTED"
+ },
+ "tests": "see outputs/pytest_report.txt",
+ "utc": "2026-12-02T15:20:45Z"
+}
