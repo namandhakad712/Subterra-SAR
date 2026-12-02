@@ -1,5 +1,13 @@
 # HANDOFF — ROUND 10 (Local Swarm)
 
+> **STATUS: EXECUTED 2026-12-02 (commit `4e32c15`).** This file is kept as the
+> round-10 instruction of record. Its outcome — funnel, Gate-4 verdicts, the
+> Kutch/depth negative and the Wadi Howar coverage absence — is authoritative in
+> `state/round10_record.json`; the next round's instruction is
+> `HANDOFF_ROUND11.md`. Two items below were superseded during execution: Gate 4
+> is now a **real multimodal** reviewer (not the surrogate noted in §3.3), and
+> the round-9 suite count (142) is now 213.
+
 Written 2026-12-01, immediately after the round-9 restore. Repo lives at `/home/z/my-project/subterra-sar` (own `.git`, branch `main`, origin `https://github.com/namandhakad712/Subterra-SAR`). Every number below is verified against the repo at commit `c6898bf012fcf5cc7f318beee6c072600f9bd47e` — not from memory.
 
 ---

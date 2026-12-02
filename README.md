@@ -19,7 +19,10 @@ deterministic multi-agent orchestration pipeline.
 > entries** — the fusion is single-date (no inter-date temporal
 > persistence), and the 6-panel multimodal Gate-4 review **inspected all 8
 > chips and rejected every one** as interdune-corridor / Δσ-gradient
-> artifacts — no candidate survives, and no abstention is counted as a pass. The
+> artifacts — no candidate survives, and no abstention is counted as a pass.
+> Even the strongest one (+7.58 dB, fully inside the band) was a gradient edge,
+> so round 11 must high-pass the Δσ field before mining (open rule `R10M18`).
+> The
 > 12-day-earlier same-pass L+S date (033, 2026-10-23) re-detects **none** of
 > the 8 corridors (it yields 0 candidates), so every overlap is 0 — recorded
 > as **cross-mode exploratory, not a temporal falsification**, because 033 is a
