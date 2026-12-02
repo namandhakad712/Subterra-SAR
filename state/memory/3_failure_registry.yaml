@@ -332,6 +332,27 @@ mistakes:
       silently skipped.
     status: open
 
+  - id: R11M7
+    round: 11
+    title: "Byte-range streaming is rate-limited at the Bhoonidhi gateway"
+    detail: >
+      Opening the multi-GB DHNA granule through fsspec with the bearer header
+      (the mechanism that works for the L-band ASF path) returns HTTP 429 after
+      a handful of range requests: the download endpoint's 2-requests/minute
+      budget applies per HTTP request, so chunked reads are throttled far below
+      useful throughput.  A whole-granule streamed GET, by contrast, sustained
+      ~107 MB/min.
+    lesson: >
+      For the S-band product the transport is "one long GET with resume", not
+      "many small range reads": the rate limiter is per request, so range
+      streaming must be planned around it (few, large ranges) or replaced by
+      server-side subsetting.
+    regression_gate: >
+      tools/bhoonidhi_sband_remote.py keeps the byte-range path with the 429
+      evidence in this rule; the sweep uses the resumable whole-granule GET
+      (tools/bhoonidhi_sband_round.py) with reauth (R11M6).
+    status: open
+
 invariants_non_negotiable:
   - "ZERO_HALLUCINATION / 100% provenance: every artifact carries a SHA-256 sidecar manifest (UTC, seeds, EPSG, software hash); synthetic artifacts prefixed SYNTHETIC-."
   - "ADVERSARIAL_FALSIFICATION: every candidate passes Gates 1-4 (and 2.5 when an orientation field is present) with a per-candidate JSONL rejection audit before the truth test."
