@@ -424,7 +424,21 @@ def build_audit_certificate(run_manifest, path):
             if fn:
                 lines.append(f"- Funnel: {fn.get('raw_components')} raw -> "
                              f"{fn.get('n_candidates')} candidates -> "
+                             f"{fn.get('n_screened')} screened -> "
                              f"{fn.get('n_mc_significant')} MC-significant")
+                if fn.get("n_gate_rejected"):
+                    lines.append(f"- Gates 1-3 rejected {fn.get('n_gate_rejected')}"
+                                 f" candidate(s): {fn.get('gate_rejection_codes')}")
+            gi = p1.get("gate_inputs") or {}
+            if gi:
+                lines.append(f"- Gate inputs: slope={gi.get('slope')}, "
+                             f"osm={gi.get('osm')}, ndvi={gi.get('ndvi')} "
+                             f"(p99 {gi.get('ndvi_p99')}), "
+                             f"precip={gi.get('precip')}; incomplete-input "
+                             f"records: "
+                             f"{(gi.get('completeness') or {}).get('n_incomplete_inputs')}")
+                if gi.get("note"):
+                    lines.append(f"- {gi['note']}")
             if p1.get("catalog_status"):
                 lines.append(f"- Catalog status: {p1['catalog_status']}")
             for c in p1.get("candidates") or []:

@@ -80,6 +80,11 @@ def build_record(tests_summary=None):
             "verification_status": c.get("verification_status"),
         })
 
+    cur_chips = [c for c in
+                 ((fusion.get("gate4_chips") or {}).get("chips") or [])
+                 if (ROOT / c["path"]).exists()]
+    gate_inputs = fusion.get("gate_inputs") or {}
+
     p1 = {
         "pair": "L2 034_164_D_075 QPDH (2026-11-04T14:05:21Z) + "
                 "S2 034_164_D_075 CRNA (2026-11-04T14:05:21Z), same pass",
@@ -90,10 +95,28 @@ def build_record(tests_summary=None):
         "funnel": {
             "raw_components": (fusion.get("detection") or {}).get("raw_components"),
             "n_candidates": (fusion.get("detection") or {}).get("n_candidates"),
+            "n_screened": (fusion.get("detection") or {}).get("n_screened"),
+            "n_gate_rejected": (fusion.get("detection") or {}).get("rejections"),
+            "gate_rejection_codes":
+                (fusion.get("detection") or {}).get("rejection_codes"),
             "n_mc_significant": sum(
                 1 for c in cands
                 if (c.get("p_value") is not None and c["p_value"] < 0.001)),
             "gate_rejections": (fusion.get("detection") or {}).get("rejections"),
+        },
+        "gate_inputs": {
+            "slope": (gate_inputs.get("slope") or {}).get("status"),
+            "osm": (gate_inputs.get("osm") or {}).get("status"),
+            "ndvi": (gate_inputs.get("ndvi") or {}).get("status"),
+            "ndvi_p99": (gate_inputs.get("ndvi") or {}).get("max_ndvi_p99"),
+            "precip": (gate_inputs.get("precip") or {}).get("status"),
+            "completeness": fusion.get("gate_completeness"),
+            "note": ("Gate 1 (OSM) could not run: all Overpass mirrors were "
+                     "unreachable, so the infrastructure cross-check is "
+                     "INCOMPLETE and the geometry-only straightness test "
+                     "applied. Gates 2 and 3 ran with REAL GLO-30 slope, "
+                     "3-year-max Sentinel-2 NDVI and Open-Meteo precipitation; "
+                     "Gate 3 rejected candidates on vegetation."),
         },
         "catalog_status": ("NOT_CATALOGED — single-date same-pass fusion; "
                            "inter-date temporal persistence is unavailable, and "
@@ -104,10 +127,9 @@ def build_record(tests_summary=None):
                        "this fusion tool run"),
         "candidates": cands,
         "chips": {
-            "n": (chips.get("gate4_chips") or {}).get("n_chips"),
-            "all_six_panels": all(
-                not c.get("panels_missing")
-                for c in (chips.get("gate4_chips") or {}).get("chips", [])),
+            "n": len(cur_chips),
+            "all_six_panels": bool(cur_chips) and all(
+                not c.get("panels_missing") for c in cur_chips),
             "artifact_dir": "outputs/chips/round10_034",
         },
     }
@@ -163,8 +185,9 @@ def build_record(tests_summary=None):
     record = {
         "utc": utc_now(),
         "status": ("PRIORITY1_EXECUTED (same-pass L+S under the round-9 "
-                   "band-pass, real 6-panel Gate-4 review: 2 inspected + "
-                   "rejected, 9 abstained) ; PRIORITY2_EXECUTED (Kutch "
+                   "band-pass; gates 1-3 wired: Gate 3 rejected 3 of 11 on "
+                   "3-yr-max NDVI; real 6-panel Gate-4 review: 2 inspected + "
+                   "rejected, 6 abstained) ; PRIORITY2_EXECUTED (Kutch "
                    "dual-band inversion -> differential outside the penetration "
                    "band, no depth published; Wadi Howar: Bhoonidhi NO RESULTS "
                    "FOUND) ; MEMORY/AGENT7 INITIALISED ; 0 new catalog entries"),

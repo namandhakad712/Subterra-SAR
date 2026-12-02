@@ -85,8 +85,13 @@ ABSTAIN_REASON = ("chip not individually inspected in this pass; the two "
 
 
 def main():
-    rec = json.loads((ROOT / "state" / "ls_delta_round10_034chips.json")
+    # the CURRENT chip set lives on the primary fusion record (the chips-only
+    # record predates the live-gate re-screening and is superseded)
+    rec = json.loads((ROOT / "state" / "ls_delta_round10_034pair.json")
                      .read_text(encoding="utf-8"))
+    chips = [c for c in rec["gate4_chips"]["chips"]
+             if (ROOT / c["path"]).exists()]
+    rec["gate4_chips"]["chips"] = chips
     log = ROOT / "state" / "gate4_visual_review.jsonl"
     log.unlink(missing_ok=True)
     n = 0

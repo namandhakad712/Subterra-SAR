@@ -9,15 +9,19 @@ deterministic multi-agent orchestration pipeline.
 > 164_D_075** (L2 `034_164_D_075` QPDH + S2 `034_164_D_075` CRNA, both
 > 2026-11-04T14:05:21Z) under the round-9 dry-sand band-pass
 > (`|Δ| ≤ 9.5 dB`, `L-HH ≤ -8.0 dB`), which rejected **0.07937** of the
-> eroded-valid pixels. Funnel: **286 raw components → 11 candidates → 11
-> Monte-Carlo significant** (p = `0.000999000999000999`), with idealized
-> burial depths of **1.27-1.45 m**. **Honest outcome: 0 new catalog
+> eroded-valid pixels. Funnel: **286 raw components → 11 candidates → 3
+> rejected by a live Gate 3 (3-year-max Sentinel-2 NDVI > 0.18) → 8
+> survivors, all Monte-Carlo significant** (p = `0.000999000999000999`),
+> with idealized burial depths of **1.27-1.45 m**. Gates 2 and 3 ran on
+> real GLO-30 slope, Sentinel-2 NDVI and Open-Meteo precipitation; Gate 1
+> (OSM) could not run because every Overpass mirror was unreachable, and
+> that incompleteness is recorded rather than reported as a pass. **Honest outcome: 0 new catalog
 > entries** — the fusion is single-date (no inter-date temporal
 > persistence), and the 6-panel multimodal Gate-4 review **inspected 2 of
-> the 11 chips (both rejected)** as interdune-corridor / Δσ-gradient
-> artifacts, while the other 9 are explicit **abstentions — not passes**. The
+> the 8 chips (both rejected)** as interdune-corridor / Δσ-gradient
+> artifacts, while the other 6 are explicit **abstentions — not passes**. The
 > 12-day-earlier same-pass L+S date (033, 2026-10-23) re-detects **none** of
-> the 11 corridors (it yields 0 candidates), so every overlap is 0 — recorded
+> the 8 corridors (it yields 0 candidates), so every overlap is 0 — recorded
 > as **cross-mode exploratory, not a temporal falsification**, because 033 is a
 > `DHDH` product while 034 is `QPDH` and the in-band indicator fraction differs
 > 4x (0.055 vs 0.150); same-mode dual-band persistence stays **unavailable**.

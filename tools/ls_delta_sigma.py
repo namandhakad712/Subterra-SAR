@@ -73,6 +73,10 @@ SKIP_MC = False
 # geometry-only rerun: detect, keep gate survivors, dump lon/lat polylines so
 # two fusion dates can be compared spatially (used by the temporal tool)
 GEOMETRY_ONLY = False
+# round-10c: fetch the REAL Gate 1/2/3 inputs (OSM, GLO-30 slope, 3-yr-max
+# Sentinel-2 NDVI, Open-Meteo precipitation) instead of running with an empty
+# gate context
+LIVE_GATES = False
 
 
 def _render_gate4_chips(pair, det, screened, lf, s_db, delta, lx, ly, epsg,
@@ -519,6 +523,62 @@ def stage_delta(pair):
         except Exception:            # noqa: BLE001 -- Gate 2.5 ABSTAINs
             field, crest_lines = None, None
 
+    # ---------------------------------------------------------- round 10c
+    # Real Gate 1/2/3 inputs. Round 7-10a ran this fusion tool with an EMPTY
+    # gate context (no OSM, no slope, no NDVI, precip substituted 0.0), so the
+    # survivors had passed only the band-pass and Gate 4. With --live-gates the
+    # actual OSM vectors, GLO-30 slope, 3-year-max Sentinel-2 NDVI and
+    # Open-Meteo precipitation are fetched for the window and every missing
+    # product is reported (INCOMPLETE_INPUTS), never treated as a pass value.
+    gate_inputs = {"status": "DISABLED (--live-gates not set)"}
+    gate_kwargs = {}
+    if LIVE_GATES:
+        from subterra_sar.ingest.auxdata import (
+            fetch_copernicus_slope, fetch_ndvi_multiyear_max,
+            fetch_osm_lines, fetch_precip_7d_mm)
+        from pyproj import Transformer as _TrGates
+        inv_g = _TrGates.from_crs(int(epsg), 4326, always_xy=True)
+        gw_lon, gn_lat = inv_g.transform(float(lx[0]), float(ly[0]))
+        ge_lon, gs_lat = inv_g.transform(float(lx[-1]), float(ly[-1]))
+        win_bbox = [min(gw_lon, ge_lon), min(gs_lat, gn_lat),
+                    max(gw_lon, ge_lon), max(gs_lat, gn_lat)]
+        utm_bbox = [float(lx[0]), float(ly[-1]), float(lx[-1]), float(ly[0])]
+        gate_inputs = {"window_bbox": [round(v, 5) for v in win_bbox]}
+        try:
+            slope_g, slope_tel = fetch_copernicus_slope(
+                win_bbox, int(epsg), np.asarray(lx, float),
+                np.asarray(ly, float))
+            gate_kwargs["slope_deg"] = slope_g
+            gate_inputs["slope"] = slope_tel
+        except Exception as exc:                 # noqa: BLE001
+            gate_inputs["slope"] = {"status": "FAILED",
+                                    "error": f"{type(exc).__name__}: {exc}"}
+        try:
+            osm_g, osm_tel = fetch_osm_lines(win_bbox, int(epsg))
+            gate_kwargs["osm_lines_utm"] = osm_g
+            gate_inputs["osm"] = osm_tel
+        except Exception as exc:                 # noqa: BLE001
+            gate_inputs["osm"] = {"status": "FAILED",
+                                  "error": f"{type(exc).__name__}: {exc}"}
+        try:
+            ndvi_g, ndvi_tel = fetch_ndvi_multiyear_max(
+                utm_bbox, int(epsg), delta.shape)
+            gate_kwargs["ndvi"] = ndvi_g
+            gate_inputs["ndvi"] = ndvi_tel
+        except Exception as exc:                 # noqa: BLE001
+            gate_inputs["ndvi"] = {"status": "FAILED",
+                                   "error": f"{type(exc).__name__}: {exc}"}
+        try:
+            acc = pair.get("l_utc") or "2026-11-04T14:05:21Z"
+            precip_g, precip_tel = fetch_precip_7d_mm(
+                (win_bbox[1] + win_bbox[3]) / 2.0,
+                (win_bbox[0] + win_bbox[2]) / 2.0, acc[:10])
+            gate_kwargs["precip_7d_mm"] = precip_g
+            gate_inputs["precip"] = precip_tel
+        except Exception as exc:                 # noqa: BLE001
+            gate_inputs["precip"] = {"status": "FAILED",
+                                     "error": f"{type(exc).__name__}: {exc}"}
+
     ctx = make_gate_context(
         s_hh_db=s_db.astype(np.float32),
         delta_db=delta.astype(np.float32),
@@ -526,7 +586,11 @@ def stage_delta(pair):
         dune_wavelength_m=(None if field is None
                            else field.wavelength_m),
         crest_lines_utm=crest_lines,
-        slope_deg=None, ndvi=None, precip_7d_mm=0.0)
+        max_ndvi=0.18, max_precip_7d_mm=2.0,
+        osm_buffer_m=100.0, osm_overlap_reject=0.15,
+        **gate_kwargs)
+    ctx.setdefault("slope_deg", None)
+    ctx.setdefault("ndvi", None)
     screened, gate_trace, rejections = [], [], []
     for cand in det["candidates"]:
         cand.polyline_utm = LineString(cand.polyline_xy)
@@ -650,6 +714,16 @@ def stage_delta(pair):
             "prefilter_rejection_reasons": _tally(
                 det.get("prefilter_rejections"))},
         "gate_trace_n": len(gate_trace),
+        "gate_inputs": gate_inputs,
+        "gate_completeness": {
+            "n_gate_records": len(gate_trace),
+            "n_incomplete_inputs": sum(
+                1 for r in gate_trace
+                if (r.get("metrics") or {}).get("status") == "INCOMPLETE_INPUTS"),
+            "note": ("INCOMPLETE_INPUTS means a gate lacked its input product "
+                     "(e.g. no NDVI); it is recorded rather than converted into "
+                     "a pass value"),
+        },
         "gate25": ({"status": "LIVE (real GLO-30 orientation field, "
                               "round-7 product)",
                     "crest_lines": (None if crest_lines is None
@@ -779,10 +853,15 @@ def main():
                     help="render 6-panel Gate-4 diagnostic chips (S2 RGB + "
                          "SWIR clay + GLO-30 relief + S + L + delta) for every "
                          "screened candidate")
+    ap.add_argument("--live-gates", action="store_true",
+                    help="fetch the REAL Gate 1/2/3 inputs (OSM vectors, "
+                         "GLO-30 slope, 3-yr-max Sentinel-2 NDVI, Open-Meteo "
+                         "precipitation) instead of an empty gate context")
     args = ap.parse_args()
     set_round(args.round)
     global WITH_CHIPS
     globals()["WITH_CHIPS"] = bool(args.chips or args.stage == "chips")
+    globals()["LIVE_GATES"] = bool(args.live_gates)
     if args.center:
         parts = [p.strip() for p in args.center.split(",")]
         if len(parts) != 2:

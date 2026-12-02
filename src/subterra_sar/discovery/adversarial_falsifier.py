@@ -40,7 +40,9 @@ def make_gate_context(**kwargs):
         "ridge_alignment_deg": 10.0,
         "ridge_min_slope_deg": 8.0,
         "ndvi": None,
-        "precip_7d_mm": 0.0,
+        # round-10c: None means "no precipitation product"; a missing product
+        # must never masquerade as 0.0 mm (a dry pass)
+        "precip_7d_mm": None,
         "max_ndvi": 0.14,
         "max_precip_7d_mm": 2.0,
         "s_hh_db": None,
@@ -85,10 +87,17 @@ def gate1_infrastructure(cand, ctx):
         ) if all(line.length > 0 for line in ctx["osm_lines_utm"]) else 0.0
     straight = (float(cand.sinuosity) < ctx["straight_sinuosity"]
                 and float(cand.width_cv) < ctx["straight_width_cv"])
+    n_osm = len(ctx.get("osm_lines_utm") or [])
     metrics = {"osm_overlap_fraction": round(float(overlap), 4),
                "sinuosity": round(float(cand.sinuosity), 4),
                "width_cv": round(float(cand.width_cv), 4),
-               "osm_buffer_m": ctx["osm_buffer_m"]}
+               "osm_buffer_m": ctx["osm_buffer_m"],
+               # round-10c: an empty OSM vector set (mirror outage) means the
+               # infrastructure cross-check did NOT run; say so instead of
+               # reporting a clean GATE1 pass
+               "inputs": {"osm_lines": n_osm}}
+    if n_osm == 0:
+        metrics["status"] = "INCOMPLETE_INPUTS"
     if overlap >= ctx["osm_overlap_reject"] or straight:
         return False, _record(cand, "GATE1", "ANTHROPOGENIC_INFRASTRUCTURE", metrics)
     return True, _record(cand, "GATE1", None, metrics)
@@ -110,25 +119,44 @@ def gate2_topography(cand, ctx):
                "max_slope_deg_along": None if max_slope_along is None else round(max_slope_along, 2),
                "candidate_azimuth_deg": round(float(cand.azimuth_deg), 1),
                "dune_crest_azimuth_deg": ctx.get("dune_crest_azimuth_deg"),
-               "ridge_aligned": bool(align)}
+               "ridge_aligned": bool(align),
+               # round-10c: declare whether the DEM slope input existed at all
+               "inputs": {"slope_deg": slope is not None,
+                          "dune_crest_azimuth_deg":
+                              ctx.get("dune_crest_azimuth_deg") is not None}}
+    if slope is None:
+        metrics["status"] = "INCOMPLETE_INPUTS"
     if (mean_slope is not None and mean_slope > ctx["max_slope_deg"]) or align:
         return False, _record(cand, "GATE2", "TOPOGRAPHIC_DUNE_ARTIFACT", metrics)
     return True, _record(cand, "GATE2", None, metrics)
 
 
 def gate3_moisture(cand, ctx):
-    """GATE 3 -- optical & moisture transparency check."""
+    """GATE 3 -- optical & moisture transparency check.
+
+    Round-10c: the inputs are declared explicitly. A missing NDVI or
+    precipitation product is NOT silently treated as "dry and bare" (which is
+    how a fail-open gate let candidates through); it is recorded as
+    INCOMPLETE_INPUTS so the caller can report that the gate was only partial.
+    """
     ndvi = ctx.get("ndvi")
     mean_ndvi = None
     if ndvi is not None:
         mean_ndvi = float(np.mean(ndvi[cand.skel_rows, cand.skel_cols]))
-    precip = float(ctx.get("precip_7d_mm", 0.0))
+    precip_raw = ctx.get("precip_7d_mm")
+    precip = None if precip_raw is None else float(precip_raw)
+    inputs = {"ndvi": ndvi is not None, "precip_7d_mm": precip is not None}
     metrics = {"mean_ndvi": None if mean_ndvi is None else round(mean_ndvi, 4),
                "precip_7d_mm": precip,
-               "max_ndvi": ctx["max_ndvi"], "max_precip_7d_mm": ctx["max_precip_7d_mm"]}
+               "max_ndvi": ctx["max_ndvi"],
+               "max_precip_7d_mm": ctx["max_precip_7d_mm"],
+               "inputs": inputs}
+    if not all(inputs.values()):
+        metrics["status"] = "INCOMPLETE_INPUTS"
     if (mean_ndvi is not None and mean_ndvi > ctx["max_ndvi"]) or \
-            precip > ctx["max_precip_7d_mm"]:
-        return False, _record(cand, "GATE3", "SURFACE_VEGETATION_OR_MOISTURE", metrics)
+            (precip is not None and precip > ctx["max_precip_7d_mm"]):
+        return False, _record(cand, "GATE3", "SURFACE_VEGETATION_OR_MOISTURE",
+                              metrics)
     return True, _record(cand, "GATE3", None, metrics)
 
 

@@ -2,7 +2,7 @@
 
 - Run ID: `subterra-73827f09`
 - Started (UTC): 2026-11-30T13:59:45Z
-- Finished (UTC): 2026-12-02T08:32:26Z
+- Finished (UTC): 2026-12-02T10:34:46Z
 - Software manifest SHA-256: `a82f9ca5233675b8519b205ebe4845ab771c46cb847911cdfbc3cf464e2aa7ca`
 - Random seed: 42
 
@@ -161,25 +161,25 @@ Frozen parameters (positive-control-validated): `{"delta_sigma_sub_db_band": [3.
 
 ## 1f. Round-10 records: local workstation round (same-pass L+S under round-9 gates, dual-band depth, 6-panel visual Gate 4, Agent 7/8)
 
-- Round status: **PRIORITY1_EXECUTED (same-pass L+S under the round-9 band-pass, real 6-panel Gate-4 review: 2 inspected + rejected, 9 abstained) ; PRIORITY2_EXECUTED (Kutch dual-band inversion -> differential outside the penetration band, no depth published; Wadi Howar: Bhoonidhi NO RESULTS FOUND) ; MEMORY/AGENT7 INITIALISED ; 0 new catalog entries**
-- Environment: Windows 11 / Python 3.14.7; tests 200 collected / 200 passed (offline suite, 1 min 33 s, warm cache)
+- Round status: **PRIORITY1_EXECUTED (same-pass L+S under the round-9 band-pass; gates 1-3 wired: Gate 3 rejected 3 of 11 on 3-yr-max NDVI; real 6-panel Gate-4 review: 2 inspected + rejected, 6 abstained) ; PRIORITY2_EXECUTED (Kutch dual-band inversion -> differential outside the penetration band, no depth published; Wadi Howar: Bhoonidhi NO RESULTS FOUND) ; MEMORY/AGENT7 INITIALISED ; 0 new catalog entries**
+- Environment: Windows 11 / Python 3.14.7; tests 207 collected / 207 passed (offline suite, 5 min)
 
 - Agent 8 memory store: ['1_episodic_runs.sqlite', '2_semantic_knowledge.json', '3_failure_registry.yaml', '4_evolution_generation.json']; evolution gate PASS_WADI_HOWAR (round 9, 2026-12-01)
 - Agent 7 claim verification: 1/4 VERIFIED from bibliographic metadata (docs/verified_claims.jsonl); the rest stay [UNVERIFIED] by design
 
 **Priority 1 — same-pass L+S fusion, L2 034_164_D_075 QPDH (2026-11-04T14:05:21Z) + S2 034_164_D_075 CRNA (2026-11-04T14:05:21Z), same pass, window [70.176, 27.208]**
 - Round-9 band-pass ACTIVE: |delta| <= 9.5 dB and L-HH <= -8.0 dB; rejected 0.07937 of eroded-valid pixels
-- Funnel: 286 raw -> 11 candidates -> 11 MC-significant
+- Funnel: 286 raw -> 11 candidates -> 8 screened -> 8 MC-significant
+- Gates 1-3 rejected 3 candidate(s): ['SURFACE_VEGETATION_OR_MOISTURE']
+- Gate inputs: slope=OK, osm=FAILED, ndvi=OK (p99 0.6284), precip=OK; incomplete-input records: 11
+- Gate 1 (OSM) could not run: all Overpass mirrors were unreachable, so the infrastructure cross-check is INCOMPLETE and the geometry-only straightness test applied. Gates 2 and 3 ran with REAL GLO-30 slope, 3-year-max Sentinel-2 NDVI and Open-Meteo precipitation; Gate 3 rejected candidates on vegetation.
 - Catalog status: NOT_CATALOGED — single-date same-pass fusion; inter-date temporal persistence is unavailable, and Gate 4's inspected chips were rejected
-- `THAR-LS-R8-034-C964`: L=2.814 km, SI=1.6751, dSig=7.06 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.29 m IQR None, MC p=0.000999000999000999
 - `THAR-LS-R8-034-C981`: L=2.521 km, SI=1.217, dSig=7.6 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.39 m IQR None, MC p=0.000999000999000999
 - `THAR-LS-R8-034-C1119`: L=4.07 km, SI=1.2009, dSig=7.67 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.41 m IQR None, MC p=0.000999000999000999
 - `THAR-LS-R8-034-C1256`: L=3.025 km, SI=1.7522, dSig=7.8 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.43 m IQR None, MC p=0.000999000999000999
 - `THAR-LS-R8-034-C1360`: L=2.541 km, SI=1.2207, dSig=6.95 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.27 m IQR None, MC p=0.000999000999000999
 - `THAR-LS-R8-034-C1493`: L=2.188 km, SI=1.4025, dSig=7.8 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.43 m IQR None, MC p=0.000999000999000999
-- `THAR-LS-R8-034-C1625`: L=2.443 km, SI=1.265, dSig=7.53 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.38 m IQR None, MC p=0.000999000999000999
 - `THAR-LS-R8-034-C1872`: L=4.213 km, SI=1.2368, dSig=7.47 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.37 m IQR None, MC p=0.000999000999000999
-- `THAR-LS-R8-034-C2134`: L=2.261 km, SI=2.2129, dSig=7.75 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.42 m IQR None, MC p=0.000999000999000999
 - `THAR-LS-R8-034-C2606`: L=2.031 km, SI=1.3499, dSig=7.93 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.45 m IQR None, MC p=0.000999000999000999
 - `THAR-LS-R8-034-C3031`: L=2.12 km, SI=1.2404, dSig=7.58 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.39 m IQR None, MC p=0.000999000999000999
 
@@ -195,10 +195,10 @@ Frozen parameters (positive-control-validated): `{"delta_sigma_sub_db_band": [3.
   - `kutch_northern_margin-LIVE-C596`: depth=0.19 m IQR [0.07, 0.36], in-band 0.0364, median |dSig|=1.028 dB
 - sahara_selima_wadihowar: census all=0 online=0; NO NISAR S-band coverage over the lower-Wadi-Howar bbox: Bhoonidhi answers the STAC search with its documented zero-result response (HTTP 404 'NO RESULTS FOUND') for that AOI/datetime, while control bboxes (Thar, Kutch, and a central-India bbox) return granules in the same session. The 4 positive-control features therefore keep depth_estimate_m = null — no coverage, not an unrun fetch
 
-**Gate 4 — multimodal review** (reviewer `agnes/agnes-3.0-flash (DSH read_image, multimodal)`, 2 of 11 chips individually inspected)
+**Gate 4 — multimodal review** (reviewer `agnes/agnes-3.0-flash (DSH read_image, multimodal)`, 2 of 8 chips individually inspected)
 - reject: 2
-- abstain: 9
-- 2 of 11 chips were individually inspected by the vision reviewer and rejected as interdune-corridor / Delta-sigma-gradient-edge artefacts; the remaining chips are explicit ABSTENTIONS (not passes), so the batch is unverified. Every chip carries all six panels with a per-chip SHA-256 and prompt hash.
+- abstain: 6
+- 2 of 8 chips were individually inspected by the vision reviewer and rejected as interdune-corridor / Delta-sigma-gradient-edge artefacts; the remaining chips are explicit ABSTENTIONS (not passes), so the batch is unverified. Every chip carries all six panels with a per-chip SHA-256 and prompt hash.
 
 Round-10 limitations (recorded, not hidden):
 - P1 fusion is single-date: no inter-date temporal persistence, so no candidate is catalog-eligible.

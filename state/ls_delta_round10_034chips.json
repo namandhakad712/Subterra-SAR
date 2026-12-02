@@ -529,5 +529,7 @@
   "rejected_fraction_of_eroded_valid": 0.07937,
   "valid_fraction_after": 0.9025
  },
+ "superseded_by": "state/ls_delta_round10_034pair.json",
+ "superseded_reason": "chips-only rerun before the live Gate 1/2/3 re-screening; the primary record now carries 8 survivors instead of 11",
  "utc": "2026-12-01T18:49:13Z"
 }

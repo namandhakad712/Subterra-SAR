@@ -288,10 +288,10 @@ def _read_ndvi_asset(item, bbox_utm, epsg, out_shape, timeout=60):
     from rasterio.warp import Resampling, reproject
 
     from pyproj import Transformer
-    tr = Transformer.from_crs(int(epsg), 4326, always_xy=True)
-    lons = [bbox_utm[0], bbox_utm[0], bbox_utm[2], bbox_utm[2]]
-    lats = [bbox_utm[1], bbox_utm[3], bbox_utm[1], bbox_utm[3]]
-    w, s, e, n = tr.transform(lons, lats)
+    _ = Transformer  # corners are not needed: the WarpedVRT below reprojects
+    # round-10c fix: this previously unpacked Transformer.transform()'s two
+    # arrays into four scalars, raising ValueError on EVERY date, so the NDVI
+    # product was never produced. The VRT reprojection needs no lon/lat corners.
     dst_transform = from_bounds(
         bbox_utm[0], bbox_utm[1], bbox_utm[2], bbox_utm[3],
         out_shape[1], out_shape[0])
@@ -332,10 +332,14 @@ def fetch_ndvi_multiyear_max(bbox_utm, epsg, out_shape,
     try:
         from pyproj import Transformer
         tr = Transformer.from_crs(int(epsg), 4326, always_xy=True)
+        # round-10c fix: transform() returns (xs, ys) -- two arrays, not four
+        # scalars. The old unpack raised "not enough values to unpack", so the
+        # 3-year-max NDVI was ALWAYS UNAVAILABLE and Gate 3 silently lost its
+        # farm mask (recorded as INCOMPLETE_INPUTS).
         lons = [bbox_utm[0], bbox_utm[0], bbox_utm[2], bbox_utm[2]]
         lats = [bbox_utm[1], bbox_utm[3], bbox_utm[1], bbox_utm[3]]
-        w, s, e, n = tr.transform(lons, lats)
-        bbox_lonlat = [min(w, e), min(s, n), max(w, e), max(s, n)]
+        txs, tys = tr.transform(lons, lats)
+        bbox_lonlat = [min(txs), min(tys), max(txs), max(tys)]
 
         bands, used = [], []
         for year in years:

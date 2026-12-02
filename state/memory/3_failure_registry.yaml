@@ -163,6 +163,32 @@ mistakes:
     regression_gate: "state/ls_dualband_temporal_034_033.json records cross_mode_l_band=true and gate_status CROSS_MODE_EXPLORATORY; round10.temporal_dualband.conclusion states the confound."
     status: open
 
+  - id: R10M16
+    round: 10
+    title: "The 3-year-max NDVI product could never be produced"
+    detail: >
+      Two separate unpack bugs (the UTM->lon/lat corner conversion and the
+      unused same conversion inside the asset reader) made every Sentinel-2
+      date raise ValueError, so NDVI was ALWAYS UNAVAILABLE. Gate 3 then ran
+      without its farm mask for rounds 8-10a, and the round-10 fusion survivors
+      included three features that a working Gate 3 immediately rejected
+      (3-year-max NDVI > 0.18).
+    lesson: "A product that is silently always-unavailable is a broken falsification gate, not a missing input: exercise the fetcher against the live source once, and assert a non-None product on a window known to contain vegetation."
+    regression_gate: "tests/test_ndvi_fetch.py asserts NDVI is computed; tools/verify_ndvi_live.py returns OK with 12 dates; the live-gate fusion now rejects on 3-yr-max NDVI."
+    status: closed
+
+  - id: R10M17
+    round: 10
+    title: "Absent moisture/infrastructure data silently became a pass"
+    detail: >
+      Gate 3 substituted 0.0 mm for a MISSING precipitation product, so a
+      candidate 'passed moisture' with no moisture data; Gate 1 reported a
+      clean pass with zero OSM vectors when every Overpass mirror was down.
+      make_gate_context also defaulted precip to 0.0.
+    lesson: "Every gate must declare its inputs and report INCOMPLETE_INPUTS when a product is missing; a missing product is never a pass value, and the record must show which controls actually ran."
+    regression_gate: "gate1/gate2/gate3 metrics carry inputs + INCOMPLETE_INPUTS; precip default is None; tests/test_gate_inputs_honesty.py."
+    status: closed
+
 invariants_non_negotiable:
   - "ZERO_HALLUCINATION / 100% provenance: every artifact carries a SHA-256 sidecar manifest (UTC, seeds, EPSG, software hash); synthetic artifacts prefixed SYNTHETIC-."
   - "ADVERSARIAL_FALSIFICATION: every candidate passes Gates 1-4 (and 2.5 when an orientation field is present) with a per-candidate JSONL rejection audit before the truth test."

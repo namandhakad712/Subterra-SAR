@@ -84,7 +84,7 @@
     <b>2026-11-04T14:05:21Z</b> (same pass), window [70.176, 27.208]. The
     round-9 dry-sand band-pass (|Δ| ≤ 9.5&nbsp;dB, L-HH ≤ −8.0&nbsp;dB)
     rejected <b>0.07937</b> of the eroded-valid pixels. Funnel:
-    <b>286 raw components → 11 candidates → 11 MC-significant</b>
+    <b>286 raw components → 11 candidates → 3 rejected by a live Gate 3 (3-yr-max NDVI > 0.18) → 8 survivors, all MC-significant</b>
     (p = 0.000999000999000999), idealized depths <b>1.27–1.45&nbsp;m</b>.
     <span class="warn">Honest outcome: 0 new catalog entries</span> — the
     fusion is single-date (no inter-date temporal persistence), so no
@@ -95,9 +95,9 @@
     <p>Each chip carries all six panels — <b>S2 RGB · S2 SWIR clay B11/B12 ·
     GLO-30 relief · S-HH · L-HH · Δσ</b> — with per-chip SHA-256 and prompt
     hash, read by the multimodal reviewer
-    <code>agnes/agnes-3.0-flash</code>. <b>2 of the 11 chips were individually
+    <code>agnes/agnes-3.0-flash</code>. <b>2 of the 8 chips were individually
     inspected and both were rejected</b> as interdune-corridor / Δσ-gradient
-    artifacts; the remaining <b>9 are explicit abstentions, not passes</b>.</p>
+    artifacts; the remaining <b>6 are explicit abstentions, not passes</b>.</p>
   </div>
   <div class="callout">
     <span class="t">CROSS-DATE CHECK: 12 DAYS EARLIER, NOTHING REPRODUCES.</span>

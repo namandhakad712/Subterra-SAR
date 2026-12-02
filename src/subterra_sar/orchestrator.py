@@ -1123,7 +1123,9 @@ def run_live_scan(target_cfg, collections, out_dir, seed=42, mc_n=1000,
         # (single-date NDVI misses fallow farm blocks); threshold per
         # target (0.18 = the farm-mask threshold)
         ndvi=ndvi_max_grid,
-        precip_7d_mm=(precip if precip is not None else 0.0),
+        # round-10c: pass the REAL value (None when unavailable) instead of
+        # substituting 0.0 -- "no precipitation data" is not "it was dry"
+        precip_7d_mm=precip,
         s_hh_db=s_panel, delta_db=delta_panel,
         dune_orientation_field=field,
         dune_wavelength_m=(None if field is None else field.wavelength_m),
