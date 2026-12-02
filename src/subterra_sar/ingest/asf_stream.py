@@ -106,12 +106,37 @@ def get_earthdata_credentials():
     return None
 
 
-def get_edl_bearer_token():
-    """EDL bearer JWT from env (value is never logged). None when absent."""
+def get_edl_bearer_token(env_file=None):
+    """EDL bearer JWT from env (value is never logged). None when absent.
+
+    Library contract: WITHOUT an explicit ``env_file`` this reads the
+    environment only, so callers stay deterministic and testable. A CLI that
+    wants the convenience of a gitignored ``.env`` must pass the path
+    explicitly (round-10b: an implicit fallback made the library's behaviour
+    depend on a file in the working tree and broke the blocked-without-token
+    contract).
+    """
     tok = (os.environ.get("SUBTERRA_EDL_TOKEN")
            or os.environ.get("EARTHDATA_TOKEN") or "")
     tok = tok.strip()
-    return tok or None
+    if tok:
+        return tok
+    if env_file is None:
+        return None
+    from pathlib import Path
+    try:
+        path = Path(env_file)
+        if not path.exists():
+            return None
+        for line in path.read_text(encoding="utf-8",
+                                   errors="replace").splitlines():
+            if line.startswith(("SUBTERRA_EDL_TOKEN=", "EARTHDATA_TOKEN=")):
+                val = line.split("=", 1)[1].strip().strip('"').strip("'")
+                if val:
+                    return val
+    except OSError:
+        return None
+    return None
 
 
 def edl_token_fingerprint(token):

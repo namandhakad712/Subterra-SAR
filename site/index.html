@@ -65,7 +65,7 @@
     auditing, and a deterministic multi-agent orchestration pipeline.</div>
     <div class="badges">
       <span class="badge ok">status: <b>round 10 · same-pass L+S under round-9 band-pass · 11 MC-significant, 0 new catalog entries</b></span>
-      <span class="badge">tests: <b>184 collected / 184 passed</b></span>
+      <span class="badge">tests: <b>200 collected / 200 passed</b></span>
       <span class="badge ok">live verified anomalies: <b>6 (catalog unchanged; round 10 added none)</b></span>
       <span class="badge">AOIs scanned live: <b>3/3 + Sahara positive control</b></span>
       <span class="badge">NISAR S-band granules found: <b>31/31 online</b></span>
@@ -100,6 +100,16 @@
     artifacts; the remaining <b>9 are explicit abstentions, not passes</b>.</p>
   </div>
   <div class="callout">
+    <span class="t">CROSS-DATE CHECK: 12 DAYS EARLIER, NOTHING REPRODUCES.</span>
+    <p>The only other same-pass L+S acquisition (033, 2026-10-23) was fused the
+    same way and yields <b>0 candidates</b> against the 034 set, so every
+    geometric overlap is <b>0</b>. Recorded as <b>cross-mode exploratory, not a
+    temporal falsification</b>: 033 is a <code>DHDH</code> product while 034 is
+    <code>QPDH</code>, and the in-band indicator fraction differs 4× (0.055 vs
+    0.150) — product mode alone could explain it. Same-mode dual-band
+    persistence stays <b>unavailable</b>.</p>
+  </div>
+  <div class="callout">
     <span class="t">PRIORITY 2: KUTCH S-BAND FOUND, WADI HOWAR HAS NONE.</span>
     <p>Kutch northern margin census: <b>35/34 (all/Online=Y)</b> granules,
     including same-frame same-date coverage for the verified L pair
@@ -123,7 +133,7 @@
     <code>state/memory/</code> under the <b>PASS_WADI_HOWAR</b> evolution gate
     (round 9, 2026-12-01). Agent 7 verified <b>1/4</b> literature bounds from
     bibliographic metadata; the rest stay <code>[UNVERIFIED]</code> pending
-    full-text extraction. Tests: <b>184 collected / 184 passed</b>.</p>
+    full-text extraction. Tests: <b>200 collected / 200 passed</b>.</p>
   </div>
 </section>
 

@@ -11,7 +11,7 @@
  "env": {
   "note": "Windows cp1252 audit-certificate failure fixed (explicit UTF-8); suite green before publish",
   "platform": "Windows 11 / Python 3.14.7",
-  "tests": "184 collected / 184 passed (offline suite, 2 min 39 s, warm cache)"
+  "tests": "200 collected / 200 passed (offline suite, 1 min 33 s, warm cache)"
  },
  "gate4_visual_review": {
   "artifact": "state/gate4_visual_review.jsonl",
@@ -39,14 +39,15 @@
   "open_rules": [
    "R9M8",
    "R9M9",
-   "R10M10"
+   "R10M10",
+   "R10M15"
   ],
   "positive_control_gate": "PASS_WADI_HOWAR (round 9, 2026-12-01)",
   "provenance_sha256": {
    "1_episodic_runs.sqlite": "0767c0d80f6144c7ebad9d1bc2ce2151c4ce24b11d2e74cfac8a3bc2215321f7",
    "2_semantic_knowledge.json": "80572e2ed99d7b71e5a48a4a305650e9707603013b707b6c6f580429392edfaf",
-   "3_failure_registry.yaml": "152f6d87ddff3e67b8c8bc429a7b4cd452a83326d2212dbf8bbccfcc394ab0a3",
-   "4_evolution_generation.json": "3b5f84a5117df9986fb46d65343524fae330287cd17586596e2dd8dd0606ccaa"
+   "3_failure_registry.yaml": "d672c498c9feee7152d2f20e0f5b8fd894185155e70a83770a5347a3de26a441",
+   "4_evolution_generation.json": "c2ce1ddf293c00bc5303ef98fe615703d3fe0a49c447a1a87229af940b5d301e"
   },
   "tiers": [
    "1_episodic_runs.sqlite",
@@ -308,5 +309,248 @@
   "note": "metadata-only verification; full-text extraction still required for the Schaber/McCauley/Kar bounds"
  },
  "status": "PRIORITY1_EXECUTED (same-pass L+S under the round-9 band-pass, real 6-panel Gate-4 review: 2 inspected + rejected, 9 abstained) ; PRIORITY2_EXECUTED (Kutch dual-band inversion -> differential outside the penetration band, no depth published; Wadi Howar: Bhoonidhi NO RESULTS FOUND) ; MEMORY/AGENT7 INITIALISED ; 0 new catalog entries",
- "utc": "2026-12-02T06:22:30Z"
+ "temporal_dualband": {
+  "a_to_b": [
+   {
+    "by_tolerance": {
+     "tol_100m": {
+      "n_samples": 29,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     },
+     "tol_250m": {
+      "n_samples": 29,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     }
+    },
+    "candidate_id": "THAR-LS-R8-034-C964",
+    "length_km": 2.814,
+    "median_distance_m": null,
+    "overlap": 0.0,
+    "sinuosity": 1.6751,
+    "verdict": "NOT_REPRODUCED"
+   },
+   {
+    "by_tolerance": {
+     "tol_100m": {
+      "n_samples": 26,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     },
+     "tol_250m": {
+      "n_samples": 26,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     }
+    },
+    "candidate_id": "THAR-LS-R8-034-C981",
+    "length_km": 2.521,
+    "median_distance_m": null,
+    "overlap": 0.0,
+    "sinuosity": 1.217,
+    "verdict": "NOT_REPRODUCED"
+   },
+   {
+    "by_tolerance": {
+     "tol_100m": {
+      "n_samples": 41,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     },
+     "tol_250m": {
+      "n_samples": 41,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     }
+    },
+    "candidate_id": "THAR-LS-R8-034-C1119",
+    "length_km": 4.07,
+    "median_distance_m": null,
+    "overlap": 0.0,
+    "sinuosity": 1.2009,
+    "verdict": "NOT_REPRODUCED"
+   },
+   {
+    "by_tolerance": {
+     "tol_100m": {
+      "n_samples": 31,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     },
+     "tol_250m": {
+      "n_samples": 31,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     }
+    },
+    "candidate_id": "THAR-LS-R8-034-C1256",
+    "length_km": 3.025,
+    "median_distance_m": null,
+    "overlap": 0.0,
+    "sinuosity": 1.7522,
+    "verdict": "NOT_REPRODUCED"
+   },
+   {
+    "by_tolerance": {
+     "tol_100m": {
+      "n_samples": 26,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     },
+     "tol_250m": {
+      "n_samples": 26,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     }
+    },
+    "candidate_id": "THAR-LS-R8-034-C1360",
+    "length_km": 2.541,
+    "median_distance_m": null,
+    "overlap": 0.0,
+    "sinuosity": 1.2207,
+    "verdict": "NOT_REPRODUCED"
+   },
+   {
+    "by_tolerance": {
+     "tol_100m": {
+      "n_samples": 22,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     },
+     "tol_250m": {
+      "n_samples": 22,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     }
+    },
+    "candidate_id": "THAR-LS-R8-034-C1493",
+    "length_km": 2.188,
+    "median_distance_m": null,
+    "overlap": 0.0,
+    "sinuosity": 1.4025,
+    "verdict": "NOT_REPRODUCED"
+   },
+   {
+    "by_tolerance": {
+     "tol_100m": {
+      "n_samples": 25,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     },
+     "tol_250m": {
+      "n_samples": 25,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     }
+    },
+    "candidate_id": "THAR-LS-R8-034-C1625",
+    "length_km": 2.443,
+    "median_distance_m": null,
+    "overlap": 0.0,
+    "sinuosity": 1.265,
+    "verdict": "NOT_REPRODUCED"
+   },
+   {
+    "by_tolerance": {
+     "tol_100m": {
+      "n_samples": 43,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     },
+     "tol_250m": {
+      "n_samples": 43,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     }
+    },
+    "candidate_id": "THAR-LS-R8-034-C1872",
+    "length_km": 4.213,
+    "median_distance_m": null,
+    "overlap": 0.0,
+    "sinuosity": 1.2368,
+    "verdict": "NOT_REPRODUCED"
+   },
+   {
+    "by_tolerance": {
+     "tol_100m": {
+      "n_samples": 23,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     },
+     "tol_250m": {
+      "n_samples": 23,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     }
+    },
+    "candidate_id": "THAR-LS-R8-034-C2134",
+    "length_km": 2.261,
+    "median_distance_m": null,
+    "overlap": 0.0,
+    "sinuosity": 2.2129,
+    "verdict": "NOT_REPRODUCED"
+   },
+   {
+    "by_tolerance": {
+     "tol_100m": {
+      "n_samples": 21,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     },
+     "tol_250m": {
+      "n_samples": 21,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     }
+    },
+    "candidate_id": "THAR-LS-R8-034-C2606",
+    "length_km": 2.031,
+    "median_distance_m": null,
+    "overlap": 0.0,
+    "sinuosity": 1.3499,
+    "verdict": "NOT_REPRODUCED"
+   },
+   {
+    "by_tolerance": {
+     "tol_100m": {
+      "n_samples": 22,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     },
+     "tol_250m": {
+      "n_samples": 22,
+      "overlap": 0.0,
+      "status": "NO_SECOND_DATE_CANDIDATES"
+     }
+    },
+    "candidate_id": "THAR-LS-R8-034-C3031",
+    "length_km": 2.12,
+    "median_distance_m": null,
+    "overlap": 0.0,
+    "sinuosity": 1.2404,
+    "verdict": "NOT_REPRODUCED"
+   }
+  ],
+  "artifact": "state/ls_dualband_temporal_034_033.json",
+  "conclusion": "the 12-day-earlier (033) fusion produced ZERO candidates (194 raw components, all spurs < 1.5 km), so none of the 11 034 corridors is re-detected and every overlap is 0. This is consistent with the 034 structures being non-geological, but it is NOT a clean temporal falsification: the two dates differ in L-band product mode (QPDH vs DHDH) and the 033 scene's in-band indicator fraction is 4x lower (0.0547 vs 0.1499 above +3.5 dB), so product mode and incidence alone could explain the weaker differential. Same-mode dual-band temporal persistence therefore stays UNAVAILABLE.",
+  "cross_mode_l_band": true,
+  "days_apart": 12,
+  "gate_status": "CROSS_MODE_EXPLORATORY -- does NOT satisfy the round-9 same-mode temporal gate; nothing is promoted",
+  "pair": "NISAR_L2_PR_GCOV_034_164_D_075_2005_QPDH_A_20261104T140521_20261104T140556_P05036_N_F_J_001 (QPDH) vs NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001 (DHDH)",
+  "summary": {
+   "mean_overlap_a_to_b": 0.0,
+   "n_a": 11,
+   "n_b": 0,
+   "n_partial_a_to_b": 0,
+   "n_reproduced_a_to_b": 0,
+   "n_reproduced_b_to_a": 0,
+   "primary_tolerance_m": 100.0,
+   "tolerances_m": [
+    100.0,
+    250.0
+   ]
+  }
+ },
+ "utc": "2026-12-02T08:32:26Z"
 }

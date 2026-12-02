@@ -1,0 +1,145 @@
+{
+ "aoi_bbox": [
+  70.35,
+  26.65,
+  71.15,
+  27.35
+ ],
+ "census": {
+  "all": 24,
+  "online": 24
+ },
+ "census_file": "state\\bhoonidhi_sband_census.json",
+ "collection": "NISAR_SSAR_GCOV",
+ "datetime_range": "2026-09-01T00:00:00Z/2026-11-30T23:59:59Z",
+ "download_selection": {
+  "missing_from_census": [],
+  "note": "explicit --item-ids honored (same-pass L+S pairing / frame selection)",
+  "requested": [
+   "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001"
+  ],
+  "selected": [
+   "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001"
+  ]
+ },
+ "downloads": [
+  {
+   "download": {
+    "attempts": 2,
+    "bytes": 12596970940,
+    "collection": "NISAR_SSAR_GCOV",
+    "endpoint": "/download",
+    "http": 200,
+    "item_id": "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
+    "resumed_from_bytes": 833617920,
+    "seconds": 4627.102,
+    "sha256": "cb883a9a85798ffef2d26a7d339fd3b7711637995d002e059f60aea4e268199a",
+    "utc": "2026-12-02T08:03:39Z"
+   },
+   "item_id": "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
+   "subtiles": {
+    "aoi_bbox": {
+     "epsg": 32642,
+     "granule_id": "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
+     "hh_db_p1_p99": [
+      -22.810919827996415,
+      -8.139012189287017
+     ],
+     "path": "data\\bhoonidhi\\NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001_aoi_bbox_subtile.npz",
+     "pol_mode": "compact",
+     "pol_note": "compact-pol covariance terms mapped: HH<-RHRH, HV<-RHRV, VV<-RVRV",
+     "sha256": "6b876459be51485f56849e4a84d6202332f904c8ca125b672faf57f91a938406",
+     "shape": [
+      7935,
+      4211
+     ],
+     "status": "OK",
+     "valid_fraction": 0.2391697443174379
+    },
+    "course_subwindow": {
+     "epsg": 32642,
+     "granule_id": "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
+     "hh_db_p1_p99": [
+      -22.540915496927315,
+      -8.707902788006727
+     ],
+     "path": "data\\bhoonidhi\\NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001_course_subwindow_subtile.npz",
+     "pol_mode": "compact",
+     "pol_note": "compact-pol covariance terms mapped: HH<-RHRH, HV<-RHRV, VV<-RVRV",
+     "sha256": "a85973d7d7772ba0a6e675144531603937121eb68265f6e2ccf976d81ac3e76f",
+     "shape": [
+      5000,
+      5000
+     ],
+     "status": "OK",
+     "valid_fraction": 1.0
+    }
+   }
+  }
+ ],
+ "extraction_windows": [
+  {
+   "center_lat": 27.208,
+   "center_lon": 70.176,
+   "half_m": 25000.0,
+   "label": "course_subwindow"
+  },
+  {
+   "center_lat": 27.0,
+   "center_lon": 70.75,
+   "half_m": 39674.73850906021,
+   "label": "aoi_bbox"
+  }
+ ],
+ "mode": "best-granule",
+ "status": "OK",
+ "target": "thar_jaisalmer_core",
+ "telemetry_redacted": [
+  {
+   "endpoint": "/auth/token",
+   "expires_in": 1200,
+   "http": 200,
+   "status": "OK",
+   "token_type": "Bearer",
+   "utc": "2026-12-02T06:31:34Z"
+  },
+  {
+   "collections": [
+    "NISAR_SSAR_GCOV"
+   ],
+   "endpoint": "/data/search",
+   "error": null,
+   "http": 200,
+   "pages": 1,
+   "returned": 24,
+   "status": "OK",
+   "utc": "2026-12-02T06:31:34Z"
+  },
+  {
+   "collections": [
+    "NISAR_SSAR_GCOV"
+   ],
+   "endpoint": "/data/search",
+   "error": null,
+   "http": 200,
+   "pages": 1,
+   "returned": 24,
+   "status": "OK",
+   "utc": "2026-12-02T06:31:36Z"
+  },
+  {
+   "attempts": 2,
+   "bytes": 12596970940,
+   "collection": "NISAR_SSAR_GCOV",
+   "endpoint": "/download",
+   "http": 200,
+   "item_id": "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
+   "resumed_from_bytes": 833617920,
+   "seconds": 4627.102,
+   "sha256": "cb883a9a85798ffef2d26a7d339fd3b7711637995d002e059f60aea4e268199a",
+   "utc": "2026-12-02T08:03:39Z"
+  }
+ ],
+ "utc_end": "2026-12-02T08:04:09Z",
+ "utc_start": "2026-12-02T06:31:29Z"
+}

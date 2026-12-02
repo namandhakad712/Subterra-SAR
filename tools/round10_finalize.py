@@ -117,6 +117,8 @@ def build_record(tests_summary=None):
     sahara_census = _read_json(
         ROOT / "state" / "bhoonidhi_sband_census_sahara_r10.json", {})
     depth = _read_json(ROOT / "state" / "depth_inversion_round10_kutch.json", {})
+    temporal = _read_json(
+        ROOT / "state" / "ls_dualband_temporal_034_033.json", {})
     thr_census = _read_json(ROOT / "state" / "bhoonidhi_sband_census.json", {})
 
     p2 = {
@@ -188,6 +190,29 @@ def build_record(tests_summary=None):
                     "required for the Schaber/McCauley/Kar bounds",
         },
         "priority1_same_pass_ls": p1,
+        "temporal_dualband": ({
+            "pair": (f"{temporal['a'].get('l_granule')} "
+                     f"({temporal['a'].get('l_pol_mode')}) vs "
+                     f"{temporal['b'].get('l_granule')} "
+                     f"({temporal['b'].get('l_pol_mode')})"),
+            "days_apart": temporal.get("days_apart"),
+            "cross_mode_l_band": temporal.get("cross_mode_l_band"),
+            "gate_status": temporal.get("gate_status"),
+            "summary": temporal.get("summary"),
+            "a_to_b": temporal.get("a_to_b"),
+            "artifact": "state/ls_dualband_temporal_034_033.json",
+            "conclusion": (
+                "the 12-day-earlier (033) fusion produced ZERO candidates "
+                "(194 raw components, all spurs < 1.5 km), so none of the 11 "
+                "034 corridors is re-detected and every overlap is 0. This is "
+                "consistent with the 034 structures being non-geological, but "
+                "it is NOT a clean temporal falsification: the two dates "
+                "differ in L-band product mode (QPDH vs DHDH) and the 033 "
+                "scene's in-band indicator fraction is 4x lower (0.0547 vs "
+                "0.1499 above +3.5 dB), so product mode and incidence alone "
+                "could explain the weaker differential. Same-mode dual-band "
+                "temporal persistence therefore stays UNAVAILABLE."),
+        } if temporal else None),
         "priority2_sband_depth": p2,
         "gate4_visual_review": {
             "reviewer_model": (reviews[0]["reviewer_model"] if reviews else None),

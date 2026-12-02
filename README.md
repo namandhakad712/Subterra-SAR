@@ -15,7 +15,13 @@ deterministic multi-agent orchestration pipeline.
 > entries** — the fusion is single-date (no inter-date temporal
 > persistence), and the 6-panel multimodal Gate-4 review **inspected 2 of
 > the 11 chips (both rejected)** as interdune-corridor / Δσ-gradient
-> artifacts, while the other 9 are explicit **abstentions — not passes**. Priority 2 was executed: the
+> artifacts, while the other 9 are explicit **abstentions — not passes**. The
+> 12-day-earlier same-pass L+S date (033, 2026-10-23) re-detects **none** of
+> the 11 corridors (it yields 0 candidates), so every overlap is 0 — recorded
+> as **cross-mode exploratory, not a temporal falsification**, because 033 is a
+> `DHDH` product while 034 is `QPDH` and the in-band indicator fraction differs
+> 4x (0.055 vs 0.150); same-mode dual-band persistence stays **unavailable**.
+> Priority 2 was executed: the
 > **Kutch S-band census matched 35/34 (all/Online) granules** with
 > same-frame, same-date coverage for the verified L pair. **Wadi Howar:
 > Bhoonidhi answers the search with its documented NO RESULTS FOUND
@@ -73,7 +79,7 @@ Agent 0 orchestrator (SQLite event log, run manifest)
 
 ```bash
 pip install -e ".[dev,geo,earthdata]"
-pytest -v                                   # the offline suite (184 collected / 184 passed; see outputs/pytest_report.txt)
+pytest -v                                   # the offline suite (200 collected / 200 passed; see outputs/pytest_report.txt)
 subterra-sar scan --target thar_jaisalmer_core          # auto: live attempt + validation
 subterra-sar scan --target thar_jaisalmer_core --mode live   # strict live (needs EDL token; course-informed subwindow)
 subterra-sar scan --target thar_jaisalmer_core --mode live --stage ingest   # network phase only

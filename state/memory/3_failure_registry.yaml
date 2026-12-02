@@ -138,6 +138,31 @@ mistakes:
     regression_gate: "BhoonidhiClient._is_no_results -> status NO_RESULTS_FOUND (error None); tests/test_bhoonidhi_no_results.py; control-bbox diagnostic (Thar/Kutch/central-India return granules in the same session)."
     status: closed
 
+  - id: R10M14
+    round: 10
+    title: "A cross-mode comparison silently labelled 'same-mode'"
+    detail: >
+      The dual-band temporal tool read the L granule id from the record's flat
+      keys only; the 033 record nests it under l_band, so the product mode came
+      back None and the tool printed gate_status SAME_MODE -- exactly the
+      fail-open labelling that would let a QPDH-vs-DHDH comparison pose as the
+      round-9 temporal gate.
+    lesson: "A gate that cannot establish its precondition must say UNKNOWN, never the permissive branch; record readers must handle every shape a producer writes, and a test must pin the fail-safe direction."
+    regression_gate: "gate_status(mode_a, mode_b) returns UNKNOWN_L_MODE when either token is missing; tests/test_dualband_temporal_tool.py."
+    status: closed
+
+  - id: R10M15
+    round: 10
+    title: "Zero candidates on the second date is not a clean temporal falsification"
+    detail: >
+      The 033 (12-day-earlier) fusion produced 0 candidates while 034 produced
+      11, so every geometric overlap is 0. But 033 is a DHDH product while 034
+      is QPDH, and the in-band indicator fraction differs 4x (0.0547 vs 0.1499)
+      -- product mode and incidence can produce that gap on their own.
+    lesson: "Report a temporal comparison with its confounds: distinguish 'not re-detected under a different product mode' from 'falsified by temporal persistence', and keep the same-mode gate status explicit."
+    regression_gate: "state/ls_dualband_temporal_034_033.json records cross_mode_l_band=true and gate_status CROSS_MODE_EXPLORATORY; round10.temporal_dualband.conclusion states the confound."
+    status: open
+
 invariants_non_negotiable:
   - "ZERO_HALLUCINATION / 100% provenance: every artifact carries a SHA-256 sidecar manifest (UTC, seeds, EPSG, software hash); synthetic artifacts prefixed SYNTHETIC-."
   - "ADVERSARIAL_FALSIFICATION: every candidate passes Gates 1-4 (and 2.5 when an orientation field is present) with a per-candidate JSONL rejection audit before the truth test."

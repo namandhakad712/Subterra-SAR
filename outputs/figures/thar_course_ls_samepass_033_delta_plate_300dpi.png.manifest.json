@@ -1,21 +1,21 @@
 {
- "artifact": "outputs/figures/thar_course_ls_samepass_033_delta_plate_300dpi.png",
+ "artifact": "outputs\\figures\\thar_course_ls_samepass_033_delta_plate_300dpi.png",
  "l_granule": "NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001",
- "l_npz_sha256": "a147034ee4fc562c87a9c8bc92bab2829209f5fcd99f31c3dac73af039b691fc",
+ "l_npz_sha256": "3acf8e034936efbd20a2f9dbc34811bc283c797aeb6c27254abb92ea58857709",
  "mode": "live same-pass L/S delta (real flight data)",
  "s_granule": "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
- "s_npz_sha256": "a8e0a8715dc3fadc8e2e206824cb643a7128013db1b221d63f8a17aebbc734b7",
+ "s_npz_sha256": "a85973d7d7772ba0a6e675144531603937121eb68265f6e2ccf976d81ac3e76f",
  "s_pol_mode": "compact",
- "sha256": "92e9b7b018ed7079ce20da6a4a73821392ff40a81605731bd338ec43436c9f6c",
+ "sha256": "c6956cb3b6d95d20f6a3f628d17ca7ae4c9b8dfe90b8daa01b45507c338774cd",
  "software": {
-  "matplotlib": "3.9.2",
-  "numpy": "2.1.3",
-  "scikit-image": "0.24.0",
-  "scipy": "1.14.1",
-  "shapely": "2.1.2"
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.5",
+  "scikit-image": "0.26.0",
+  "scipy": "1.18.1",
+  "shapely": "2.2.0"
  },
  "synthetic": false,
  "target": "thar_jaisalmer_core",
- "utc": "2026-11-30T17:11:48Z",
+ "utc": "2026-12-02T08:10:30Z",
  "window": "course_subwindow"
 }

@@ -70,6 +70,9 @@ ROUND_TAG = "round7"
 WITH_CHIPS = False
 # chips-only rerun: skip the (slow) Monte Carlo, never overwrite the record
 SKIP_MC = False
+# geometry-only rerun: detect, keep gate survivors, dump lon/lat polylines so
+# two fusion dates can be compared spatially (used by the temporal tool)
+GEOMETRY_ONLY = False
 
 
 def _render_gate4_chips(pair, det, screened, lf, s_db, delta, lx, ly, epsg,
@@ -485,6 +488,8 @@ def stage_delta(pair):
     score = np.where(valid_band, score, 0.0)
 
     geo = {"x0": float(lx[0]), "y_top": float(ly[0])}
+    from pyproj import Transformer as _TrGeo
+    inv_tr = _TrGeo.from_crs(int(epsg), 4326, always_xy=True)
     det = run_detection(score, np.abs(delta), d_vol, l_px, geo=geo,
                         prefix=f"THAR-LS-R8-{pair['tag']}",
                         valid_mask=valid_band)
@@ -537,14 +542,15 @@ def stage_delta(pair):
             # into the verified catalog (that stays round-9's rule).
             if SKIP_MC:
                 mc = {"n_valid": None, "p_value": None, "z_score": None}
-                vstatus = "MC_SKIPPED_CHIP_RERUN"
+                vstatus = ("MC_SKIPPED_GEOMETRY_ONLY" if GEOMETRY_ONLY
+                           else "MC_SKIPPED_CHIP_RERUN")
             else:
                 mc = monte_carlo_spatial_test(score, cand.mask, n=1000,
                                               seed=42)
                 vstatus = ("MC_SIGNIFICANT_SINGLE_DATE" if (
                     mc.get("p_value") is not None and mc["p_value"] < 0.001)
                     else "MC_NOT_SIGNIFICANT")
-            screened.append({
+            entry = {
                 **cand.to_dict(),
                 "mean_delta_signed_db": round(signed, 2),
                 "polarity_class": ("RR-2_bright_calcrete_under_smooth_sand"
@@ -563,7 +569,17 @@ def stage_delta(pair):
                     "single-date same-pass fusion: inter-date temporal "
                     "persistence needs a second same-pass L+S acquisition "
                     "and is NOT established here -- not catalog-eligible"),
-            })
+            }
+            # always persist the lon/lat polyline: it is small (~2 KB per
+            # candidate) and it is the only way a second fusion date can be
+            # compared spatially afterwards
+            pxs, pys = zip(*cand.polyline_xy)
+            c_lons, c_lats = inv_tr.transform(
+                np.asarray(pxs, float), np.asarray(pys, float))
+            entry["geometry_lonlat"] = [
+                [round(float(a), 7), round(float(b), 7)]
+                for a, b in zip(c_lons, c_lats)]
+            screened.append(entry)
         else:
             rejections.extend(r for r in recs if r["code"] is not None)
 
@@ -656,7 +672,20 @@ def stage_delta(pair):
         except Exception as exc:                 # noqa: BLE001
             record["gate4_chips"] = {
                 "status": "FAILED", "error": f"{type(exc).__name__}: {exc}"}
-    if SKIP_MC:
+    if GEOMETRY_ONLY:
+        geom_rec = ROOT / "state" / f"ls_delta_{ROUND_TAG}_{pair['tag']}geometry.json"
+        geom_rec.write_text(json.dumps({
+            "utc": utc_now(), "pair": pair["tag"],
+            "l_granule": pair["l"], "s_granule": pair["s"],
+            "l_utc": pair["l_utc"], "s_utc": pair["s_utc"],
+            "center_lon_lat": [CENTER_LON, CENTER_LAT], "half_m": HALF_M,
+            "epsg": int(epsg),
+            "round9_band_pass": band_tel,
+            "detection": record.get("detection"),
+            "candidates": screened,
+        }, indent=1, sort_keys=True) + "\n")
+        print("geometry record ->", geom_rec)
+    elif SKIP_MC:
         # chips-only rerun: write the chip block separately so the full
         # Monte-Carlo record on disk is never replaced by a partial one
         chip_rec = ROOT / "state" / f"ls_delta_{ROUND_TAG}_{pair['tag']}chips.json"
@@ -732,8 +761,8 @@ def stage_delta(pair):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["l", "delta", "chips", "all"],
-                    default="delta")
+    ap.add_argument("--stage", choices=["l", "delta", "chips", "geometry",
+                                        "all"], default="delta")
     ap.add_argument("--pair", choices=["033", "034"], default="033",
                     help="same-pass L/S pair (cycle tag; 033: DHDH+CRNA "
                          "2026-10-23, 034: QPDH+CRNA 2026-11-04)")
@@ -761,19 +790,25 @@ def main():
         set_center(float(parts[0]), float(parts[1]), args.half_m)
     elif args.half_m:
         set_center(CENTER_LON, CENTER_LAT, args.half_m)
-    token = (os.environ.get("SUBTERRA_EDL_TOKEN")
-             or os.environ.get("EARTHDATA_TOKEN") or "")
-    token_file = Path("/home/z/my-project/.edl_token")
-    if not token and token_file.exists():
-        token = token_file.read_text().strip()
+    from subterra_sar.ingest.asf_stream import get_edl_bearer_token
+    token = get_edl_bearer_token(env_file=ROOT / ".env") or ""
     pair = _pair(args.pair)
     if args.stage in ("l", "all"):
+        if not token:
+            raise SystemExit(
+                "no EDL bearer token: export SUBTERRA_EDL_TOKEN / "
+                "EARTHDATA_TOKEN, or put it in the repo .env (gitignored)")
         stage_l(token, pair)
     if args.stage in ("delta", "all"):
         stage_delta(pair)
     if args.stage == "chips":
         global SKIP_MC
         SKIP_MC = True
+        stage_delta(pair)
+    if args.stage == "geometry":
+        global GEOMETRY_ONLY
+        SKIP_MC = True
+        GEOMETRY_ONLY = True
         stage_delta(pair)
 
 

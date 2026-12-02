@@ -434,6 +434,23 @@ def build_audit_certificate(run_manifest, path):
                     f"({c.get('polarity')}), depth={c.get('depth_m')} m "
                     f"IQR {c.get('depth_iqr_m')}, MC p={c.get('p_value')}")
         p2 = r10.get("priority2_sband_depth") or {}
+        td = r10.get("temporal_dualband") or {}
+        if td:
+            lines.append("")
+            lines.append(f"**Dual-band cross-date spatial reproduction** "
+                         f"({td.get('days_apart')} days apart)")
+            if td.get("gate_status"):
+                lines.append(f"- Gate status: {td['gate_status']}")
+            sm = td.get("summary") or {}
+            if sm:
+                lines.append(f"- {sm.get('n_a')} vs {sm.get('n_b')} "
+                             f"candidates; mean overlap "
+                             f"{sm.get('mean_overlap_a_to_b')} at "
+                             f"{sm.get('primary_tolerance_m')} m; "
+                             f"{sm.get('n_reproduced_a_to_b')} reproduced, "
+                             f"{sm.get('n_partial_a_to_b')} partial")
+            if td.get("conclusion"):
+                lines.append(f"- {td['conclusion']}")
         if p2:
             lines.append("")
             lines.append("**Priority 2 — ISRO Bhoonidhi S-band / dual-band "

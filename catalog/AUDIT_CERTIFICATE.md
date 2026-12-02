@@ -2,7 +2,7 @@
 
 - Run ID: `subterra-73827f09`
 - Started (UTC): 2026-11-30T13:59:45Z
-- Finished (UTC): 2026-12-02T06:22:30Z
+- Finished (UTC): 2026-12-02T08:32:26Z
 - Software manifest SHA-256: `a82f9ca5233675b8519b205ebe4845ab771c46cb847911cdfbc3cf464e2aa7ca`
 - Random seed: 42
 
@@ -162,7 +162,7 @@ Frozen parameters (positive-control-validated): `{"delta_sigma_sub_db_band": [3.
 ## 1f. Round-10 records: local workstation round (same-pass L+S under round-9 gates, dual-band depth, 6-panel visual Gate 4, Agent 7/8)
 
 - Round status: **PRIORITY1_EXECUTED (same-pass L+S under the round-9 band-pass, real 6-panel Gate-4 review: 2 inspected + rejected, 9 abstained) ; PRIORITY2_EXECUTED (Kutch dual-band inversion -> differential outside the penetration band, no depth published; Wadi Howar: Bhoonidhi NO RESULTS FOUND) ; MEMORY/AGENT7 INITIALISED ; 0 new catalog entries**
-- Environment: Windows 11 / Python 3.14.7; tests 184 collected / 184 passed (offline suite, 2 min 39 s, warm cache)
+- Environment: Windows 11 / Python 3.14.7; tests 200 collected / 200 passed (offline suite, 1 min 33 s, warm cache)
 
 - Agent 8 memory store: ['1_episodic_runs.sqlite', '2_semantic_knowledge.json', '3_failure_registry.yaml', '4_evolution_generation.json']; evolution gate PASS_WADI_HOWAR (round 9, 2026-12-01)
 - Agent 7 claim verification: 1/4 VERIFIED from bibliographic metadata (docs/verified_claims.jsonl); the rest stay [UNVERIFIED] by design
@@ -182,6 +182,11 @@ Frozen parameters (positive-control-validated): `{"delta_sigma_sub_db_band": [3.
 - `THAR-LS-R8-034-C2134`: L=2.261 km, SI=2.2129, dSig=7.75 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.42 m IQR None, MC p=0.000999000999000999
 - `THAR-LS-R8-034-C2606`: L=2.031 km, SI=1.3499, dSig=7.93 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.45 m IQR None, MC p=0.000999000999000999
 - `THAR-LS-R8-034-C3031`: L=2.12 km, SI=1.2404, dSig=7.58 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.39 m IQR None, MC p=0.000999000999000999
+
+**Dual-band cross-date spatial reproduction** (12 days apart)
+- Gate status: CROSS_MODE_EXPLORATORY -- does NOT satisfy the round-9 same-mode temporal gate; nothing is promoted
+- 11 vs 0 candidates; mean overlap 0.0 at 100.0 m; 0 reproduced, 0 partial
+- the 12-day-earlier (033) fusion produced ZERO candidates (194 raw components, all spurs < 1.5 km), so none of the 11 034 corridors is re-detected and every overlap is 0. This is consistent with the 034 structures being non-geological, but it is NOT a clean temporal falsification: the two dates differ in L-band product mode (QPDH vs DHDH) and the 033 scene's in-band indicator fraction is 4x lower (0.0547 vs 0.1499 above +3.5 dB), so product mode and incidence alone could explain the weaker differential. Same-mode dual-band temporal persistence therefore stays UNAVAILABLE.
 
 **Priority 2 — ISRO Bhoonidhi S-band / dual-band burial depth**
 - thar_jaisalmer_core: census all=24 online=24; same-pass S-band downloaded and fused (see Priority 1); 24 Online=Y S-band granules over the AOI in Sep-Nov 2026

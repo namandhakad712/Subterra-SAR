@@ -1,0 +1,11 @@
+{
+ "artifact": "ls_dualband_temporal_034_033.json",
+ "cross_mode_l_band": true,
+ "sha256": "eacb50946fe5da5db589a3cb7dc1cd3934a8977f20c31c25668e78c5ef1d5406",
+ "synthetic": false,
+ "tolerances_m": [
+  100.0,
+  250.0
+ ],
+ "utc": "2026-12-02T08:14:29Z"
+}
