@@ -44,6 +44,7 @@ def test_failure_registry_carries_rounds_6_to_9(store):
     assert status["R9M9"] == "closed"
     assert status["R10M10"] == "open"      # L-only vs L-S corroboration
     assert status["R10M15"] == "open"      # cross-mode temporal confound
+    assert status["R10M18"] == "open"      # Delta-sigma gradient-edge artefacts
     assert len(reg["invariants_non_negotiable"]) == 4
 
 

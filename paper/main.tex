@@ -126,15 +126,15 @@ rejected on 3-year-max Sentinel-2 NDVI above 0.18, leaving 8 survivors
 all Monte-Carlo significant at $p=9.99\times10^{-4}$, with idealized
 burial depths of 1.27--1.45~m. A real six-panel multimodal Gate-4 review
 (S2 RGB, S2 SWIR clay B11/B12, GLO-30 relief, S-HH, L-HH, $\Delta\sigma$)
-inspected 2 of the 8 chips and rejected both as interdune-corridor /
-$\Delta\sigma$-gradient artifacts; the remaining 6 are explicit
-abstentions, not passes. A second same-pass acquisition 12 days earlier
+inspected all 8 chips and rejected every one as interdune-corridor /
+$\Delta\sigma$-gradient artifacts; no candidate survives the review, and no
+abstention is counted as a pass. A second same-pass acquisition 12 days earlier
 (033, 2026-10-23) was fused identically and yields \emph{zero} candidates, so
 no 034 corridor is re-detected; that is reported as a cross-mode exploratory
 result rather than a temporal falsification, because 033 is a \texttt{DHDH}
 product while 034 is \texttt{QPDH} and the in-band indicator fraction differs
 fourfold (0.055 versus 0.150). Because the fusion is
-single-date and both visually inspected candidates were rejected, no candidate
+single-date and all eight visually inspected candidates were rejected, no candidate
 became catalog-eligible: the round added zero entries and the verified
 catalog is unchanged. Priority 2 executed the dual-band inversion for the two
 Kutch features on the same-date S-band DHNA granule
@@ -150,7 +150,7 @@ for that AOI, while control bboxes return granules in the same session).
 Every artifact carries a sidecar manifest (UTC timestamp, SHA-256, EPSG,
 random seed, granule IDs, package-version hash). The complete pipeline is
 re-run with \texttt{subterra-sar scan --target thar\_jaisalmer\_core}; the
-test suite (\texttt{pytest -v}) reports 200 collected / 200 passed
+test suite (\texttt{pytest -v}) reports 213 collected / 213 passed
 (\texttt{outputs/pytest\_report.txt}) and passes offline on synthetic radar
 tensors.
 

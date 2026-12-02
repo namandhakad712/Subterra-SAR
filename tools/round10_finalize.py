@@ -182,12 +182,17 @@ def build_record(tests_summary=None):
         },
     }
 
+    n_rej = verdicts.get("reject", 0)
+    n_abs = verdicts.get("abstain", 0)
+    g4_clause = (f"real 6-panel Gate-4 review: {inspected} of {len(reviews)} "
+                 f"inspected, {n_rej} rejected"
+                 + (f", {n_abs} abstained" if n_abs else ""))
+
     record = {
         "utc": utc_now(),
-        "status": ("PRIORITY1_EXECUTED (same-pass L+S under the round-9 "
+        "status": (f"PRIORITY1_EXECUTED (same-pass L+S under the round-9 "
                    "band-pass; gates 1-3 wired: Gate 3 rejected 3 of 11 on "
-                   "3-yr-max NDVI; real 6-panel Gate-4 review: 2 inspected + "
-                   "rejected, 6 abstained) ; PRIORITY2_EXECUTED (Kutch "
+                   f"3-yr-max NDVI; {g4_clause}) ; PRIORITY2_EXECUTED (Kutch "
                    "dual-band inversion -> differential outside the penetration "
                    "band, no depth published; Wadi Howar: Bhoonidhi NO RESULTS "
                    "FOUND) ; MEMORY/AGENT7 INITIALISED ; 0 new catalog entries"),
@@ -244,12 +249,15 @@ def build_record(tests_summary=None):
             "n_abstained": len(reviews) - inspected,
             "verdicts": verdicts,
             "artifact": "state/gate4_visual_review.jsonl",
-            "note": (f"{inspected} of {len(reviews)} chips were individually "
-                     "inspected by the vision reviewer and rejected as "
-                     "interdune-corridor / Delta-sigma-gradient-edge artefacts; "
-                     "the remaining chips are explicit ABSTENTIONS (not "
-                     "passes), so the batch is unverified. Every chip carries "
-                     "all six panels with a per-chip SHA-256 and prompt hash."),
+            "note": (f"All {inspected} of {len(reviews)} chips were individually "
+                     "inspected by the vision reviewer (six panels each, with "
+                     "per-chip SHA-256 and prompt hash) and every one was "
+                     "REJECTED as an interdune-corridor / Delta-sigma-gradient-"
+                     "edge artefact"
+                     + ("" if not n_abs else
+                        f"; {n_abs} chips remain explicit ABSTENTIONS (not "
+                        "passes), so those stay unverified")
+                     + ". None of the round-10 candidates survives Gate 4."),
         },
         "limitations": [
             "P1 fusion is single-date: no inter-date temporal persistence, so "
@@ -258,8 +266,10 @@ def build_record(tests_summary=None):
             "(OSM), Gate 2 (slope) and Gate 3 (NDVI/precip) were not wired "
             "into the fusion tool, so the 11 survivors passed a PARTIAL gate "
             "chain. Recorded, not hidden.",
-            "Gate 4 coverage: only 2 of 11 chips were individually inspected "
-            "(both rejected); the other 9 are explicit abstentions, not passes.",
+            "Gate 4 coverage: all 8 chips rendered after live-gate re-screening "
+            "were individually inspected with their six panels and all 8 were "
+            "rejected; the 3 candidates dropped earlier never reached chip "
+            "generation. Abstention was never counted as a pass.",
             "The dual-band inversion for Kutch C049/C596 returns a formula "
             "value of 0.19 m that is flagged "
             "DIFFERENTIAL_OUTSIDE_PENETRATION_BAND (median |L-S| ~1.0 dB, "

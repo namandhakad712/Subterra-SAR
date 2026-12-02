@@ -1,15 +1,20 @@
-SubTerra-SAR offline test suite - round 10, run 2026-12-02T05:36Z (Python 3.14.7, Windows 11)
+........................................................................ [ 33%]
+........................................................................ [ 67%]
+.....................................................................    [100%]
+============================== warnings summary ===============================
+tests/test_live_pipeline.py::test_run_live_scan_end_to_end_offline
+tests/test_live_pipeline.py::test_run_live_scan_stage_ingest_then_science
+tests/test_polarity_two_sided.py::test_erode_valid_mask_shrinks_by_500m
+  C:\Projects\Subterra-SAR\src\subterra_sar\physics\radiometry.py:64: FutureWarning: `binary_erosion` is deprecated since version 0.26 and will be removed in version 0.28. Use `skimage.morphology.erosion` instead. Note the pixel shift by 1 for even-sized footprints (see docstring notes).
+    return binary_erosion(v, disk(px))
 
-181 passed, 5 warnings in 427.89s (0:07:07)
+tests/test_polarity_two_sided.py::test_two_sided_local_contrast_respects_mask
+  C:\Users\naman\AppData\Roaming\Python\Python314\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: All-NaN slice encountered
+    return fnb._ureduce(a, func=_nanmedian, keepdims=keepdims,
 
-Round-10 additions (all green):
-  tests/test_gate4_vision_round10.py   (6)  6-panel chips + real multimodal Gate 4
-  tests/test_memory_store.py           (7)  Agent 8 4-tier memory store + boot protocol
-  tests/test_research_claims.py        (6)  Agent 7 bibliographic claim verification
-  tests/test_bhoonidhi_resume.py       (4)  resumable Bhoonidhi download (Range/206)
-  tests/test_s2_optical.py             (7)  Sentinel-2 RGB/SWIR panels + hillshade
-  tests/test_depth_inversion.py        (8)  dual-band burial-depth inversion + interpretation
-  tests/test_audit_certificate_round10.py (2) round-10 certificate section
+tests/test_polarity_two_sided.py::test_erode_valid_mask_shrinks_by_500m
+  C:\Projects\Subterra-SAR\tests\test_polarity_two_sided.py:128: FutureWarning: `binary_erosion` is deprecated since version 0.26 and will be removed in version 0.28. Use `skimage.morphology.erosion` instead. Note the pixel shift by 1 for even-sized footprints (see docstring notes).
+    ref = binary_erosion(valid, disk(25))
 
-Fix: build_audit_certificate now writes explicit UTF-8 (Windows cp1252 could not
-encode the certificate's unicode; this was the 1/142 failure before round 10).
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+213 passed, 5 warnings in 211.68s (0:03:31)

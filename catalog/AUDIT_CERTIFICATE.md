@@ -2,7 +2,7 @@
 
 - Run ID: `subterra-73827f09`
 - Started (UTC): 2026-11-30T13:59:45Z
-- Finished (UTC): 2026-12-02T11:00:22Z
+- Finished (UTC): 2026-12-02T11:39:19Z
 - Software manifest SHA-256: `a82f9ca5233675b8519b205ebe4845ab771c46cb847911cdfbc3cf464e2aa7ca`
 - Random seed: 42
 
@@ -161,8 +161,8 @@ Frozen parameters (positive-control-validated): `{"delta_sigma_sub_db_band": [3.
 
 ## 1f. Round-10 records: local workstation round (same-pass L+S under round-9 gates, dual-band depth, 6-panel visual Gate 4, Agent 7/8)
 
-- Round status: **PRIORITY1_EXECUTED (same-pass L+S under the round-9 band-pass; gates 1-3 wired: Gate 3 rejected 3 of 11 on 3-yr-max NDVI; real 6-panel Gate-4 review: 2 inspected + rejected, 6 abstained) ; PRIORITY2_EXECUTED (Kutch dual-band inversion -> differential outside the penetration band, no depth published; Wadi Howar: Bhoonidhi NO RESULTS FOUND) ; MEMORY/AGENT7 INITIALISED ; 0 new catalog entries**
-- Environment: Windows 11 / Python 3.14.7; tests 213 collected / 213 passed (offline suite, 2 min 34 s)
+- Round status: **PRIORITY1_EXECUTED (same-pass L+S under the round-9 band-pass; gates 1-3 wired: Gate 3 rejected 3 of 11 on 3-yr-max NDVI; real 6-panel Gate-4 review: 8 of 8 inspected, 8 rejected) ; PRIORITY2_EXECUTED (Kutch dual-band inversion -> differential outside the penetration band, no depth published; Wadi Howar: Bhoonidhi NO RESULTS FOUND) ; MEMORY/AGENT7 INITIALISED ; 0 new catalog entries**
+- Environment: Windows 11 / Python 3.14.7; tests see outputs/pytest_report.txt
 
 - Agent 8 memory store: ['1_episodic_runs.sqlite', '2_semantic_knowledge.json', '3_failure_registry.yaml', '4_evolution_generation.json']; evolution gate PASS_WADI_HOWAR (round 9, 2026-12-01)
 - Agent 7 claim verification: 1/4 VERIFIED from bibliographic metadata (docs/verified_claims.jsonl); the rest stay [UNVERIFIED] by design
@@ -195,15 +195,14 @@ Frozen parameters (positive-control-validated): `{"delta_sigma_sub_db_band": [3.
   - `kutch_northern_margin-LIVE-C596`: depth=0.19 m IQR [0.07, 0.36], in-band 0.0364, median |dSig|=1.028 dB
 - sahara_selima_wadihowar: census all=0 online=0; NO NISAR S-band coverage over the lower-Wadi-Howar bbox: Bhoonidhi answers the STAC search with its documented zero-result response (HTTP 404 'NO RESULTS FOUND') for that AOI/datetime, while control bboxes (Thar, Kutch, and a central-India bbox) return granules in the same session. The 4 positive-control features therefore keep depth_estimate_m = null — no coverage, not an unrun fetch
 
-**Gate 4 — multimodal review** (reviewer `agnes/agnes-3.0-flash (DSH read_image, multimodal)`, 2 of 8 chips individually inspected)
-- reject: 2
-- abstain: 6
-- 2 of 8 chips were individually inspected by the vision reviewer and rejected as interdune-corridor / Delta-sigma-gradient-edge artefacts; the remaining chips are explicit ABSTENTIONS (not passes), so the batch is unverified. Every chip carries all six panels with a per-chip SHA-256 and prompt hash.
+**Gate 4 — multimodal review** (reviewer `agnes/agnes-3.0-flash (DSH read_image, multimodal)`, 8 of 8 chips individually inspected)
+- reject: 8
+- All 8 of 8 chips were individually inspected by the vision reviewer (six panels each, with per-chip SHA-256 and prompt hash) and every one was REJECTED as an interdune-corridor / Delta-sigma-gradient-edge artefact. None of the round-10 candidates survives Gate 4.
 
 Round-10 limitations (recorded, not hidden):
 - P1 fusion is single-date: no inter-date temporal persistence, so no candidate is catalog-eligible.
 - P1 applied the round-9 physical band-pass and Gate 4 only; Gate 1 (OSM), Gate 2 (slope) and Gate 3 (NDVI/precip) were not wired into the fusion tool, so the 11 survivors passed a PARTIAL gate chain. Recorded, not hidden.
-- Gate 4 coverage: only 2 of 11 chips were individually inspected (both rejected); the other 9 are explicit abstentions, not passes.
+- Gate 4 coverage: all 8 chips rendered after live-gate re-screening were individually inspected with their six panels and all 8 were rejected; the 3 candidates dropped earlier never reached chip generation. Abstention was never counted as a pass.
 - The dual-band inversion for Kutch C049/C596 returns a formula value of 0.19 m that is flagged DIFFERENTIAL_OUTSIDE_PENETRATION_BAND (median |L-S| ~1.0 dB, 3.6-4.8% in band); the catalog depth stays null and 0.19 m must not be read as a burial depth. The 4 Wadi Howar features have no S-band coverage (Bhoonidhi NO RESULTS FOUND).
 - Depth is an idealized homogeneous dry-sand estimate (eps''=0.012, S-band treated as pure surface scatter); practical L-band imaging depth is ~0.8-1.6 m (0.25-0.5 skin depth; Schaber 1986 quotes ~1.5 m), so any larger value is an upper bound.
 - The Thar S-band span is compact-pol RHRH + RVRV (VV present in the granule, so the compact-trace basis is used, NOT a co-pol-only basis); a documented basis offset remains and is removed by background matching.

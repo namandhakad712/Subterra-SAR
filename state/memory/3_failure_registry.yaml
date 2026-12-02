@@ -189,6 +189,32 @@ mistakes:
     regression_gate: "gate1/gate2/gate3 metrics carry inputs + INCOMPLETE_INPUTS; precip default is None; tests/test_gate_inputs_honesty.py."
     status: closed
 
+  - id: R10M18
+    round: 10
+    title: "Every Delta-sigma candidate of a single-pass fusion was a gradient-edge / interdune artefact"
+    detail: >
+      All 8 survivors that reached the six-panel Gate-4 review (C981, C1119,
+      C1256, C1360, C1493, C1872, C2606, C3031) and every one was REJECTED:
+      each sits either inside a dune-parallel interdune corridor or directly on
+      the red/white transition of the scene-scale Delta-sigma field -- and one
+      of them (C3031) carries a textbook in-band +7.58 dB contrast, so the
+      round-9 amplitude band-pass cannot separate it from a buried channel.
+      The low-frequency structure of Delta-sigma is itself a candidate
+      generator once Frangi ridges are mined at 640-1280 m scales.
+    lesson: >
+      Amplitude clipping is not a confound filter: a scene-scale brightness
+      gradient produces ridges whose mean |Delta-sigma| lands inside any band,
+      and a dune-parallel corridor satisfies the sinuosity bound. The contrast
+      field must be HIGH-PASSED (plane-fit / large-scale background residual)
+      or a candidate must show its contrast holding on BOTH sides of the
+      structure before it can pass a gate at all.
+    regression_gate: >
+      round 11 must add a gradient guard (large-scale background subtraction or
+      a local z-score against a >= 20 km background) before topology mining and
+      pin it with a dedicated test; until that guard exists every round-10 Thar
+      candidate stays unverified and out of the catalog.
+    status: open
+
 invariants_non_negotiable:
   - "ZERO_HALLUCINATION / 100% provenance: every artifact carries a SHA-256 sidecar manifest (UTC, seeds, EPSG, software hash); synthetic artifacts prefixed SYNTHETIC-."
   - "ADVERSARIAL_FALSIFICATION: every candidate passes Gates 1-4 (and 2.5 when an orientation field is present) with a per-candidate JSONL rejection audit before the truth test."

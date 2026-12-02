@@ -87,15 +87,53 @@ def patch(rel, pairs):
         if old in t:
             t = t.replace(old, new)
             print(f"  ok {rel}: {old[:45]!r}")
+        elif new in t:
+            print(f"  already {rel}: {old[:45]!r}")
         else:
             print(f"  MISS {rel}: {old[:45]!r}")
     f.write_text(t, encoding="utf-8")
+
+
+# Round-10d: the Gate-4 review was completed to full coverage -- all 8 chips
+# were individually inspected with six panels each and ALL 8 were rejected
+# (the earlier "2 inspected / 6 abstained" text is superseded).
+FINAL = {
+    "README.md": [
+        ("> persistence), and the 6-panel multimodal Gate-4 review **inspected 2 of\n"
+         "> the 8 chips (both rejected)** as interdune-corridor / Δσ-gradient\n"
+         "> artifacts, while the other 6 are explicit **abstentions — not passes**.",
+         "> persistence), and the 6-panel multimodal Gate-4 review **inspected all 8\n"
+         "> chips and rejected every one** as interdune-corridor / Δσ-gradient\n"
+         "> artifacts — no candidate survives, and no abstention is counted as a pass."),
+    ],
+    "site/index.html": [
+        ("<b>2 of the 8 chips were individually\n"
+         "    inspected and both were rejected</b> as interdune-corridor / Δσ-gradient\n"
+         "    artifacts; the remaining <b>6 are explicit abstentions, not passes</b>.",
+         "<b>All 8 of the 8 chips were individually\n"
+         "    inspected and every one was rejected</b> as interdune-corridor / Δσ-gradient\n"
+         "    artifacts — no candidate survives, and no abstention is counted as a pass."),
+    ],
+    "paper/main.tex": [
+        ("inspected 2 of the 8 chips and rejected both as interdune-corridor /\n"
+         "$\\Delta\\sigma$-gradient artifacts; the remaining 6 are explicit\n"
+         "abstentions, not passes.",
+         "inspected all 8 chips and rejected every one as interdune-corridor /\n"
+         "$\\Delta\\sigma$-gradient artifacts; no candidate survives the review, and no\n"
+         "abstention is counted as a pass."),
+        ("single-date and both visually inspected candidates were rejected, no candidate",
+         "single-date and all eight visually inspected candidates were rejected, no candidate"),
+    ],
+}
 
 
 def main():
     patch("README.md", README)
     patch("site/index.html", SITE)
     patch("paper/main.tex", PAPER)
+    print("round-10d (Gate-4 full coverage):")
+    for rel, pairs in FINAL.items():
+        patch(rel, pairs)
     return 0
 
 

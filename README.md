@@ -17,9 +17,9 @@ deterministic multi-agent orchestration pipeline.
 > (OSM) could not run because every Overpass mirror was unreachable, and
 > that incompleteness is recorded rather than reported as a pass. **Honest outcome: 0 new catalog
 > entries** — the fusion is single-date (no inter-date temporal
-> persistence), and the 6-panel multimodal Gate-4 review **inspected 2 of
-> the 8 chips (both rejected)** as interdune-corridor / Δσ-gradient
-> artifacts, while the other 6 are explicit **abstentions — not passes**. The
+> persistence), and the 6-panel multimodal Gate-4 review **inspected all 8
+> chips and rejected every one** as interdune-corridor / Δσ-gradient
+> artifacts — no candidate survives, and no abstention is counted as a pass. The
 > 12-day-earlier same-pass L+S date (033, 2026-10-23) re-detects **none** of
 > the 8 corridors (it yields 0 candidates), so every overlap is 0 — recorded
 > as **cross-mode exploratory, not a temporal falsification**, because 033 is a
@@ -41,8 +41,8 @@ deterministic multi-agent orchestration pipeline.
 > store is initialised** at `state/memory/` under the `PASS_WADI_HOWAR`
 > evolution gate (round 9, 2026-12-01), and **Agent 7 verified 1/4
 > literature bounds** from bibliographic metadata (full-text extraction
-> still pending; `docs/verified_claims.jsonl`). **Tests: 182 collected /
-> 182 passed** (`outputs/pytest_report.txt`). The verified catalog still
+> still pending; `docs/verified_claims.jsonl`). **Tests: 213 collected /
+> 213 passed** (`outputs/pytest_report.txt`). The verified catalog still
 > holds **6 features — round 10 added none**; the round-10 limitations are
 > recorded, not hidden.
 
