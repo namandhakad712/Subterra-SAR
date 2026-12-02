@@ -1,0 +1,1096 @@
+{
+ "all_features": [
+  {
+   "bbox": [
+    66.956611,
+    26.129198,
+    69.972024,
+    23.372466
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-11-28T14:05:56Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_036_164_D_076_2500_CRNA_A_20261128T140556_20261128T140633_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.471518,
+    24.145952,
+    71.442825,
+    21.395315
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-11-21T13:58:09Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_036_063_D_077_3700_CRNA_A_20261121T135809_20261121T135846_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    69.022844,
+    24.942979,
+    71.690444,
+    23.37216
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-11-21T13:57:56Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_036_063_D_076_3700_CRNA_A_20261121T135756_20261121T135813_P00500_M_P_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    67.965623,
+    26.129866,
+    71.025371,
+    23.361874
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-11-20T00:44:47Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_036_041_A_014_3700_DHNA_A_20261120T004447_20261120T004523_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.579285,
+    24.141603,
+    71.576878,
+    21.384554
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-11-20T00:44:13Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_036_041_A_013_3700_DHNA_A_20261120T004413_20261120T004450_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.484426,
+    24.142531,
+    71.441781,
+    21.395267
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-11-09T13:58:09Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_035_063_D_077_2500_CRNA_A_20261109T135809_20261109T135846_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    69.035913,
+    24.935875,
+    71.68827,
+    23.372157
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-11-09T13:57:55Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_035_063_D_076_2500_CRNA_A_20261109T135755_20261109T135812_P00500_M_P_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    67.970362,
+    26.129906,
+    71.024347,
+    23.363312
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-11-08T00:44:46Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_035_041_A_014_3700_DHNA_A_20261108T004446_20261108T004523_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.581686,
+    24.141814,
+    71.575758,
+    21.385635
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-11-08T00:44:13Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_035_041_A_013_3700_DHNA_A_20261108T004413_20261108T004449_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    66.95558,
+    26.129967,
+    69.973529,
+    23.372511
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-11-04T14:05:55Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_034_164_D_076_2500_CRNA_A_20261104T140555_20261104T140631_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.471819,
+    24.144548,
+    71.446771,
+    21.39298
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-28T13:58:09Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_034_063_D_077_3700_CRNA_A_20261028T135809_20261028T135845_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    69.022772,
+    24.938208,
+    71.693335,
+    23.370069
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-28T13:57:55Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_034_063_D_076_3700_CRNA_A_20261028T135755_20261028T135812_P00500_M_P_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    67.966267,
+    26.12979,
+    71.024977,
+    23.362014
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-27T00:44:46Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_034_041_A_014_3700_DHNA_A_20261027T004446_20261027T004523_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.580271,
+    24.14143,
+    71.576924,
+    21.38462
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-27T00:44:12Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_034_041_A_013_3700_DHNA_A_20261027T004412_20261027T004449_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    66.945463,
+    26.131703,
+    69.980945,
+    23.369721
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-23T14:05:54Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_033_164_D_076_3700_CRNA_A_20261023T140554_20261023T140631_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.485254,
+    24.141322,
+    71.442048,
+    21.394204
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-16T13:58:08Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_033_063_D_077_2500_CRNA_A_20261016T135808_20261016T135845_P00500_P_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    69.036531,
+    24.955796,
+    71.697238,
+    23.371164
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-16T13:57:54Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_033_063_D_076_2500_CRNA_A_20261016T135754_20261016T135811_P00500_M_P_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    67.967578,
+    26.130403,
+    71.023421,
+    23.363423
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-15T00:44:45Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_033_041_A_014_3700_DHNA_A_20261015T004445_20261015T004522_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.58113,
+    24.142469,
+    71.574735,
+    21.386372
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-15T00:44:12Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_033_041_A_013_3700_DHNA_A_20261015T004412_20261015T004449_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    66.957844,
+    26.127837,
+    69.971326,
+    23.37165
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-11T14:05:54Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_032_164_D_076_2500_CRNA_A_20261011T140554_20261011T140630_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.471918,
+    24.146147,
+    71.443185,
+    21.395514
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-04T13:58:08Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_032_063_D_077_3700_CRNA_A_20261004T135808_20261004T135845_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    69.02294,
+    24.949548,
+    71.690472,
+    23.373393
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-04T13:57:54Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_032_063_D_076_3700_CRNA_A_20261004T135754_20261004T135811_P00500_M_P_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    67.965278,
+    26.129728,
+    71.025008,
+    23.361755
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-03T00:44:45Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_032_041_A_014_3700_DHNA_A_20261003T004445_20261003T004522_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.578892,
+    24.141645,
+    71.576479,
+    21.38462
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-03T00:44:12Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_032_041_A_013_3700_DHNA_A_20261003T004412_20261003T004448_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    66.945143,
+    26.132805,
+    69.979449,
+    23.371005
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-29T14:05:54Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_031_164_D_076_3700_CRNA_A_20260929T140554_20260929T140630_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.485034,
+    24.141085,
+    71.44227,
+    21.393862
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-22T13:58:08Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_031_063_D_077_2500_CRNA_A_20260922T135808_20260922T135844_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    69.039314,
+    26.129167,
+    72.056773,
+    23.371398
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-22T13:57:34Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_031_063_D_076_2500_CRNA_A_20260922T135734_20260922T135811_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    67.96103,
+    26.130719,
+    71.024183,
+    23.361852
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-21T00:44:45Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_031_041_A_014_3700_DHNA_A_20260921T004445_20260921T004522_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.572325,
+    24.142617,
+    71.573259,
+    21.384688
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-21T00:44:12Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_031_041_A_013_3700_DHNA_A_20260921T004412_20260921T004448_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    66.958114,
+    26.12779,
+    69.975027,
+    23.370746
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-17T14:05:54Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_030_164_D_076_2500_CRNA_A_20260917T140554_20260917T140630_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.47214,
+    24.143818,
+    71.446015,
+    21.392509
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-10T13:58:08Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_030_063_D_077_3700_CRNA_A_20260910T135808_20260910T135844_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    69.023221,
+    24.936395,
+    71.692273,
+    23.370122
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-10T13:57:54Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_030_063_D_076_3700_CRNA_A_20260910T135754_20260910T135811_P00500_M_P_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    67.9731,
+    26.12913,
+    71.028149,
+    23.362353
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-09T00:44:45Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_030_041_A_014_3700_DHNA_A_20260909T004445_20260909T004522_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.582267,
+    24.141256,
+    71.577657,
+    21.384741
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-09T00:44:11Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_030_041_A_013_3700_DHNA_A_20260909T004411_20260909T004448_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    66.946047,
+    26.131136,
+    69.98218,
+    23.36901
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-05T14:05:54Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_029_164_D_076_3700_CRNA_A_20260905T140554_20260905T140630_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  }
+ ],
+ "aoi_bbox": [
+  69.4,
+  23.85,
+  70.2,
+  24.4
+ ],
+ "collection": "NISAR_SSAR_GCOV",
+ "counts": {
+  "all": 35,
+  "online": 35
+ },
+ "datetime_range": "2026-09-01T00:00:00Z/2026-12-01T23:59:59Z",
+ "online_features": [
+  {
+   "bbox": [
+    66.956611,
+    26.129198,
+    69.972024,
+    23.372466
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-11-28T14:05:56Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_036_164_D_076_2500_CRNA_A_20261128T140556_20261128T140633_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.471518,
+    24.145952,
+    71.442825,
+    21.395315
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-11-21T13:58:09Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_036_063_D_077_3700_CRNA_A_20261121T135809_20261121T135846_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    69.022844,
+    24.942979,
+    71.690444,
+    23.37216
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-11-21T13:57:56Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_036_063_D_076_3700_CRNA_A_20261121T135756_20261121T135813_P00500_M_P_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    67.965623,
+    26.129866,
+    71.025371,
+    23.361874
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-11-20T00:44:47Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_036_041_A_014_3700_DHNA_A_20261120T004447_20261120T004523_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.579285,
+    24.141603,
+    71.576878,
+    21.384554
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-11-20T00:44:13Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_036_041_A_013_3700_DHNA_A_20261120T004413_20261120T004450_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.484426,
+    24.142531,
+    71.441781,
+    21.395267
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-11-09T13:58:09Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_035_063_D_077_2500_CRNA_A_20261109T135809_20261109T135846_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    69.035913,
+    24.935875,
+    71.68827,
+    23.372157
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-11-09T13:57:55Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_035_063_D_076_2500_CRNA_A_20261109T135755_20261109T135812_P00500_M_P_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    67.970362,
+    26.129906,
+    71.024347,
+    23.363312
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-11-08T00:44:46Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_035_041_A_014_3700_DHNA_A_20261108T004446_20261108T004523_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.581686,
+    24.141814,
+    71.575758,
+    21.385635
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-11-08T00:44:13Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_035_041_A_013_3700_DHNA_A_20261108T004413_20261108T004449_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    66.95558,
+    26.129967,
+    69.973529,
+    23.372511
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-11-04T14:05:55Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_034_164_D_076_2500_CRNA_A_20261104T140555_20261104T140631_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.471819,
+    24.144548,
+    71.446771,
+    21.39298
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-28T13:58:09Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_034_063_D_077_3700_CRNA_A_20261028T135809_20261028T135845_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    69.022772,
+    24.938208,
+    71.693335,
+    23.370069
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-28T13:57:55Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_034_063_D_076_3700_CRNA_A_20261028T135755_20261028T135812_P00500_M_P_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    67.966267,
+    26.12979,
+    71.024977,
+    23.362014
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-27T00:44:46Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_034_041_A_014_3700_DHNA_A_20261027T004446_20261027T004523_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.580271,
+    24.14143,
+    71.576924,
+    21.38462
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-27T00:44:12Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_034_041_A_013_3700_DHNA_A_20261027T004412_20261027T004449_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    66.945463,
+    26.131703,
+    69.980945,
+    23.369721
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-23T14:05:54Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_033_164_D_076_3700_CRNA_A_20261023T140554_20261023T140631_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.485254,
+    24.141322,
+    71.442048,
+    21.394204
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-16T13:58:08Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_033_063_D_077_2500_CRNA_A_20261016T135808_20261016T135845_P00500_P_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    69.036531,
+    24.955796,
+    71.697238,
+    23.371164
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-16T13:57:54Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_033_063_D_076_2500_CRNA_A_20261016T135754_20261016T135811_P00500_M_P_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    67.967578,
+    26.130403,
+    71.023421,
+    23.363423
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-15T00:44:45Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_033_041_A_014_3700_DHNA_A_20261015T004445_20261015T004522_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.58113,
+    24.142469,
+    71.574735,
+    21.386372
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-15T00:44:12Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_033_041_A_013_3700_DHNA_A_20261015T004412_20261015T004449_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    66.957844,
+    26.127837,
+    69.971326,
+    23.37165
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-11T14:05:54Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_032_164_D_076_2500_CRNA_A_20261011T140554_20261011T140630_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.471918,
+    24.146147,
+    71.443185,
+    21.395514
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-04T13:58:08Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_032_063_D_077_3700_CRNA_A_20261004T135808_20261004T135845_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    69.02294,
+    24.949548,
+    71.690472,
+    23.373393
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-04T13:57:54Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_032_063_D_076_3700_CRNA_A_20261004T135754_20261004T135811_P00500_M_P_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    67.965278,
+    26.129728,
+    71.025008,
+    23.361755
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-03T00:44:45Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_032_041_A_014_3700_DHNA_A_20261003T004445_20261003T004522_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.578892,
+    24.141645,
+    71.576479,
+    21.38462
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-10-03T00:44:12Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_032_041_A_013_3700_DHNA_A_20261003T004412_20261003T004448_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    66.945143,
+    26.132805,
+    69.979449,
+    23.371005
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-29T14:05:54Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_031_164_D_076_3700_CRNA_A_20260929T140554_20260929T140630_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.485034,
+    24.141085,
+    71.44227,
+    21.393862
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-22T13:58:08Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_031_063_D_077_2500_CRNA_A_20260922T135808_20260922T135844_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    69.039314,
+    26.129167,
+    72.056773,
+    23.371398
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-22T13:57:34Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_031_063_D_076_2500_CRNA_A_20260922T135734_20260922T135811_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    67.96103,
+    26.130719,
+    71.024183,
+    23.361852
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-21T00:44:45Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_031_041_A_014_3700_DHNA_A_20260921T004445_20260921T004522_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.572325,
+    24.142617,
+    71.573259,
+    21.384688
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-21T00:44:12Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_031_041_A_013_3700_DHNA_A_20260921T004412_20260921T004448_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    66.958114,
+    26.12779,
+    69.975027,
+    23.370746
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-17T14:05:54Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_030_164_D_076_2500_CRNA_A_20260917T140554_20260917T140630_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.47214,
+    24.143818,
+    71.446015,
+    21.392509
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-10T13:58:08Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_030_063_D_077_3700_CRNA_A_20260910T135808_20260910T135844_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    69.023221,
+    24.936395,
+    71.692273,
+    23.370122
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-10T13:57:54Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_030_063_D_076_3700_CRNA_A_20260910T135754_20260910T135811_P00500_M_P_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    67.9731,
+    26.12913,
+    71.028149,
+    23.362353
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-09T00:44:45Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_030_041_A_014_3700_DHNA_A_20260909T004445_20260909T004522_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    68.582267,
+    24.141256,
+    71.577657,
+    21.384741
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-09T00:44:11Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_030_041_A_013_3700_DHNA_A_20260909T004411_20260909T004448_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "DH",
+   "start_datetime": null
+  },
+  {
+   "bbox": [
+    66.946047,
+    26.131136,
+    69.98218,
+    23.36901
+   ],
+   "collection": "NISAR_SSAR_GCOV",
+   "datetime": "2026-09-05T14:05:54Z",
+   "end_datetime": null,
+   "id": "NISAR_S2_PR_GCOV_029_164_D_076_3700_CRNA_A_20260905T140554_20260905T140630_P00500_M_F_I_001",
+   "online": "Y",
+   "polarization": "CP",
+   "start_datetime": null
+  }
+ ],
+ "target": "kutch_northern_margin",
+ "telemetry": {
+  "all": {
+   "collections": [
+    "NISAR_SSAR_GCOV"
+   ],
+   "endpoint": "/data/search",
+   "error": null,
+   "http": 200,
+   "pages": 1,
+   "returned": 35,
+   "status": "OK",
+   "utc": "2026-12-02T05:07:09Z"
+  },
+  "online_only": {
+   "collections": [
+    "NISAR_SSAR_GCOV"
+   ],
+   "endpoint": "/data/search",
+   "error": null,
+   "http": 200,
+   "pages": 1,
+   "returned": 35,
+   "status": "OK",
+   "utc": "2026-12-02T05:07:13Z"
+  }
+ },
+ "utc": "2026-12-02T05:07:14Z"
+}

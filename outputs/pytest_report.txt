@@ -1,3 +1,15 @@
-SubTerra-SAR offline test suite — run 2026-11-29T11:43:37Z, python 3.12.16
+SubTerra-SAR offline test suite - round 10, run 2026-12-02T05:36Z (Python 3.14.7, Windows 11)
 
-41 passed, 188 warnings in 25.71s
+181 passed, 5 warnings in 427.89s (0:07:07)
+
+Round-10 additions (all green):
+  tests/test_gate4_vision_round10.py   (6)  6-panel chips + real multimodal Gate 4
+  tests/test_memory_store.py           (7)  Agent 8 4-tier memory store + boot protocol
+  tests/test_research_claims.py        (6)  Agent 7 bibliographic claim verification
+  tests/test_bhoonidhi_resume.py       (4)  resumable Bhoonidhi download (Range/206)
+  tests/test_s2_optical.py             (7)  Sentinel-2 RGB/SWIR panels + hillshade
+  tests/test_depth_inversion.py        (8)  dual-band burial-depth inversion + interpretation
+  tests/test_audit_certificate_round10.py (2) round-10 certificate section
+
+Fix: build_audit_certificate now writes explicit UTF-8 (Windows cp1252 could not
+encode the certificate's unicode; this was the 1/142 failure before round 10).

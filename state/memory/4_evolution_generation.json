@@ -1,0 +1,35 @@
+{
+ "candidate_round10_mutations": [
+  "P1: true same-pass L+S on Thar 164_D_075 under round-9 gates",
+  "P2: Bhoonidhi S-band for Kutch 041_A_014 + Wadi Howar 151_D_079 to populate burial depth d = |d|*delta_p_L/17.37",
+  "P3: H/alpha quad-pol, S2 SWIR clay, real VLM in Gate 4, dual-tier macro-valley Frangi, InSAR coherence"
+ ],
+ "gate_false_positive_precision": {
+  "controls": [
+   "thar_jaisalmer_core honest ZERO (L-only)",
+   "kutch_northern_margin-LIVE-C474 (SI 1.016, straight)",
+   "kutch_northern_margin-LIVE-C671 (SI 1.019, straight)",
+   "round8 thar +17.4..+18.9 dB dihedral reflectors"
+  ],
+  "required": "100% rejected"
+ },
+ "gate_positive_control": {
+  "decision_rule": "any candidate-parameter mutation MUST clear the Wadi Howar positive control at p < 0.001 on all 4 segments before it is frozen",
+  "last_outcome": "PASS_WADI_HOWAR (round 9, 2026-12-01)",
+  "required_recall": ">= 4/4 segments",
+  "target": "sahara_selima_wadihowar -- lower Wadi Howar (documented mouth 30.741E/18.199N; Gala Abu Ahmed 30.949E/18.057N; Wikipedia/Wikidata + McCauley et al. 1986 + Pachur & Kroepelin 1987)"
+ },
+ "generation": 1,
+ "parent_rounds": [
+  "round6",
+  "round7",
+  "round8",
+  "round9"
+ ],
+ "provenance": {
+  "catalog_sha256": "9fcdbab54ec04ccfc935130f365894080a0045b54018ba47d955094848490c45",
+  "run_manifest_sha256": "220a5d9b8f7c6e6dc672d2ad3124ff60e27bf1f2c80c782fc2fd27057341131d"
+ },
+ "schema": "subterra-sar/evolution-v1",
+ "updated_utc": "2026-12-02T06:22:29Z"
+}

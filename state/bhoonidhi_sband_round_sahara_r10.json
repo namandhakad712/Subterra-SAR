@@ -1,0 +1,62 @@
+{
+ "aoi_bbox": [
+  30.4,
+  17.85,
+  31.1,
+  18.4
+ ],
+ "census": {
+  "all": 0,
+  "online": 0
+ },
+ "census_file": "state\\bhoonidhi_sband_census_sahara_r10.json",
+ "collection": "NISAR_SSAR_GCOV",
+ "datetime_range": "2026-09-01T00:00:00Z/2026-12-01T23:59:59Z",
+ "extraction_windows": [
+  {
+   "center_lat": 18.125,
+   "center_lon": 30.75,
+   "half_m": 37028.70879324462,
+   "label": "aoi_bbox"
+  }
+ ],
+ "mode": "census-only",
+ "status": "OK",
+ "target": "sahara_selima_wadihowar",
+ "telemetry_redacted": [
+  {
+   "endpoint": "/auth/token",
+   "expires_in": 1200,
+   "http": 200,
+   "status": "OK",
+   "token_type": "Bearer",
+   "utc": "2026-12-02T06:10:21Z"
+  },
+  {
+   "collections": [
+    "NISAR_SSAR_GCOV"
+   ],
+   "endpoint": "/data/search",
+   "error": null,
+   "http": 404,
+   "pages": 0,
+   "returned": 0,
+   "status": "NO_RESULTS_FOUND",
+   "utc": "2026-12-02T06:10:21Z"
+  },
+  {
+   "collections": [
+    "NISAR_SSAR_GCOV"
+   ],
+   "endpoint": "/data/search",
+   "error": null,
+   "http": 404,
+   "pages": 0,
+   "returned": 0,
+   "status": "NO_RESULTS_FOUND",
+   "utc": "2026-12-02T06:10:23Z"
+  }
+ ],
+ "utc_end": "2026-12-02T06:10:24Z",
+ "utc_start": "2026-12-02T06:10:19Z"
+}

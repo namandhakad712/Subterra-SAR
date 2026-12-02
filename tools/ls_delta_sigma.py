@@ -58,7 +58,136 @@ PAIRS = {
             "l_utc": "2026-11-04T14:05:21Z", "s_utc": "2026-11-04T14:05:21Z"},
 }
 
+# Round-6 course centre (70.30E/27.20N) was re-centred in round 9 onto the
+# western sand sheet at 70.176E/27.208N (UTM-42N easting 616.5 km = centre
+# of the 605-628 km sand-buried corridor; configs/targets.yaml). The
+# defaults below keep the historical window; --center overrides it so the
+# round-10 L+S fusion runs on the SAME window as the round-9 L-only reruns.
 CENTER_LON, CENTER_LAT, HALF_M = 70.30, 27.20, 25000.0
+# record/plate label (round 10 must not overwrite the round-7/8 provenance)
+ROUND_TAG = "round7"
+# round-10 Gate 4: render 6-panel chips for screened candidates
+WITH_CHIPS = False
+# chips-only rerun: skip the (slow) Monte Carlo, never overwrite the record
+SKIP_MC = False
+
+
+def _render_gate4_chips(pair, det, screened, lf, s_db, delta, lx, ly, epsg,
+                        chip_dir, s2_window="2026-09-01T00:00:00Z/"
+                                             "2026-12-01T00:00:00Z"):
+    """Render the 6-panel chips (S2 RGB + SWIR clay + DEM relief + S + L +
+    delta) for every screened candidate. Degrades panel-by-panel and records
+    exactly which panels were unavailable -- never a fabricated panel.
+
+    Optical panels are fetched PER CANDIDATE over its own ~5 km neighbourhood:
+    the 50 km mission window straddles MGRS rows, so no single Sentinel-2 tile
+    CONTAINS it (round-10 finding: an intersecting-only tile gave all-NaN
+    optical panels). A local box always sits inside one tile.
+    """
+    import numpy as np
+    from pyproj import Transformer
+
+    from subterra_sar.ingest.glo30 import glo30_elevation_on_grid
+    from subterra_sar.ingest.s2_optical import (
+        build_s2_panels, hillshade, search_s2)
+    from subterra_sar.physics.radiometry import lin_to_db
+    from subterra_sar.viz.diagnostic_chips import render_six_panel_chip
+
+    inv = Transformer.from_crs(int(epsg), 4326, always_xy=True)
+    w_lon, n_lat = inv.transform(float(lx[0]), float(ly[0]))
+    e_lon, s_lat = inv.transform(float(lx[-1]), float(ly[-1]))
+    win_bbox = [min(w_lon, e_lon), min(s_lat, n_lat),
+                max(w_lon, e_lon), max(s_lat, n_lat)]
+    shape = delta.shape
+    tel = {"window_bbox": [round(v, 5) for v in win_bbox],
+           "s2_datetime_range": s2_window,
+           "s2_strategy": "per-candidate local bbox (~5 km) inside one tile"}
+    panels = {}
+    try:
+        dem, dem_tel = glo30_elevation_on_grid(
+            win_bbox, np.asarray(lx, float), np.asarray(ly, float), int(epsg))
+        panels["dem_relief"] = hillshade(dem, pixel_m=20.0)
+        tel["dem"] = {"status": "OK", **dem_tel}
+    except Exception as exc:                     # noqa: BLE001
+        tel["dem"] = {"status": "FAILED", "error": f"{type(exc).__name__}: {exc}"}
+    panels.update({
+        "l_hh_db": lin_to_db(lf["HH"]),
+        "s_hh_db": s_db,
+        "delta_sigma_sub_db": delta,
+    })
+
+    ids = {s["candidate_id"] for s in screened}
+    built = []
+    s2_seen = {}
+    for cand in det["candidates"]:
+        if cand.candidate_id not in ids:
+            continue
+        ctx = {
+            "granule_label": f"{pair['l'][:34]}.. + {pair['s'][:30]}..",
+            **panels,
+        }
+        # local optical box computed from the EXACT chip crop (so panels and
+        # the overlay stay geometrically aligned)
+        rows = np.asarray(cand.skel_rows)
+        cols = np.asarray(cand.skel_cols)
+        pad_px = 64
+        r0 = max(0, int(rows.min()) - pad_px)
+        r1 = min(shape[0], int(rows.max()) + 1 + pad_px)
+        c0 = max(0, int(cols.min()) - pad_px)
+        c1 = min(shape[1], int(cols.max()) + 1 + pad_px)
+        ctx["_crop_box"] = (r0, r1, c0, c1)
+        x_west = float(lx[0]) + c0 * 20.0
+        x_east = float(lx[0]) + c1 * 20.0
+        y_north = float(ly[0]) - r0 * 20.0
+        y_south = float(ly[0]) - r1 * 20.0
+        lons, lats = inv.transform([x_west, x_east], [y_south, y_north])
+        loc_bbox = [float(min(lons)), float(min(lats)),
+                    float(max(lons)), float(max(lats))]
+        try:
+            item = search_s2(loc_bbox, s2_window, max_cloud=25.0)
+            if item is None:
+                tel.setdefault("s2", {})[cand.candidate_id] = {
+                    "status": "NO_ITEM"}
+            else:
+                s2p, s2tel = build_s2_panels(item, loc_bbox, (r1 - r0, c1 - c0))
+                valid = {k: float(np.isfinite(v).mean())
+                         for k, v in s2p.items()}
+                s2_seen[cand.candidate_id] = {"item_id": item.get("id"),
+                                              "valid_fraction": valid}
+                if s2p.get("s2_rgb") is not None:
+                    ctx["s2_rgb"] = s2p["s2_rgb"]
+                if s2p.get("s2_swir_clay") is not None:
+                    ctx["s2_swir_clay"] = s2p["s2_swir_clay"]
+                tel.setdefault("s2", {})[cand.candidate_id] = {
+                    "status": "OK", **s2tel}
+        except Exception as exc:                 # noqa: BLE001
+            tel.setdefault("s2", {})[cand.candidate_id] = {
+                "status": "FAILED", "error": f"{type(exc).__name__}: {exc}"}
+        out = Path(chip_dir) / f"{cand.candidate_id}_six_panel.png"
+        meta = render_six_panel_chip(ctx, cand, out)
+        built.append({"candidate_id": cand.candidate_id,
+                      "path": str(out.relative_to(ROOT)),
+                      "sha256": meta["sha256"],
+                      "panels_present": meta["panels_present"],
+                      "panels_missing": meta["panels_missing"]})
+    tel["chips"] = built
+    tel["n_chips"] = len(built)
+    tel["s2_panels"] = s2_seen
+    return tel
+
+
+def set_center(lon, lat, half_m=None):
+    """Override the analysis window (round 10: round-9 course subwindow)."""
+    global CENTER_LON, CENTER_LAT, HALF_M
+    CENTER_LON, CENTER_LAT = float(lon), float(lat)
+    if half_m is not None:
+        HALF_M = float(half_m)
+
+
+def set_round(tag):
+    """Route the round record + plate names (e.g. 'round10')."""
+    global ROUND_TAG
+    ROUND_TAG = str(tag)
 
 
 def _pair(tag, l_granule=None, s_granule=None, l_url=None):
@@ -71,7 +200,7 @@ def _pair(tag, l_granule=None, s_granule=None, l_url=None):
         "tag": tag, "l": lg, "s": sg, "l_url": url,
         "l_utc": base.get("l_utc"), "s_utc": base.get("s_utc"),
         "l_npz": ROOT / "data" / "live" / f"{lg}_course_subwindow_subtile.npz",
-        "stats": ROOT / "state" / f"ls_delta_round7_{tag}pair.json",
+        "stats": ROOT / "state" / f"ls_delta_{ROUND_TAG}_{tag}pair.json",
         "plate": (ROOT / "outputs" / "figures" /
                   f"thar_course_ls_samepass_{tag}_delta_plate_300dpi.png"),
     }
@@ -228,11 +357,12 @@ def stage_delta(pair):
     from subterra_sar.discovery.topology_miner import run_detection
     from subterra_sar.physics.decomposition import (
         LAMBDA_M, compact_span_power, depolarization_index,
-        filter_covariance_channels, idealized_burial_depth_m, refined_lee,
-        skin_depth, span_power, two_sided_anomaly_score,
-        two_sided_delta_sigma_sub_db)
+        dihedral_rejection_mask, filter_covariance_channels,
+        idealized_burial_depth_m, refined_lee, skin_depth, span_power,
+        two_sided_anomaly_score, two_sided_delta_sigma_sub_db)
     from subterra_sar.physics.radiometry import (
         erode_valid_mask, lin_to_db)
+    from subterra_sar.audit.truth_verifier import monte_carlo_spatial_test
 
     s_npz_path = _find_s_npz(pair["s"])
     out_l_npz = pair["l_npz"]
@@ -332,12 +462,32 @@ def stage_delta(pair):
     # two-sided indicator fractions (|delta| > 3.5 dB, both signs)
     frac_pos = float((delta > 3.5).mean())
     frac_neg = float((delta < -3.5).mean())
-    score = two_sided_anomaly_score(delta, d_vol, threshold_db=3.5)
+    # ---------------------------------------------------------------- round 9
+    # physical band-pass, NOW ACTIVE in the fusion chain (round-10 Priority 1:
+    # "run the L+S fusion WITH the round-9 gates"). Round-7/8 ran this chain
+    # WITHOUT it, so +17.4..+18.9 dB surface dihedral reflectors hijacked the
+    # 99.5th percentile. Anything brighter than -8 dB L-HH, or with
+    # |delta| > 9.5 dB, is a man-made corner reflector -- masked out before the
+    # score, the Frangi percentile and every statistic.
+    l_db_full = lin_to_db(lf["HH"])
+    rej_dihedral = dihedral_rejection_mask(delta, l_hh_db=l_db_full)
+    valid_e = erode_valid_mask(valid, 500.0)
+    valid_band = valid_e & ~rej_dihedral
+    band_tel = {
+        "delta_abs_max_db": 9.5, "l_hh_max_db": -8.0,
+        "rejected_fraction_of_eroded_valid": round(
+            float(rej_dihedral[valid_e].mean()) if valid_e.any() else 0.0, 5),
+        "valid_fraction_after": round(float(valid_band.mean()), 4),
+        "basis": "Schaber et al. 1986 dry-sand band 3.5-9.5 dB; round-9 item 2",
+    }
+    score = two_sided_anomaly_score(delta, d_vol, threshold_db=3.5,
+                                    l_hh_db=l_db_full)
+    score = np.where(valid_band, score, 0.0)
 
     geo = {"x0": float(lx[0]), "y_top": float(ly[0])}
     det = run_detection(score, np.abs(delta), d_vol, l_px, geo=geo,
                         prefix=f"THAR-LS-R8-{pair['tag']}",
-                        valid_mask=erode_valid_mask(valid, 500.0))
+                        valid_mask=valid_band)
 
     # Gate 2.5 live wiring: load the round-7 real GLO-30 orientation
     # field over the course window (data/glo30/orientation_field_...
@@ -381,6 +531,19 @@ def stage_delta(pair):
             depth = idealized_burial_depth_m(
                 abs(float(cand.mean_delta_db)), skin_depth(LAMBDA_M["L"]))
             signed = float(np.nanmean(delta[cand.skel_rows, cand.skel_cols]))
+            # round-10: Monte Carlo on the SAME composite score, N=1000.
+            # NOTE: a single-date fusion cannot establish temporal
+            # persistence; MC significance alone NEVER promotes a candidate
+            # into the verified catalog (that stays round-9's rule).
+            if SKIP_MC:
+                mc = {"n_valid": None, "p_value": None, "z_score": None}
+                vstatus = "MC_SKIPPED_CHIP_RERUN"
+            else:
+                mc = monte_carlo_spatial_test(score, cand.mask, n=1000,
+                                              seed=42)
+                vstatus = ("MC_SIGNIFICANT_SINGLE_DATE" if (
+                    mc.get("p_value") is not None and mc["p_value"] < 0.001)
+                    else "MC_NOT_SIGNIFICANT")
             screened.append({
                 **cand.to_dict(),
                 "mean_delta_signed_db": round(signed, 2),
@@ -391,7 +554,16 @@ def stage_delta(pair):
                 "depth_model": ("idealized homogeneous dry-sand two-way "
                                 "attenuation (eps'=2.55, eps''=0.012; "
                                 "Span-based |delta|, cross-pol bias "
-                                "documented)")})
+                                "documented)"),
+                "monte_carlo": {"n_valid": mc.get("n_valid"),
+                                "p_value": mc.get("p_value"),
+                                "z_score": mc.get("z_score")},
+                "verification_status": vstatus,
+                "verification_note": (
+                    "single-date same-pass fusion: inter-date temporal "
+                    "persistence needs a second same-pass L+S acquisition "
+                    "and is NOT established here -- not catalog-eligible"),
+            })
         else:
             rejections.extend(r for r in recs if r["code"] is not None)
 
@@ -437,6 +609,7 @@ def stage_delta(pair):
             "offset_db": round(offset, 3),
             "note": "delta_sigma_sub ~= 0 over featureless sand by "
                     "construction"},
+        "round9_band_pass": band_tel,
         "delta_sigma_sub_db_percentiles": {
             str(q): round(float(np.nanpercentile(delta, q)), 3) for q in qs},
         "s_hh_db_percentiles": {
@@ -475,7 +648,27 @@ def stage_delta(pair):
     out_stats = pair["stats"]
     out_plate = pair["plate"]
     out_plate_manifest = Path(str(out_plate) + ".manifest.json")
-    out_stats.write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
+    if WITH_CHIPS:
+        chip_dir = ROOT / "outputs" / "chips" / f"round10_{pair['tag']}"
+        try:
+            record["gate4_chips"] = _render_gate4_chips(
+                pair, det, screened, lf, s_db, delta, lx, ly, epsg, chip_dir)
+        except Exception as exc:                 # noqa: BLE001
+            record["gate4_chips"] = {
+                "status": "FAILED", "error": f"{type(exc).__name__}: {exc}"}
+    if SKIP_MC:
+        # chips-only rerun: write the chip block separately so the full
+        # Monte-Carlo record on disk is never replaced by a partial one
+        chip_rec = ROOT / "state" / f"ls_delta_{ROUND_TAG}_{pair['tag']}chips.json"
+        chip_rec.write_text(json.dumps({
+            "utc": utc_now(), "pair": pair["tag"],
+            "center_lon_lat": [CENTER_LON, CENTER_LAT], "half_m": HALF_M,
+            "round9_band_pass": band_tel,
+            "gate4_chips": record.get("gate4_chips"),
+        }, indent=1, sort_keys=True) + "\n")
+        print("chips-only record ->", chip_rec)
+    else:
+        out_stats.write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
     print("record ->", out_stats)
     print(json.dumps({k: record[k] for k in
                       ("indicator_calibration", "detection",
@@ -539,11 +732,35 @@ def stage_delta(pair):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["l", "delta", "all"], default="delta")
+    ap.add_argument("--stage", choices=["l", "delta", "chips", "all"],
+                    default="delta")
     ap.add_argument("--pair", choices=["033", "034"], default="033",
                     help="same-pass L/S pair (cycle tag; 033: DHDH+CRNA "
                          "2026-10-23, 034: QPDH+CRNA 2026-11-04)")
+    ap.add_argument("--center", default=None,
+                    help="'lon,lat' analysis-window centre (default 70.30,27.20; "
+                         "round-9 course window is 70.176,27.208)")
+    ap.add_argument("--half-m", type=float, default=None,
+                    help="half-width of the analysis window in metres "
+                         "(default 25000 = 50x50 km)")
+    ap.add_argument("--round", default="round7",
+                    help="record/plate label (round 10 uses 'round10' so the "
+                         "round-7/8 provenance files are preserved)")
+    ap.add_argument("--chips", action="store_true",
+                    help="render 6-panel Gate-4 diagnostic chips (S2 RGB + "
+                         "SWIR clay + GLO-30 relief + S + L + delta) for every "
+                         "screened candidate")
     args = ap.parse_args()
+    set_round(args.round)
+    global WITH_CHIPS
+    globals()["WITH_CHIPS"] = bool(args.chips or args.stage == "chips")
+    if args.center:
+        parts = [p.strip() for p in args.center.split(",")]
+        if len(parts) != 2:
+            ap.error("--center must be 'lon,lat'")
+        set_center(float(parts[0]), float(parts[1]), args.half_m)
+    elif args.half_m:
+        set_center(CENTER_LON, CENTER_LAT, args.half_m)
     token = (os.environ.get("SUBTERRA_EDL_TOKEN")
              or os.environ.get("EARTHDATA_TOKEN") or "")
     token_file = Path("/home/z/my-project/.edl_token")
@@ -553,6 +770,10 @@ def main():
     if args.stage in ("l", "all"):
         stage_l(token, pair)
     if args.stage in ("delta", "all"):
+        stage_delta(pair)
+    if args.stage == "chips":
+        global SKIP_MC
+        SKIP_MC = True
         stage_delta(pair)
 
 

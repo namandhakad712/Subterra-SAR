@@ -383,6 +383,94 @@ def build_audit_certificate(run_manifest, path):
             lines.append(f"- 300-DPI plate: `{plate}`")
         lines.append("")
 
+    r10 = run_manifest.get("round10") or {}
+    if any(r10.get(k) for k in ("priority1_same_pass_ls",
+                                "priority2_sband_depth", "memory_store",
+                                "research", "gate4_visual_review")):
+        lines.append("## 1f. Round-10 records: local workstation round "
+                     "(same-pass L+S under round-9 gates, dual-band depth, "
+                     "6-panel visual Gate 4, Agent 7/8)")
+        lines.append("")
+        if r10.get("status"):
+            lines.append(f"- Round status: **{r10['status']}**")
+        env10 = r10.get("env") or {}
+        if env10:
+            lines.append(f"- Environment: {env10.get('platform')}; tests "
+                         f"{env10.get('tests')}")
+            lines.append("")
+        ms = r10.get("memory_store") or {}
+        if ms:
+            lines.append(f"- Agent 8 memory store: {ms.get('tiers')}; "
+                         f"evolution gate {ms.get('positive_control_gate')}")
+        rs = r10.get("research") or {}
+        if rs:
+            lines.append(f"- Agent 7 claim verification: "
+                         f"{rs.get('n_verified')}/{rs.get('n_total')} VERIFIED "
+                         f"from bibliographic metadata ({rs.get('artifact')}); "
+                         f"the rest stay [UNVERIFIED] by design")
+        p1 = r10.get("priority1_same_pass_ls") or {}
+        if p1:
+            lines.append("")
+            lines.append(f"**Priority 1 — same-pass L+S fusion, "
+                         f"{p1.get('pair')}, window {p1.get('window')}**")
+            bp = p1.get("band_pass") or {}
+            if bp:
+                lines.append(f"- Round-9 band-pass ACTIVE: |delta| <= "
+                             f"{bp.get('delta_abs_max_db')} dB and L-HH <= "
+                             f"{bp.get('l_hh_max_db')} dB; rejected "
+                             f"{bp.get('rejected_fraction_of_eroded_valid')} "
+                             f"of eroded-valid pixels")
+            fn = p1.get("funnel") or {}
+            if fn:
+                lines.append(f"- Funnel: {fn.get('raw_components')} raw -> "
+                             f"{fn.get('n_candidates')} candidates -> "
+                             f"{fn.get('n_mc_significant')} MC-significant")
+            if p1.get("catalog_status"):
+                lines.append(f"- Catalog status: {p1['catalog_status']}")
+            for c in p1.get("candidates") or []:
+                lines.append(
+                    f"- `{c.get('candidate_id')}`: L={c.get('length_km')} km, "
+                    f"SI={c.get('sinuosity')}, dSig={c.get('mean_delta_db')} dB "
+                    f"({c.get('polarity')}), depth={c.get('depth_m')} m "
+                    f"IQR {c.get('depth_iqr_m')}, MC p={c.get('p_value')}")
+        p2 = r10.get("priority2_sband_depth") or {}
+        if p2:
+            lines.append("")
+            lines.append("**Priority 2 — ISRO Bhoonidhi S-band / dual-band "
+                         "burial depth**")
+            for region, rec2 in p2.items():
+                if not isinstance(rec2, dict):
+                    continue
+                cen = rec2.get("census") or {}
+                lines.append(f"- {region}: census all={cen.get('all')} "
+                             f"online={cen.get('online')}; "
+                             f"{rec2.get('conclusion')}")
+                for d in rec2.get("depths") or []:
+                    lines.append(
+                        f"  - `{d.get('candidate_id')}`: "
+                        f"depth={d.get('depth_m')} m "
+                        f"IQR {d.get('depth_iqr_m')}, "
+                        f"in-band {d.get('in_band_fraction')}, "
+                        f"median |dSig|={d.get('median_abs_delta_db')} dB")
+        g4 = r10.get("gate4_visual_review") or {}
+        if g4:
+            lines.append("")
+            lines.append(f"**Gate 4 — multimodal review** "
+                         f"(reviewer `{g4.get('reviewer_model')}`, "
+                         f"{g4.get('n_inspected')} of {g4.get('n_chips')} "
+                         f"chips individually inspected)")
+            for v, n in (g4.get("verdicts") or {}).items():
+                lines.append(f"- {v}: {n}")
+            if g4.get("note"):
+                lines.append(f"- {g4['note']}")
+        lim = r10.get("limitations") or []
+        if lim:
+            lines.append("")
+            lines.append("Round-10 limitations (recorded, not hidden):")
+            for lm in lim:
+                lines.append(f"- {lm}")
+        lines.append("")
+
     lines.append("## 2. Synthetic validation campaign (NON-FLIGHT, machinery proof)")
     lines.append("")
     lines.append("| Target | km2 scanned | raw comps | candidates | G1 rej | G2 rej | G3 rej | G4 rej | verified | MC p (best) |")
@@ -432,6 +520,9 @@ def build_audit_certificate(run_manifest, path):
         lines.append(f"- {b}")
     lines.append("")
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w") as fh:
+    # Invariant 4 + round-10 fix: the audit certificate contains unicode
+    # (>=, <->, --) that the Windows cp1252 default encoding cannot encode.
+    # Explicit UTF-8 keeps the artifact byte-deterministic and cross-platform.
+    with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines))
     return path

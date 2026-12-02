@@ -1,0 +1,397 @@
+{
+ "background_matching": {
+  "method": "median of Span_L-Span_S over dimmest tercile (featureless-sand proxy)",
+  "note": "delta_sigma_sub ~= 0 over featureless sand by construction",
+  "offset_db": -1.538
+ },
+ "center_lon_lat": [
+  70.176,
+  27.208
+ ],
+ "delta_model": "delta = 10log10(Span_L) - 10log10(Span_S), two-sided hunt |delta| > 3.5 dB (McCauley 1986 RR-1/RR-2); dimmest-tercile background matching",
+ "delta_sigma_sub_db_percentiles": {
+  "1": -3.36,
+  "25": -0.489,
+  "5": -2.291,
+  "50": 0.841,
+  "75": 2.34,
+  "95": 15.178,
+  "99": 20.074
+ },
+ "detection": {
+  "n_candidates": 11,
+  "n_screened": 11,
+  "prefilter_rejection_reasons": {
+   "LENGTH_LT_2.0KM": 47,
+   "SPUR_LT_1.5KM": 228
+  },
+  "raw_components": 286,
+  "rejection_codes": [],
+  "rejections": 0
+ },
+ "epsg": 32642,
+ "gate25": {
+  "status": "ABSTAIN_NO_ORIENTATION_FIELD"
+ },
+ "gate4_chips": {
+  "reason": "chips in this record were rendered before the per-candidate Sentinel-2 fetch fix and had s2_rgb/s2_swir_clay = UNAVAILABLE; the chips-only rerun (same round, same band-pass) supersedes them",
+  "stale_panels_missing": [
+   "s2_rgb",
+   "s2_swir_clay"
+  ],
+  "superseded_by": "state/ls_delta_round10_034chips.json"
+ },
+ "gate_trace_n": 55,
+ "half_m": 25000.0,
+ "indicator_calibration": {
+  "frac_delta_gt_plus3.5": 0.14986,
+  "frac_delta_lt_minus3.5": 0.00781,
+  "note": "round-8 two-sided indicator (replaces the fixed S<-16 dB and scene-adaptive p2.5 co-pol indicators of round 7): BOTH RR-2 bright calcrete (+delta) and RR-1 dark fill (-delta) hunted; irrigated IGNP blocks are bright in BOTH bands -> delta ~ 0 and are separated by construction",
+  "two_sided_threshold_db": 3.5
+ },
+ "l_band": {
+  "acquisition_utc": "2026-11-04T14:05:21Z",
+  "granule_id": "NISAR_L2_PR_GCOV_034_164_D_075_2005_QPDH_A_20261104T140521_20261104T140556_P05036_N_F_J_001",
+  "pixel_m": 20.0,
+  "pol_mode": "quad (QPDH)",
+  "shape": [
+   2500,
+   2500
+  ],
+  "source": "ASF (EDL bearer route)"
+ },
+ "mode": "same-pass L/S SPAN-based TWO-SIDED delta_sigma_sub (round-8 surgical fix directive items 1+3)",
+ "resample": {
+  "co_registration": "both block-mean 1x1 / 1x1 to 20 m (aligned)",
+  "l_factor": 1,
+  "l_native_posting_m": 20.0,
+  "method": "block mean (radiometric area average)",
+  "nan_filled_with_scene_median": true,
+  "s_factor": 1,
+  "s_native_posting_m": 20.0,
+  "target_posting_m": 20.0,
+  "valid_fraction": 0.9839
+ },
+ "round9_band_pass": {
+  "basis": "Schaber et al. 1986 dry-sand band 3.5-9.5 dB; round-9 item 2",
+  "delta_abs_max_db": 9.5,
+  "l_hh_max_db": -8.0,
+  "rejected_fraction_of_eroded_valid": 0.07937,
+  "valid_fraction_after": 0.9025
+ },
+ "s_band": {
+  "acquisition_utc": "2026-11-04T14:05:21Z",
+  "granule_id": "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001",
+  "pixel_m": 20.0,
+  "pol_mode": "compact",
+  "pol_note": "compact-pol co-pol covariance term RHRH mapped onto HH; background matching absorbs the systematic offset (caveat recorded)",
+  "source": "Bhoonidhi (Actions run; compact-pol CRNA)"
+ },
+ "s_hh_db_percentiles": {
+  "1": -45.82,
+  "25": -16.566,
+  "5": -40.66,
+  "50": -15.354,
+  "75": -14.246,
+  "95": -12.387,
+  "99": -10.392
+ },
+ "s_span_basis": "compact_trace_RHRH_plus_RVRV",
+ "same_pass_check": {
+  "delta_seconds": 0,
+  "l_utc": "2026-11-04T14:05:21Z",
+  "s_utc": "2026-11-04T14:05:21Z",
+  "same_pass": true
+ },
+ "screened_candidates": [
+  {
+   "azimuth_deg": 0.0,
+   "burial_depth_m": 1.29,
+   "candidate_id": "THAR-LS-R8-034-C964",
+   "component_id": 964,
+   "curvature_std_deg": 39.7434,
+   "depth_model": "idealized homogeneous dry-sand two-way attenuation (eps'=2.55, eps''=0.012; Span-based |delta|, cross-pol bias documented)",
+   "length_km": 2.814,
+   "max_perp_dev_m": 338.3,
+   "mean_d_vol": 0.251,
+   "mean_delta_sigma_sub_db": 7.06,
+   "mean_delta_signed_db": 7.06,
+   "monte_carlo": {
+    "n_valid": 1000,
+    "p_value": 0.000999000999000999,
+    "z_score": 14.32
+   },
+   "polarity_class": "RR-2_bright_calcrete_under_smooth_sand",
+   "rms_perp_dev_m": 117.7,
+   "sinuosity": 1.6751,
+   "total_path_km": 6.985,
+   "verification_note": "single-date same-pass fusion: inter-date temporal persistence needs a second same-pass L+S acquisition and is NOT established here -- not catalog-eligible",
+   "verification_status": "MC_SIGNIFICANT_SINGLE_DATE",
+   "width_cv": 0.4882,
+   "width_m": 69.1
+  },
+  {
+   "azimuth_deg": 15.1,
+   "burial_depth_m": 1.39,
+   "candidate_id": "THAR-LS-R8-034-C981",
+   "component_id": 981,
+   "curvature_std_deg": 31.666,
+   "depth_model": "idealized homogeneous dry-sand two-way attenuation (eps'=2.55, eps''=0.012; Span-based |delta|, cross-pol bias documented)",
+   "length_km": 2.521,
+   "max_perp_dev_m": 116.4,
+   "mean_d_vol": 0.3785,
+   "mean_delta_sigma_sub_db": 7.6,
+   "mean_delta_signed_db": 7.6,
+   "monte_carlo": {
+    "n_valid": 1000,
+    "p_value": 0.000999000999000999,
+    "z_score": 17.17
+   },
+   "polarity_class": "RR-2_bright_calcrete_under_smooth_sand",
+   "rms_perp_dev_m": 30.9,
+   "sinuosity": 1.217,
+   "total_path_km": 4.911,
+   "verification_note": "single-date same-pass fusion: inter-date temporal persistence needs a second same-pass L+S acquisition and is NOT established here -- not catalog-eligible",
+   "verification_status": "MC_SIGNIFICANT_SINGLE_DATE",
+   "width_cv": 0.3928,
+   "width_m": 79.0
+  },
+  {
+   "azimuth_deg": 11.6,
+   "burial_depth_m": 1.41,
+   "candidate_id": "THAR-LS-R8-034-C1119",
+   "component_id": 1119,
+   "curvature_std_deg": 29.2601,
+   "depth_model": "idealized homogeneous dry-sand two-way attenuation (eps'=2.55, eps''=0.012; Span-based |delta|, cross-pol bias documented)",
+   "length_km": 4.07,
+   "max_perp_dev_m": 133.4,
+   "mean_d_vol": 0.3276,
+   "mean_delta_sigma_sub_db": 7.67,
+   "mean_delta_signed_db": 7.67,
+   "monte_carlo": {
+    "n_valid": 1000,
+    "p_value": 0.000999000999000999,
+    "z_score": 18.72
+   },
+   "polarity_class": "RR-2_bright_calcrete_under_smooth_sand",
+   "rms_perp_dev_m": 37.8,
+   "sinuosity": 1.2009,
+   "total_path_km": 8.015,
+   "verification_note": "single-date same-pass fusion: inter-date temporal persistence needs a second same-pass L+S acquisition and is NOT established here -- not catalog-eligible",
+   "verification_status": "MC_SIGNIFICANT_SINGLE_DATE",
+   "width_cv": 0.4448,
+   "width_m": 86.1
+  },
+  {
+   "azimuth_deg": 25.4,
+   "burial_depth_m": 1.43,
+   "candidate_id": "THAR-LS-R8-034-C1256",
+   "component_id": 1256,
+   "curvature_std_deg": 36.3924,
+   "depth_model": "idealized homogeneous dry-sand two-way attenuation (eps'=2.55, eps''=0.012; Span-based |delta|, cross-pol bias documented)",
+   "length_km": 3.025,
+   "max_perp_dev_m": 374.8,
+   "mean_d_vol": 0.2377,
+   "mean_delta_sigma_sub_db": 7.8,
+   "mean_delta_signed_db": 7.8,
+   "monte_carlo": {
+    "n_valid": 1000,
+    "p_value": 0.000999000999000999,
+    "z_score": 15.45
+   },
+   "polarity_class": "RR-2_bright_calcrete_under_smooth_sand",
+   "rms_perp_dev_m": 154.3,
+   "sinuosity": 1.7522,
+   "total_path_km": 7.36,
+   "verification_note": "single-date same-pass fusion: inter-date temporal persistence needs a second same-pass L+S acquisition and is NOT established here -- not catalog-eligible",
+   "verification_status": "MC_SIGNIFICANT_SINGLE_DATE",
+   "width_cv": 0.4561,
+   "width_m": 55.7
+  },
+  {
+   "azimuth_deg": 8.3,
+   "burial_depth_m": 1.27,
+   "candidate_id": "THAR-LS-R8-034-C1360",
+   "component_id": 1360,
+   "curvature_std_deg": 33.4131,
+   "depth_model": "idealized homogeneous dry-sand two-way attenuation (eps'=2.55, eps''=0.012; Span-based |delta|, cross-pol bias documented)",
+   "length_km": 2.541,
+   "max_perp_dev_m": 133.0,
+   "mean_d_vol": 0.3373,
+   "mean_delta_sigma_sub_db": 6.95,
+   "mean_delta_signed_db": 6.95,
+   "monte_carlo": {
+    "n_valid": 1000,
+    "p_value": 0.000999000999000999,
+    "z_score": 16.64
+   },
+   "polarity_class": "RR-2_bright_calcrete_under_smooth_sand",
+   "rms_perp_dev_m": 46.8,
+   "sinuosity": 1.2207,
+   "total_path_km": 5.606,
+   "verification_note": "single-date same-pass fusion: inter-date temporal persistence needs a second same-pass L+S acquisition and is NOT established here -- not catalog-eligible",
+   "verification_status": "MC_SIGNIFICANT_SINGLE_DATE",
+   "width_cv": 0.4212,
+   "width_m": 68.0
+  },
+  {
+   "azimuth_deg": 22.6,
+   "burial_depth_m": 1.43,
+   "candidate_id": "THAR-LS-R8-034-C1493",
+   "component_id": 1493,
+   "curvature_std_deg": 36.7529,
+   "depth_model": "idealized homogeneous dry-sand two-way attenuation (eps'=2.55, eps''=0.012; Span-based |delta|, cross-pol bias documented)",
+   "length_km": 2.188,
+   "max_perp_dev_m": 171.7,
+   "mean_d_vol": 0.2253,
+   "mean_delta_sigma_sub_db": 7.8,
+   "mean_delta_signed_db": 7.8,
+   "monte_carlo": {
+    "n_valid": 1000,
+    "p_value": 0.000999000999000999,
+    "z_score": 13.21
+   },
+   "polarity_class": "RR-2_bright_calcrete_under_smooth_sand",
+   "rms_perp_dev_m": 54.7,
+   "sinuosity": 1.4025,
+   "total_path_km": 6.041,
+   "verification_note": "single-date same-pass fusion: inter-date temporal persistence needs a second same-pass L+S acquisition and is NOT established here -- not catalog-eligible",
+   "verification_status": "MC_SIGNIFICANT_SINGLE_DATE",
+   "width_cv": 0.4365,
+   "width_m": 58.4
+  },
+  {
+   "azimuth_deg": 21.3,
+   "burial_depth_m": 1.38,
+   "candidate_id": "THAR-LS-R8-034-C1625",
+   "component_id": 1625,
+   "curvature_std_deg": 32.1548,
+   "depth_model": "idealized homogeneous dry-sand two-way attenuation (eps'=2.55, eps''=0.012; Span-based |delta|, cross-pol bias documented)",
+   "length_km": 2.443,
+   "max_perp_dev_m": 129.6,
+   "mean_d_vol": 0.384,
+   "mean_delta_sigma_sub_db": 7.53,
+   "mean_delta_signed_db": 7.53,
+   "monte_carlo": {
+    "n_valid": 1000,
+    "p_value": 0.000999000999000999,
+    "z_score": 19.63
+   },
+   "polarity_class": "RR-2_bright_calcrete_under_smooth_sand",
+   "rms_perp_dev_m": 38.9,
+   "sinuosity": 1.265,
+   "total_path_km": 3.789,
+   "verification_note": "single-date same-pass fusion: inter-date temporal persistence needs a second same-pass L+S acquisition and is NOT established here -- not catalog-eligible",
+   "verification_status": "MC_SIGNIFICANT_SINGLE_DATE",
+   "width_cv": 0.4197,
+   "width_m": 79.7
+  },
+  {
+   "azimuth_deg": 9.5,
+   "burial_depth_m": 1.37,
+   "candidate_id": "THAR-LS-R8-034-C1872",
+   "component_id": 1872,
+   "curvature_std_deg": 34.2474,
+   "depth_model": "idealized homogeneous dry-sand two-way attenuation (eps'=2.55, eps''=0.012; Span-based |delta|, cross-pol bias documented)",
+   "length_km": 4.213,
+   "max_perp_dev_m": 205.0,
+   "mean_d_vol": 0.3625,
+   "mean_delta_sigma_sub_db": 7.47,
+   "mean_delta_signed_db": 7.47,
+   "monte_carlo": {
+    "n_valid": 1000,
+    "p_value": 0.000999000999000999,
+    "z_score": 20.64
+   },
+   "polarity_class": "RR-2_bright_calcrete_under_smooth_sand",
+   "rms_perp_dev_m": 43.7,
+   "sinuosity": 1.2368,
+   "total_path_km": 8.856,
+   "verification_note": "single-date same-pass fusion: inter-date temporal persistence needs a second same-pass L+S acquisition and is NOT established here -- not catalog-eligible",
+   "verification_status": "MC_SIGNIFICANT_SINGLE_DATE",
+   "width_cv": 0.5028,
+   "width_m": 83.3
+  },
+  {
+   "azimuth_deg": 176.6,
+   "burial_depth_m": 1.42,
+   "candidate_id": "THAR-LS-R8-034-C2134",
+   "component_id": 2134,
+   "curvature_std_deg": 41.2394,
+   "depth_model": "idealized homogeneous dry-sand two-way attenuation (eps'=2.55, eps''=0.012; Span-based |delta|, cross-pol bias documented)",
+   "length_km": 2.261,
+   "max_perp_dev_m": 208.0,
+   "mean_d_vol": 0.2394,
+   "mean_delta_sigma_sub_db": 7.75,
+   "mean_delta_signed_db": 7.75,
+   "monte_carlo": {
+    "n_valid": 1000,
+    "p_value": 0.000999000999000999,
+    "z_score": 12.41
+   },
+   "polarity_class": "RR-2_bright_calcrete_under_smooth_sand",
+   "rms_perp_dev_m": 68.6,
+   "sinuosity": 2.2129,
+   "total_path_km": 4.874,
+   "verification_note": "single-date same-pass fusion: inter-date temporal persistence needs a second same-pass L+S acquisition and is NOT established here -- not catalog-eligible",
+   "verification_status": "MC_SIGNIFICANT_SINGLE_DATE",
+   "width_cv": 0.4249,
+   "width_m": 63.6
+  },
+  {
+   "azimuth_deg": 4.6,
+   "burial_depth_m": 1.45,
+   "candidate_id": "THAR-LS-R8-034-C2606",
+   "component_id": 2606,
+   "curvature_std_deg": 25.0705,
+   "depth_model": "idealized homogeneous dry-sand two-way attenuation (eps'=2.55, eps''=0.012; Span-based |delta|, cross-pol bias documented)",
+   "length_km": 2.031,
+   "max_perp_dev_m": 303.7,
+   "mean_d_vol": 0.2476,
+   "mean_delta_sigma_sub_db": 7.93,
+   "mean_delta_signed_db": 7.93,
+   "monte_carlo": {
+    "n_valid": 1000,
+    "p_value": 0.000999000999000999,
+    "z_score": 12.3
+   },
+   "polarity_class": "RR-2_bright_calcrete_under_smooth_sand",
+   "rms_perp_dev_m": 110.6,
+   "sinuosity": 1.3499,
+   "total_path_km": 4.551,
+   "verification_note": "single-date same-pass fusion: inter-date temporal persistence needs a second same-pass L+S acquisition and is NOT established here -- not catalog-eligible",
+   "verification_status": "MC_SIGNIFICANT_SINGLE_DATE",
+   "width_cv": 0.3905,
+   "width_m": 59.6
+  },
+  {
+   "azimuth_deg": 20.6,
+   "burial_depth_m": 1.39,
+   "candidate_id": "THAR-LS-R8-034-C3031",
+   "component_id": 3031,
+   "curvature_std_deg": 31.7787,
+   "depth_model": "idealized homogeneous dry-sand two-way attenuation (eps'=2.55, eps''=0.012; Span-based |delta|, cross-pol bias documented)",
+   "length_km": 2.12,
+   "max_perp_dev_m": 121.5,
+   "mean_d_vol": 0.3187,
+   "mean_delta_sigma_sub_db": 7.58,
+   "mean_delta_signed_db": 7.58,
+   "monte_carlo": {
+    "n_valid": 1000,
+    "p_value": 0.000999000999000999,
+    "z_score": 17.04
+   },
+   "polarity_class": "RR-2_bright_calcrete_under_smooth_sand",
+   "rms_perp_dev_m": 37.0,
+   "sinuosity": 1.2404,
+   "total_path_km": 4.434,
+   "verification_note": "single-date same-pass fusion: inter-date temporal persistence needs a second same-pass L+S acquisition and is NOT established here -- not catalog-eligible",
+   "verification_status": "MC_SIGNIFICANT_SINGLE_DATE",
+   "width_cv": 0.4412,
+   "width_m": 79.1
+  }
+ ],
+ "status": "OK",
+ "utc": "2026-12-01T18:01:16Z",
+ "window": "course_subwindow"
+}

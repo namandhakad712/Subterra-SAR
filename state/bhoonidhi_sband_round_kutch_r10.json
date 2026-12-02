@@ -1,0 +1,145 @@
+{
+ "aoi_bbox": [
+  69.4,
+  23.85,
+  70.2,
+  24.4
+ ],
+ "census": {
+  "all": 35,
+  "online": 35
+ },
+ "census_file": "state\\bhoonidhi_sband_census_kutch_r10.json",
+ "collection": "NISAR_SSAR_GCOV",
+ "datetime_range": "2026-09-01T00:00:00Z/2026-12-01T23:59:59Z",
+ "download_selection": {
+  "missing_from_census": [],
+  "note": "explicit --item-ids honored (same-pass L+S pairing / frame selection)",
+  "requested": [
+   "NISAR_S2_PR_GCOV_034_041_A_014_3700_DHNA_A_20261027T004446_20261027T004523_P00500_M_F_I_001"
+  ],
+  "selected": [
+   "NISAR_S2_PR_GCOV_034_041_A_014_3700_DHNA_A_20261027T004446_20261027T004523_P00500_M_F_I_001"
+  ]
+ },
+ "downloads": [
+  {
+   "download": {
+    "attempts": 2,
+    "bytes": 12502114816,
+    "collection": "NISAR_SSAR_GCOV",
+    "endpoint": "/download",
+    "http": 200,
+    "item_id": "NISAR_S2_PR_GCOV_034_041_A_014_3700_DHNA_A_20261027T004446_20261027T004523_P00500_M_F_I_001",
+    "resumed_from_bytes": 9461301248,
+    "seconds": 1178.466,
+    "sha256": "74b78c7933f702b5617522b48ece9f8c4f461d222c2ae67cd95f22eccb93845c",
+    "utc": "2026-12-02T05:33:29Z"
+   },
+   "item_id": "NISAR_S2_PR_GCOV_034_041_A_014_3700_DHNA_A_20261027T004446_20261027T004523_P00500_M_F_I_001",
+   "subtiles": {
+    "aoi_bbox": {
+     "epsg": 32642,
+     "granule_id": "NISAR_S2_PR_GCOV_034_041_A_014_3700_DHNA_A_20261027T004446_20261027T004523_P00500_M_F_I_001",
+     "hh_db_p1_p99": [
+      -23.907371819154314,
+      -3.2856328442711797
+     ],
+     "path": "data\\bhoonidhi\\NISAR_S2_PR_GCOV_034_041_A_014_3700_DHNA_A_20261027T004446_20261027T004523_P00500_M_F_I_001_aoi_bbox_subtile.npz",
+     "pol_mode": "full",
+     "pol_note": null,
+     "sha256": "a74030e22b18bb2e1f935396777aa509e145a784236afc67b37bba0dbecd60e6",
+     "shape": [
+      8128,
+      8128
+     ],
+     "status": "OK",
+     "valid_fraction": 1.0
+    },
+    "course_subwindow": {
+     "epsg": 32642,
+     "granule_id": "NISAR_S2_PR_GCOV_034_041_A_014_3700_DHNA_A_20261027T004446_20261027T004523_P00500_M_F_I_001",
+     "hh_db_p1_p99": [
+      -24.051409540090773,
+      -4.2981062032023685
+     ],
+     "path": "data\\bhoonidhi\\NISAR_S2_PR_GCOV_034_041_A_014_3700_DHNA_A_20261027T004446_20261027T004523_P00500_M_F_I_001_course_subwindow_subtile.npz",
+     "pol_mode": "full",
+     "pol_note": null,
+     "sha256": "0f31ece488e3aae381c9921fa98c32f2d9ab5004f8a1086b870fca54198631e0",
+     "shape": [
+      5000,
+      5000
+     ],
+     "status": "OK",
+     "valid_fraction": 1.0
+    }
+   }
+  }
+ ],
+ "extraction_windows": [
+  {
+   "center_lat": 24.125,
+   "center_lon": 69.8,
+   "half_m": 25000.0,
+   "label": "course_subwindow"
+  },
+  {
+   "center_lat": 24.125,
+   "center_lon": 69.80000000000001,
+   "half_m": 40638.74292015581,
+   "label": "aoi_bbox"
+  }
+ ],
+ "mode": "best-granule",
+ "status": "OK",
+ "target": "kutch_northern_margin",
+ "telemetry_redacted": [
+  {
+   "endpoint": "/auth/token",
+   "expires_in": 1200,
+   "http": 200,
+   "status": "OK",
+   "token_type": "Bearer",
+   "utc": "2026-12-02T05:07:09Z"
+  },
+  {
+   "collections": [
+    "NISAR_SSAR_GCOV"
+   ],
+   "endpoint": "/data/search",
+   "error": null,
+   "http": 200,
+   "pages": 1,
+   "returned": 35,
+   "status": "OK",
+   "utc": "2026-12-02T05:07:09Z"
+  },
+  {
+   "collections": [
+    "NISAR_SSAR_GCOV"
+   ],
+   "endpoint": "/data/search",
+   "error": null,
+   "http": 200,
+   "pages": 1,
+   "returned": 35,
+   "status": "OK",
+   "utc": "2026-12-02T05:07:13Z"
+  },
+  {
+   "attempts": 2,
+   "bytes": 12502114816,
+   "collection": "NISAR_SSAR_GCOV",
+   "endpoint": "/download",
+   "http": 200,
+   "item_id": "NISAR_S2_PR_GCOV_034_041_A_014_3700_DHNA_A_20261027T004446_20261027T004523_P00500_M_F_I_001",
+   "resumed_from_bytes": 9461301248,
+   "seconds": 1178.466,
+   "sha256": "74b78c7933f702b5617522b48ece9f8c4f461d222c2ae67cd95f22eccb93845c",
+   "utc": "2026-12-02T05:33:29Z"
+  }
+ ],
+ "utc_end": "2026-12-02T05:34:45Z",
+ "utc_start": "2026-12-02T05:07:08Z"
+}

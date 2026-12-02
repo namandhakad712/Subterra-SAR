@@ -189,6 +189,15 @@ def main():
                              "to the full AOI bbox")
     parser.add_argument("--config", default=os.path.join(
         _ROOT, "configs", "targets.yaml"))
+    parser.add_argument("--census-file", default=None,
+                        help="path (repo-relative or absolute) for the census "
+                             "JSON; defaults to state/bhoonidhi_sband_census.json "
+                             "(round 10: per-AOI censuses so Thar is not "
+                             "overwritten when probing Kutch / Wadi Howar)")
+    parser.add_argument("--record-file", default=None,
+                        help="path for the round record JSON (default "
+                             "state/bhoonidhi_sband_round.json); round 10 uses "
+                             "one record per AOI")
     args = parser.parse_args()
 
     target = _load_target(args.target, args.config)
@@ -222,11 +231,16 @@ def main():
             "online_features": summarize_features(feats_online),
             "telemetry": {"all": tele_all, "online_only": tele_online},
         }
-        with open(os.path.join(state_dir, "bhoonidhi_sband_census.json"),
-                  "w") as fh:
+        census_path = (args.census_file
+                       or os.path.join(state_dir,
+                                       "bhoonidhi_sband_census.json"))
+        if not os.path.isabs(census_path):
+            census_path = os.path.join(_ROOT, census_path)
+        os.makedirs(os.path.dirname(census_path), exist_ok=True)
+        with open(census_path, "w") as fh:
             json.dump(census, fh, indent=1, sort_keys=True)
         round_rec["census"] = dict(census["counts"])
-        round_rec["census_file"] = "state/bhoonidhi_sband_census.json"
+        round_rec["census_file"] = os.path.relpath(census_path, _ROOT)
 
         picks = []
         if args.mode == "best-granule":
@@ -317,8 +331,18 @@ def main():
                     except Exception:  # noqa: BLE001
                         pass
             finally:
-                if os.path.exists(h5_path):
+                # round-10: keep a partial granule when the transfer was
+                # interrupted, so the next call RESUMES it with a Range
+                # request instead of re-downloading GBs from zero. Only a
+                # completed extraction (or a fatal 404) clears the file.
+                keep = bool(os.path.exists(h5_path)) and (
+                    entry.get("status") == "FAILED"
+                    and isinstance(entry.get("error"), str)
+                    and "DOWNLOAD_INTERRUPTED" in entry["error"])
+                if os.path.exists(h5_path) and not keep:
                     os.remove(h5_path)  # bounded runner disk
+                elif keep:
+                    entry["partial_bytes_kept"] = os.path.getsize(h5_path)
     except BhoonidhiError as exc:
         round_rec["status"] = "BHOO_ERROR"
         round_rec["error"] = {"code": exc.code,
@@ -330,8 +354,12 @@ def main():
     finally:
         round_rec["utc_end"] = utc_now()
         round_rec["telemetry_redacted"] = client.telemetry
-        with open(os.path.join(state_dir, "bhoonidhi_sband_round.json"),
-                  "w") as fh:
+        rec_path = args.record_file or os.path.join(
+            state_dir, "bhoonidhi_sband_round.json")
+        if not os.path.isabs(rec_path):
+            rec_path = os.path.join(_ROOT, rec_path)
+        os.makedirs(os.path.dirname(rec_path), exist_ok=True)
+        with open(rec_path, "w") as fh:
             json.dump(round_rec, fh, indent=1, sort_keys=True)
         try:
             client.logout()

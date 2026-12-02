@@ -241,15 +241,36 @@ def gate4_multimodal_review(cand, ctx, chip_dir=None):
     if s_db is not None:
         seam, jump, thresh, seam_col = _detect_swath_seam(s_db)
     grid, grid_metrics = _detect_agricultural_grid(ctx.get("ndvi"))
+
+    # Round-10: a REAL multimodal review, when one has been recorded for
+    # this chip (state/gate4_visual_review.jsonl), is authoritative. The
+    # deterministic surrogate below stays as the no-VLM fallback and its
+    # substitution is always logged (round-9 behaviour preserved).
+    review = ctx.get("vision_review")
     metrics.update({
         "swath_seam_jump_db": round(jump, 3),
         "swath_seam_threshold_db": round(thresh, 3),
         "swath_seam_column": seam_col,
         "agricultural_grid": grid_metrics or False,
-        "vlm_mode": ("VLM_ADVERSARIAL_REVIEW" if ctx.get("vlm_api_configured")
+        "vlm_mode": ("MULTIMODAL_VISUAL_REVIEW" if review
                      else "DETERMINISTIC_SURROGATE_NO_VLM_API"),
         "chip_path": str(chip_path) if chip_path else None,
     })
+    if review:
+        metrics.update({
+            "reviewer_model": review.get("reviewer_model"),
+            "prompt_sha256": review.get("prompt_sha256"),
+            "visual_verdict": review.get("verdict"),
+            "visual_reason": review.get("reason"),
+            "panel_notes": review.get("panel_notes") or {},
+        })
+        verdict = str(review.get("verdict", "abstain")).lower()
+        if verdict == "reject":
+            return False, _record(cand, "GATE4", "VISUAL_REVIEW_REJECT", metrics)
+        if verdict == "accept":
+            return True, _record(cand, "GATE4", None, metrics)
+        # abstain: never silently promote -- keep the surrogate's guards
+        metrics["visual_abstain"] = True
     if seam:
         return False, _record(cand, "GATE4", "SENSOR_SWATH_SEAM", metrics)
     if grid:

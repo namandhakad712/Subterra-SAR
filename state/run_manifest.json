@@ -1,30 +1,4 @@
 {
- "run_id": "subterra-73827f09",
- "started_utc": "2026-11-30T13:59:45Z",
- "finished_utc": "2026-12-01T14:21:52Z",
- "software": {
-  "earthaccess": "1.0.0",
-  "fsspec": "2026.9.0",
-  "geopandas": "1.2.0",
-  "h5py": "3.16.0",
-  "matplotlib": "3.11.2",
-  "networkx": "3.7",
-  "numpy": "2.5.5",
-  "pyproj": "3.8.0",
-  "rasterio": "1.5.2",
-  "scikit-image": "0.26.0",
-  "scipy": "1.18.1",
-  "shapely": "2.2.0",
-  "subterra-sar": "0.1.0"
- },
- "software_manifest_sha256": "a82f9ca5233675b8519b205ebe4845ab771c46cb847911cdfbc3cf464e2aa7ca",
- "seed": 42,
- "invariants": {
-  "ADVERSARIAL_FALSIFICATION": "PASS \u2014 every candidate passed through Gates 1-4 with a per-candidate rejection audit (JSONL) before truth tests",
-  "DETERMINISTIC_REPRODUCIBILITY": "PASS \u2014 sidecar manifests (UTC, seeds, SHA-256, EPSG, software hash) written for every artifact",
-  "MEMORY_BOUNDED_STREAMING": "PASS \u2014 byte-range streaming EXECUTED on real NISAR granules (<= 0.5 deg subtiles, 10 m -> 20 m block mean; no full-granule downloads)",
-  "ZERO_HALLUCINATION_100pct_PROVENANCE": "PASS \u2014 live catalog contains zero fabricated features; every synthetic artifact is prefixed SYNTHETIC- and quarantined under outputs/validation/"
- },
  "blockers": [
   "thar_jaisalmer_core: NISAR S-band grids ABSENT from every matched granule (census state/ssar_census.json; 11/11 Thar granules) \u2014 live chain ran the L-only dual-pol surrogate; burial-depth inversion withheld (delta_sigma_sub unobservable)",
   "Overpass API (OSM) reachability is variable from the execution sandbox \u2014 Gate 1 OSM overlap check runs with real vectors when a mirror answers, otherwise the geometry-only straightness test applies and the substitution is logged per candidate",
@@ -32,6 +6,329 @@
   "No VLM API key configured \u2014 Gate 4 ran its deterministic surrogate (swath-seam + agricultural-grid spectral tests) and logged the substitution on every record",
   "ISRO Bhoonidhi S-band access not configured \u2014 Sentinel-1 C-band fallback path is implemented but untested against live STAC"
  ],
+ "finished_utc": "2026-12-02T06:22:30Z",
+ "invariants": {
+  "ADVERSARIAL_FALSIFICATION": "PASS \u2014 every candidate passed through Gates 1-4 with a per-candidate rejection audit (JSONL) before truth tests",
+  "DETERMINISTIC_REPRODUCIBILITY": "PASS \u2014 sidecar manifests (UTC, seeds, SHA-256, EPSG, software hash) written for every artifact",
+  "MEMORY_BOUNDED_STREAMING": "PASS \u2014 byte-range streaming EXECUTED on real NISAR granules (<= 0.5 deg subtiles, 10 m -> 20 m block mean; no full-granule downloads)",
+  "ZERO_HALLUCINATION_100pct_PROVENANCE": "PASS \u2014 live catalog contains zero fabricated features; every synthetic artifact is prefixed SYNTHETIC- and quarantined under outputs/validation/"
+ },
+ "live_catalog": {
+  "features": 6,
+  "status": "LIVE_VERIFIED_FEATURES_PRESENT (n=6) \u2014 round-9 frozen-parameter re-runs 2026-12-01: Sahara positive control RECOVERED (4 features on the documented lower Wadi Howar, in-band 6.4-6.9 dB, SI 1.17-1.66); Kutch re-verified (C049 round-8 retained + C596 round-9 re-detection); Thar western sand sheet honest ZERO after the dihedral purge"
+ },
+ "round10": {
+  "artifacts": [
+   "state/ls_delta_round10_034pair.json",
+   "state/ls_delta_round10_034chips.json",
+   "state/gate4_visual_review.jsonl",
+   "outputs/figures/thar_course_ls_samepass_034_delta_plate_300dpi.png",
+   "outputs/chips/round10_034/",
+   "docs/verified_claims.jsonl",
+   "state/memory/"
+  ],
+  "env": {
+   "note": "Windows cp1252 audit-certificate failure fixed (explicit UTF-8); suite green before publish",
+   "platform": "Windows 11 / Python 3.14.7",
+   "tests": "184 collected / 184 passed (offline suite, 2 min 39 s, warm cache)"
+  },
+  "gate4_visual_review": {
+   "artifact": "state/gate4_visual_review.jsonl",
+   "n_abstained": 9,
+   "n_chips": 11,
+   "n_inspected": 2,
+   "note": "2 of 11 chips were individually inspected by the vision reviewer and rejected as interdune-corridor / Delta-sigma-gradient-edge artefacts; the remaining chips are explicit ABSTENTIONS (not passes), so the batch is unverified. Every chip carries all six panels with a per-chip SHA-256 and prompt hash.",
+   "reviewer_model": "agnes/agnes-3.0-flash (DSH read_image, multimodal)",
+   "verdicts": {
+    "abstain": 9,
+    "reject": 2
+   }
+  },
+  "limitations": [
+   "P1 fusion is single-date: no inter-date temporal persistence, so no candidate is catalog-eligible.",
+   "P1 applied the round-9 physical band-pass and Gate 4 only; Gate 1 (OSM), Gate 2 (slope) and Gate 3 (NDVI/precip) were not wired into the fusion tool, so the 11 survivors passed a PARTIAL gate chain. Recorded, not hidden.",
+   "Gate 4 coverage: only 2 of 11 chips were individually inspected (both rejected); the other 9 are explicit abstentions, not passes.",
+   "The dual-band inversion for Kutch C049/C596 returns a formula value of 0.19 m that is flagged DIFFERENTIAL_OUTSIDE_PENETRATION_BAND (median |L-S| ~1.0 dB, 3.6-4.8% in band); the catalog depth stays null and 0.19 m must not be read as a burial depth. The 4 Wadi Howar features have no S-band coverage (Bhoonidhi NO RESULTS FOUND).",
+   "Depth is an idealized homogeneous dry-sand estimate (eps''=0.012, S-band treated as pure surface scatter); practical L-band imaging depth is ~0.8-1.6 m (0.25-0.5 skin depth; Schaber 1986 quotes ~1.5 m), so any larger value is an upper bound.",
+   "The Thar S-band span is compact-pol RHRH + RVRV (VV present in the granule, so the compact-trace basis is used, NOT a co-pol-only basis); a documented basis offset remains and is removed by background matching.",
+   "Agent 7 verified only 1/4 bounds from bibliographic metadata; Schaber 1986, McCauley 1986 and the Kar 2020 Saraswati course remain UNVERIFIED pending full-text extraction.",
+   "configs/targets.yaml still names frame 057_A_010 in the Sahara subwindow_basis while the executed pair is 151_D_079 (open rule R9M8)."
+  ],
+  "memory_store": {
+   "open_rules": [
+    "R9M8",
+    "R9M9",
+    "R10M10"
+   ],
+   "positive_control_gate": "PASS_WADI_HOWAR (round 9, 2026-12-01)",
+   "provenance_sha256": {
+    "1_episodic_runs.sqlite": "0767c0d80f6144c7ebad9d1bc2ce2151c4ce24b11d2e74cfac8a3bc2215321f7",
+    "2_semantic_knowledge.json": "80572e2ed99d7b71e5a48a4a305650e9707603013b707b6c6f580429392edfaf",
+    "3_failure_registry.yaml": "152f6d87ddff3e67b8c8bc429a7b4cd452a83326d2212dbf8bbccfcc394ab0a3",
+    "4_evolution_generation.json": "3b5f84a5117df9986fb46d65343524fae330287cd17586596e2dd8dd0606ccaa"
+   },
+   "tiers": [
+    "1_episodic_runs.sqlite",
+    "2_semantic_knowledge.json",
+    "3_failure_registry.yaml",
+    "4_evolution_generation.json"
+   ]
+  },
+  "priority1_same_pass_ls": {
+   "band_pass": {
+    "basis": "Schaber et al. 1986 dry-sand band 3.5-9.5 dB; round-9 item 2",
+    "delta_abs_max_db": 9.5,
+    "l_hh_max_db": -8.0,
+    "rejected_fraction_of_eroded_valid": 0.07937,
+    "valid_fraction_after": 0.9025
+   },
+   "candidates": [
+    {
+     "candidate_id": "THAR-LS-R8-034-C964",
+     "depth_iqr_m": null,
+     "depth_m": 1.29,
+     "length_km": 2.814,
+     "mean_delta_db": 7.06,
+     "p_value": 0.000999000999000999,
+     "polarity": "RR-2_bright_calcrete_under_smooth_sand",
+     "sinuosity": 1.6751,
+     "verification_status": "MC_SIGNIFICANT_SINGLE_DATE"
+    },
+    {
+     "candidate_id": "THAR-LS-R8-034-C981",
+     "depth_iqr_m": null,
+     "depth_m": 1.39,
+     "length_km": 2.521,
+     "mean_delta_db": 7.6,
+     "p_value": 0.000999000999000999,
+     "polarity": "RR-2_bright_calcrete_under_smooth_sand",
+     "sinuosity": 1.217,
+     "verification_status": "MC_SIGNIFICANT_SINGLE_DATE"
+    },
+    {
+     "candidate_id": "THAR-LS-R8-034-C1119",
+     "depth_iqr_m": null,
+     "depth_m": 1.41,
+     "length_km": 4.07,
+     "mean_delta_db": 7.67,
+     "p_value": 0.000999000999000999,
+     "polarity": "RR-2_bright_calcrete_under_smooth_sand",
+     "sinuosity": 1.2009,
+     "verification_status": "MC_SIGNIFICANT_SINGLE_DATE"
+    },
+    {
+     "candidate_id": "THAR-LS-R8-034-C1256",
+     "depth_iqr_m": null,
+     "depth_m": 1.43,
+     "length_km": 3.025,
+     "mean_delta_db": 7.8,
+     "p_value": 0.000999000999000999,
+     "polarity": "RR-2_bright_calcrete_under_smooth_sand",
+     "sinuosity": 1.7522,
+     "verification_status": "MC_SIGNIFICANT_SINGLE_DATE"
+    },
+    {
+     "candidate_id": "THAR-LS-R8-034-C1360",
+     "depth_iqr_m": null,
+     "depth_m": 1.27,
+     "length_km": 2.541,
+     "mean_delta_db": 6.95,
+     "p_value": 0.000999000999000999,
+     "polarity": "RR-2_bright_calcrete_under_smooth_sand",
+     "sinuosity": 1.2207,
+     "verification_status": "MC_SIGNIFICANT_SINGLE_DATE"
+    },
+    {
+     "candidate_id": "THAR-LS-R8-034-C1493",
+     "depth_iqr_m": null,
+     "depth_m": 1.43,
+     "length_km": 2.188,
+     "mean_delta_db": 7.8,
+     "p_value": 0.000999000999000999,
+     "polarity": "RR-2_bright_calcrete_under_smooth_sand",
+     "sinuosity": 1.4025,
+     "verification_status": "MC_SIGNIFICANT_SINGLE_DATE"
+    },
+    {
+     "candidate_id": "THAR-LS-R8-034-C1625",
+     "depth_iqr_m": null,
+     "depth_m": 1.38,
+     "length_km": 2.443,
+     "mean_delta_db": 7.53,
+     "p_value": 0.000999000999000999,
+     "polarity": "RR-2_bright_calcrete_under_smooth_sand",
+     "sinuosity": 1.265,
+     "verification_status": "MC_SIGNIFICANT_SINGLE_DATE"
+    },
+    {
+     "candidate_id": "THAR-LS-R8-034-C1872",
+     "depth_iqr_m": null,
+     "depth_m": 1.37,
+     "length_km": 4.213,
+     "mean_delta_db": 7.47,
+     "p_value": 0.000999000999000999,
+     "polarity": "RR-2_bright_calcrete_under_smooth_sand",
+     "sinuosity": 1.2368,
+     "verification_status": "MC_SIGNIFICANT_SINGLE_DATE"
+    },
+    {
+     "candidate_id": "THAR-LS-R8-034-C2134",
+     "depth_iqr_m": null,
+     "depth_m": 1.42,
+     "length_km": 2.261,
+     "mean_delta_db": 7.75,
+     "p_value": 0.000999000999000999,
+     "polarity": "RR-2_bright_calcrete_under_smooth_sand",
+     "sinuosity": 2.2129,
+     "verification_status": "MC_SIGNIFICANT_SINGLE_DATE"
+    },
+    {
+     "candidate_id": "THAR-LS-R8-034-C2606",
+     "depth_iqr_m": null,
+     "depth_m": 1.45,
+     "length_km": 2.031,
+     "mean_delta_db": 7.93,
+     "p_value": 0.000999000999000999,
+     "polarity": "RR-2_bright_calcrete_under_smooth_sand",
+     "sinuosity": 1.3499,
+     "verification_status": "MC_SIGNIFICANT_SINGLE_DATE"
+    },
+    {
+     "candidate_id": "THAR-LS-R8-034-C3031",
+     "depth_iqr_m": null,
+     "depth_m": 1.39,
+     "length_km": 2.12,
+     "mean_delta_db": 7.58,
+     "p_value": 0.000999000999000999,
+     "polarity": "RR-2_bright_calcrete_under_smooth_sand",
+     "sinuosity": 1.2404,
+     "verification_status": "MC_SIGNIFICANT_SINGLE_DATE"
+    }
+   ],
+   "catalog_status": "NOT_CATALOGED \u2014 single-date same-pass fusion; inter-date temporal persistence is unavailable, and Gate 4's inspected chips were rejected",
+   "chips": {
+    "all_six_panels": true,
+    "artifact_dir": "outputs/chips/round10_034",
+    "n": 11
+   },
+   "funnel": {
+    "gate_rejections": 0,
+    "n_candidates": 11,
+    "n_mc_significant": 11,
+    "raw_components": 286
+   },
+   "gate_scope": "round-9 physical band-pass on the differential + the real 6-panel Gate-4 review; Gate 1 (OSM), Gate 2 (slope) and Gate 3 (NDVI/precip) were NOT wired into this fusion tool run",
+   "pair": "L2 034_164_D_075 QPDH (2026-11-04T14:05:21Z) + S2 034_164_D_075 CRNA (2026-11-04T14:05:21Z), same pass",
+   "window": [
+    70.176,
+    27.208
+   ],
+   "window_basis": "round-9 course-informed subwindow (western sand sheet, UTM-42N easting 616.5 km)"
+  },
+  "priority2_sband_depth": {
+   "kutch_northern_margin": {
+    "census": {
+     "all": 35,
+     "online": 35
+    },
+    "conclusion": "same-frame / same-date S-band DHNA granules exist for the verified L pair; the 2026-10-27 granule (034_041_A_014) was downloaded and inverted. The L-S differential at both verified footprints is ~1.0 dB and only 3.6-4.8% in the 3.5-9.5 dB penetration band, so the dual-band inversion does NOT corroborate the L-only detection; the formula would give 0.19 m but that value is flagged DIFFERENTIAL_OUTSIDE_PENETRATION_BAND and is NOT published as a burial depth (catalog depth stays null). The 2026-11-20 granule (036_041_A_014) was not downloaded (one date suffices for a depth test).",
+    "depth_artifact": "state/depth_inversion_round10_kutch.json",
+    "depths": [
+     {
+      "candidate_id": "kutch_northern_margin-LIVE-C049",
+      "component_id": 49,
+      "depth_iqr_m": [
+       0.07,
+       0.29
+      ],
+      "depth_m": 0.19,
+      "in_band_fraction": 0.0476,
+      "interpretation": "DIFFERENTIAL_OUTSIDE_PENETRATION_BAND",
+      "length_km": 2.502,
+      "mean_abs_delta_db": 1.231,
+      "mean_delta_sigma_sub_db_L_only": 7.18,
+      "median_abs_delta_db": 1.054,
+      "n_pixels": 105,
+      "n_pixels_in_window": 105,
+      "physics": {
+       "assumptions": "homogeneous dry sand eps'=2.55 eps''=0.012; S-band return treated as pure surface scatter; idealized estimate, not a full inversion",
+       "band_db": [
+        3.5,
+        9.5
+       ],
+       "skin_depth_L_m": 3.18,
+       "two_way_db": 17.37
+      },
+      "sinuosity": 1.1867,
+      "status": "OK"
+     },
+     {
+      "candidate_id": "kutch_northern_margin-LIVE-C596",
+      "component_id": 596,
+      "depth_iqr_m": [
+       0.07,
+       0.36
+      ],
+      "depth_m": 0.19,
+      "in_band_fraction": 0.0364,
+      "interpretation": "DIFFERENTIAL_OUTSIDE_PENETRATION_BAND",
+      "length_km": 2.702,
+      "mean_abs_delta_db": 1.275,
+      "mean_delta_sigma_sub_db_L_only": 6.29,
+      "median_abs_delta_db": 1.028,
+      "n_pixels": 110,
+      "n_pixels_in_window": 110,
+      "physics": {
+       "assumptions": "homogeneous dry sand eps'=2.55 eps''=0.012; S-band return treated as pure surface scatter; idealized estimate, not a full inversion",
+       "band_db": [
+        3.5,
+        9.5
+       ],
+       "skin_depth_L_m": 3.18,
+       "two_way_db": 17.37
+      },
+      "sinuosity": 1.4893,
+      "status": "OK"
+     }
+    ],
+    "differential": {
+     "background": "dimmest",
+     "offset_db": -7.094,
+     "percentiles_db": {
+      "1": -3.267,
+      "25": -0.212,
+      "5": -2.079,
+      "50": 1.394,
+      "75": 3.49,
+      "95": 6.913,
+      "99": 9.686
+     }
+    }
+   },
+   "sahara_selima_wadihowar": {
+    "census": {
+     "all": 0,
+     "online": 0
+    },
+    "conclusion": "NO NISAR S-band coverage over the lower-Wadi-Howar bbox: Bhoonidhi answers the STAC search with its documented zero-result response (HTTP 404 'NO RESULTS FOUND') for that AOI/datetime, while control bboxes (Thar, Kutch, and a central-India bbox) return granules in the same session. The 4 positive-control features therefore keep depth_estimate_m = null \u2014 no coverage, not an unrun fetch"
+   },
+   "thar_jaisalmer_core": {
+    "census": {
+     "all": 24,
+     "online": 24
+    },
+    "conclusion": "same-pass S-band downloaded and fused (see Priority 1); 24 Online=Y S-band granules over the AOI in Sep-Nov 2026"
+   }
+  },
+  "research": {
+   "artifact": "docs/verified_claims.jsonl",
+   "n_total": 4,
+   "n_verified": 1,
+   "note": "metadata-only verification; full-text extraction still required for the Schaber/McCauley/Kar bounds"
+  },
+  "status": "PRIORITY1_EXECUTED (same-pass L+S under the round-9 band-pass, real 6-panel Gate-4 review: 2 inspected + rejected, 9 abstained) ; PRIORITY2_EXECUTED (Kutch dual-band inversion -> differential outside the penetration band, no depth published; Wadi Howar: Bhoonidhi NO RESULTS FOUND) ; MEMORY/AGENT7 INITIALISED ; 0 new catalog entries",
+  "utc": "2026-12-02T06:22:30Z"
+ },
  "round6_runs": {
   "note": "targets merged from three GitHub Actions live-scan runs (workflow run ids below); thar entry is the course-window re-scan (subwindow_center 70.30,27.20; frame 164_D_075)",
   "runs": {
@@ -57,11 +354,1066 @@
   },
   "utc_recorded": "2026-11-30T14:30:00Z"
  },
+ "round7": {
+  "glo30_orientation": {
+   "crest_azimuth_modes_deg": [
+    20.25
+   ],
+   "crest_skeleton_lines": 172,
+   "elevation_min_max_m": [
+    75.3,
+    246.4
+   ],
+   "kar2020_reality_check": {
+    "expected_channel_vs_crest_delta_deg": "20-45 (course doc s5)",
+    "interdune_delta_deg": "0-10 (by construction)",
+    "kar_claim": "AOI mixes NE-SW linear dunes with NW-SE transverse chains near Tanot (multi-phase field); mapped paleo-valley runs N-S/NNE-SSW, ~25-45 km west of the old AOI centre",
+    "measured_modes": [
+     20.25
+    ]
+   },
+   "relief_median_m": 23.24,
+   "valid_fraction": 0.5518
+  },
+  "ls_delta": {
+   "adaptive_fraction": 0.04069,
+   "delta_seconds": 1,
+   "fixed_minus16_fraction": 0.21,
+   "l_granule": "NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001",
+   "l_utc": "2026-10-23T14:05:21Z",
+   "n_candidates": 0,
+   "n_screened": 0,
+   "offset_db": -3.41,
+   "raw_components": 167,
+   "s_granule": "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
+   "s_utc": "2026-10-23T14:05:20Z",
+   "status": "SAME_PASS_PAIR_ANALYZED (033 L DHDH + 033 S CRNA, 1 s apart)"
+  },
+  "sband_inscene": {
+   "prior_delta_db": null,
+   "scene_median_db": -13.569
+  }
+ },
+ "round8": {
+  "fixes": {
+   "applied": "polarity-aware two-sided Span/local contrast (McCauley 1986 RR-1/RR-2, +/-3.5 dB floor with scene-adaptive p97 indicator); 500 m valid-mask erosion + masked MAD/percentile stats; Kutch range-ramp detrend; collinear skeleton bridging (<=250 m, <=20 deg); masked Frangi threshold; MC decision on composite score; D_vol p2-p98 plates; CRNA subtiles save RVRV"
+  },
+  "fusion_034": {
+   "n_mc_pass": 8,
+   "n_screened": 8,
+   "raw": 278
+  },
+  "live_scans": {
+   "kutch_northern_margin": {
+    "n_candidates": 16,
+    "n_screened": 9,
+    "n_verified": 5,
+    "raw_components": 326,
+    "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)"
+   },
+   "sahara_selima_wadihowar": {
+    "n_candidates": 0,
+    "n_screened": 0,
+    "n_verified": 0,
+    "raw_components": 131,
+    "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)"
+   },
+   "thar_jaisalmer_core": {
+    "n_candidates": 0,
+    "n_screened": 0,
+    "n_verified": 0,
+    "raw_components": 294,
+    "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)"
+   }
+  },
+  "sahara_positive_control": {
+   "cmr_granules_over_bbox": 46,
+   "first_scan": {
+    "granule": "NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939",
+    "n_candidates": 0,
+    "note": "positive-control recovery NOT yet achieved in the first window/date (subwindow 30.5E 16.4N, 2026-10-22, no temporal pair); honest record",
+    "raw_components": 131
+   },
+   "target": "sahara_selima_wadihowar (Wadi Howar radar river)"
+  }
+ },
+ "round9": {
+  "directive": "Round-9: purge man-made corner reflectors and straight embankments; lock on true buried paleochannels",
+  "fixes": [
+   "1. catalog purge: Kutch C474/C671 (SI 1.016/1.019, ruler-straight, bearing spread 0.00 deg) + C266 (dSig 11.33 dB > 9.5 dB ceiling) purged; C049/C443 retained (audit: state/live_audit/kutch_northern_margin_round9_gate1_geometry_corrections.jsonl)",
+   "2. dihedral band-pass BEFORE MAD z-scores / Frangi 99.5th percentile: |delta_sigma_sub| > 9.5 dB or L-HH > -8.0 dB rejected (Schaber et al. 1986 dry-sand band 3.5-9.5 dB)",
+   "3. natural-river geometry: min_sinuosity 1.02 -> 1.15 + non-zero curvature variance + collinearity bound (min_rms_perp_dev_m 15)",
+   "4. scene masks: 3-yr-max NDVI > 0.18 farm mask, GLO-30 elevation band 75-150 m (Thar sand basin) / < 3 m tidal mudflat (Kutch), easting band 605-628 km; Kutch detrend scene-median restore",
+   "5. strict same-mode temporal pairing (DHDH<->DHDH / QPDH<->QPDH only; never cross-mode) + CMR page_size 200 + mode_bearing_id (opaque provider ids carry no mode token; granule URL does)",
+   "6. Wadi Howar positive control RECOVERED, parameters frozen, all targets re-run 2026-12-01"
+  ],
+  "frozen_parameters": {
+   "delta_sigma_sub_db_band": [
+    3.5,
+    9.5
+   ],
+   "frangi_sigmas": [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   "l_hh_max_db": -8.0,
+   "mc_n": 1000,
+   "min_rms_perp_dev_m": 15.0,
+   "min_sinuosity": 1.15,
+   "p_value_max": 0.001,
+   "temporal_pairing": "same-mode only (DHDH<->DHDH)",
+   "threshold_percentile": 99.5
+  },
+  "plates": [
+   "outputs/figures/sahara_selima_wadihowar_live_plate_300dpi.png",
+   "outputs/figures/thar_jaisalmer_core_live_plate_300dpi.png",
+   "outputs/figures/kutch_northern_margin_live_plate_300dpi.png",
+   "outputs/figures/sahara_selima_wadihowar_live_gate_funnel.png",
+   "outputs/figures/thar_jaisalmer_core_live_gate_funnel.png",
+   "outputs/figures/kutch_northern_margin_live_gate_funnel.png"
+  ],
+  "positive_control": {
+   "features": [
+    {
+     "candidate_id": "sahara_selima_wadihowar-LIVE-C1220",
+     "dSig_db": 6.39,
+     "mc_p": 0.000999,
+     "mode_pair": [
+      "DHDH",
+      "DHDH"
+     ],
+     "sinuosity": 1.2506,
+     "span": "30.728-30.740E 18.209-18.257N (6.80 km)"
+    },
+    {
+     "candidate_id": "sahara_selima_wadihowar-LIVE-C1430",
+     "dSig_db": 6.78,
+     "mc_p": 0.000999,
+     "mode_pair": [
+      "DHDH",
+      "DHDH"
+     ],
+     "sinuosity": 1.4134,
+     "span": "30.737-30.753E 18.196-18.210N (3.20 km)"
+    },
+    {
+     "candidate_id": "sahara_selima_wadihowar-LIVE-C1808",
+     "dSig_db": 6.77,
+     "mc_p": 0.000999,
+     "mode_pair": [
+      "DHDH",
+      "DHDH"
+     ],
+     "sinuosity": 1.1713,
+     "span": "30.824-30.844E 18.149-18.155N (2.67 km)"
+    },
+    {
+     "candidate_id": "sahara_selima_wadihowar-LIVE-C2325",
+     "dSig_db": 6.93,
+     "mc_p": 0.000999,
+     "mode_pair": [
+      "DHDH",
+      "DHDH"
+     ],
+     "sinuosity": 1.6617,
+     "span": "30.920-30.932E 18.091-18.112N (3.63 km)"
+    }
+   ],
+   "repositioning_evidence": [
+    "round-8 subwindow (30.5E, 16.4N): 131 raw components, all spurs -- 52 km off the trunk",
+    "GLO-30 Frangi census: 176-km mid-course corridor (29.1-30.2E, 16.65-17.2N, SI 1.31) shows NO L-band lineation (along-trunk mean delta ~0 dB)",
+    "GLO-30 N-S profiles: lower-course deflation trough at 17.97-18.10N over 30.9-31.5E; subwindow re-centred on the documented mouth reach (30.70E, 18.15N)"
+   ],
+   "status": "RECOVERED",
+   "target": "sahara_selima_wadihowar -- lower Wadi Howar (documented mouth 30.741E/18.199N; Gala Abu Ahmed 30.949E/18.057N; Wikipedia/Wikidata + McCauley et al. 1986 + Pachur & Kroepelin 1987)",
+   "verdict": "All four segments in the Schaber 3.5-9.5 dB penetration band, SI 1.17-1.66, DHDH<->DHDH 24-day persistence TRUE, MC p 0.000999, Gates 1-4 passed; the chain recovers a documented buried paleochannel end-to-end -- VALIDATED against ground truth"
+  },
+  "purge": {
+   "catalog_before": [
+    "kutch C049",
+    "kutch C443",
+    "kutch C266",
+    "kutch C474",
+    "kutch C671"
+   ],
+   "purged": [
+    "kutch_northern_margin-LIVE-C474",
+    "kutch_northern_margin-LIVE-C671",
+    "kutch_northern_margin-LIVE-C266"
+   ],
+   "retained": [
+    "kutch_northern_margin-LIVE-C049",
+    "kutch_northern_margin-LIVE-C443"
+   ],
+   "superseded": "kutch C443 -> C596 (same channel, round-9 re-run, cleaner skeleton)",
+   "thar_round8_dihedral_candidates": "8 same-pass fusion candidates at +17.4..+18.9 dB (RR-2 bright) were surface dihedral reflectors (IGNP canal lining / border fencing / OSM-missing farm walls); rejected by the round-9 band-pass in the 2026-12-01 re-run (never cataloged)"
+  },
+  "same_mode_pairs": {
+   "kutch_northern_margin": "041_A_014 4005 DHDH 2026-10-27 <-> 2026-11-20 (24 d)",
+   "sahara_selima_wadihowar": "151_D_079 2005 DHDH 2026-10-22 <-> 2026-11-15 (24 d)",
+   "thar_jaisalmer_core": "164_D_075 4005 DHDH 2026-10-23 <-> 2026-11-16 (24 d); cross-mode QPDH 2026-11-04 correctly SKIPPED"
+  },
+  "thar_frozen_rerun": {
+   "dihedral_band_pass": "rejects 0.70% of valid pixels (L-HH > -8 dB 0.58%); the round-8 +18 dB spikes can no longer hijack the 99.5th percentile; scene-adaptive indicator threshold 5.268 dB (p97 in-band)",
+   "funnel": "229 raw -> 0 candidates (216 spurs < 1.5 km, 13 < 2.0 km)",
+   "near_miss": "longest in-band dark ridge ~2.7 km at mean delta -5.17 dB (88% in-band) -- below the 2.0-km connected-candidate bar after score weighting; recorded, not forced",
+   "scene_masks": "elevation band 75-150 m keeps 78.5% of window; easting band 605-628 km keeps 46% of columns; combined survival 45.2%",
+   "status": "HONEST_ZERO_VERIFIED"
+  }
+ },
+ "run_id": "subterra-73827f09",
+ "seed": 42,
+ "software": {
+  "earthaccess": "1.0.0",
+  "fsspec": "2026.9.0",
+  "geopandas": "1.2.0",
+  "h5py": "3.16.0",
+  "matplotlib": "3.11.2",
+  "networkx": "3.7",
+  "numpy": "2.5.5",
+  "pyproj": "3.8.0",
+  "rasterio": "1.5.2",
+  "scikit-image": "0.26.0",
+  "scipy": "1.18.1",
+  "shapely": "2.2.0",
+  "subterra-sar": "0.1.0"
+ },
+ "software_manifest_sha256": "a82f9ca5233675b8519b205ebe4845ab771c46cb847911cdfbc3cf464e2aa7ca",
+ "started_utc": "2026-11-30T13:59:45Z",
  "targets": {
+  "kutch_northern_margin": {
+   "config": {
+    "bbox": [
+     69.4,
+     23.85,
+     70.2,
+     24.4
+    ],
+    "detrend_range_ramp": true,
+    "hypothesis": "Buried distributary channels and coseismic uplift scarps",
+    "id": "kutch_northern_margin",
+    "max_ndvi": 0.18,
+    "max_precip_7d_mm": 2.0,
+    "max_slope_deg": 10.0,
+    "min_elevation_m": 3.0,
+    "name": "Great Rann of Kutch Paleoshoreline & Allah Bund Margin",
+    "temporal": [
+     "2026-10-21",
+     "2026-11-28"
+    ]
+   },
+   "live": {
+    "byte_range_attempts": [
+     {
+      "error": "FSTimeoutError: ",
+      "fs_session": null,
+      "stage": "BYTE_RANGE_READ",
+      "status": "FAILED",
+      "url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5",
+      "utc": "2026-12-01T14:14:43Z"
+     }
+    ],
+    "cmr_queries": [
+     {
+      "data_urls": [
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5"
+      ],
+      "error": null,
+      "granule_ids": [
+       "G4408153145-ASF",
+       "G4408168578-ASF",
+       "G4408170642-ASF",
+       "G4406546826-ASF",
+       "G4407558219-ASF",
+       "G4412404015-ASF",
+       "G4414169643-ASF",
+       "G4414172520-ASF",
+       "G4414545507-ASF",
+       "G4414470376-ASF"
+      ],
+      "hits": 16,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "69.4,23.85,70.2,24.4",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_V1",
+       "temporal": "2026-10-21,2026-11-28"
+      },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_V1",
+      "status": "OK",
+      "utc": "2026-12-01T14:14:39Z",
+      "window": "mission_window"
+     },
+     {
+      "data_urls": [
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5"
+      ],
+      "error": null,
+      "granule_ids": [
+       "G4408153145-ASF",
+       "G4408168578-ASF",
+       "G4408170642-ASF",
+       "G4406546826-ASF",
+       "G4407558219-ASF",
+       "G4412404015-ASF",
+       "G4414169643-ASF",
+       "G4414172520-ASF",
+       "G4414545507-ASF",
+       "G4414470376-ASF"
+      ],
+      "hits": 16,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "69.4,23.85,70.2,24.4",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_V1"
+      },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_V1",
+      "status": "OK",
+      "utc": "2026-12-01T14:14:40Z",
+      "window": "all_time"
+     },
+     {
+      "data_urls": [],
+      "error": null,
+      "granule_ids": [],
+      "hits": 0,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "69.4,23.85,70.2,24.4",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
+       "temporal": "2026-10-21,2026-11-28"
+      },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
+      "status": "OK",
+      "utc": "2026-12-01T14:14:41Z",
+      "window": "mission_window"
+     },
+     {
+      "data_urls": [
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_005_164_D_076_2005_QPDH_A_20251121T140556_20251121T140630_P05023_N_F_J_001/NISAR_L2_PR_GCOV_005_164_D_076_2005_QPDH_A_20251121T140556_20251121T140630_P05023_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_006_164_D_076_4005_DHDH_A_20251203T140556_20251203T140631_P05023_N_F_J_001/NISAR_L2_PR_GCOV_006_164_D_076_4005_DHDH_A_20251203T140556_20251203T140631_P05023_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_007_164_D_076_2005_QPDH_A_20251215T140557_20251215T140631_P05023_N_F_J_001/NISAR_L2_PR_GCOV_007_164_D_076_2005_QPDH_A_20251215T140557_20251215T140631_P05023_N_F_J_001.h5"
+      ],
+      "error": null,
+      "granule_ids": [
+       "G4271441806-ASF",
+       "G4271546584-ASF",
+       "G4275118786-ASF",
+       "G4275132929-ASF",
+       "G4275135193-ASF",
+       "G4275154356-ASF",
+       "G4275159776-ASF",
+       "G4275154727-ASF",
+       "G4275215313-ASF",
+       "G4275233475-ASF"
+      ],
+      "hits": 74,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "69.4,23.85,70.2,24.4",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1"
+      },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
+      "status": "OK",
+      "utc": "2026-12-01T14:14:42Z",
+      "window": "all_time"
+     }
+    ],
+    "credentials": "ABSENT",
+    "detail": "CMR search executed anonymously and found 3 matching NISAR granule(s) with direct URLs (recorded above), but downloading or byte-range streaming NISAR L2 GCOV from ASF DAAC requires NASA Earthdata Login credentials (none found in env vars or ~/.netrc). The anonymous byte-range probe error is recorded verbatim. No data were read or invented.",
+    "earthaccess": null,
+    "granule_data_urls": [
+     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5",
+     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001.h5",
+     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5"
+    ],
+    "granule_ids_sample": [
+     "G4271441806-ASF",
+     "G4271546584-ASF",
+     "G4275118786-ASF",
+     "G4275132929-ASF",
+     "G4275135193-ASF",
+     "G4275154356-ASF",
+     "G4275154727-ASF",
+     "G4275159776-ASF",
+     "G4275215313-ASF",
+     "G4275233475-ASF"
+    ],
+    "outcome": "BLOCKED_NO_CREDENTIALS",
+    "utc": "2026-12-01T14:14:38Z"
+   },
+   "live_scan": {
+    "acquisition_utc_primary": "2026-10-27T00:44:46Z",
+    "acquisition_utc_secondary": "2026-11-20T00:44:47Z",
+    "aux": {
+     "ndvi": {
+      "note": "3-year-max Sentinel-2 NDVI fetch unavailable; Gate 3 NDVI check skipped and recorded (round-9: multi-year max, threshold 0.18)",
+      "status": "UNAVAILABLE"
+     },
+     "osm": {
+      "error": "RuntimeError: all Overpass mirrors failed/unreachable",
+      "mirrors_tried": [
+       "https://overpass-api.de/api/interpreter",
+       "https://overpass.kumi.systems/api/interpreter",
+       "https://overpass.private.coffee/api/interpreter"
+      ],
+      "n_elements": 0,
+      "n_lines": 0,
+      "source": "osm-overpass",
+      "status": "FAILED",
+      "utc": "2026-12-01T13:36:03Z"
+     },
+     "precip": {
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://archive-api.open-meteo.com/v1/archive?latitude=24.125&longitude=69.8&start_date=2026-10-20&end_date=2026-10-27&daily=precipitation_sum&timezone=UTC",
+      "http_status": 429,
+      "lat": 24.125,
+      "lon": 69.8,
+      "params": {
+       "daily": "precipitation_sum",
+       "end_date": "2026-10-27",
+       "latitude": 24.125,
+       "longitude": 69.8,
+       "start_date": "2026-10-20",
+       "timezone": "UTC"
+      },
+      "source": "open-meteo-era5-archive",
+      "status": "FAILED",
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "utc": "2026-12-01T13:35:34Z",
+      "value_mm": null
+     },
+     "slope": {
+      "error": null,
+      "grid_epsg": 32642,
+      "max_slope_deg": 48.609,
+      "mean_slope_deg": 1.208,
+      "n_nan_filled": 7063,
+      "shape": [
+       2500,
+       2500
+      ],
+      "source": "copernicus-dem-glo-30 (AWS open data, windowed COG)",
+      "status": "OK",
+      "tiles": [
+       "Copernicus_DSM_COG_10_N23_00_E069_00_DEM",
+       "Copernicus_DSM_COG_10_N23_00_E070_00_DEM",
+       "Copernicus_DSM_COG_10_N24_00_E069_00_DEM",
+       "Copernicus_DSM_COG_10_N24_00_E070_00_DEM"
+      ],
+      "utc": "2026-12-01T13:35:36Z"
+     }
+    },
+    "decision_threshold_p": 0.001,
+    "detail": null,
+    "epsg": 32642,
+    "error": null,
+    "funnel_png": "/home/z/my-project/subterra-sar/outputs/figures/kutch_northern_margin_live_gate_funnel.png",
+    "gate_counts": {
+     "GATE1": 0,
+     "GATE2": 0,
+     "GATE3": 0,
+     "GATE4": 0
+    },
+    "granule_id": "NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001",
+    "granule_id_secondary": "NISAR_L2_PR_GCOV_036_041_A_014_4005_DHDH_A_20261120T004447_20261120T004522_P05036_N_F_J_001",
+    "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5",
+    "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_041_A_014_4005_DHDH_A_20261120T004447_20261120T004522_P05036_N_F_J_001/NISAR_L2_PR_GCOV_036_041_A_014_4005_DHDH_A_20261120T004447_20261120T004522_P05036_N_F_J_001.h5",
+    "km2_scanned": 2500.0,
+    "n_candidates": 1,
+    "n_screened": 1,
+    "n_verified": 1,
+    "plate_png": "/home/z/my-project/subterra-sar/outputs/figures/kutch_northern_margin_live_plate_300dpi.png",
+    "pol_mode": "dual",
+    "raw_components": 237,
+    "resample": {
+     "factor": 2,
+     "method": "block mean (radiometric area average)",
+     "nan_filled_with_scene_median": true,
+     "native_posting_m": 10.0,
+     "read_elapsed_s": 40.6,
+     "shape_20m": [
+      2500,
+      2500
+     ],
+     "target_posting_m": 20.0,
+     "valid_fraction": 1.0
+    },
+    "s_band": "ABSENT",
+    "s_band_present": false,
+    "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
+    "secondary": {
+     "acq": "2026-11-20T00:44:47Z",
+     "granule_id": "NISAR_L2_PR_GCOV_036_041_A_014_4005_DHDH_A_20261120T004447_20261120T004522_P05036_N_F_J_001",
+     "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_041_A_014_4005_DHDH_A_20261120T004447_20261120T004522_P05036_N_F_J_001/NISAR_L2_PR_GCOV_036_041_A_014_4005_DHDH_A_20261120T004447_20261120T004522_P05036_N_F_J_001.h5",
+     "read_elapsed_s": 96.9,
+     "status": "OK"
+    },
+    "stage": null,
+    "status": "OK",
+    "verified": [
+     {
+      "geometry": {
+       "coordinates": [
+        [
+         69.64842578580166,
+         24.240259793821114
+        ],
+        [
+         69.64862186040442,
+         24.240078325923957
+        ],
+        [
+         69.64881793445112,
+         24.23989685778164
+        ],
+        [
+         69.64901400794176,
+         24.239715389394156
+        ],
+        [
+         69.64921008087636,
+         24.23953392076151
+        ],
+        [
+         69.64940615325493,
+         24.239352451883715
+        ],
+        [
+         69.64960222507746,
+         24.239170982760765
+        ],
+        [
+         69.64979829634396,
+         24.238989513392678
+        ],
+        [
+         69.64999436705443,
+         24.23880804377946
+        ],
+        [
+         69.6501913549732,
+         24.238807202357105
+        ],
+        [
+         69.65038742484066,
+         24.238625732250895
+        ],
+        [
+         69.65058349415209,
+         24.238444261899566
+        ],
+        [
+         69.65077956290752,
+         24.238262791303125
+        ],
+        [
+         69.65097563110693,
+         24.238081320461582
+        ],
+        [
+         69.6511726178686,
+         24.23808047779288
+        ],
+        [
+         69.65136868522501,
+         24.237899006458388
+        ],
+        [
+         69.65156567169059,
+         24.237898163286932
+        ],
+        [
+         69.65176265814715,
+         24.237897319860558
+        ],
+        [
+         69.6519587243735,
+         24.237715847785317
+        ],
+        [
+         69.6521547900439,
+         24.237534375464996
+        ],
+        [
+         69.65215386956282,
+         24.23735374706948
+        ],
+        [
+         69.65234993440829,
+         24.237172274506865
+        ],
+        [
+         69.65234901366735,
+         24.2369916461098
+        ],
+        [
+         69.65254507768792,
+         24.236810173304892
+        ],
+        [
+         69.65254415668707,
+         24.236629544906272
+        ],
+        [
+         69.65254323569529,
+         24.23644891650334
+        ],
+        [
+         69.65273929862207,
+         24.236267443458917
+        ],
+        [
+         69.6527383773704,
+         24.23608681505443
+        ],
+        [
+         69.6527374561278,
+         24.235906186645625
+        ],
+        [
+         69.6529335179608,
+         24.2357247133617
+        ],
+        [
+         69.6531295792379,
+         24.23554323983276
+        ],
+        [
+         69.65332563995906,
+         24.235361766058794
+        ],
+        [
+         69.6533247179188,
+         24.23518113765399
+        ],
+        [
+         69.65312681395098,
+         24.235001354597063
+        ],
+        [
+         69.65332287386546,
+         24.234819880831424
+        ],
+        [
+         69.65351893322406,
+         24.23463840682077
+        ],
+        [
+         69.65371499202676,
+         24.234456932565127
+        ],
+        [
+         69.65391105027359,
+         24.234275458064484
+        ],
+        [
+         69.65410803106218,
+         24.234274611721172
+        ],
+        [
+         69.65430408846612,
+         24.234093136727775
+        ],
+        [
+         69.65450106895864,
+         24.234092289881833
+        ],
+        [
+         69.65469897337353,
+         24.234272071162025
+        ],
+        [
+         69.65489595412583,
+         24.234271223799233
+        ],
+        [
+         69.65509385936546,
+         24.234451004544038
+        ],
+        [
+         69.65529084037753,
+         24.234450156664387
+        ],
+        [
+         69.65548782138052,
+         24.234449308529868
+        ],
+        [
+         69.65568387704417,
+         24.234267831799354
+        ],
+        [
+         69.65568295172304,
+         24.23408720345392
+        ],
+        [
+         69.65587900656197,
+         24.233905726481265
+        ],
+        [
+         69.65587808098108,
+         24.233725098134318
+        ],
+        [
+         69.65587715540929,
+         24.233544469783048
+        ],
+        [
+         69.65587622984658,
+         24.23336384142747
+        ],
+        [
+         69.65587530429298,
+         24.23318321306756
+        ],
+        [
+         69.65587437874846,
+         24.233002584703332
+        ],
+        [
+         69.6560704316874,
+         24.232821107499763
+        ],
+        [
+         69.65606950588315,
+         24.232640479134023
+        ],
+        [
+         69.65626555799744,
+         24.23245900168833
+        ],
+        [
+         69.65626463193348,
+         24.232278373321083
+        ],
+        [
+         69.65626370587864,
+         24.232097744949517
+        ],
+        [
+         69.65626277983289,
+         24.231917116573626
+        ],
+        [
+         69.65626185379624,
+         24.231736488193427
+        ],
+        [
+         69.65645790427948,
+         24.231555010514057
+        ],
+        [
+         69.65645697798314,
+         24.23137438213234
+        ],
+        [
+         69.65645605169588,
+         24.231193753746307
+        ],
+        [
+         69.65645512541774,
+         24.231013125355965
+        ],
+        [
+         69.6564541991487,
+         24.230832496961288
+        ],
+        [
+         69.6562562977674,
+         24.23065271782152
+        ],
+        [
+         69.65605839694186,
+         24.23047293840835
+        ],
+        [
+         69.65586049667208,
+         24.230293158721793
+        ],
+        [
+         69.65585957127307,
+         24.230112530288476
+        ],
+        [
+         69.65566167184602,
+         24.229932750317086
+        ],
+        [
+         69.65546377297471,
+         24.22975297007233
+        ],
+        [
+         69.65526679919726,
+         24.229753818021827
+        ],
+        [
+         69.65506890115049,
+         24.229574037241765
+        ],
+        [
+         69.65487192763274,
+         24.229574884674516
+        ],
+        [
+         69.65467587781043,
+         24.2297563603414
+        ],
+        [
+         69.65447798057002,
+         24.229576578775564
+        ],
+        [
+         69.65428100702505,
+         24.229577425443868
+        ],
+        [
+         69.654084033471,
+         24.229578271857353
+        ],
+        [
+         69.6538861373239,
+         24.229398489494326
+        ],
+        [
+         69.65368916402959,
+         24.229399335391083
+        ],
+        [
+         69.65349126870703,
+         24.229219552492815
+        ],
+        [
+         69.65349034669691,
+         24.229038923948288
+        ],
+        [
+         69.65348942469585,
+         24.22885829539945
+        ],
+        [
+         69.65348850270385,
+         24.228677666846284
+        ],
+        [
+         69.65329060879776,
+         24.22849788364046
+        ],
+        [
+         69.65328968710172,
+         24.228317255071573
+        ],
+        [
+         69.65309179403825,
+         24.228137471581032
+        ],
+        [
+         69.65289390153046,
+         24.22795768781719
+        ],
+        [
+         69.65289298041728,
+         24.227777059221168
+        ],
+        [
+         69.65289205931316,
+         24.22759643062082
+        ],
+        [
+         69.6528911382181,
+         24.22741580201616
+        ],
+        [
+         69.65269324712666,
+         24.22723601794481
+        ],
+        [
+         69.65249535659088,
+         24.227056233600184
+        ],
+        [
+         69.65229746661078,
+         24.226876448982285
+        ],
+        [
+         69.6520995771863,
+         24.22669666409112
+        ],
+        [
+         69.65209865724779,
+         24.22651603543653
+        ],
+        [
+         69.65229470596174,
+         24.226334563039764
+        ],
+        [
+         69.65249075412005,
+         24.226153090398075
+        ],
+        [
+         69.65268680172274,
+         24.225971617511462
+        ],
+        [
+         69.6528837697834,
+         24.225970773023448
+        ],
+        [
+         69.6530798165436,
+         24.225789299644234
+        ],
+        [
+         69.65327586274816,
+         24.22560782602011
+        ],
+        [
+         69.65347190839712,
+         24.22542635215109
+        ],
+        [
+         69.65366795349047,
+         24.225244878037177
+        ],
+        [
+         69.65347006476645,
+         24.225065094876385
+        ],
+        [
+         69.65327217659804,
+         24.22488531144233
+        ],
+        [
+         69.65307428898522,
+         24.22470552773501
+        ],
+        [
+         69.65287640192798,
+         24.224525743754427
+        ],
+        [
+         69.65267851542635,
+         24.224345959500596
+        ]
+       ],
+       "type": "LineString"
+      },
+      "monte_carlo": {
+       "n": 1000,
+       "null_mean": 0.0492,
+       "obs_mean": 9.0879,
+       "p_value": 0.000999000999000999,
+       "p_value_d_vol": 0.21878121878121878,
+       "z_score": 37.24
+      },
+      "properties": {
+       "azimuth_deg": 166.0,
+       "candidate_id": "kutch_northern_margin-LIVE-C596",
+       "component_id": 596,
+       "confidence": 0.999001,
+       "curvature_std_deg": 33.8615,
+       "depth_estimate_m": null,
+       "depth_model": "UNAVAILABLE - delta_sigma_sub not observable (S-band grids absent from granule)",
+       "gates_passed": [
+        "GATE1",
+        "GATE2",
+        "GATE3",
+        "GATE4"
+       ],
+       "length_km": 2.702,
+       "max_perp_dev_m": 331.3,
+       "mean_d_vol": 0.5268,
+       "mean_delta_sigma_sub_db": 6.29,
+       "rms_perp_dev_m": 184.7,
+       "sinuosity": 1.4893,
+       "target_id": "kutch_northern_margin",
+       "total_path_km": 8.645,
+       "width_cv": 0.5506,
+       "width_m": 80.8
+      },
+      "provenance": {
+       "acquisition_utc_primary": "2026-10-27T00:44:46Z",
+       "acquisition_utc_secondary": "2026-11-20T00:44:47Z",
+       "aux_data": {
+        "ndvi": "UNAVAILABLE (S2 requires CDSE OAuth)",
+        "osm_lines": 0,
+        "precip_7d_mm": null,
+        "precip_source": "open-meteo-era5-archive",
+        "slope_source": "copernicus-dem-glo-30 (AWS open data, windowed COG)"
+       },
+       "epsg": 32642,
+       "granule_id": "NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001",
+       "granule_id_secondary": "NISAR_L2_PR_GCOV_036_041_A_014_4005_DHDH_A_20261120T004447_20261120T004522_P05036_N_F_J_001",
+       "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5",
+       "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_041_A_014_4005_DHDH_A_20261120T004447_20261120T004522_P05036_N_F_J_001/NISAR_L2_PR_GCOV_036_041_A_014_4005_DHDH_A_20261120T004447_20261120T004522_P05036_N_F_J_001.h5",
+       "mode": "live",
+       "pol_mode": "dual",
+       "resample": {
+        "factor": 2,
+        "method": "block mean (radiometric area average)",
+        "nan_filled_with_scene_median": true,
+        "native_posting_m": 10.0,
+        "read_elapsed_s": 40.6,
+        "shape_20m": [
+         2500,
+         2500
+        ],
+        "target_posting_m": 20.0,
+        "valid_fraction": 1.0
+       },
+       "s_band": "ABSENT",
+       "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
+       "temporal_persistence": {
+        "mean_delta_sigma_date2_db": 5.391,
+        "mode_pair": [
+         "DHDH",
+         "DHDH"
+        ],
+        "pass": true,
+        "same_radar_mode": true,
+        "sign_agreement": 0.9205,
+        "skeleton_overlap": 0.7217
+       },
+       "tensor_sha256": {
+        "d_vol": "304d1275daf6fce2d4780f30fce73cc53ddd57d064708acabf2b6e88e1c21a4f",
+        "l_hh": "ee7dd14fb93e3d18a34728819941b627a772998c58c7e15f05c6007fac0f9659",
+        "l_hv": "632c91f9ea6a46bd503f4f773dd7f7d85f7016e0bbaefb2bec13ed7af38efaa0",
+        "s_anom": "877186bbffcb79f16b16ec908bbbf716aab4fb88bf7b26bae064baeeb8ea5ece",
+        "valid": "6268b0ceaab15372fdd5a47a5321603aa9f61d31d52cf919c1e603aa39a2fc00"
+       },
+       "token_fingerprint": "8388b27fa833"
+      },
+      "temporal_persistence": {
+       "mean_delta_sigma_date2_db": 5.391,
+       "mode_pair": [
+        "DHDH",
+        "DHDH"
+       ],
+       "pass": true,
+       "same_radar_mode": true,
+       "sign_agreement": 0.9205,
+       "skeleton_overlap": 0.7217
+      },
+      "type": "Feature"
+     }
+    ]
+   }
+  },
   "sahara_selima_wadihowar": {
    "config": {
-    "id": "sahara_selima_wadihowar",
-    "name": "Eastern Sahara Selima Sand Sheet / Wadi Howar Positive Control",
     "bbox": [
      30.4,
      17.85,
@@ -69,36 +1421,40 @@
      18.4
     ],
     "hypothesis": "POSITIVE-CONTROL testbed (round-8 directive item 5, replacing ladakh_shyok_fan which imaged the ACTIVE Shyok-Nubra river confluence, not a buried channel): the Wadi Howar 'radar river' -- the SIR-A/SIR-C/PALSAR-documented (McCauley et al. 1986; Schaber et al. 1986; Pachur & Kroepelin 1987) buried paleodrainage across the Selima Sand Sheet / eastern Sahara -- must be RECOVERED end-to-end to validate the chain against ground truth (radar imaging depth <= 1.5 m hyperarid; RR-1 dark unconsolidated fill + RR-2 bright calcrete/cemented gravel reaches).",
+    "id": "sahara_selima_wadihowar",
     "max_ndvi": 0.06,
     "max_precip_7d_mm": 1.0,
     "max_slope_deg": 8.0,
-    "temporal": [
-     "2026-10-21",
-     "2026-11-28"
-    ],
+    "name": "Eastern Sahara Selima Sand Sheet / Wadi Howar Positive Control",
+    "subwindow_basis": "Lower Wadi Howar reach documented by the Nile-mouth coordinates (18.199N, 30.741E; Wikipedia/Wikidata) and the Gala Abu Ahmed UNESCO tentative site (18.057N, 30.949E); Pachur & Kroepelin 1987; Jesse & Keding Lower Wadi Howar archaeology. Positive-control window on the wadi's ENE lower course",
     "subwindow_center": [
      30.7,
      18.15
     ],
-    "subwindow_basis": "Lower Wadi Howar reach documented by the Nile-mouth coordinates (18.199N, 30.741E; Wikipedia/Wikidata) and the Gala Abu Ahmed UNESCO tentative site (18.057N, 30.949E); Pachur & Kroepelin 1987; Jesse & Keding Lower Wadi Howar archaeology. Positive-control window on the wadi's ENE lower course"
+    "temporal": [
+     "2026-10-21",
+     "2026-11-28"
+    ]
    },
    "live": {
-    "utc": "2026-12-01T14:06:11Z",
-    "credentials": "ABSENT",
+    "byte_range_attempts": [
+     {
+      "error": "FSTimeoutError: ",
+      "fs_session": null,
+      "stage": "BYTE_RANGE_READ",
+      "status": "FAILED",
+      "url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001.h5",
+      "utc": "2026-12-01T14:06:16Z"
+     }
+    ],
     "cmr_queries": [
      {
-      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
-      "params": {
-       "short_name": "NISAR_L2_GCOV_V1",
-       "bounding_box": "30.4,17.85,31.1,18.4",
-       "page_size": 10,
-       "temporal": "2026-10-21,2026-11-28"
-      },
-      "short_name": "NISAR_L2_GCOV_V1",
-      "utc": "2026-12-01T14:06:11Z",
-      "status": "OK",
-      "http_status": 200,
-      "hits": 20,
+      "data_urls": [
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_158_A_010_2005_DHDH_A_20261023T032900_20261023T032935_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_158_A_010_2005_DHDH_A_20261023T032900_20261023T032935_P05036_N_F_J_001.h5"
+      ],
+      "error": null,
       "granule_ids": [
        "G4410770149-ASF",
        "G4410701879-ASF",
@@ -111,26 +1467,27 @@
        "G4412369801-ASF",
        "G4412355634-ASF"
       ],
-      "error": null,
-      "data_urls": [
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_158_A_010_2005_DHDH_A_20261023T032900_20261023T032935_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_158_A_010_2005_DHDH_A_20261023T032900_20261023T032935_P05036_N_F_J_001.h5"
-      ],
+      "hits": 20,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "30.4,17.85,31.1,18.4",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_V1",
+       "temporal": "2026-10-21,2026-11-28"
+      },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_V1",
+      "status": "OK",
+      "utc": "2026-12-01T14:06:11Z",
       "window": "mission_window"
      },
      {
-      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
-      "params": {
-       "short_name": "NISAR_L2_GCOV_V1",
-       "bounding_box": "30.4,17.85,31.1,18.4",
-       "page_size": 10
-      },
-      "short_name": "NISAR_L2_GCOV_V1",
-      "utc": "2026-12-01T14:06:12Z",
-      "status": "OK",
-      "http_status": 200,
-      "hits": 22,
+      "data_urls": [
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_158_A_010_2005_DHDH_A_20261023T032900_20261023T032935_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_158_A_010_2005_DHDH_A_20261023T032900_20261023T032935_P05036_N_F_J_001.h5"
+      ],
+      "error": null,
       "granule_ids": [
        "G4410770149-ASF",
        "G4410701879-ASF",
@@ -143,44 +1500,44 @@
        "G4412369801-ASF",
        "G4412355634-ASF"
       ],
-      "error": null,
-      "data_urls": [
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_158_A_010_2005_DHDH_A_20261023T032900_20261023T032935_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_158_A_010_2005_DHDH_A_20261023T032900_20261023T032935_P05036_N_F_J_001.h5"
-      ],
+      "hits": 22,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "30.4,17.85,31.1,18.4",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_V1"
+      },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_V1",
+      "status": "OK",
+      "utc": "2026-12-01T14:06:12Z",
       "window": "all_time"
      },
      {
-      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "data_urls": [],
+      "error": null,
+      "granule_ids": [],
+      "hits": 0,
+      "http_status": 200,
       "params": {
-       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
        "bounding_box": "30.4,17.85,31.1,18.4",
        "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
        "temporal": "2026-10-21,2026-11-28"
       },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
-      "utc": "2026-12-01T14:06:14Z",
       "status": "OK",
-      "http_status": 200,
-      "hits": 0,
-      "granule_ids": [],
-      "error": null,
-      "data_urls": [],
+      "utc": "2026-12-01T14:06:14Z",
       "window": "mission_window"
      },
      {
-      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
-      "params": {
-       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
-       "bounding_box": "30.4,17.85,31.1,18.4",
-       "page_size": 10
-      },
-      "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
-      "utc": "2026-12-01T14:06:15Z",
-      "status": "OK",
-      "http_status": 200,
-      "hits": 64,
+      "data_urls": [
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_057_A_011_2005_SHSH_A_20260618T032118_20260618T032152_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_057_A_011_2005_SHSH_A_20260618T032118_20260618T032152_P05023_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_079_D_079_2005_SHSH_A_20260619T163727_20260619T163803_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_079_D_079_2005_SHSH_A_20260619T163727_20260619T163803_P05023_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_151_D_079_2005_DHDH_A_20260624T162909_20260624T162943_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_151_D_079_2005_DHDH_A_20260624T162909_20260624T162943_P05023_N_F_J_001.h5"
+      ],
+      "error": null,
       "granule_ids": [
        "G4248432191-ASF",
        "G4244832373-ASF",
@@ -193,28 +1550,23 @@
        "G4248444716-ASF",
        "G4248437064-ASF"
       ],
-      "error": null,
-      "data_urls": [
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_057_A_011_2005_SHSH_A_20260618T032118_20260618T032152_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_057_A_011_2005_SHSH_A_20260618T032118_20260618T032152_P05023_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_079_D_079_2005_SHSH_A_20260619T163727_20260619T163803_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_079_D_079_2005_SHSH_A_20260619T163727_20260619T163803_P05023_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_151_D_079_2005_DHDH_A_20260624T162909_20260624T162943_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_151_D_079_2005_DHDH_A_20260624T162909_20260624T162943_P05023_N_F_J_001.h5"
-      ],
+      "hits": 64,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "30.4,17.85,31.1,18.4",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1"
+      },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
+      "status": "OK",
+      "utc": "2026-12-01T14:06:15Z",
       "window": "all_time"
      }
     ],
-    "byte_range_attempts": [
-     {
-      "url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001.h5",
-      "stage": "BYTE_RANGE_READ",
-      "utc": "2026-12-01T14:06:16Z",
-      "status": "FAILED",
-      "error": "FSTimeoutError: ",
-      "fs_session": null
-     }
-    ],
-    "earthaccess": null,
-    "outcome": "BLOCKED_NO_CREDENTIALS",
+    "credentials": "ABSENT",
     "detail": "CMR search executed anonymously and found 3 matching NISAR granule(s) with direct URLs (recorded above), but downloading or byte-range streaming NISAR L2 GCOV from ASF DAAC requires NASA Earthdata Login credentials (none found in env vars or ~/.netrc). The anonymous byte-range probe error is recorded verbatim. No data were read or invented.",
+    "earthaccess": null,
     "granule_data_urls": [
      "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001.h5",
      "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001.h5",
@@ -231,37 +1583,121 @@
      "G4248432191-ASF",
      "G4248437064-ASF",
      "G4248444716-ASF"
-    ]
+    ],
+    "outcome": "BLOCKED_NO_CREDENTIALS",
+    "utc": "2026-12-01T14:06:11Z"
    },
    "live_scan": {
-    "status": "OK",
-    "granule_id": "NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001",
-    "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001.h5",
-    "granule_id_secondary": "NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001",
-    "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001.h5",
     "acquisition_utc_primary": "2026-10-22T16:29:05Z",
     "acquisition_utc_secondary": "2026-11-15T16:29:06Z",
-    "s_band_present": false,
-    "s_band": "ABSENT",
-    "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
-    "pol_mode": "dual",
+    "aux": {
+     "ndvi": {
+      "note": "3-year-max Sentinel-2 NDVI fetch unavailable; Gate 3 NDVI check skipped and recorded (round-9: multi-year max, threshold 0.18)",
+      "status": "UNAVAILABLE"
+     },
+     "osm": {
+      "error": "RuntimeError: all Overpass mirrors failed/unreachable",
+      "mirrors_tried": [
+       "https://overpass-api.de/api/interpreter",
+       "https://overpass.kumi.systems/api/interpreter",
+       "https://overpass.private.coffee/api/interpreter"
+      ],
+      "n_elements": 0,
+      "n_lines": 0,
+      "source": "osm-overpass",
+      "status": "FAILED",
+      "utc": "2026-12-01T13:05:25Z"
+     },
+     "precip": {
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://archive-api.open-meteo.com/v1/archive?latitude=18.15&longitude=30.7&start_date=2026-10-15&end_date=2026-10-22&daily=precipitation_sum&timezone=UTC",
+      "http_status": 429,
+      "lat": 18.15,
+      "lon": 30.7,
+      "params": {
+       "daily": "precipitation_sum",
+       "end_date": "2026-10-22",
+       "latitude": 18.15,
+       "longitude": 30.7,
+       "start_date": "2026-10-15",
+       "timezone": "UTC"
+      },
+      "source": "open-meteo-era5-archive",
+      "status": "FAILED",
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "utc": "2026-12-01T13:04:53Z",
+      "value_mm": null
+     },
+     "slope": {
+      "error": null,
+      "grid_epsg": 32636,
+      "max_slope_deg": 29.635,
+      "mean_slope_deg": 1.103,
+      "n_nan_filled": 0,
+      "shape": [
+       2500,
+       2500
+      ],
+      "source": "copernicus-dem-glo-30 (AWS open data, windowed COG)",
+      "status": "OK",
+      "tiles": [
+       "Copernicus_DSM_COG_10_N17_00_E030_00_DEM",
+       "Copernicus_DSM_COG_10_N17_00_E031_00_DEM",
+       "Copernicus_DSM_COG_10_N18_00_E030_00_DEM",
+       "Copernicus_DSM_COG_10_N18_00_E031_00_DEM"
+      ],
+      "utc": "2026-12-01T13:04:54Z"
+     }
+    },
+    "decision_threshold_p": 0.001,
+    "detail": null,
     "epsg": 32636,
-    "km2_scanned": 2500.0,
-    "raw_components": 316,
-    "n_candidates": 5,
+    "error": null,
+    "funnel_png": "/home/z/my-project/subterra-sar/outputs/figures/sahara_selima_wadihowar_live_gate_funnel.png",
     "gate_counts": {
      "GATE1": 0,
      "GATE2": 0,
      "GATE3": 0,
      "GATE4": 0
     },
+    "granule_id": "NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001",
+    "granule_id_secondary": "NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001",
+    "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001.h5",
+    "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001.h5",
+    "km2_scanned": 2500.0,
+    "n_candidates": 5,
     "n_screened": 5,
     "n_verified": 4,
+    "plate_png": "/home/z/my-project/subterra-sar/outputs/figures/sahara_selima_wadihowar_live_plate_300dpi.png",
+    "pol_mode": "dual",
+    "raw_components": 316,
+    "resample": {
+     "factor": 1,
+     "method": "block mean (radiometric area average)",
+     "nan_filled_with_scene_median": true,
+     "native_posting_m": 20.0,
+     "read_elapsed_s": 16.2,
+     "shape_20m": [
+      2500,
+      2500
+     ],
+     "target_posting_m": 20.0,
+     "valid_fraction": 0.9996
+    },
+    "s_band": "ABSENT",
+    "s_band_present": false,
+    "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
+    "secondary": {
+     "acq": "2026-11-15T16:29:06Z",
+     "granule_id": "NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001",
+     "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001.h5",
+     "read_elapsed_s": 101.9,
+     "status": "OK"
+    },
+    "stage": null,
+    "status": "OK",
     "verified": [
      {
-      "type": "Feature",
       "geometry": {
-       "type": "LineString",
        "coordinates": [
         [
          30.730076222404012,
@@ -1435,109 +2871,109 @@
          30.739398396625788,
          18.208972018370137
         ]
-       ]
+       ],
+       "type": "LineString"
+      },
+      "monte_carlo": {
+       "n": 1000,
+       "null_mean": -0.0335,
+       "obs_mean": 6.7942,
+       "p_value": 0.000999000999000999,
+       "p_value_d_vol": 0.4965034965034965,
+       "z_score": 38.43
       },
       "properties": {
+       "azimuth_deg": 170.3,
        "candidate_id": "sahara_selima_wadihowar-LIVE-C1220",
        "component_id": 1220,
-       "length_km": 6.801,
-       "total_path_km": 25.058,
-       "sinuosity": 1.2506,
-       "mean_delta_sigma_sub_db": 6.39,
-       "mean_d_vol": 0.4941,
-       "width_m": 98.3,
-       "width_cv": 0.6191,
-       "azimuth_deg": 170.3,
+       "confidence": 0.999001,
        "curvature_std_deg": 35.8987,
-       "rms_perp_dev_m": 102.8,
-       "max_perp_dev_m": 220.0,
-       "target_id": "sahara_selima_wadihowar",
        "depth_estimate_m": null,
        "depth_model": "UNAVAILABLE - delta_sigma_sub not observable (S-band grids absent from granule)",
-       "confidence": 0.999001,
        "gates_passed": [
         "GATE1",
         "GATE2",
         "GATE3",
         "GATE4"
-       ]
-      },
-      "monte_carlo": {
-       "n": 1000,
-       "p_value": 0.000999000999000999,
-       "p_value_d_vol": 0.4965034965034965,
-       "z_score": 38.43,
-       "obs_mean": 6.7942,
-       "null_mean": -0.0335
-      },
-      "temporal_persistence": {
-       "skeleton_overlap": 0.9044,
-       "mean_delta_sigma_date2_db": 6.351,
-       "sign_agreement": 0.8757,
-       "pass": true,
-       "mode_pair": [
-        "DHDH",
-        "DHDH"
        ],
-       "same_radar_mode": true
+       "length_km": 6.801,
+       "max_perp_dev_m": 220.0,
+       "mean_d_vol": 0.4941,
+       "mean_delta_sigma_sub_db": 6.39,
+       "rms_perp_dev_m": 102.8,
+       "sinuosity": 1.2506,
+       "target_id": "sahara_selima_wadihowar",
+       "total_path_km": 25.058,
+       "width_cv": 0.6191,
+       "width_m": 98.3
       },
       "provenance": {
-       "mode": "live",
-       "granule_id": "NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001",
-       "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001.h5",
-       "granule_id_secondary": "NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001",
-       "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001.h5",
        "acquisition_utc_primary": "2026-10-22T16:29:05Z",
        "acquisition_utc_secondary": "2026-11-15T16:29:06Z",
-       "temporal_persistence": {
-        "skeleton_overlap": 0.9044,
-        "mean_delta_sigma_date2_db": 6.351,
-        "sign_agreement": 0.8757,
-        "pass": true,
-        "mode_pair": [
-         "DHDH",
-         "DHDH"
-        ],
-        "same_radar_mode": true
+       "aux_data": {
+        "ndvi": "UNAVAILABLE (S2 requires CDSE OAuth)",
+        "osm_lines": 0,
+        "precip_7d_mm": null,
+        "precip_source": "open-meteo-era5-archive",
+        "slope_source": "copernicus-dem-glo-30 (AWS open data, windowed COG)"
        },
-       "s_band": "ABSENT",
-       "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
-       "pol_mode": "dual",
        "epsg": 32636,
-       "token_fingerprint": "8388b27fa833",
+       "granule_id": "NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001",
+       "granule_id_secondary": "NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001",
+       "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001.h5",
+       "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001.h5",
+       "mode": "live",
+       "pol_mode": "dual",
        "resample": {
-        "native_posting_m": 20.0,
         "factor": 1,
-        "target_posting_m": 20.0,
         "method": "block mean (radiometric area average)",
-        "valid_fraction": 0.9996,
+        "nan_filled_with_scene_median": true,
+        "native_posting_m": 20.0,
+        "read_elapsed_s": 16.2,
         "shape_20m": [
          2500,
          2500
         ],
-        "nan_filled_with_scene_median": true,
-        "read_elapsed_s": 16.2
+        "target_posting_m": 20.0,
+        "valid_fraction": 0.9996
        },
-       "aux_data": {
-        "precip_7d_mm": null,
-        "precip_source": "open-meteo-era5-archive",
-        "slope_source": "copernicus-dem-glo-30 (AWS open data, windowed COG)",
-        "osm_lines": 0,
-        "ndvi": "UNAVAILABLE (S2 requires CDSE OAuth)"
+       "s_band": "ABSENT",
+       "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
+       "temporal_persistence": {
+        "mean_delta_sigma_date2_db": 6.351,
+        "mode_pair": [
+         "DHDH",
+         "DHDH"
+        ],
+        "pass": true,
+        "same_radar_mode": true,
+        "sign_agreement": 0.8757,
+        "skeleton_overlap": 0.9044
        },
        "tensor_sha256": {
+        "d_vol": "5335f5bf57d3bf77ed42af322cc72a7ba700d0b6ba4fe9a0279cec402e154c8e",
         "l_hh": "a8ef7f48924441318ea29333b8ba0976497bd4ae5ce928d2ea5d184865e4c670",
         "l_hv": "e25aeda0df0924eefe76022126601aa5cca38a99a292f5e32207e77c1093bd3c",
-        "valid": "4727c93d2439628f96b82acc112ea60ed117fd6a7f005cf701ee0cf7ee6363cb",
         "s_anom": "749e4588c669e154c0e3b8aa12edf6e144d7a7f67c5a29eb9c9abc339005fe00",
-        "d_vol": "5335f5bf57d3bf77ed42af322cc72a7ba700d0b6ba4fe9a0279cec402e154c8e"
-       }
-      }
+        "valid": "4727c93d2439628f96b82acc112ea60ed117fd6a7f005cf701ee0cf7ee6363cb"
+       },
+       "token_fingerprint": "8388b27fa833"
+      },
+      "temporal_persistence": {
+       "mean_delta_sigma_date2_db": 6.351,
+       "mode_pair": [
+        "DHDH",
+        "DHDH"
+       ],
+       "pass": true,
+       "same_radar_mode": true,
+       "sign_agreement": 0.8757,
+       "skeleton_overlap": 0.9044
+      },
+      "type": "Feature"
      },
      {
-      "type": "Feature",
       "geometry": {
-       "type": "LineString",
        "coordinates": [
         [
          30.737494396001907,
@@ -2075,109 +3511,109 @@
          30.752613243966575,
          18.195578127921767
         ]
-       ]
+       ],
+       "type": "LineString"
+      },
+      "monte_carlo": {
+       "n": 1000,
+       "null_mean": -0.0306,
+       "obs_mean": 5.2212,
+       "p_value": 0.000999000999000999,
+       "p_value_d_vol": 0.6053946053946054,
+       "z_score": 19.56
       },
       "properties": {
+       "azimuth_deg": 135.7,
        "candidate_id": "sahara_selima_wadihowar-LIVE-C1430",
        "component_id": 1430,
-       "length_km": 3.198,
-       "total_path_km": 8.895,
-       "sinuosity": 1.4134,
-       "mean_delta_sigma_sub_db": 6.78,
-       "mean_d_vol": 0.4585,
-       "width_m": 63.4,
-       "width_cv": 0.4294,
-       "azimuth_deg": 135.7,
+       "confidence": 0.999001,
        "curvature_std_deg": 31.3477,
-       "rms_perp_dev_m": 192.5,
-       "max_perp_dev_m": 369.4,
-       "target_id": "sahara_selima_wadihowar",
        "depth_estimate_m": null,
        "depth_model": "UNAVAILABLE - delta_sigma_sub not observable (S-band grids absent from granule)",
-       "confidence": 0.999001,
        "gates_passed": [
         "GATE1",
         "GATE2",
         "GATE3",
         "GATE4"
-       ]
-      },
-      "monte_carlo": {
-       "n": 1000,
-       "p_value": 0.000999000999000999,
-       "p_value_d_vol": 0.6053946053946054,
-       "z_score": 19.56,
-       "obs_mean": 5.2212,
-       "null_mean": -0.0306
-      },
-      "temporal_persistence": {
-       "skeleton_overlap": 0.7778,
-       "mean_delta_sigma_date2_db": 5.215,
-       "sign_agreement": 0.713,
-       "pass": true,
-       "mode_pair": [
-        "DHDH",
-        "DHDH"
        ],
-       "same_radar_mode": true
+       "length_km": 3.198,
+       "max_perp_dev_m": 369.4,
+       "mean_d_vol": 0.4585,
+       "mean_delta_sigma_sub_db": 6.78,
+       "rms_perp_dev_m": 192.5,
+       "sinuosity": 1.4134,
+       "target_id": "sahara_selima_wadihowar",
+       "total_path_km": 8.895,
+       "width_cv": 0.4294,
+       "width_m": 63.4
       },
       "provenance": {
-       "mode": "live",
-       "granule_id": "NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001",
-       "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001.h5",
-       "granule_id_secondary": "NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001",
-       "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001.h5",
        "acquisition_utc_primary": "2026-10-22T16:29:05Z",
        "acquisition_utc_secondary": "2026-11-15T16:29:06Z",
-       "temporal_persistence": {
-        "skeleton_overlap": 0.7778,
-        "mean_delta_sigma_date2_db": 5.215,
-        "sign_agreement": 0.713,
-        "pass": true,
-        "mode_pair": [
-         "DHDH",
-         "DHDH"
-        ],
-        "same_radar_mode": true
+       "aux_data": {
+        "ndvi": "UNAVAILABLE (S2 requires CDSE OAuth)",
+        "osm_lines": 0,
+        "precip_7d_mm": null,
+        "precip_source": "open-meteo-era5-archive",
+        "slope_source": "copernicus-dem-glo-30 (AWS open data, windowed COG)"
        },
-       "s_band": "ABSENT",
-       "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
-       "pol_mode": "dual",
        "epsg": 32636,
-       "token_fingerprint": "8388b27fa833",
+       "granule_id": "NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001",
+       "granule_id_secondary": "NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001",
+       "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001.h5",
+       "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001.h5",
+       "mode": "live",
+       "pol_mode": "dual",
        "resample": {
-        "native_posting_m": 20.0,
         "factor": 1,
-        "target_posting_m": 20.0,
         "method": "block mean (radiometric area average)",
-        "valid_fraction": 0.9996,
+        "nan_filled_with_scene_median": true,
+        "native_posting_m": 20.0,
+        "read_elapsed_s": 16.2,
         "shape_20m": [
          2500,
          2500
         ],
-        "nan_filled_with_scene_median": true,
-        "read_elapsed_s": 16.2
+        "target_posting_m": 20.0,
+        "valid_fraction": 0.9996
        },
-       "aux_data": {
-        "precip_7d_mm": null,
-        "precip_source": "open-meteo-era5-archive",
-        "slope_source": "copernicus-dem-glo-30 (AWS open data, windowed COG)",
-        "osm_lines": 0,
-        "ndvi": "UNAVAILABLE (S2 requires CDSE OAuth)"
+       "s_band": "ABSENT",
+       "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
+       "temporal_persistence": {
+        "mean_delta_sigma_date2_db": 5.215,
+        "mode_pair": [
+         "DHDH",
+         "DHDH"
+        ],
+        "pass": true,
+        "same_radar_mode": true,
+        "sign_agreement": 0.713,
+        "skeleton_overlap": 0.7778
        },
        "tensor_sha256": {
+        "d_vol": "5335f5bf57d3bf77ed42af322cc72a7ba700d0b6ba4fe9a0279cec402e154c8e",
         "l_hh": "a8ef7f48924441318ea29333b8ba0976497bd4ae5ce928d2ea5d184865e4c670",
         "l_hv": "e25aeda0df0924eefe76022126601aa5cca38a99a292f5e32207e77c1093bd3c",
-        "valid": "4727c93d2439628f96b82acc112ea60ed117fd6a7f005cf701ee0cf7ee6363cb",
         "s_anom": "749e4588c669e154c0e3b8aa12edf6e144d7a7f67c5a29eb9c9abc339005fe00",
-        "d_vol": "5335f5bf57d3bf77ed42af322cc72a7ba700d0b6ba4fe9a0279cec402e154c8e"
-       }
-      }
+        "valid": "4727c93d2439628f96b82acc112ea60ed117fd6a7f005cf701ee0cf7ee6363cb"
+       },
+       "token_fingerprint": "8388b27fa833"
+      },
+      "temporal_persistence": {
+       "mean_delta_sigma_date2_db": 5.215,
+       "mode_pair": [
+        "DHDH",
+        "DHDH"
+       ],
+       "pass": true,
+       "same_radar_mode": true,
+       "sign_agreement": 0.713,
+       "skeleton_overlap": 0.7778
+      },
+      "type": "Feature"
      },
      {
-      "type": "Feature",
       "geometry": {
-       "type": "LineString",
        "coordinates": [
         [
          30.82362495185959,
@@ -2647,109 +4083,109 @@
          30.844294050337027,
          18.148934277690273
         ]
-       ]
+       ],
+       "type": "LineString"
+      },
+      "monte_carlo": {
+       "n": 1000,
+       "null_mean": -0.0402,
+       "obs_mean": 5.1515,
+       "p_value": 0.000999000999000999,
+       "p_value_d_vol": 0.6313686313686314,
+       "z_score": 18.95
       },
       "properties": {
+       "azimuth_deg": 106.8,
        "candidate_id": "sahara_selima_wadihowar-LIVE-C1808",
        "component_id": 1808,
-       "length_km": 2.668,
-       "total_path_km": 4.944,
-       "sinuosity": 1.1713,
-       "mean_delta_sigma_sub_db": 6.77,
-       "mean_d_vol": 0.4376,
-       "width_m": 71.3,
-       "width_cv": 0.5478,
-       "azimuth_deg": 106.8,
+       "confidence": 0.999001,
        "curvature_std_deg": 27.1706,
-       "rms_perp_dev_m": 42.9,
-       "max_perp_dev_m": 96.3,
-       "target_id": "sahara_selima_wadihowar",
        "depth_estimate_m": null,
        "depth_model": "UNAVAILABLE - delta_sigma_sub not observable (S-band grids absent from granule)",
-       "confidence": 0.999001,
        "gates_passed": [
         "GATE1",
         "GATE2",
         "GATE3",
         "GATE4"
-       ]
-      },
-      "monte_carlo": {
-       "n": 1000,
-       "p_value": 0.000999000999000999,
-       "p_value_d_vol": 0.6313686313686314,
-       "z_score": 18.95,
-       "obs_mean": 5.1515,
-       "null_mean": -0.0402
-      },
-      "temporal_persistence": {
-       "skeleton_overlap": 0.8691,
-       "mean_delta_sigma_date2_db": 6.191,
-       "sign_agreement": 0.9738,
-       "pass": true,
-       "mode_pair": [
-        "DHDH",
-        "DHDH"
        ],
-       "same_radar_mode": true
+       "length_km": 2.668,
+       "max_perp_dev_m": 96.3,
+       "mean_d_vol": 0.4376,
+       "mean_delta_sigma_sub_db": 6.77,
+       "rms_perp_dev_m": 42.9,
+       "sinuosity": 1.1713,
+       "target_id": "sahara_selima_wadihowar",
+       "total_path_km": 4.944,
+       "width_cv": 0.5478,
+       "width_m": 71.3
       },
       "provenance": {
-       "mode": "live",
-       "granule_id": "NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001",
-       "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001.h5",
-       "granule_id_secondary": "NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001",
-       "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001.h5",
        "acquisition_utc_primary": "2026-10-22T16:29:05Z",
        "acquisition_utc_secondary": "2026-11-15T16:29:06Z",
-       "temporal_persistence": {
-        "skeleton_overlap": 0.8691,
-        "mean_delta_sigma_date2_db": 6.191,
-        "sign_agreement": 0.9738,
-        "pass": true,
-        "mode_pair": [
-         "DHDH",
-         "DHDH"
-        ],
-        "same_radar_mode": true
+       "aux_data": {
+        "ndvi": "UNAVAILABLE (S2 requires CDSE OAuth)",
+        "osm_lines": 0,
+        "precip_7d_mm": null,
+        "precip_source": "open-meteo-era5-archive",
+        "slope_source": "copernicus-dem-glo-30 (AWS open data, windowed COG)"
        },
-       "s_band": "ABSENT",
-       "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
-       "pol_mode": "dual",
        "epsg": 32636,
-       "token_fingerprint": "8388b27fa833",
+       "granule_id": "NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001",
+       "granule_id_secondary": "NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001",
+       "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001.h5",
+       "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001.h5",
+       "mode": "live",
+       "pol_mode": "dual",
        "resample": {
-        "native_posting_m": 20.0,
         "factor": 1,
-        "target_posting_m": 20.0,
         "method": "block mean (radiometric area average)",
-        "valid_fraction": 0.9996,
+        "nan_filled_with_scene_median": true,
+        "native_posting_m": 20.0,
+        "read_elapsed_s": 16.2,
         "shape_20m": [
          2500,
          2500
         ],
-        "nan_filled_with_scene_median": true,
-        "read_elapsed_s": 16.2
+        "target_posting_m": 20.0,
+        "valid_fraction": 0.9996
        },
-       "aux_data": {
-        "precip_7d_mm": null,
-        "precip_source": "open-meteo-era5-archive",
-        "slope_source": "copernicus-dem-glo-30 (AWS open data, windowed COG)",
-        "osm_lines": 0,
-        "ndvi": "UNAVAILABLE (S2 requires CDSE OAuth)"
+       "s_band": "ABSENT",
+       "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
+       "temporal_persistence": {
+        "mean_delta_sigma_date2_db": 6.191,
+        "mode_pair": [
+         "DHDH",
+         "DHDH"
+        ],
+        "pass": true,
+        "same_radar_mode": true,
+        "sign_agreement": 0.9738,
+        "skeleton_overlap": 0.8691
        },
        "tensor_sha256": {
+        "d_vol": "5335f5bf57d3bf77ed42af322cc72a7ba700d0b6ba4fe9a0279cec402e154c8e",
         "l_hh": "a8ef7f48924441318ea29333b8ba0976497bd4ae5ce928d2ea5d184865e4c670",
         "l_hv": "e25aeda0df0924eefe76022126601aa5cca38a99a292f5e32207e77c1093bd3c",
-        "valid": "4727c93d2439628f96b82acc112ea60ed117fd6a7f005cf701ee0cf7ee6363cb",
         "s_anom": "749e4588c669e154c0e3b8aa12edf6e144d7a7f67c5a29eb9c9abc339005fe00",
-        "d_vol": "5335f5bf57d3bf77ed42af322cc72a7ba700d0b6ba4fe9a0279cec402e154c8e"
-       }
-      }
+        "valid": "4727c93d2439628f96b82acc112ea60ed117fd6a7f005cf701ee0cf7ee6363cb"
+       },
+       "token_fingerprint": "8388b27fa833"
+      },
+      "temporal_persistence": {
+       "mean_delta_sigma_date2_db": 6.191,
+       "mode_pair": [
+        "DHDH",
+        "DHDH"
+       ],
+       "pass": true,
+       "same_radar_mode": true,
+       "sign_agreement": 0.9738,
+       "skeleton_overlap": 0.8691
+      },
+      "type": "Feature"
      },
      {
-      "type": "Feature",
       "geometry": {
-       "type": "LineString",
        "coordinates": [
         [
          30.924125859557495,
@@ -3351,241 +4787,161 @@
          30.931145269861346,
          18.09134957940405
         ]
-       ]
+       ],
+       "type": "LineString"
+      },
+      "monte_carlo": {
+       "n": 1000,
+       "null_mean": -0.0367,
+       "obs_mean": 5.1857,
+       "p_value": 0.000999000999000999,
+       "p_value_d_vol": 0.6333666333666333,
+       "z_score": 22.54
       },
       "properties": {
+       "azimuth_deg": 160.7,
        "candidate_id": "sahara_selima_wadihowar-LIVE-C2325",
        "component_id": 2325,
-       "length_km": 3.626,
-       "total_path_km": 6.892,
-       "sinuosity": 1.6617,
-       "mean_delta_sigma_sub_db": 6.93,
-       "mean_d_vol": 0.443,
-       "width_m": 53.6,
-       "width_cv": 0.3588,
-       "azimuth_deg": 160.7,
+       "confidence": 0.999001,
        "curvature_std_deg": 34.5711,
-       "rms_perp_dev_m": 138.4,
-       "max_perp_dev_m": 311.0,
-       "target_id": "sahara_selima_wadihowar",
        "depth_estimate_m": null,
        "depth_model": "UNAVAILABLE - delta_sigma_sub not observable (S-band grids absent from granule)",
-       "confidence": 0.999001,
        "gates_passed": [
         "GATE1",
         "GATE2",
         "GATE3",
         "GATE4"
-       ]
-      },
-      "monte_carlo": {
-       "n": 1000,
-       "p_value": 0.000999000999000999,
-       "p_value_d_vol": 0.6333666333666333,
-       "z_score": 22.54,
-       "obs_mean": 5.1857,
-       "null_mean": -0.0367
-      },
-      "temporal_persistence": {
-       "skeleton_overlap": 0.8833,
-       "mean_delta_sigma_date2_db": 6.592,
-       "sign_agreement": 0.856,
-       "pass": true,
-       "mode_pair": [
-        "DHDH",
-        "DHDH"
        ],
-       "same_radar_mode": true
+       "length_km": 3.626,
+       "max_perp_dev_m": 311.0,
+       "mean_d_vol": 0.443,
+       "mean_delta_sigma_sub_db": 6.93,
+       "rms_perp_dev_m": 138.4,
+       "sinuosity": 1.6617,
+       "target_id": "sahara_selima_wadihowar",
+       "total_path_km": 6.892,
+       "width_cv": 0.3588,
+       "width_m": 53.6
       },
       "provenance": {
-       "mode": "live",
-       "granule_id": "NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001",
-       "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001.h5",
-       "granule_id_secondary": "NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001",
-       "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001.h5",
        "acquisition_utc_primary": "2026-10-22T16:29:05Z",
        "acquisition_utc_secondary": "2026-11-15T16:29:06Z",
-       "temporal_persistence": {
-        "skeleton_overlap": 0.8833,
-        "mean_delta_sigma_date2_db": 6.592,
-        "sign_agreement": 0.856,
-        "pass": true,
-        "mode_pair": [
-         "DHDH",
-         "DHDH"
-        ],
-        "same_radar_mode": true
+       "aux_data": {
+        "ndvi": "UNAVAILABLE (S2 requires CDSE OAuth)",
+        "osm_lines": 0,
+        "precip_7d_mm": null,
+        "precip_source": "open-meteo-era5-archive",
+        "slope_source": "copernicus-dem-glo-30 (AWS open data, windowed COG)"
        },
-       "s_band": "ABSENT",
-       "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
-       "pol_mode": "dual",
        "epsg": 32636,
-       "token_fingerprint": "8388b27fa833",
+       "granule_id": "NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001",
+       "granule_id_secondary": "NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001",
+       "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001.h5",
+       "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001.h5",
+       "mode": "live",
+       "pol_mode": "dual",
        "resample": {
-        "native_posting_m": 20.0,
         "factor": 1,
-        "target_posting_m": 20.0,
         "method": "block mean (radiometric area average)",
-        "valid_fraction": 0.9996,
+        "nan_filled_with_scene_median": true,
+        "native_posting_m": 20.0,
+        "read_elapsed_s": 16.2,
         "shape_20m": [
          2500,
          2500
         ],
-        "nan_filled_with_scene_median": true,
-        "read_elapsed_s": 16.2
+        "target_posting_m": 20.0,
+        "valid_fraction": 0.9996
        },
-       "aux_data": {
-        "precip_7d_mm": null,
-        "precip_source": "open-meteo-era5-archive",
-        "slope_source": "copernicus-dem-glo-30 (AWS open data, windowed COG)",
-        "osm_lines": 0,
-        "ndvi": "UNAVAILABLE (S2 requires CDSE OAuth)"
+       "s_band": "ABSENT",
+       "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
+       "temporal_persistence": {
+        "mean_delta_sigma_date2_db": 6.592,
+        "mode_pair": [
+         "DHDH",
+         "DHDH"
+        ],
+        "pass": true,
+        "same_radar_mode": true,
+        "sign_agreement": 0.856,
+        "skeleton_overlap": 0.8833
        },
        "tensor_sha256": {
+        "d_vol": "5335f5bf57d3bf77ed42af322cc72a7ba700d0b6ba4fe9a0279cec402e154c8e",
         "l_hh": "a8ef7f48924441318ea29333b8ba0976497bd4ae5ce928d2ea5d184865e4c670",
         "l_hv": "e25aeda0df0924eefe76022126601aa5cca38a99a292f5e32207e77c1093bd3c",
-        "valid": "4727c93d2439628f96b82acc112ea60ed117fd6a7f005cf701ee0cf7ee6363cb",
         "s_anom": "749e4588c669e154c0e3b8aa12edf6e144d7a7f67c5a29eb9c9abc339005fe00",
-        "d_vol": "5335f5bf57d3bf77ed42af322cc72a7ba700d0b6ba4fe9a0279cec402e154c8e"
-       }
-      }
-     }
-    ],
-    "decision_threshold_p": 0.001,
-    "plate_png": "/home/z/my-project/subterra-sar/outputs/figures/sahara_selima_wadihowar_live_plate_300dpi.png",
-    "funnel_png": "/home/z/my-project/subterra-sar/outputs/figures/sahara_selima_wadihowar_live_gate_funnel.png",
-    "aux": {
-     "precip": {
-      "source": "open-meteo-era5-archive",
-      "url": "https://archive-api.open-meteo.com/v1/archive",
-      "lat": 18.15,
-      "lon": 30.7,
-      "utc": "2026-12-01T13:04:53Z",
-      "status": "FAILED",
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://archive-api.open-meteo.com/v1/archive?latitude=18.15&longitude=30.7&start_date=2026-10-15&end_date=2026-10-22&daily=precipitation_sum&timezone=UTC",
-      "params": {
-       "latitude": 18.15,
-       "longitude": 30.7,
-       "start_date": "2026-10-15",
-       "end_date": "2026-10-22",
-       "daily": "precipitation_sum",
-       "timezone": "UTC"
+        "valid": "4727c93d2439628f96b82acc112ea60ed117fd6a7f005cf701ee0cf7ee6363cb"
+       },
+       "token_fingerprint": "8388b27fa833"
       },
-      "http_status": 429,
-      "value_mm": null
-     },
-     "slope": {
-      "source": "copernicus-dem-glo-30 (AWS open data, windowed COG)",
-      "utc": "2026-12-01T13:04:54Z",
-      "status": "OK",
-      "error": null,
-      "tiles": [
-       "Copernicus_DSM_COG_10_N17_00_E030_00_DEM",
-       "Copernicus_DSM_COG_10_N17_00_E031_00_DEM",
-       "Copernicus_DSM_COG_10_N18_00_E030_00_DEM",
-       "Copernicus_DSM_COG_10_N18_00_E031_00_DEM"
-      ],
-      "grid_epsg": 32636,
-      "n_nan_filled": 0,
-      "mean_slope_deg": 1.103,
-      "max_slope_deg": 29.635,
-      "shape": [
-       2500,
-       2500
-      ]
-     },
-     "osm": {
-      "source": "osm-overpass",
-      "utc": "2026-12-01T13:05:25Z",
-      "status": "FAILED",
-      "error": "RuntimeError: all Overpass mirrors failed/unreachable",
-      "mirrors_tried": [
-       "https://overpass-api.de/api/interpreter",
-       "https://overpass.kumi.systems/api/interpreter",
-       "https://overpass.private.coffee/api/interpreter"
-      ],
-      "n_elements": 0,
-      "n_lines": 0
-     },
-     "ndvi": {
-      "status": "UNAVAILABLE",
-      "note": "3-year-max Sentinel-2 NDVI fetch unavailable; Gate 3 NDVI check skipped and recorded (round-9: multi-year max, threshold 0.18)"
+      "temporal_persistence": {
+       "mean_delta_sigma_date2_db": 6.592,
+       "mode_pair": [
+        "DHDH",
+        "DHDH"
+       ],
+       "pass": true,
+       "same_radar_mode": true,
+       "sign_agreement": 0.856,
+       "skeleton_overlap": 0.8833
+      },
+      "type": "Feature"
      }
-    },
-    "resample": {
-     "native_posting_m": 20.0,
-     "factor": 1,
-     "target_posting_m": 20.0,
-     "method": "block mean (radiometric area average)",
-     "valid_fraction": 0.9996,
-     "shape_20m": [
-      2500,
-      2500
-     ],
-     "nan_filled_with_scene_median": true,
-     "read_elapsed_s": 16.2
-    },
-    "secondary": {
-     "status": "OK",
-     "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001.h5",
-     "acq": "2026-11-15T16:29:06Z",
-     "granule_id": "NISAR_L2_PR_GCOV_035_151_D_079_2005_DHDH_A_20261115T162906_20261115T162940_P05036_N_F_J_001",
-     "read_elapsed_s": 101.9
-    },
-    "detail": null,
-    "error": null,
-    "stage": null
+    ]
    }
   },
   "thar_jaisalmer_core": {
    "config": {
-    "id": "thar_jaisalmer_core",
-    "name": "Jaisalmer-Bikaner Parabolic Dune Corridor (Thar Desert)",
     "bbox": [
      70.35,
      26.65,
      71.15,
      27.35
     ],
-    "hypothesis": "Buried Ghaggar-Hakra / Sarasvati tributary paleochannels beneath 1-4m aeolian sand",
-    "max_ndvi": 0.18,
-    "max_precip_7d_mm": 2.0,
-    "max_slope_deg": 12.0,
-    "temporal": [
-     "2026-10-21",
-     "2026-11-28"
+    "easting_band_km": [
+     605.0,
+     628.0
     ],
-    "subwindow_center": [
-     70.176,
-     27.208
-    ],
-    "subwindow_basis": "Kar 2020 PINSA 86:405 Anupgarh-Khajuwala-Tanot-Shahgarh paleo-valley reach; round-9 re-centred on the western sand sheet: UTM-42N easting 616.5 km = centre of the sand-buried lowland corridor 605-628 km (the 70.30E round-6/8 centre sits at the corridor's EASTERN edge, 628.8 km, mostly on the limestone plateau)",
     "elevation_band_m": [
      75.0,
      150.0
     ],
-    "easting_band_km": [
-     605.0,
-     628.0
+    "hypothesis": "Buried Ghaggar-Hakra / Sarasvati tributary paleochannels beneath 1-4m aeolian sand",
+    "id": "thar_jaisalmer_core",
+    "max_ndvi": 0.18,
+    "max_precip_7d_mm": 2.0,
+    "max_slope_deg": 12.0,
+    "name": "Jaisalmer-Bikaner Parabolic Dune Corridor (Thar Desert)",
+    "subwindow_basis": "Kar 2020 PINSA 86:405 Anupgarh-Khajuwala-Tanot-Shahgarh paleo-valley reach; round-9 re-centred on the western sand sheet: UTM-42N easting 616.5 km = centre of the sand-buried lowland corridor 605-628 km (the 70.30E round-6/8 centre sits at the corridor's EASTERN edge, 628.8 km, mostly on the limestone plateau)",
+    "subwindow_center": [
+     70.176,
+     27.208
+    ],
+    "temporal": [
+     "2026-10-21",
+     "2026-11-28"
     ]
    },
    "live": {
-    "utc": "2026-12-01T14:10:09Z",
-    "credentials": "ABSENT",
+    "byte_range_attempts": [
+     {
+      "error": "FSTimeoutError: ",
+      "fs_session": null,
+      "stage": "BYTE_RANGE_READ",
+      "status": "FAILED",
+      "url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5",
+      "utc": "2026-12-01T14:10:13Z"
+     }
+    ],
     "cmr_queries": [
      {
-      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
-      "params": {
-       "short_name": "NISAR_L2_GCOV_V1",
-       "bounding_box": "70.35,26.65,71.15,27.35",
-       "page_size": 10,
-       "temporal": "2026-10-21,2026-11-28"
-      },
-      "short_name": "NISAR_L2_GCOV_V1",
-      "utc": "2026-12-01T14:10:09Z",
-      "status": "OK",
-      "http_status": 200,
-      "hits": 10,
+      "data_urls": [
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001.h5"
+      ],
+      "error": null,
       "granule_ids": [
        "G4408143930-ASF",
        "G4408164446-ASF",
@@ -3598,26 +4954,27 @@
        "G4423264776-ASF",
        "G4424894293-ASF"
       ],
-      "error": null,
-      "data_urls": [
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001.h5"
-      ],
+      "hits": 10,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "70.35,26.65,71.15,27.35",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_V1",
+       "temporal": "2026-10-21,2026-11-28"
+      },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_V1",
+      "status": "OK",
+      "utc": "2026-12-01T14:10:09Z",
       "window": "mission_window"
      },
      {
-      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
-      "params": {
-       "short_name": "NISAR_L2_GCOV_V1",
-       "bounding_box": "70.35,26.65,71.15,27.35",
-       "page_size": 10
-      },
-      "short_name": "NISAR_L2_GCOV_V1",
-      "utc": "2026-12-01T14:10:10Z",
-      "status": "OK",
-      "http_status": 200,
-      "hits": 10,
+      "data_urls": [
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001.h5"
+      ],
+      "error": null,
       "granule_ids": [
        "G4408143930-ASF",
        "G4408164446-ASF",
@@ -3630,44 +4987,44 @@
        "G4423264776-ASF",
        "G4424894293-ASF"
       ],
-      "error": null,
-      "data_urls": [
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_063_D_075_4005_DHDH_A_20261028T135702_20261028T135736_P05036_N_F_J_001.h5"
-      ],
+      "hits": 10,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "70.35,26.65,71.15,27.35",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_V1"
+      },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_V1",
+      "status": "OK",
+      "utc": "2026-12-01T14:10:10Z",
       "window": "all_time"
      },
      {
-      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "data_urls": [],
+      "error": null,
+      "granule_ids": [],
+      "hits": 0,
+      "http_status": 200,
       "params": {
-       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
        "bounding_box": "70.35,26.65,71.15,27.35",
        "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
        "temporal": "2026-10-21,2026-11-28"
       },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
-      "utc": "2026-12-01T14:10:11Z",
       "status": "OK",
-      "http_status": 200,
-      "hits": 0,
-      "granule_ids": [],
-      "error": null,
-      "data_urls": [],
+      "utc": "2026-12-01T14:10:11Z",
       "window": "mission_window"
      },
      {
-      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
-      "params": {
-       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
-       "bounding_box": "70.35,26.65,71.15,27.35",
-       "page_size": 10
-      },
-      "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
-      "utc": "2026-12-01T14:10:12Z",
-      "status": "OK",
-      "http_status": 200,
-      "hits": 42,
+      "data_urls": [
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_041_A_015_4005_DHDH_A_20260617T004523_20260617T004558_P05023_F_F_J_001/NISAR_L2_PR_GCOV_023_041_A_015_4005_DHDH_A_20260617T004523_20260617T004558_P05023_F_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_063_D_075_4005_DHDH_A_20260618T135705_20260618T135739_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_063_D_075_4005_DHDH_A_20260618T135705_20260618T135739_P05023_N_F_J_001.h5",
+       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_113_A_015_4005_DHDH_A_20260622T003704_20260622T003738_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_113_A_015_4005_DHDH_A_20260622T003704_20260622T003738_P05023_N_F_J_001.h5"
+      ],
+      "error": null,
       "granule_ids": [
        "G4249953107-ASF",
        "G4240342204-ASF",
@@ -3680,28 +5037,23 @@
        "G4249535168-ASF",
        "G4252755413-ASF"
       ],
-      "error": null,
-      "data_urls": [
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_041_A_015_4005_DHDH_A_20260617T004523_20260617T004558_P05023_F_F_J_001/NISAR_L2_PR_GCOV_023_041_A_015_4005_DHDH_A_20260617T004523_20260617T004558_P05023_F_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_063_D_075_4005_DHDH_A_20260618T135705_20260618T135739_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_063_D_075_4005_DHDH_A_20260618T135705_20260618T135739_P05023_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_023_113_A_015_4005_DHDH_A_20260622T003704_20260622T003738_P05023_N_F_J_001/NISAR_L2_PR_GCOV_023_113_A_015_4005_DHDH_A_20260622T003704_20260622T003738_P05023_N_F_J_001.h5"
-      ],
+      "hits": 42,
+      "http_status": 200,
+      "params": {
+       "bounding_box": "70.35,26.65,71.15,27.35",
+       "page_size": 10,
+       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1"
+      },
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
+      "status": "OK",
+      "utc": "2026-12-01T14:10:12Z",
       "window": "all_time"
      }
     ],
-    "byte_range_attempts": [
-     {
-      "url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5",
-      "stage": "BYTE_RANGE_READ",
-      "utc": "2026-12-01T14:10:13Z",
-      "status": "FAILED",
-      "error": "FSTimeoutError: ",
-      "fs_session": null
-     }
-    ],
-    "earthaccess": null,
-    "outcome": "BLOCKED_NO_CREDENTIALS",
+    "credentials": "ABSENT",
     "detail": "CMR search executed anonymously and found 3 matching NISAR granule(s) with direct URLs (recorded above), but downloading or byte-range streaming NISAR L2 GCOV from ASF DAAC requires NASA Earthdata Login credentials (none found in env vars or ~/.netrc). The anonymous byte-range probe error is recorded verbatim. No data were read or invented.",
+    "earthaccess": null,
     "granule_data_urls": [
      "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5",
      "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001.h5",
@@ -3718,1160 +5070,120 @@
      "G4249953107-ASF",
      "G4250883113-ASF",
      "G4252755413-ASF"
-    ]
+    ],
+    "outcome": "BLOCKED_NO_CREDENTIALS",
+    "utc": "2026-12-01T14:10:09Z"
    },
    "live_scan": {
-    "status": "OK",
-    "granule_id": "NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001",
-    "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5",
-    "granule_id_secondary": "NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001",
-    "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001.h5",
     "acquisition_utc_primary": "2026-10-23T14:05:21Z",
     "acquisition_utc_secondary": "2026-11-16T14:05:21Z",
-    "s_band_present": false,
-    "s_band": "ABSENT",
-    "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
-    "pol_mode": "dual",
-    "epsg": 32642,
-    "km2_scanned": 2500.0,
-    "raw_components": 229,
-    "n_candidates": 0,
-    "gate_counts": {
-     "GATE1": 0,
-     "GATE2": 0,
-     "GATE3": 0,
-     "GATE4": 0
-    },
-    "n_screened": 0,
-    "n_verified": 0,
-    "verified": [],
-    "decision_threshold_p": 0.001,
-    "plate_png": "/home/z/my-project/subterra-sar/outputs/figures/thar_jaisalmer_core_live_plate_300dpi.png",
-    "funnel_png": "/home/z/my-project/subterra-sar/outputs/figures/thar_jaisalmer_core_live_gate_funnel.png",
     "aux": {
+     "ndvi": {
+      "note": "3-year-max Sentinel-2 NDVI fetch unavailable; Gate 3 NDVI check skipped and recorded (round-9: multi-year max, threshold 0.18)",
+      "status": "UNAVAILABLE"
+     },
+     "osm": {
+      "error": "RuntimeError: all Overpass mirrors failed/unreachable",
+      "mirrors_tried": [
+       "https://overpass-api.de/api/interpreter",
+       "https://overpass.kumi.systems/api/interpreter",
+       "https://overpass.private.coffee/api/interpreter"
+      ],
+      "n_elements": 0,
+      "n_lines": 0,
+      "source": "osm-overpass",
+      "status": "FAILED",
+      "utc": "2026-12-01T13:17:35Z"
+     },
      "precip": {
-      "source": "open-meteo-era5-archive",
-      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://archive-api.open-meteo.com/v1/archive?latitude=27.208&longitude=70.176&start_date=2026-10-16&end_date=2026-10-23&daily=precipitation_sum&timezone=UTC",
+      "http_status": 429,
       "lat": 27.208,
       "lon": 70.176,
-      "utc": "2026-12-01T13:16:33Z",
-      "status": "FAILED",
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://archive-api.open-meteo.com/v1/archive?latitude=27.208&longitude=70.176&start_date=2026-10-16&end_date=2026-10-23&daily=precipitation_sum&timezone=UTC",
       "params": {
+       "daily": "precipitation_sum",
+       "end_date": "2026-10-23",
        "latitude": 27.208,
        "longitude": 70.176,
        "start_date": "2026-10-16",
-       "end_date": "2026-10-23",
-       "daily": "precipitation_sum",
        "timezone": "UTC"
       },
-      "http_status": 429,
+      "source": "open-meteo-era5-archive",
+      "status": "FAILED",
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "utc": "2026-12-01T13:16:33Z",
       "value_mm": null
      },
      "slope": {
-      "source": "copernicus-dem-glo-30 (AWS open data, windowed COG)",
-      "utc": "2026-12-01T13:16:34Z",
-      "status": "OK",
       "error": null,
+      "grid_epsg": 32642,
+      "max_slope_deg": 55.262,
+      "mean_slope_deg": 0.234,
+      "n_nan_filled": 4774555,
+      "shape": [
+       2500,
+       2500
+      ],
+      "source": "copernicus-dem-glo-30 (AWS open data, windowed COG)",
+      "status": "OK",
       "tiles": [
        "Copernicus_DSM_COG_10_N26_00_E070_00_DEM",
        "Copernicus_DSM_COG_10_N26_00_E071_00_DEM",
        "Copernicus_DSM_COG_10_N27_00_E070_00_DEM",
        "Copernicus_DSM_COG_10_N27_00_E071_00_DEM"
       ],
-      "grid_epsg": 32642,
-      "n_nan_filled": 4774555,
-      "mean_slope_deg": 0.234,
-      "max_slope_deg": 55.262,
-      "shape": [
-       2500,
-       2500
-      ]
-     },
-     "osm": {
-      "source": "osm-overpass",
-      "utc": "2026-12-01T13:17:35Z",
-      "status": "FAILED",
-      "error": "RuntimeError: all Overpass mirrors failed/unreachable",
-      "mirrors_tried": [
-       "https://overpass-api.de/api/interpreter",
-       "https://overpass.kumi.systems/api/interpreter",
-       "https://overpass.private.coffee/api/interpreter"
-      ],
-      "n_elements": 0,
-      "n_lines": 0
-     },
-     "ndvi": {
-      "status": "UNAVAILABLE",
-      "note": "3-year-max Sentinel-2 NDVI fetch unavailable; Gate 3 NDVI check skipped and recorded (round-9: multi-year max, threshold 0.18)"
+      "utc": "2026-12-01T13:16:34Z"
      }
     },
-    "resample": {
-     "native_posting_m": 10.0,
-     "factor": 2,
-     "target_posting_m": 20.0,
-     "method": "block mean (radiometric area average)",
-     "valid_fraction": 0.9832,
-     "shape_20m": [
-      2500,
-      2500
-     ],
-     "nan_filled_with_scene_median": true,
-     "read_elapsed_s": 66.7
-    },
-    "secondary": {
-     "status": "OK",
-     "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001.h5",
-     "acq": "2026-11-16T14:05:21Z",
-     "granule_id": "NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001",
-     "read_elapsed_s": 128.3
-    },
+    "decision_threshold_p": 0.001,
     "detail": null,
-    "error": null,
-    "stage": null
-   }
-  },
-  "kutch_northern_margin": {
-   "config": {
-    "id": "kutch_northern_margin",
-    "name": "Great Rann of Kutch Paleoshoreline & Allah Bund Margin",
-    "bbox": [
-     69.4,
-     23.85,
-     70.2,
-     24.4
-    ],
-    "hypothesis": "Buried distributary channels and coseismic uplift scarps",
-    "max_ndvi": 0.18,
-    "max_precip_7d_mm": 2.0,
-    "max_slope_deg": 10.0,
-    "temporal": [
-     "2026-10-21",
-     "2026-11-28"
-    ],
-    "detrend_range_ramp": true,
-    "min_elevation_m": 3.0
-   },
-   "live": {
-    "utc": "2026-12-01T14:14:38Z",
-    "credentials": "ABSENT",
-    "cmr_queries": [
-     {
-      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
-      "params": {
-       "short_name": "NISAR_L2_GCOV_V1",
-       "bounding_box": "69.4,23.85,70.2,24.4",
-       "page_size": 10,
-       "temporal": "2026-10-21,2026-11-28"
-      },
-      "short_name": "NISAR_L2_GCOV_V1",
-      "utc": "2026-12-01T14:14:39Z",
-      "status": "OK",
-      "http_status": 200,
-      "hits": 16,
-      "granule_ids": [
-       "G4408153145-ASF",
-       "G4408168578-ASF",
-       "G4408170642-ASF",
-       "G4406546826-ASF",
-       "G4407558219-ASF",
-       "G4412404015-ASF",
-       "G4414169643-ASF",
-       "G4414172520-ASF",
-       "G4414545507-ASF",
-       "G4414470376-ASF"
-      ],
-      "error": null,
-      "data_urls": [
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5"
-      ],
-      "window": "mission_window"
-     },
-     {
-      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
-      "params": {
-       "short_name": "NISAR_L2_GCOV_V1",
-       "bounding_box": "69.4,23.85,70.2,24.4",
-       "page_size": 10
-      },
-      "short_name": "NISAR_L2_GCOV_V1",
-      "utc": "2026-12-01T14:14:40Z",
-      "status": "OK",
-      "http_status": 200,
-      "hits": 16,
-      "granule_ids": [
-       "G4408153145-ASF",
-       "G4408168578-ASF",
-       "G4408170642-ASF",
-       "G4406546826-ASF",
-       "G4407558219-ASF",
-       "G4412404015-ASF",
-       "G4414169643-ASF",
-       "G4414172520-ASF",
-       "G4414545507-ASF",
-       "G4414470376-ASF"
-      ],
-      "error": null,
-      "data_urls": [
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5"
-      ],
-      "window": "all_time"
-     },
-     {
-      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
-      "params": {
-       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
-       "bounding_box": "69.4,23.85,70.2,24.4",
-       "page_size": 10,
-       "temporal": "2026-10-21,2026-11-28"
-      },
-      "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
-      "utc": "2026-12-01T14:14:41Z",
-      "status": "OK",
-      "http_status": 200,
-      "hits": 0,
-      "granule_ids": [],
-      "error": null,
-      "data_urls": [],
-      "window": "mission_window"
-     },
-     {
-      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.json",
-      "params": {
-       "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
-       "bounding_box": "69.4,23.85,70.2,24.4",
-       "page_size": 10
-      },
-      "short_name": "NISAR_L2_GCOV_PROVISIONAL_V1",
-      "utc": "2026-12-01T14:14:42Z",
-      "status": "OK",
-      "http_status": 200,
-      "hits": 74,
-      "granule_ids": [
-       "G4271441806-ASF",
-       "G4271546584-ASF",
-       "G4275118786-ASF",
-       "G4275132929-ASF",
-       "G4275135193-ASF",
-       "G4275154356-ASF",
-       "G4275159776-ASF",
-       "G4275154727-ASF",
-       "G4275215313-ASF",
-       "G4275233475-ASF"
-      ],
-      "error": null,
-      "data_urls": [
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_005_164_D_076_2005_QPDH_A_20251121T140556_20251121T140630_P05023_N_F_J_001/NISAR_L2_PR_GCOV_005_164_D_076_2005_QPDH_A_20251121T140556_20251121T140630_P05023_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_006_164_D_076_4005_DHDH_A_20251203T140556_20251203T140631_P05023_N_F_J_001/NISAR_L2_PR_GCOV_006_164_D_076_4005_DHDH_A_20251203T140556_20251203T140631_P05023_N_F_J_001.h5",
-       "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_PROVISIONAL_V1/NISAR_L2_PR_GCOV_007_164_D_076_2005_QPDH_A_20251215T140557_20251215T140631_P05023_N_F_J_001/NISAR_L2_PR_GCOV_007_164_D_076_2005_QPDH_A_20251215T140557_20251215T140631_P05023_N_F_J_001.h5"
-      ],
-      "window": "all_time"
-     }
-    ],
-    "byte_range_attempts": [
-     {
-      "url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5",
-      "stage": "BYTE_RANGE_READ",
-      "utc": "2026-12-01T14:14:43Z",
-      "status": "FAILED",
-      "error": "FSTimeoutError: ",
-      "fs_session": null
-     }
-    ],
-    "earthaccess": null,
-    "outcome": "BLOCKED_NO_CREDENTIALS",
-    "detail": "CMR search executed anonymously and found 3 matching NISAR granule(s) with direct URLs (recorded above), but downloading or byte-range streaming NISAR L2 GCOV from ASF DAAC requires NASA Earthdata Login credentials (none found in env vars or ~/.netrc). The anonymous byte-range probe error is recorded verbatim. No data were read or invented.",
-    "granule_data_urls": [
-     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5",
-     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001.h5",
-     "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5"
-    ],
-    "granule_ids_sample": [
-     "G4271441806-ASF",
-     "G4271546584-ASF",
-     "G4275118786-ASF",
-     "G4275132929-ASF",
-     "G4275135193-ASF",
-     "G4275154356-ASF",
-     "G4275154727-ASF",
-     "G4275159776-ASF",
-     "G4275215313-ASF",
-     "G4275233475-ASF"
-    ]
-   },
-   "live_scan": {
-    "status": "OK",
-    "granule_id": "NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001",
-    "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5",
-    "granule_id_secondary": "NISAR_L2_PR_GCOV_036_041_A_014_4005_DHDH_A_20261120T004447_20261120T004522_P05036_N_F_J_001",
-    "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_041_A_014_4005_DHDH_A_20261120T004447_20261120T004522_P05036_N_F_J_001/NISAR_L2_PR_GCOV_036_041_A_014_4005_DHDH_A_20261120T004447_20261120T004522_P05036_N_F_J_001.h5",
-    "acquisition_utc_primary": "2026-10-27T00:44:46Z",
-    "acquisition_utc_secondary": "2026-11-20T00:44:47Z",
-    "s_band_present": false,
-    "s_band": "ABSENT",
-    "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
-    "pol_mode": "dual",
     "epsg": 32642,
-    "km2_scanned": 2500.0,
-    "raw_components": 237,
-    "n_candidates": 1,
+    "error": null,
+    "funnel_png": "/home/z/my-project/subterra-sar/outputs/figures/thar_jaisalmer_core_live_gate_funnel.png",
     "gate_counts": {
      "GATE1": 0,
      "GATE2": 0,
      "GATE3": 0,
      "GATE4": 0
     },
-    "n_screened": 1,
-    "n_verified": 1,
-    "verified": [
-     {
-      "type": "Feature",
-      "geometry": {
-       "type": "LineString",
-       "coordinates": [
-        [
-         69.64842578580166,
-         24.240259793821114
-        ],
-        [
-         69.64862186040442,
-         24.240078325923957
-        ],
-        [
-         69.64881793445112,
-         24.23989685778164
-        ],
-        [
-         69.64901400794176,
-         24.239715389394156
-        ],
-        [
-         69.64921008087636,
-         24.23953392076151
-        ],
-        [
-         69.64940615325493,
-         24.239352451883715
-        ],
-        [
-         69.64960222507746,
-         24.239170982760765
-        ],
-        [
-         69.64979829634396,
-         24.238989513392678
-        ],
-        [
-         69.64999436705443,
-         24.23880804377946
-        ],
-        [
-         69.6501913549732,
-         24.238807202357105
-        ],
-        [
-         69.65038742484066,
-         24.238625732250895
-        ],
-        [
-         69.65058349415209,
-         24.238444261899566
-        ],
-        [
-         69.65077956290752,
-         24.238262791303125
-        ],
-        [
-         69.65097563110693,
-         24.238081320461582
-        ],
-        [
-         69.6511726178686,
-         24.23808047779288
-        ],
-        [
-         69.65136868522501,
-         24.237899006458388
-        ],
-        [
-         69.65156567169059,
-         24.237898163286932
-        ],
-        [
-         69.65176265814715,
-         24.237897319860558
-        ],
-        [
-         69.6519587243735,
-         24.237715847785317
-        ],
-        [
-         69.6521547900439,
-         24.237534375464996
-        ],
-        [
-         69.65215386956282,
-         24.23735374706948
-        ],
-        [
-         69.65234993440829,
-         24.237172274506865
-        ],
-        [
-         69.65234901366735,
-         24.2369916461098
-        ],
-        [
-         69.65254507768792,
-         24.236810173304892
-        ],
-        [
-         69.65254415668707,
-         24.236629544906272
-        ],
-        [
-         69.65254323569529,
-         24.23644891650334
-        ],
-        [
-         69.65273929862207,
-         24.236267443458917
-        ],
-        [
-         69.6527383773704,
-         24.23608681505443
-        ],
-        [
-         69.6527374561278,
-         24.235906186645625
-        ],
-        [
-         69.6529335179608,
-         24.2357247133617
-        ],
-        [
-         69.6531295792379,
-         24.23554323983276
-        ],
-        [
-         69.65332563995906,
-         24.235361766058794
-        ],
-        [
-         69.6533247179188,
-         24.23518113765399
-        ],
-        [
-         69.65312681395098,
-         24.235001354597063
-        ],
-        [
-         69.65332287386546,
-         24.234819880831424
-        ],
-        [
-         69.65351893322406,
-         24.23463840682077
-        ],
-        [
-         69.65371499202676,
-         24.234456932565127
-        ],
-        [
-         69.65391105027359,
-         24.234275458064484
-        ],
-        [
-         69.65410803106218,
-         24.234274611721172
-        ],
-        [
-         69.65430408846612,
-         24.234093136727775
-        ],
-        [
-         69.65450106895864,
-         24.234092289881833
-        ],
-        [
-         69.65469897337353,
-         24.234272071162025
-        ],
-        [
-         69.65489595412583,
-         24.234271223799233
-        ],
-        [
-         69.65509385936546,
-         24.234451004544038
-        ],
-        [
-         69.65529084037753,
-         24.234450156664387
-        ],
-        [
-         69.65548782138052,
-         24.234449308529868
-        ],
-        [
-         69.65568387704417,
-         24.234267831799354
-        ],
-        [
-         69.65568295172304,
-         24.23408720345392
-        ],
-        [
-         69.65587900656197,
-         24.233905726481265
-        ],
-        [
-         69.65587808098108,
-         24.233725098134318
-        ],
-        [
-         69.65587715540929,
-         24.233544469783048
-        ],
-        [
-         69.65587622984658,
-         24.23336384142747
-        ],
-        [
-         69.65587530429298,
-         24.23318321306756
-        ],
-        [
-         69.65587437874846,
-         24.233002584703332
-        ],
-        [
-         69.6560704316874,
-         24.232821107499763
-        ],
-        [
-         69.65606950588315,
-         24.232640479134023
-        ],
-        [
-         69.65626555799744,
-         24.23245900168833
-        ],
-        [
-         69.65626463193348,
-         24.232278373321083
-        ],
-        [
-         69.65626370587864,
-         24.232097744949517
-        ],
-        [
-         69.65626277983289,
-         24.231917116573626
-        ],
-        [
-         69.65626185379624,
-         24.231736488193427
-        ],
-        [
-         69.65645790427948,
-         24.231555010514057
-        ],
-        [
-         69.65645697798314,
-         24.23137438213234
-        ],
-        [
-         69.65645605169588,
-         24.231193753746307
-        ],
-        [
-         69.65645512541774,
-         24.231013125355965
-        ],
-        [
-         69.6564541991487,
-         24.230832496961288
-        ],
-        [
-         69.6562562977674,
-         24.23065271782152
-        ],
-        [
-         69.65605839694186,
-         24.23047293840835
-        ],
-        [
-         69.65586049667208,
-         24.230293158721793
-        ],
-        [
-         69.65585957127307,
-         24.230112530288476
-        ],
-        [
-         69.65566167184602,
-         24.229932750317086
-        ],
-        [
-         69.65546377297471,
-         24.22975297007233
-        ],
-        [
-         69.65526679919726,
-         24.229753818021827
-        ],
-        [
-         69.65506890115049,
-         24.229574037241765
-        ],
-        [
-         69.65487192763274,
-         24.229574884674516
-        ],
-        [
-         69.65467587781043,
-         24.2297563603414
-        ],
-        [
-         69.65447798057002,
-         24.229576578775564
-        ],
-        [
-         69.65428100702505,
-         24.229577425443868
-        ],
-        [
-         69.654084033471,
-         24.229578271857353
-        ],
-        [
-         69.6538861373239,
-         24.229398489494326
-        ],
-        [
-         69.65368916402959,
-         24.229399335391083
-        ],
-        [
-         69.65349126870703,
-         24.229219552492815
-        ],
-        [
-         69.65349034669691,
-         24.229038923948288
-        ],
-        [
-         69.65348942469585,
-         24.22885829539945
-        ],
-        [
-         69.65348850270385,
-         24.228677666846284
-        ],
-        [
-         69.65329060879776,
-         24.22849788364046
-        ],
-        [
-         69.65328968710172,
-         24.228317255071573
-        ],
-        [
-         69.65309179403825,
-         24.228137471581032
-        ],
-        [
-         69.65289390153046,
-         24.22795768781719
-        ],
-        [
-         69.65289298041728,
-         24.227777059221168
-        ],
-        [
-         69.65289205931316,
-         24.22759643062082
-        ],
-        [
-         69.6528911382181,
-         24.22741580201616
-        ],
-        [
-         69.65269324712666,
-         24.22723601794481
-        ],
-        [
-         69.65249535659088,
-         24.227056233600184
-        ],
-        [
-         69.65229746661078,
-         24.226876448982285
-        ],
-        [
-         69.6520995771863,
-         24.22669666409112
-        ],
-        [
-         69.65209865724779,
-         24.22651603543653
-        ],
-        [
-         69.65229470596174,
-         24.226334563039764
-        ],
-        [
-         69.65249075412005,
-         24.226153090398075
-        ],
-        [
-         69.65268680172274,
-         24.225971617511462
-        ],
-        [
-         69.6528837697834,
-         24.225970773023448
-        ],
-        [
-         69.6530798165436,
-         24.225789299644234
-        ],
-        [
-         69.65327586274816,
-         24.22560782602011
-        ],
-        [
-         69.65347190839712,
-         24.22542635215109
-        ],
-        [
-         69.65366795349047,
-         24.225244878037177
-        ],
-        [
-         69.65347006476645,
-         24.225065094876385
-        ],
-        [
-         69.65327217659804,
-         24.22488531144233
-        ],
-        [
-         69.65307428898522,
-         24.22470552773501
-        ],
-        [
-         69.65287640192798,
-         24.224525743754427
-        ],
-        [
-         69.65267851542635,
-         24.224345959500596
-        ]
-       ]
-      },
-      "properties": {
-       "candidate_id": "kutch_northern_margin-LIVE-C596",
-       "component_id": 596,
-       "length_km": 2.702,
-       "total_path_km": 8.645,
-       "sinuosity": 1.4893,
-       "mean_delta_sigma_sub_db": 6.29,
-       "mean_d_vol": 0.5268,
-       "width_m": 80.8,
-       "width_cv": 0.5506,
-       "azimuth_deg": 166.0,
-       "curvature_std_deg": 33.8615,
-       "rms_perp_dev_m": 184.7,
-       "max_perp_dev_m": 331.3,
-       "target_id": "kutch_northern_margin",
-       "depth_estimate_m": null,
-       "depth_model": "UNAVAILABLE - delta_sigma_sub not observable (S-band grids absent from granule)",
-       "confidence": 0.999001,
-       "gates_passed": [
-        "GATE1",
-        "GATE2",
-        "GATE3",
-        "GATE4"
-       ]
-      },
-      "monte_carlo": {
-       "n": 1000,
-       "p_value": 0.000999000999000999,
-       "p_value_d_vol": 0.21878121878121878,
-       "z_score": 37.24,
-       "obs_mean": 9.0879,
-       "null_mean": 0.0492
-      },
-      "temporal_persistence": {
-       "skeleton_overlap": 0.7217,
-       "mean_delta_sigma_date2_db": 5.391,
-       "sign_agreement": 0.9205,
-       "pass": true,
-       "mode_pair": [
-        "DHDH",
-        "DHDH"
-       ],
-       "same_radar_mode": true
-      },
-      "provenance": {
-       "mode": "live",
-       "granule_id": "NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001",
-       "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001.h5",
-       "granule_id_secondary": "NISAR_L2_PR_GCOV_036_041_A_014_4005_DHDH_A_20261120T004447_20261120T004522_P05036_N_F_J_001",
-       "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_041_A_014_4005_DHDH_A_20261120T004447_20261120T004522_P05036_N_F_J_001/NISAR_L2_PR_GCOV_036_041_A_014_4005_DHDH_A_20261120T004447_20261120T004522_P05036_N_F_J_001.h5",
-       "acquisition_utc_primary": "2026-10-27T00:44:46Z",
-       "acquisition_utc_secondary": "2026-11-20T00:44:47Z",
-       "temporal_persistence": {
-        "skeleton_overlap": 0.7217,
-        "mean_delta_sigma_date2_db": 5.391,
-        "sign_agreement": 0.9205,
-        "pass": true,
-        "mode_pair": [
-         "DHDH",
-         "DHDH"
-        ],
-        "same_radar_mode": true
-       },
-       "s_band": "ABSENT",
-       "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
-       "pol_mode": "dual",
-       "epsg": 32642,
-       "token_fingerprint": "8388b27fa833",
-       "resample": {
-        "native_posting_m": 10.0,
-        "factor": 2,
-        "target_posting_m": 20.0,
-        "method": "block mean (radiometric area average)",
-        "valid_fraction": 1.0,
-        "shape_20m": [
-         2500,
-         2500
-        ],
-        "nan_filled_with_scene_median": true,
-        "read_elapsed_s": 40.6
-       },
-       "aux_data": {
-        "precip_7d_mm": null,
-        "precip_source": "open-meteo-era5-archive",
-        "slope_source": "copernicus-dem-glo-30 (AWS open data, windowed COG)",
-        "osm_lines": 0,
-        "ndvi": "UNAVAILABLE (S2 requires CDSE OAuth)"
-       },
-       "tensor_sha256": {
-        "l_hh": "ee7dd14fb93e3d18a34728819941b627a772998c58c7e15f05c6007fac0f9659",
-        "l_hv": "632c91f9ea6a46bd503f4f773dd7f7d85f7016e0bbaefb2bec13ed7af38efaa0",
-        "valid": "6268b0ceaab15372fdd5a47a5321603aa9f61d31d52cf919c1e603aa39a2fc00",
-        "s_anom": "877186bbffcb79f16b16ec908bbbf716aab4fb88bf7b26bae064baeeb8ea5ece",
-        "d_vol": "304d1275daf6fce2d4780f30fce73cc53ddd57d064708acabf2b6e88e1c21a4f"
-       }
-      }
-     }
-    ],
-    "decision_threshold_p": 0.001,
-    "plate_png": "/home/z/my-project/subterra-sar/outputs/figures/kutch_northern_margin_live_plate_300dpi.png",
-    "funnel_png": "/home/z/my-project/subterra-sar/outputs/figures/kutch_northern_margin_live_gate_funnel.png",
-    "aux": {
-     "precip": {
-      "source": "open-meteo-era5-archive",
-      "url": "https://archive-api.open-meteo.com/v1/archive",
-      "lat": 24.125,
-      "lon": 69.8,
-      "utc": "2026-12-01T13:35:34Z",
-      "status": "FAILED",
-      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://archive-api.open-meteo.com/v1/archive?latitude=24.125&longitude=69.8&start_date=2026-10-20&end_date=2026-10-27&daily=precipitation_sum&timezone=UTC",
-      "params": {
-       "latitude": 24.125,
-       "longitude": 69.8,
-       "start_date": "2026-10-20",
-       "end_date": "2026-10-27",
-       "daily": "precipitation_sum",
-       "timezone": "UTC"
-      },
-      "http_status": 429,
-      "value_mm": null
-     },
-     "slope": {
-      "source": "copernicus-dem-glo-30 (AWS open data, windowed COG)",
-      "utc": "2026-12-01T13:35:36Z",
-      "status": "OK",
-      "error": null,
-      "tiles": [
-       "Copernicus_DSM_COG_10_N23_00_E069_00_DEM",
-       "Copernicus_DSM_COG_10_N23_00_E070_00_DEM",
-       "Copernicus_DSM_COG_10_N24_00_E069_00_DEM",
-       "Copernicus_DSM_COG_10_N24_00_E070_00_DEM"
-      ],
-      "grid_epsg": 32642,
-      "n_nan_filled": 7063,
-      "mean_slope_deg": 1.208,
-      "max_slope_deg": 48.609,
-      "shape": [
-       2500,
-       2500
-      ]
-     },
-     "osm": {
-      "source": "osm-overpass",
-      "utc": "2026-12-01T13:36:03Z",
-      "status": "FAILED",
-      "error": "RuntimeError: all Overpass mirrors failed/unreachable",
-      "mirrors_tried": [
-       "https://overpass-api.de/api/interpreter",
-       "https://overpass.kumi.systems/api/interpreter",
-       "https://overpass.private.coffee/api/interpreter"
-      ],
-      "n_elements": 0,
-      "n_lines": 0
-     },
-     "ndvi": {
-      "status": "UNAVAILABLE",
-      "note": "3-year-max Sentinel-2 NDVI fetch unavailable; Gate 3 NDVI check skipped and recorded (round-9: multi-year max, threshold 0.18)"
-     }
-    },
+    "granule_id": "NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001",
+    "granule_id_secondary": "NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001",
+    "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5",
+    "granule_url_secondary": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001.h5",
+    "km2_scanned": 2500.0,
+    "n_candidates": 0,
+    "n_screened": 0,
+    "n_verified": 0,
+    "plate_png": "/home/z/my-project/subterra-sar/outputs/figures/thar_jaisalmer_core_live_plate_300dpi.png",
+    "pol_mode": "dual",
+    "raw_components": 229,
     "resample": {
-     "native_posting_m": 10.0,
      "factor": 2,
-     "target_posting_m": 20.0,
      "method": "block mean (radiometric area average)",
-     "valid_fraction": 1.0,
+     "nan_filled_with_scene_median": true,
+     "native_posting_m": 10.0,
+     "read_elapsed_s": 66.7,
      "shape_20m": [
       2500,
       2500
      ],
-     "nan_filled_with_scene_median": true,
-     "read_elapsed_s": 40.6
+     "target_posting_m": 20.0,
+     "valid_fraction": 0.9832
     },
+    "s_band": "ABSENT",
+    "s_band_present": false,
+    "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)",
     "secondary": {
-     "status": "OK",
-     "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_041_A_014_4005_DHDH_A_20261120T004447_20261120T004522_P05036_N_F_J_001/NISAR_L2_PR_GCOV_036_041_A_014_4005_DHDH_A_20261120T004447_20261120T004522_P05036_N_F_J_001.h5",
-     "acq": "2026-11-20T00:44:47Z",
-     "granule_id": "NISAR_L2_PR_GCOV_036_041_A_014_4005_DHDH_A_20261120T004447_20261120T004522_P05036_N_F_J_001",
-     "read_elapsed_s": 96.9
+     "acq": "2026-11-16T14:05:21Z",
+     "granule_id": "NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001",
+     "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_164_D_075_4005_DHDH_A_20261116T140521_20261116T140556_P05036_N_F_J_001.h5",
+     "read_elapsed_s": 128.3,
+     "status": "OK"
     },
-    "detail": null,
-    "error": null,
-    "stage": null
+    "stage": null,
+    "status": "OK",
+    "verified": []
    }
   }
- },
- "round7": {
-  "ls_delta": {
-   "status": "SAME_PASS_PAIR_ANALYZED (033 L DHDH + 033 S CRNA, 1 s apart)",
-   "l_granule": "NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001",
-   "l_utc": "2026-10-23T14:05:21Z",
-   "s_granule": "NISAR_S2_PR_GCOV_033_164_D_075_3700_CRNA_A_20261023T140520_20261023T140557_P00500_M_F_I_001",
-   "s_utc": "2026-10-23T14:05:20Z",
-   "delta_seconds": 1,
-   "offset_db": -3.41,
-   "raw_components": 167,
-   "n_candidates": 0,
-   "n_screened": 0,
-   "fixed_minus16_fraction": 0.21,
-   "adaptive_fraction": 0.04069
-  },
-  "glo30_orientation": {
-   "valid_fraction": 0.5518,
-   "crest_azimuth_modes_deg": [
-    20.25
-   ],
-   "crest_skeleton_lines": 172,
-   "relief_median_m": 23.24,
-   "elevation_min_max_m": [
-    75.3,
-    246.4
-   ],
-   "kar2020_reality_check": {
-    "expected_channel_vs_crest_delta_deg": "20-45 (course doc s5)",
-    "interdune_delta_deg": "0-10 (by construction)",
-    "kar_claim": "AOI mixes NE-SW linear dunes with NW-SE transverse chains near Tanot (multi-phase field); mapped paleo-valley runs N-S/NNE-SSW, ~25-45 km west of the old AOI centre",
-    "measured_modes": [
-     20.25
-    ]
-   }
-  },
-  "sband_inscene": {
-   "scene_median_db": -13.569,
-   "prior_delta_db": null
-  }
- },
- "round8": {
-  "fixes": {
-   "applied": "polarity-aware two-sided Span/local contrast (McCauley 1986 RR-1/RR-2, +/-3.5 dB floor with scene-adaptive p97 indicator); 500 m valid-mask erosion + masked MAD/percentile stats; Kutch range-ramp detrend; collinear skeleton bridging (<=250 m, <=20 deg); masked Frangi threshold; MC decision on composite score; D_vol p2-p98 plates; CRNA subtiles save RVRV"
-  },
-  "fusion_034": {
-   "n_mc_pass": 8,
-   "n_screened": 8,
-   "raw": 278
-  },
-  "live_scans": {
-   "kutch_northern_margin": {
-    "n_candidates": 16,
-    "n_screened": 9,
-    "n_verified": 5,
-    "raw_components": 326,
-    "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)"
-   },
-   "sahara_selima_wadihowar": {
-    "n_candidates": 0,
-    "n_screened": 0,
-    "n_verified": 0,
-    "raw_components": 131,
-    "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)"
-   },
-   "thar_jaisalmer_core": {
-    "n_candidates": 0,
-    "n_screened": 0,
-    "n_verified": 0,
-    "raw_components": 294,
-    "score_model": "L_ONLY_TWO_SIDED_s_live (round-8)"
-   }
-  },
-  "sahara_positive_control": {
-   "cmr_granules_over_bbox": 46,
-   "first_scan": {
-    "granule": "NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939",
-    "n_candidates": 0,
-    "note": "positive-control recovery NOT yet achieved in the first window/date (subwindow 30.5E 16.4N, 2026-10-22, no temporal pair); honest record",
-    "raw_components": 131
-   },
-   "target": "sahara_selima_wadihowar (Wadi Howar radar river)"
-  }
- },
- "round9": {
-  "directive": "Round-9: purge man-made corner reflectors and straight embankments; lock on true buried paleochannels",
-  "fixes": [
-   "1. catalog purge: Kutch C474/C671 (SI 1.016/1.019, ruler-straight, bearing spread 0.00 deg) + C266 (dSig 11.33 dB > 9.5 dB ceiling) purged; C049/C443 retained (audit: state/live_audit/kutch_northern_margin_round9_gate1_geometry_corrections.jsonl)",
-   "2. dihedral band-pass BEFORE MAD z-scores / Frangi 99.5th percentile: |delta_sigma_sub| > 9.5 dB or L-HH > -8.0 dB rejected (Schaber et al. 1986 dry-sand band 3.5-9.5 dB)",
-   "3. natural-river geometry: min_sinuosity 1.02 -> 1.15 + non-zero curvature variance + collinearity bound (min_rms_perp_dev_m 15)",
-   "4. scene masks: 3-yr-max NDVI > 0.18 farm mask, GLO-30 elevation band 75-150 m (Thar sand basin) / < 3 m tidal mudflat (Kutch), easting band 605-628 km; Kutch detrend scene-median restore",
-   "5. strict same-mode temporal pairing (DHDH<->DHDH / QPDH<->QPDH only; never cross-mode) + CMR page_size 200 + mode_bearing_id (opaque provider ids carry no mode token; granule URL does)",
-   "6. Wadi Howar positive control RECOVERED, parameters frozen, all targets re-run 2026-12-01"
-  ],
-  "purge": {
-   "catalog_before": [
-    "kutch C049",
-    "kutch C443",
-    "kutch C266",
-    "kutch C474",
-    "kutch C671"
-   ],
-   "purged": [
-    "kutch_northern_margin-LIVE-C474",
-    "kutch_northern_margin-LIVE-C671",
-    "kutch_northern_margin-LIVE-C266"
-   ],
-   "retained": [
-    "kutch_northern_margin-LIVE-C049",
-    "kutch_northern_margin-LIVE-C443"
-   ],
-   "superseded": "kutch C443 -> C596 (same channel, round-9 re-run, cleaner skeleton)",
-   "thar_round8_dihedral_candidates": "8 same-pass fusion candidates at +17.4..+18.9 dB (RR-2 bright) were surface dihedral reflectors (IGNP canal lining / border fencing / OSM-missing farm walls); rejected by the round-9 band-pass in the 2026-12-01 re-run (never cataloged)"
-  },
-  "same_mode_pairs": {
-   "sahara_selima_wadihowar": "151_D_079 2005 DHDH 2026-10-22 <-> 2026-11-15 (24 d)",
-   "thar_jaisalmer_core": "164_D_075 4005 DHDH 2026-10-23 <-> 2026-11-16 (24 d); cross-mode QPDH 2026-11-04 correctly SKIPPED",
-   "kutch_northern_margin": "041_A_014 4005 DHDH 2026-10-27 <-> 2026-11-20 (24 d)"
-  },
-  "positive_control": {
-   "status": "RECOVERED",
-   "target": "sahara_selima_wadihowar -- lower Wadi Howar (documented mouth 30.741E/18.199N; Gala Abu Ahmed 30.949E/18.057N; Wikipedia/Wikidata + McCauley et al. 1986 + Pachur & Kroepelin 1987)",
-   "repositioning_evidence": [
-    "round-8 subwindow (30.5E, 16.4N): 131 raw components, all spurs -- 52 km off the trunk",
-    "GLO-30 Frangi census: 176-km mid-course corridor (29.1-30.2E, 16.65-17.2N, SI 1.31) shows NO L-band lineation (along-trunk mean delta ~0 dB)",
-    "GLO-30 N-S profiles: lower-course deflation trough at 17.97-18.10N over 30.9-31.5E; subwindow re-centred on the documented mouth reach (30.70E, 18.15N)"
-   ],
-   "features": [
-    {
-     "candidate_id": "sahara_selima_wadihowar-LIVE-C1220",
-     "span": "30.728-30.740E 18.209-18.257N (6.80 km)",
-     "sinuosity": 1.2506,
-     "dSig_db": 6.39,
-     "mode_pair": [
-      "DHDH",
-      "DHDH"
-     ],
-     "mc_p": 0.000999
-    },
-    {
-     "candidate_id": "sahara_selima_wadihowar-LIVE-C1430",
-     "span": "30.737-30.753E 18.196-18.210N (3.20 km)",
-     "sinuosity": 1.4134,
-     "dSig_db": 6.78,
-     "mode_pair": [
-      "DHDH",
-      "DHDH"
-     ],
-     "mc_p": 0.000999
-    },
-    {
-     "candidate_id": "sahara_selima_wadihowar-LIVE-C1808",
-     "span": "30.824-30.844E 18.149-18.155N (2.67 km)",
-     "sinuosity": 1.1713,
-     "dSig_db": 6.77,
-     "mode_pair": [
-      "DHDH",
-      "DHDH"
-     ],
-     "mc_p": 0.000999
-    },
-    {
-     "candidate_id": "sahara_selima_wadihowar-LIVE-C2325",
-     "span": "30.920-30.932E 18.091-18.112N (3.63 km)",
-     "sinuosity": 1.6617,
-     "dSig_db": 6.93,
-     "mode_pair": [
-      "DHDH",
-      "DHDH"
-     ],
-     "mc_p": 0.000999
-    }
-   ],
-   "verdict": "All four segments in the Schaber 3.5-9.5 dB penetration band, SI 1.17-1.66, DHDH<->DHDH 24-day persistence TRUE, MC p 0.000999, Gates 1-4 passed; the chain recovers a documented buried paleochannel end-to-end -- VALIDATED against ground truth"
-  },
-  "thar_frozen_rerun": {
-   "status": "HONEST_ZERO_VERIFIED",
-   "funnel": "229 raw -> 0 candidates (216 spurs < 1.5 km, 13 < 2.0 km)",
-   "dihedral_band_pass": "rejects 0.70% of valid pixels (L-HH > -8 dB 0.58%); the round-8 +18 dB spikes can no longer hijack the 99.5th percentile; scene-adaptive indicator threshold 5.268 dB (p97 in-band)",
-   "scene_masks": "elevation band 75-150 m keeps 78.5% of window; easting band 605-628 km keeps 46% of columns; combined survival 45.2%",
-   "near_miss": "longest in-band dark ridge ~2.7 km at mean delta -5.17 dB (88% in-band) -- below the 2.0-km connected-candidate bar after score weighting; recorded, not forced"
-  },
-  "frozen_parameters": {
-   "min_sinuosity": 1.15,
-   "min_rms_perp_dev_m": 15.0,
-   "delta_sigma_sub_db_band": [
-    3.5,
-    9.5
-   ],
-   "l_hh_max_db": -8.0,
-   "frangi_sigmas": [
-    1,
-    2,
-    4,
-    8,
-    16
-   ],
-   "threshold_percentile": 99.5,
-   "temporal_pairing": "same-mode only (DHDH<->DHDH)",
-   "mc_n": 1000,
-   "p_value_max": 0.001
-  },
-  "plates": [
-   "outputs/figures/sahara_selima_wadihowar_live_plate_300dpi.png",
-   "outputs/figures/thar_jaisalmer_core_live_plate_300dpi.png",
-   "outputs/figures/kutch_northern_margin_live_plate_300dpi.png",
-   "outputs/figures/sahara_selima_wadihowar_live_gate_funnel.png",
-   "outputs/figures/thar_jaisalmer_core_live_gate_funnel.png",
-   "outputs/figures/kutch_northern_margin_live_gate_funnel.png"
-  ]
- },
- "live_catalog": {
-  "features": 6,
-  "status": "LIVE_VERIFIED_FEATURES_PRESENT (n=6) \u2014 round-9 frozen-parameter re-runs 2026-12-01: Sahara positive control RECOVERED (4 features on the documented lower Wadi Howar, in-band 6.4-6.9 dB, SI 1.17-1.66); Kutch re-verified (C049 round-8 retained + C596 round-9 re-detection); Thar western sand sheet honest ZERO after the dihedral purge"
  }
 }

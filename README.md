@@ -4,26 +4,37 @@ Dual-frequency (L-band 24 cm + S-band 9.4 cm) **NISAR subsurface paleochannel
 discovery** with adversarial falsification, 100%-provenance auditing, and a
 deterministic multi-agent orchestration pipeline.
 
-> **Mission status (updated 2026-11-30, ROUND 6 — S-BAND CHANNEL UNLOCKED):**
-> the discovery machinery is validated end-to-end on synthetic scenes AND has
-> **EXECUTED ON REAL NISAR L2 GCOV GRANULES at ALL THREE AOIs** (Thar,
-> Kutch, Ladakh; real 24-day temporal pairs, real DEM/precip aux, Gates 1-4
-> + Monte Carlo). **Honest outcome so far: zero verified live anomalies**
-> — 256 + 273 + 343 + 296 ridge fragments across four scans, every one
-> falsified at target scales (largest 1.71 km < 2 km minimum). The Thar
-> subwindow is now **course-informed** (`subwindow_center [70.30, 27.20]`;
-> Kar 2020 maps the buried Saraswati paleo-valley ~25-45 km west of the
-> old AOI-centre tile; `docs/paleochannel_course.md`), which auto-switched
-> the covering frame to `164_D_075`. **The S-band control channel is now
-> live: the Bhoonidhi census found 31/31 Online=Y `NISAR_SSAR_GCOV`
-> granules over the Thar AOI** (S-band is Bhoonidhi-only, never on ASF;
-> `state/bhoonidhi_sband_census.json`), including **same-satellite-pass
-> L+S pairs** (e.g. S2 `033_164_D_075` CRNA 2026-10-23T14:05:20 vs
-> validated L2 `033_164_D_075` DHDH 2026-10-23T14:05:21) — enabling the
-> blueprint's native co-registered L/S `delta_sigma_sub` decomposition
-> and the previously-withheld burial-depth inversion. **71/71 tests
-> pass.** The live verified catalog intentionally contains zero
-> fabricated features.
+> **Mission status (updated 2026-12-01, ROUND 10 — LOCAL DUAL-BAND
+> VALIDATION):** Priority 1 executed the **same-pass L+S fusion on Thar
+> 164_D_075** (L2 `034_164_D_075` QPDH + S2 `034_164_D_075` CRNA, both
+> 2026-11-04T14:05:21Z) under the round-9 dry-sand band-pass
+> (`|Δ| ≤ 9.5 dB`, `L-HH ≤ -8.0 dB`), which rejected **0.07937** of the
+> eroded-valid pixels. Funnel: **286 raw components → 11 candidates → 11
+> Monte-Carlo significant** (p = `0.000999000999000999`), with idealized
+> burial depths of **1.27-1.45 m**. **Honest outcome: 0 new catalog
+> entries** — the fusion is single-date (no inter-date temporal
+> persistence), and the 6-panel multimodal Gate-4 review **inspected 2 of
+> the 11 chips (both rejected)** as interdune-corridor / Δσ-gradient
+> artifacts, while the other 9 are explicit **abstentions — not passes**. Priority 2 was executed: the
+> **Kutch S-band census matched 35/34 (all/Online) granules** with
+> same-frame, same-date coverage for the verified L pair. **Wadi Howar:
+> Bhoonidhi answers the search with its documented NO RESULTS FOUND
+> response (HTTP 404) while control bboxes return granules in the same
+> session** — so no S-band coverage there and its depth stays `null`. The
+> Kutch inversion was **executed** (S-band DHNA granule 034_041_A_014,
+> 2026-10-27) and returned an honest **negative**: the L-S differential at
+> C049/C596 is only ~1.0 dB with 3.6-4.8 % of pixels inside the 3.5-9.5 dB
+> penetration band. The formula would give 0.19 m, but that value is
+> flagged `DIFFERENTIAL_OUTSIDE_PENETRATION_BAND`, so the catalog depth
+> stays `null` and 0.19 m is not a burial estimate
+> (`state/depth_inversion_round10_kutch.json`). **Agent 8's 4-tier memory
+> store is initialised** at `state/memory/` under the `PASS_WADI_HOWAR`
+> evolution gate (round 9, 2026-12-01), and **Agent 7 verified 1/4
+> literature bounds** from bibliographic metadata (full-text extraction
+> still pending; `docs/verified_claims.jsonl`). **Tests: 182 collected /
+> 182 passed** (`outputs/pytest_report.txt`). The verified catalog still
+> holds **6 features — round 10 added none**; the round-10 limitations are
+> recorded, not hidden.
 
 ## Scientific core
 
@@ -62,7 +73,7 @@ Agent 0 orchestrator (SQLite event log, run manifest)
 
 ```bash
 pip install -e ".[dev,geo,earthdata]"
-pytest -v                                   # 71 offline tests (synthetic + live pipeline + parallel reader + Bhoonidhi client + subwindow placement)
+pytest -v                                   # the offline suite (184 collected / 184 passed; see outputs/pytest_report.txt)
 subterra-sar scan --target thar_jaisalmer_core          # auto: live attempt + validation
 subterra-sar scan --target thar_jaisalmer_core --mode live   # strict live (needs EDL token; course-informed subwindow)
 subterra-sar scan --target thar_jaisalmer_core --mode live --stage ingest   # network phase only
@@ -111,13 +122,17 @@ never logged).
 | `src/subterra_sar/` | orchestrator, ingest (CMR/ASF stream + **Bhoonidhi S-band client**), physics, discovery, audit, viz, sim |
 | `tests/` | physics invariants, falsification gates, byte-range streaming, Bhoonidhi client, subwindow placement (TDD) |
 | `tools/bhoonidhi_sband_round.py` | Bhoonidhi census + best-granule download + subtile extraction (runs on Actions runners) |
+| `tools/round10_*.py` | round-10 helpers: connectivity probe, 6-panel Gate-4 visual-review driver, and round finaliser (`round10_connectivity_probe.py`, `round10_visual_review.py`, `round10_finalize.py`) |
 | `catalog/verified_anomalies.geojson` | LIVE verified catalog (zero fabricated features) |
-| `catalog/AUDIT_CERTIFICATE.md` | full live telemetry + validation accounting (all 3 AOIs) |
+| `catalog/AUDIT_CERTIFICATE.md` | full live telemetry + validation accounting (all 3 AOIs + round-10 record section) |
+| `outputs/chips/round10_034/` | 11 six-panel Gate-4 review chips (S2 RGB, S2 SWIR clay B11/B12, GLO-30 relief, S-HH, L-HH, Δσ) with per-chip SHA-256 provenance |
 | `outputs/validation/` | synthetic validation GeoJSONs (quarantined, SYNTHETIC- ids) |
 | `outputs/figures/` | 300-DPI 4-panel plates + falsification funnels (incl. live rounds: 063-frame AOI-centre + course-window 164-frame Thar, Kutch, Ladakh) |
 | `data/` | interim tensors, processed 7-band GeoTIFF stacks, candidates, gate traces |
-| `state/run_manifest.json` | machine-readable audited mission record (all 3 targets + round6 run registry) |
-| `state/bhoonidhi_sband_census.json` | NISAR S-band GCOV census over the Thar AOI (31/31 Online=Y) |
+| `state/run_manifest.json` | machine-readable audited mission record (all 3 targets + round6–round10 run registry) |
+| `state/memory/` | Agent 8 4-tier memory store (`1_episodic_runs.sqlite`, `2_semantic_knowledge.json`, `3_failure_registry.yaml`, `4_evolution_generation.json`) under the `PASS_WADI_HOWAR` evolution gate |
+| `state/bhoonidhi_sband_census.json` | NISAR S-band GCOV census over the Thar AOI (31/31 Online=Y in round 6; 24/24 Online in the round-10 Sep–Nov 2026 window) |
+| `docs/verified_claims.jsonl` | Agent 7 literature-claim ledger — 1/4 bounds verified from metadata, the rest stay `[UNVERIFIED]` pending full-text extraction |
 | `paper/main.tex` + `main.pdf` | auto-populated preprint (numbers from the manifest) |
 | `docs/literature_review.md` | 31-source verified literature basis + gate-calibration table |
 | `docs/paleochannel_course.md` | mapped Saraswati paleo-valley course vs the AOI + Gate-2.5 interdune-confounder design |

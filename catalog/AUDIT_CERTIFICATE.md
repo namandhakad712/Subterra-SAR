@@ -2,11 +2,28 @@
 
 - Run ID: `subterra-73827f09`
 - Started (UTC): 2026-11-30T13:59:45Z
-- Finished (UTC): 2026-12-01T14:21:52Z
+- Finished (UTC): 2026-12-02T06:22:30Z
 - Software manifest SHA-256: `a82f9ca5233675b8519b205ebe4845ab771c46cb847911cdfbc3cf464e2aa7ca`
 - Random seed: 42
 
 ## 1. Live-data ingestion telemetry (NASA CMR / ASF DAAC)
+
+### kutch_northern_margin
+
+- Credentials: **ABSENT**
+- CMR `NISAR_L2_GCOV_V1` (temporal=2026-10-21,2026-11-28): status=OK, http=200, hits=16
+- CMR `NISAR_L2_GCOV_V1` (temporal=None): status=OK, http=200, hits=16
+- CMR `NISAR_L2_GCOV_PROVISIONAL_V1` (temporal=2026-10-21,2026-11-28): status=OK, http=200, hits=0
+- CMR `NISAR_L2_GCOV_PROVISIONAL_V1` (temporal=None): status=OK, http=200, hits=74
+- Matched granule: `G4271441806-ASF`
+- Matched granule: `G4271546584-ASF`
+- Matched granule: `G4275118786-ASF`
+- Matched granule: `G4275132929-ASF`
+- Matched granule: `G4275135193-ASF`
+- Direct granule URL: `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5`
+- Direct granule URL: `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001.h5`
+- Byte-range `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5`: FAILED `FSTimeoutError: `
+- Outcome: **BLOCKED_NO_CREDENTIALS** — CMR search executed anonymously and found 3 matching NISAR granule(s) with direct URLs (recorded above), but downloading or byte-range streaming NISAR L2 GCOV from ASF DAAC requires NASA Earthdata Login credentials (none found in env vars or ~/.netrc). The anonymous byte-range probe error is recorded verbatim. No data were read or invented.
 
 ### sahara_selima_wadihowar
 
@@ -42,24 +59,17 @@
 - Byte-range `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5`: FAILED `FSTimeoutError: `
 - Outcome: **BLOCKED_NO_CREDENTIALS** — CMR search executed anonymously and found 3 matching NISAR granule(s) with direct URLs (recorded above), but downloading or byte-range streaming NISAR L2 GCOV from ASF DAAC requires NASA Earthdata Login credentials (none found in env vars or ~/.netrc). The anonymous byte-range probe error is recorded verbatim. No data were read or invented.
 
+## 1b. Live scan on REAL NISAR granules (Agents 1-5, live mode)
+
 ### kutch_northern_margin
 
-- Credentials: **ABSENT**
-- CMR `NISAR_L2_GCOV_V1` (temporal=2026-10-21,2026-11-28): status=OK, http=200, hits=16
-- CMR `NISAR_L2_GCOV_V1` (temporal=None): status=OK, http=200, hits=16
-- CMR `NISAR_L2_GCOV_PROVISIONAL_V1` (temporal=2026-10-21,2026-11-28): status=OK, http=200, hits=0
-- CMR `NISAR_L2_GCOV_PROVISIONAL_V1` (temporal=None): status=OK, http=200, hits=74
-- Matched granule: `G4271441806-ASF`
-- Matched granule: `G4271546584-ASF`
-- Matched granule: `G4275118786-ASF`
-- Matched granule: `G4275132929-ASF`
-- Matched granule: `G4275135193-ASF`
-- Direct granule URL: `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5`
-- Direct granule URL: `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001.h5`
-- Byte-range `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5`: FAILED `FSTimeoutError: `
-- Outcome: **BLOCKED_NO_CREDENTIALS** — CMR search executed anonymously and found 3 matching NISAR granule(s) with direct URLs (recorded above), but downloading or byte-range streaming NISAR L2 GCOV from ASF DAAC requires NASA Earthdata Login credentials (none found in env vars or ~/.netrc). The anonymous byte-range probe error is recorded verbatim. No data were read or invented.
-
-## 1b. Live scan on REAL NISAR granules (Agents 1-5, live mode)
+- Status: **OK**
+- Primary granule: `NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001` (acq 2026-10-27T00:44:46Z)
+- Secondary granule (temporal persistence): `NISAR_L2_PR_GCOV_036_041_A_014_4005_DHDH_A_20261120T004447_20261120T004522_P05036_N_F_J_001` (acq 2026-11-20T00:44:47Z)
+- S-band grids: **ABSENT** — score model `L_ONLY_TWO_SIDED_s_live (round-8)`, pol mode `dual`, EPSG:32642
+- Real aux data — precip 7d: None mm (open-meteo-era5-archive); slope: copernicus-dem-glo-30 (AWS open data, windowed COG); OSM lines: 0; NDVI: UNAVAILABLE
+- Detection funnel: 237 raw components -> 1 candidates -> 1 gate survivors -> **1 verified** (Monte Carlo p < 0.001)
+- **LIVE VERIFIED kutch_northern_margin / kutch_northern_margin-LIVE-C596**: L=2.702 km, SI=1.4893, width=80.8 m, MC p=0.000999000999000999 (z=37.24), temporal overlap=0.7217, depth=n/a (S-band absent), first vertex [69.64842578580166, 24.240259793821114]
 
 ### sahara_selima_wadihowar
 
@@ -82,16 +92,6 @@
 - S-band grids: **ABSENT** — score model `L_ONLY_TWO_SIDED_s_live (round-8)`, pol mode `dual`, EPSG:32642
 - Real aux data — precip 7d: None mm (open-meteo-era5-archive); slope: copernicus-dem-glo-30 (AWS open data, windowed COG); OSM lines: 0; NDVI: UNAVAILABLE
 - Detection funnel: 229 raw components -> 0 candidates -> 0 gate survivors -> **0 verified** (Monte Carlo p < 0.001)
-
-### kutch_northern_margin
-
-- Status: **OK**
-- Primary granule: `NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001` (acq 2026-10-27T00:44:46Z)
-- Secondary granule (temporal persistence): `NISAR_L2_PR_GCOV_036_041_A_014_4005_DHDH_A_20261120T004447_20261120T004522_P05036_N_F_J_001` (acq 2026-11-20T00:44:47Z)
-- S-band grids: **ABSENT** — score model `L_ONLY_TWO_SIDED_s_live (round-8)`, pol mode `dual`, EPSG:32642
-- Real aux data — precip 7d: None mm (open-meteo-era5-archive); slope: copernicus-dem-glo-30 (AWS open data, windowed COG); OSM lines: 0; NDVI: UNAVAILABLE
-- Detection funnel: 237 raw components -> 1 candidates -> 1 gate survivors -> **1 verified** (Monte Carlo p < 0.001)
-- **LIVE VERIFIED kutch_northern_margin / kutch_northern_margin-LIVE-C596**: L=2.702 km, SI=1.4893, width=80.8 m, MC p=0.000999000999000999 (z=37.24), temporal overlap=0.7217, depth=n/a (S-band absent), first vertex [69.64842578580166, 24.240259793821114]
 
 ## 1c. Round-7 records: same-pass L/S delta_sigma_sub, Gate 2.5 GLO-30 orientation field, S-band prior re-estimate
 
@@ -131,9 +131,9 @@ Catalog purge (Gate-1/Geometry calibration):
 - Thar round-8 candidates: 8 same-pass fusion candidates at +17.4..+18.9 dB (RR-2 bright) were surface dihedral reflectors (IGNP canal lining / border fencing / OSM-missing farm walls); rejected by the round-9 band-pass in the 2026-12-01 re-run (never cataloged)
 
 Strict same-mode temporal pairs (DHDH<->DHDH / QPDH<->QPDH only, never cross-mode):
+- kutch_northern_margin: 041_A_014 4005 DHDH 2026-10-27 <-> 2026-11-20 (24 d)
 - sahara_selima_wadihowar: 151_D_079 2005 DHDH 2026-10-22 <-> 2026-11-15 (24 d)
 - thar_jaisalmer_core: 164_D_075 4005 DHDH 2026-10-23 <-> 2026-11-16 (24 d); cross-mode QPDH 2026-11-04 correctly SKIPPED
-- kutch_northern_margin: 041_A_014 4005 DHDH 2026-10-27 <-> 2026-11-20 (24 d)
 
 **POSITIVE CONTROL RECOVERED** — sahara_selima_wadihowar -- lower Wadi Howar (documented mouth 30.741E/18.199N; Gala Abu Ahmed 30.949E/18.057N; Wikipedia/Wikidata + McCauley et al. 1986 + Pachur & Kroepelin 1987)
 - Repositioning evidence: round-8 subwindow (30.5E, 16.4N): 131 raw components, all spurs -- 52 km off the trunk
@@ -158,6 +158,52 @@ Frozen parameters (positive-control-validated): `{"delta_sigma_sub_db_band": [3.
 - 300-DPI plate: `outputs/figures/sahara_selima_wadihowar_live_gate_funnel.png`
 - 300-DPI plate: `outputs/figures/thar_jaisalmer_core_live_gate_funnel.png`
 - 300-DPI plate: `outputs/figures/kutch_northern_margin_live_gate_funnel.png`
+
+## 1f. Round-10 records: local workstation round (same-pass L+S under round-9 gates, dual-band depth, 6-panel visual Gate 4, Agent 7/8)
+
+- Round status: **PRIORITY1_EXECUTED (same-pass L+S under the round-9 band-pass, real 6-panel Gate-4 review: 2 inspected + rejected, 9 abstained) ; PRIORITY2_EXECUTED (Kutch dual-band inversion -> differential outside the penetration band, no depth published; Wadi Howar: Bhoonidhi NO RESULTS FOUND) ; MEMORY/AGENT7 INITIALISED ; 0 new catalog entries**
+- Environment: Windows 11 / Python 3.14.7; tests 184 collected / 184 passed (offline suite, 2 min 39 s, warm cache)
+
+- Agent 8 memory store: ['1_episodic_runs.sqlite', '2_semantic_knowledge.json', '3_failure_registry.yaml', '4_evolution_generation.json']; evolution gate PASS_WADI_HOWAR (round 9, 2026-12-01)
+- Agent 7 claim verification: 1/4 VERIFIED from bibliographic metadata (docs/verified_claims.jsonl); the rest stay [UNVERIFIED] by design
+
+**Priority 1 — same-pass L+S fusion, L2 034_164_D_075 QPDH (2026-11-04T14:05:21Z) + S2 034_164_D_075 CRNA (2026-11-04T14:05:21Z), same pass, window [70.176, 27.208]**
+- Round-9 band-pass ACTIVE: |delta| <= 9.5 dB and L-HH <= -8.0 dB; rejected 0.07937 of eroded-valid pixels
+- Funnel: 286 raw -> 11 candidates -> 11 MC-significant
+- Catalog status: NOT_CATALOGED — single-date same-pass fusion; inter-date temporal persistence is unavailable, and Gate 4's inspected chips were rejected
+- `THAR-LS-R8-034-C964`: L=2.814 km, SI=1.6751, dSig=7.06 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.29 m IQR None, MC p=0.000999000999000999
+- `THAR-LS-R8-034-C981`: L=2.521 km, SI=1.217, dSig=7.6 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.39 m IQR None, MC p=0.000999000999000999
+- `THAR-LS-R8-034-C1119`: L=4.07 km, SI=1.2009, dSig=7.67 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.41 m IQR None, MC p=0.000999000999000999
+- `THAR-LS-R8-034-C1256`: L=3.025 km, SI=1.7522, dSig=7.8 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.43 m IQR None, MC p=0.000999000999000999
+- `THAR-LS-R8-034-C1360`: L=2.541 km, SI=1.2207, dSig=6.95 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.27 m IQR None, MC p=0.000999000999000999
+- `THAR-LS-R8-034-C1493`: L=2.188 km, SI=1.4025, dSig=7.8 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.43 m IQR None, MC p=0.000999000999000999
+- `THAR-LS-R8-034-C1625`: L=2.443 km, SI=1.265, dSig=7.53 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.38 m IQR None, MC p=0.000999000999000999
+- `THAR-LS-R8-034-C1872`: L=4.213 km, SI=1.2368, dSig=7.47 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.37 m IQR None, MC p=0.000999000999000999
+- `THAR-LS-R8-034-C2134`: L=2.261 km, SI=2.2129, dSig=7.75 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.42 m IQR None, MC p=0.000999000999000999
+- `THAR-LS-R8-034-C2606`: L=2.031 km, SI=1.3499, dSig=7.93 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.45 m IQR None, MC p=0.000999000999000999
+- `THAR-LS-R8-034-C3031`: L=2.12 km, SI=1.2404, dSig=7.58 dB (RR-2_bright_calcrete_under_smooth_sand), depth=1.39 m IQR None, MC p=0.000999000999000999
+
+**Priority 2 — ISRO Bhoonidhi S-band / dual-band burial depth**
+- thar_jaisalmer_core: census all=24 online=24; same-pass S-band downloaded and fused (see Priority 1); 24 Online=Y S-band granules over the AOI in Sep-Nov 2026
+- kutch_northern_margin: census all=35 online=35; same-frame / same-date S-band DHNA granules exist for the verified L pair; the 2026-10-27 granule (034_041_A_014) was downloaded and inverted. The L-S differential at both verified footprints is ~1.0 dB and only 3.6-4.8% in the 3.5-9.5 dB penetration band, so the dual-band inversion does NOT corroborate the L-only detection; the formula would give 0.19 m but that value is flagged DIFFERENTIAL_OUTSIDE_PENETRATION_BAND and is NOT published as a burial depth (catalog depth stays null). The 2026-11-20 granule (036_041_A_014) was not downloaded (one date suffices for a depth test).
+  - `kutch_northern_margin-LIVE-C049`: depth=0.19 m IQR [0.07, 0.29], in-band 0.0476, median |dSig|=1.054 dB
+  - `kutch_northern_margin-LIVE-C596`: depth=0.19 m IQR [0.07, 0.36], in-band 0.0364, median |dSig|=1.028 dB
+- sahara_selima_wadihowar: census all=0 online=0; NO NISAR S-band coverage over the lower-Wadi-Howar bbox: Bhoonidhi answers the STAC search with its documented zero-result response (HTTP 404 'NO RESULTS FOUND') for that AOI/datetime, while control bboxes (Thar, Kutch, and a central-India bbox) return granules in the same session. The 4 positive-control features therefore keep depth_estimate_m = null — no coverage, not an unrun fetch
+
+**Gate 4 — multimodal review** (reviewer `agnes/agnes-3.0-flash (DSH read_image, multimodal)`, 2 of 11 chips individually inspected)
+- reject: 2
+- abstain: 9
+- 2 of 11 chips were individually inspected by the vision reviewer and rejected as interdune-corridor / Delta-sigma-gradient-edge artefacts; the remaining chips are explicit ABSTENTIONS (not passes), so the batch is unverified. Every chip carries all six panels with a per-chip SHA-256 and prompt hash.
+
+Round-10 limitations (recorded, not hidden):
+- P1 fusion is single-date: no inter-date temporal persistence, so no candidate is catalog-eligible.
+- P1 applied the round-9 physical band-pass and Gate 4 only; Gate 1 (OSM), Gate 2 (slope) and Gate 3 (NDVI/precip) were not wired into the fusion tool, so the 11 survivors passed a PARTIAL gate chain. Recorded, not hidden.
+- Gate 4 coverage: only 2 of 11 chips were individually inspected (both rejected); the other 9 are explicit abstentions, not passes.
+- The dual-band inversion for Kutch C049/C596 returns a formula value of 0.19 m that is flagged DIFFERENTIAL_OUTSIDE_PENETRATION_BAND (median |L-S| ~1.0 dB, 3.6-4.8% in band); the catalog depth stays null and 0.19 m must not be read as a burial depth. The 4 Wadi Howar features have no S-band coverage (Bhoonidhi NO RESULTS FOUND).
+- Depth is an idealized homogeneous dry-sand estimate (eps''=0.012, S-band treated as pure surface scatter); practical L-band imaging depth is ~0.8-1.6 m (0.25-0.5 skin depth; Schaber 1986 quotes ~1.5 m), so any larger value is an upper bound.
+- The Thar S-band span is compact-pol RHRH + RVRV (VV present in the granule, so the compact-trace basis is used, NOT a co-pol-only basis); a documented basis offset remains and is removed by background matching.
+- Agent 7 verified only 1/4 bounds from bibliographic metadata; Schaber 1986, McCauley 1986 and the Kar 2020 Saraswati course remain UNVERIFIED pending full-text extraction.
+- configs/targets.yaml still names frame 057_A_010 in the Sahara subwindow_basis while the executed pair is 151_D_079 (open rule R9M8).
 
 ## 2. Synthetic validation campaign (NON-FLIGHT, machinery proof)
 

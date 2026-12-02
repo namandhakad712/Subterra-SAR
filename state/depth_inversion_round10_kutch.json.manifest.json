@@ -1,0 +1,9 @@
+{
+ "artifact": "depth_inversion_round10_kutch.json",
+ "l_npz": "kutch_041_A_014_20261027_L_subtile.npz",
+ "s_npz": "NISAR_S2_PR_GCOV_034_041_A_014_3700_DHNA_A_20261027T004446_20261027T004523_P00500_M_F_I_001_course_subwindow_subtile.npz",
+ "sha256": "4fe3965f95b5ff2cb418c51b3a49bb47a54fa270022e08fb4e3d22ab253626a9",
+ "synthetic": false,
+ "target": "kutch_northern_margin",
+ "utc": "2026-12-02T05:40:59Z"
+}

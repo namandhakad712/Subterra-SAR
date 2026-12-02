@@ -1,6 +1,6 @@
 {
- "sha256": "3c3035a44a24164e3675e8bd2cc1e5cdb667d944adf3755258bc666d0047c334",
- "utc": "2026-12-01T14:05:09Z",
  "n_features": 6,
- "policy": "round-9 bars asserted over every feature"
+ "policy": "round-9 bars asserted over every feature; round-10 dual-band inversion annotates the two Kutch features (depth stays null by evidence, not by absence of data)",
+ "sha256": "9fcdbab54ec04ccfc935130f365894080a0045b54018ba47d955094848490c45",
+ "utc": "2026-12-02T05:45:21Z"
 }

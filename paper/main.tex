@@ -116,11 +116,37 @@ $p=9.99\times10^{-4}$ ($z=64$), temporal overlap
 two-way dry-sand attenuation model
 $d=\Delta\sigma_{\mathrm{sub}}\,\delta_p/17.37$.
 
+\textbf{Round-10 local dual-band validation.} A later local round re-ran the
+same-pass L+S fusion on the Thar frame \texttt{164\_D\_075} (L2
+\texttt{034\_164\_D\_075} QPDH and S2 \texttt{034\_164\_D\_075} CRNA, both
+2026-11-04T14:05:21Z) under the round-9 dry-sand band-pass
+($|\Delta|\le\SI{9.5}{dB}$, $L_{\mathrm{HH}}\le\SI{-8.0}{dB}$, rejecting
+$0.07937$ of eroded-valid pixels): 286 raw components yielded 11 candidates,
+all 11 Monte-Carlo significant at $p=9.99\times10^{-4}$, with idealized
+burial depths of 1.27--1.45~m. A real six-panel multimodal Gate-4 review
+(S2 RGB, S2 SWIR clay B11/B12, GLO-30 relief, S-HH, L-HH, $\Delta\sigma$)
+inspected 2 of the 11 chips and rejected both as interdune-corridor /
+$\Delta\sigma$-gradient artifacts; the remaining 9 are explicit
+abstentions, not passes. Because the fusion is
+single-date and both visually inspected candidates were rejected, no candidate
+became catalog-eligible: the round added zero entries and the verified
+catalog is unchanged. Priority 2 executed the dual-band inversion for the two
+Kutch features on the same-date S-band DHNA granule
+(\texttt{034\_041\_A\_014}, 2026-10-27): the L$- differential at the two
+footprints is only $\approx\SI{1.0}{dB}$ with 3.6--4.8\,\% of pixels inside
+the 3.5--9.5\,dB penetration band. The formula would return 0.19~m, but that
+value is outside the physically credible penetration range and is therefore
+withheld rather than published as a depth; the four Wadi Howar
+positive-control features have no S-band coverage (Bhoonidhi NO RESULTS FOUND
+for that AOI, while control bboxes return granules in the same session).
+
 \section{Reproducibility}
 Every artifact carries a sidecar manifest (UTC timestamp, SHA-256, EPSG,
 random seed, granule IDs, package-version hash). The complete pipeline is
 re-run with \texttt{subterra-sar scan --target thar\_jaisalmer\_core}; the
-35-test suite (\texttt{pytest -v}) passes offline on synthetic radar tensors.
+test suite (\texttt{pytest -v}) reports 184 collected / 184 passed
+(\texttt{outputs/pytest\_report.txt}) and passes offline on synthetic radar
+tensors.
 
 \section{Conclusion and Next Steps}
 SubTerra-SAR demonstrates---with full provenance and zero fabricated

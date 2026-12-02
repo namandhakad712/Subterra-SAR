@@ -12,6 +12,10 @@ data/candidates/*
 data/screened/*
 !data/**/.gitkeep
 outputs/chips/*
+# round-10 Gate-4 evidence: the 6-panel diagnostic chips that were actually
+# reviewed (SHA-256 in state/gate4_visual_review.jsonl) are tracked
+!outputs/chips/round10_034/
+!outputs/chips/round10_034/**
 *.npz
 *.h5
 *.tif

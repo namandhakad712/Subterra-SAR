@@ -1,0 +1,43 @@
+{
+ "artifact": "THAR-LS-R8-034-C1493_six_panel.png",
+ "candidate_id": "THAR-LS-R8-034-C1493",
+ "crop_cols": [
+  666,
+  842
+ ],
+ "crop_rows": [
+  1218,
+  1429
+ ],
+ "dpi": 300,
+ "layout": [
+  "s2_rgb",
+  "s2_swir_clay",
+  "dem_relief",
+  "s_hh_db",
+  "l_hh_db",
+  "delta_sigma_sub_db"
+ ],
+ "panel_sources": {
+  "delta_sigma_sub_db": "ingested",
+  "dem_relief": "ingested",
+  "l_hh_db": "ingested",
+  "s2_rgb": "ingested",
+  "s2_swir_clay": "ingested",
+  "s_hh_db": "ingested"
+ },
+ "panels_missing": [],
+ "panels_present": [
+  "s2_rgb",
+  "s2_swir_clay",
+  "dem_relief",
+  "s_hh_db",
+  "l_hh_db",
+  "delta_sigma_sub_db"
+ ],
+ "path": "C:\\Projects\\Subterra-SAR\\outputs\\chips\\round10_034\\THAR-LS-R8-034-C1493_six_panel.png",
+ "pixel_m": 20.0,
+ "sha256": "18c76b1baf187dd122469253825288a893af924587121014c38d8bc5effe42c1",
+ "synthetic": false,
+ "utc": "2026-12-01T18:48:01Z"
+}

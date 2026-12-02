@@ -1,0 +1,9 @@
+{
+ "agent": "Agent 7 (research verification)",
+ "artifact": "verified_claims.jsonl",
+ "n_claims": 4,
+ "n_verified": 1,
+ "scope": "bibliographic metadata (title/abstract/DOI) only; no full-text parsing in this pass",
+ "sha256": "2912c29f20bf37ece8318ccd217b8c347de705e66d64a1352690048130c57c8a",
+ "utc": "2026-12-01T17:12:15Z"
+}

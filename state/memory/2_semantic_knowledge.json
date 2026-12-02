@@ -1,0 +1,77 @@
+{
+  "schema": "subterra-sar/semantic-v1",
+  "updated_utc": "2026-12-01T21:55:00Z",
+  "note": "Tier 2 -- empirically calibrated geophysical priors discovered in flight (rounds 6-9). Every value carries its source so no prior is silently reused.",
+  "dry_sand_medium": {
+    "epsilon_prime": 2.55,
+    "epsilon_double_prime": 0.012,
+    "skin_depth_L_m": 3.18,
+    "skin_depth_S_m": 1.24,
+    "practical_imaging_depth_fraction_of_skin": [0.25, 0.5],
+    "imaging_depth_L_m_range": [0.8, 1.6],
+    "imaging_depth_S_m_range": [0.3, 0.6],
+    "source": "Schaber et al. 1986 (SIR-B); docs/literature_review.md; configs/targets.yaml physics block"
+  },
+  "dihedral_band_pass": {
+    "delta_sigma_sub_db_low": 3.5,
+    "delta_sigma_sub_db_high": 9.5,
+    "l_hh_max_db": -8.0,
+    "rationale": "Above 9.5 dB or brighter than -8 dB L-HH the return is a surface dihedral corner reflector (IGNP canal lining, border fencing, farm walls), not subsurface scatter; mask BEFORE MAD z + Frangi percentile.",
+    "source": "round-9 directive item 2; state/run_manifest.json round9.frozen_parameters"
+  },
+  "s_band_scene_medians_db": {
+    "thar_164_D_075_DHNA": -13.569,
+    "thar_164_D_075_CRNA_034prior_unverified": -18.0,
+    "note": "The -18 dB prior is UNVERIFIED; the in-scene DHNA median is the calibrated value. CRNA compact-pol leaves a co-pol-only basis offset absorbed by background matching (copol_only_RHRH when RVRV absent).",
+    "source": "state/sband_dhna_inscene_stats.json; round7.ls_delta; round7.sband_inscene"
+  },
+  "glo30_orientation": {
+    "thar_course_window_dome_crest_mode_deg": 20.25,
+    "wavelength_m": 3800,
+    "crest_skeleton_lines": 172,
+    "valid_fraction": 0.5518,
+    "relief_median_m": 23.24,
+    "source": "state/glo30_orientation_stats.json; round7.glo30_orientation"
+  },
+  "temporal_pairing_rule": {
+    "strict_same_mode": true,
+    "allowed": ["DHDH<->DHDH", "QPDH<->QPDH"],
+    "forbidden": "QPDH vs DHDH (confounds product mode with ground change)",
+    "cmr_page_size": 200,
+    "rationale": "CMR entry ids are opaque provider ids (G...-ASF); the radar-mode token lives in the granule URL; page_size=10 truncates and starves pairing.",
+    "source": "round-9 item 5; orchestrator mode_bearing_id"
+  },
+  "mining_grid_positive_control_calibrated": {
+    "frangi_sigmas": [1, 2, 4, 8, 16, 32, 64],
+    "threshold_percentile": 99.5,
+    "min_candidate_length_km": 2.0,
+    "min_contrast_db": 4.0,
+    "max_sinuosity": 2.8,
+    "min_sinuosity": 1.15,
+    "min_curvature_std_deg": 0.05,
+    "min_rms_perp_dev_m": 15.0,
+    "note": "Thar western-sand-sheet buried channels assemble only at 640-1280 m scales (sigma 32-64 on the 20 m grid); sigma<=16 sees only dune-streak substructure.",
+    "source": "configs/targets.yaml mining block; round9.frozen_parameters"
+  },
+  "scene_masks_frozen": {
+    "thar": {"glo30_elevation_band_m": [75.0, 150.0], "easting_band_km": [605.0, 628.0], "max_ndvi_3yr": 0.18},
+    "kutch": {"min_elevation_m": 3.0, "detrend_range_ramp": true, "max_ndvi_3yr": 0.18},
+    "sahara_wadihowar": {"max_ndvi_3yr": 0.06},
+    "source": "configs/targets.yaml; HANDOFF_ROUND10 section 2"
+  },
+  "positive_control_ground_truth": {
+    "target": "sahara_selima_wadihowar (lower Wadi Howar radar river)",
+    "documented_mouth_lon_lat": [30.741, 18.199],
+    "gala_abu_ahmed_lon_lat": [30.949, 18.057],
+    "frame_executed_round9": "151_D_079",
+    "frame_planning_note_stale": "057_A_010 (subwindow_basis comment still carries the earlier frame; executed pair per round9.same_mode_pairs is 151_D_079 -- reconcile)",
+    "required_recall": ">= 4/4 segments at p<0.001",
+    "source": "docs/paleochannel_course.md; round9.positive_control"
+  },
+  "anthropogenic_controls": {
+    "thar_ignp_canal_reflectors_db": [17.4, 18.9],
+    "kutch_ruler_straight_bunds": ["kutch_northern_margin-LIVE-C474", "kutch_northern_margin-LIVE-C671"],
+    "required_precision": "100% rejected",
+    "source": "round9.purge.thar_round8_dihedral_candidates; round9.purge.purged"
+  }
+}

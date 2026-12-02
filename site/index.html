@@ -64,9 +64,9 @@
     paleochannel discovery</b> with adversarial falsification, 100%-provenance
     auditing, and a deterministic multi-agent orchestration pipeline.</div>
     <div class="badges">
-      <span class="badge ok">status: <b>polarity-aware rerun · 8 same-pass L/S fusion candidates (MC p=0.001, unverified)</b></span>
-      <span class="badge">tests: <b>122/122 green</b></span>
-      <span class="badge ok">live verified anomalies: <b>5 (Kutch, MC p=0.001 + temporal 0.85-1.00)</b></span>
+      <span class="badge ok">status: <b>round 10 · same-pass L+S under round-9 band-pass · 11 MC-significant, 0 new catalog entries</b></span>
+      <span class="badge">tests: <b>184 collected / 184 passed</b></span>
+      <span class="badge ok">live verified anomalies: <b>6 (catalog unchanged; round 10 added none)</b></span>
       <span class="badge">AOIs scanned live: <b>3/3 + Sahara positive control</b></span>
       <span class="badge">NISAR S-band granules found: <b>31/31 online</b></span>
     </div>
@@ -75,8 +75,60 @@
 
 <div class="wrap">
 
+<section id="round10">
+  <h2><span class="n">01</span>Round-10 local dual-band validation (2026-12-01)</h2>
+  <div class="callout">
+    <span class="t">SAME-PASS L+S UNDER THE ROUND-9 BAND-PASS: 11 MC-SIGNIFICANT, 0 CATALOGED.</span>
+    <p>Fusion re-executed on Thar frame <code>164_D_075</code>: L2
+    <code>034_164_D_075</code> QPDH + S2 <code>034_164_D_075</code> CRNA, both
+    <b>2026-11-04T14:05:21Z</b> (same pass), window [70.176, 27.208]. The
+    round-9 dry-sand band-pass (|Δ| ≤ 9.5&nbsp;dB, L-HH ≤ −8.0&nbsp;dB)
+    rejected <b>0.07937</b> of the eroded-valid pixels. Funnel:
+    <b>286 raw components → 11 candidates → 11 MC-significant</b>
+    (p = 0.000999000999000999), idealized depths <b>1.27–1.45&nbsp;m</b>.
+    <span class="warn">Honest outcome: 0 new catalog entries</span> — the
+    fusion is single-date (no inter-date temporal persistence), so no
+    candidate is catalog-eligible; the catalog is unchanged at 6 features.</p>
+  </div>
+  <div class="callout">
+    <span class="t">GATE 4 IS NOW A REAL 6-PANEL MULTIMODAL REVIEW.</span>
+    <p>Each chip carries all six panels — <b>S2 RGB · S2 SWIR clay B11/B12 ·
+    GLO-30 relief · S-HH · L-HH · Δσ</b> — with per-chip SHA-256 and prompt
+    hash, read by the multimodal reviewer
+    <code>agnes/agnes-3.0-flash</code>. <b>2 of the 11 chips were individually
+    inspected and both were rejected</b> as interdune-corridor / Δσ-gradient
+    artifacts; the remaining <b>9 are explicit abstentions, not passes</b>.</p>
+  </div>
+  <div class="callout">
+    <span class="t">PRIORITY 2: KUTCH S-BAND FOUND, WADI HOWAR HAS NONE.</span>
+    <p>Kutch northern margin census: <b>35/34 (all/Online=Y)</b> granules,
+    including same-frame same-date coverage for the verified L pair
+    (034_041_A_014 2026-10-27, 036_041_A_014 2026-11-20). The inversion was
+    <b>executed</b> and returned an honest negative: the L−S differential at
+    C049/C596 is only <b>~1.0&nbsp;dB</b> with <b>3.6–4.8&nbsp;%</b> of pixels
+    inside the 3.5–9.5&nbsp;dB band, so it does not corroborate the L-only
+    detection and no depth is published
+    (<code>state/depth_inversion_round10_kutch.json</code>).
+    Wadi Howar positive control: Bhoonidhi returns its documented <b>NO RESULTS
+    FOUND</b> (HTTP 404) for that AOI while control bboxes return granules
+    in the same session — <b>no S-band coverage</b>, so its four features
+    keep <code>depth_estimate_m = null</code>. The formula would give
+    0.19&nbsp;m for the Kutch features but the differential is outside the
+    penetration band, so no depth is published.</p>
+  </div>
+  <div class="callout">
+    <span class="t">AGENT 8 MEMORY + AGENT 7 CLAIM VERIFICATION.</span>
+    <p>The 4-tier memory store (episodic SQLite, semantic JSON, failure
+    registry YAML, evolution generation) is initialised at
+    <code>state/memory/</code> under the <b>PASS_WADI_HOWAR</b> evolution gate
+    (round 9, 2026-12-01). Agent 7 verified <b>1/4</b> literature bounds from
+    bibliographic metadata; the rest stay <code>[UNVERIFIED]</code> pending
+    full-text extraction. Tests: <b>184 collected / 184 passed</b>.</p>
+  </div>
+</section>
+
 <section id="round8">
-  <h2><span class="n">01</span>Round-8 surgical fixes (2026-11-30, evening)</h2>
+  <h2><span class="n">02</span>Round-8 surgical fixes (2026-11-30, evening)</h2>
   <div class="callout">
     <span class="t">POLARITY BLINDNESS FIXED (McCauley 1986 RR-1/RR-2).</span>
     <p>Buried paleochannels appear BOTH as dark unconsolidated fill (RR-1)
@@ -136,7 +188,7 @@
 </section>
 
 <section id="round7">
-  <h2><span class="n">02</span>Round-7 breakthroughs (2026-11-30)</h2>
+  <h2><span class="n">03</span>Round-7 breakthroughs (2026-11-30)</h2>
   <div class="callout">
     <span class="t">SAME-PASS L/S DELTA_SIGMA_SUB COMPUTED (blueprint eq. chain, live).</span>
     <p>The blueprint computation that was withheld in L-only mode now ran on
@@ -179,7 +231,7 @@
 </section>
 
 <section id="breakthrough">
-  <h2><span class="n">03</span>Round-6 breakthroughs (2026-11-30)</h2>
+  <h2><span class="n">04</span>Round-6 breakthroughs (2026-11-30)</h2>
   <div class="callout">
     <span class="t">S-BAND CONTROL CHANNEL UNLOCKED.</span>
     <p>NISAR S-band GCOV was never on ASF/NASA — it lives on ISRO's
@@ -209,7 +261,7 @@
 </section>
 
 <section id="live">
-  <h2><span class="n">04</span>Live scans on REAL NISAR granules (Agents 1-5)</h2>
+  <h2><span class="n">05</span>Live scans on REAL NISAR granules (Agents 1-5)</h2>
   <table>
     <tr><th>AOI</th><th>Primary / secondary granules (real 24-day pairs)</th><th>Funnel</th><th>Outcome</th></tr>
     <tr>
@@ -260,7 +312,7 @@
 </section>
 
 <section id="science">
-  <h2><span class="n">05</span>Scientific core</h2>
+  <h2><span class="n">06</span>Scientific core</h2>
   <div class="grid">
     <div class="card"><h3>Physics</h3>
       <table>
@@ -292,7 +344,7 @@
 </section>
 
 <section id="figures">
-  <h2><span class="n">06</span>Real-data plates</h2>
+  <h2><span class="n">07</span>Real-data plates</h2>
   <div class="figures">
     <figure>
       <img src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/thar_course_ls_samepass_034_delta_plate_300dpi.png"
@@ -359,7 +411,7 @@
 </section>
 
 <section id="targets">
-  <h2><span class="n">07</span>Targets &amp; records</h2>
+  <h2><span class="n">08</span>Targets &amp; records</h2>
   <table>
     <tr><th>AOI</th><th>Hypothesis</th><th>Bbox (lon/lat)</th><th>Subwindow</th></tr>
     <tr><td><b>thar_jaisalmer_core</b></td><td>Buried Ghaggar-Hakra / Sarasvati tributary paleochannels beneath 1–4 m aeolian sand</td><td class="mono" style="font-size:.8rem">70.35, 26.65, 71.15, 27.35</td><td class="mono" style="font-size:.8rem">70.30, 27.20 (course-informed)</td></tr>

@@ -1,0 +1,145 @@
+# Tier 3 -- Failure / Mistake Registry (rounds 6-9 forensic ledger).
+# Every entry: what failed, why it failed, the durable lesson, and the
+# regression gate that now prevents recurrence. Zero-hallucination:
+# lessons encode only what was actually observed in the rounds.
+schema: subterra-sar/failure-registry-v1
+updated_utc: "2026-12-01T21:55:00Z"
+
+mistakes:
+  - id: R6M1
+    round: 6
+    title: "Same-pass fusion run without the round-9 gates"
+    detail: >
+      The round-8 Thar same-pass L/S fusion (Span two-sided, 8 RR-2
+      candidates at +17.4..+18.9 dB) was executed with the pre-round-9
+      statistics; man-made IGNP canal-lining reflectors hijacked the
+      99.5th percentile and hid the genuine buried channels.
+    lesson: "Physical band-pass (3.5<=|d|<=9.5 dB AND L-HH<=-8 dB) MUST be applied BEFORE MAD z and the Frangi percentile, in both the L+S chain and the L-only chain."
+    regression_gate: "round9.thar_frozen_rerun.dihedral_band_pass rejects 0.70% of valid pixels; +18 dB spikes can no longer steal the percentile."
+    status: closed
+
+  - id: R7M2
+    round: 7
+    title: "Unverified -18 dB S-band prior used as the fixed indicator"
+    detail: >
+      The fixed S_HH < -16 dB (and -18 dB prior) indicator flagged 21% of
+      pixels instead of the intended 2-3%, because the real in-scene S
+      median over the Thar course window is -13.57 dB.
+    lesson: "Calibrate indicators from in-scene statistics (scene-adaptive threshold = median - 6 dB) and record both the prior and the measured fraction in every output."
+    regression_gate: "round7.ls_delta.fixed_minus16_fraction=0.21 recorded; live indicator threshold is scene-adaptive p97 (5.268 dB in-band on Thar)."
+    status: closed
+
+  - id: R6M3
+    round: 6
+    title: "CMR page_size=10 starved same-mode secondary selection"
+    detail: "cmr_granule_pairs returned only 10 granules, so a 24-day same-mode secondary was often missing and temporal persistence could not be tested."
+    lesson: "Use CMR page_size=200 for every live scan; strict same-mode pairing DHDH<->DHDH / QPDH<->QPDH."
+    regression_gate: "round9.same_mode_pairs for all three targets resolved DHDH 24-day pairs; QPDH 2026-11-04 cross-mode granule correctly SKIPPED."
+    status: closed
+
+  - id: R8M4
+    round: 8
+    title: "L-only chain used a one-sided dark contrast (inverted RR-2)"
+    detail: >
+      Buried paleochannels appear BOTH as dark unconsolidated fill (RR-1)
+      AND bright calcrete/cemented gravel (RR-2, McCauley 1986). A
+      one-sided dark-only contrast scored RR-2 bright reaches negatively.
+    lesson: "The L-only surrogate is the two-sided local-background contrast |L_HH_dB - local_median(2.5 km)|; both signs hunt at |d|>3.5 dB."
+    regression_gate: "L_ONLY_TWO_SIDED_s_live (round-8) score_model recorded on every live feature; Wadi Howar 6.4-6.9 dB in-band recovered under it."
+    status: closed
+
+  - id: R9M5
+    round: 9
+    title: "Catalog carried ruler-straight anthropogenic lines"
+    detail: "kutch_northern_margin C474/C671 (SI 1.016/1.019, bearing spread 0.00 deg) and C266 (dSigma 11.33 dB > 9.5 ceiling) were straight embankments / out-of-band reflectors, not natural channels."
+    lesson: "Natural-river geometry requires min_sinuosity 1.15, min_curvature_std_deg 0.05, min_rms_perp_dev_m 15.0; ruler-straight lines stay within ~1 px of a best-fit straight line and are rejected deterministically before any gate."
+    regression_gate: "round9.purge.purged = [C474, C671, C266]; catalog_before -> retained = [C049, C443(->C596)]."
+    status: closed
+
+  - id: R9M6
+    round: 9
+    title: "Cross-mode QPDH vs DHDH secondary pairing"
+    detail: "A QPDH granule was paired against a DHDH secondary; the product-mode difference (co-pol set, speckle, calibration) confounded with any true ground change."
+    lesson: "Same-mode-only temporal pairing; record mode_pair and same_radar_mode on every verified entry."
+    regression_gate: "All verified entries carry temporal_persistence.mode_pair=['DHDH','DHDH'], same_radar_mode=True."
+    status: closed
+
+  - id: R6M7
+    round: 6
+    title: "Swath-edge no-data garbage stole the Frangi threshold"
+    detail: "The 99.5th percentile Frangi threshold was computed over the full swath including no-data pixels, so swath-edge NaN garbage set the detection floor."
+    lesson: "Threshold over valid pixels only; valid mask is the 500 m-eroded swath mask; GATE0 prefilter rejects a candidate if >15% of its skeleton footprint is invalid."
+    regression_gate: "valid_mask_threshold recorded in run_detection; GATE0 INVALID_DATA_FRACTION prefilter."
+    status: closed
+
+  - id: R9M8
+    round: 9
+    title: "subwindow_basis still names frame 057_A_010"
+    detail: "configs/targets.yaml sahara subwindow_basis comment still says frame 057_A_010, but the executed round-9 pair per run_manifest round9.same_mode_pairs is 151_D_079; the live chain actually selected its own covering frame (033/035_151_D_079)."
+    lesson: "Planning comments drift from executed reality; the orchestrator selects the covering frame via the coverage probe, so the yaml 'subwindow_basis' label is advisory only. Reconcile the label with the executed pair."
+    regression_gate: "OPEN -- reconcile configs/targets.yaml:81 subwindow_basis with the executed 151_D_079 pair."
+    status: open
+
+  - id: R9M9
+    round: 9
+    title: "Duplicate max_ndvi key in thar target config"
+    detail: "configs/targets.yaml thar block defines max_ndvi twice (0.14 at line 9 and 0.18 at line 29); YAML last-wins makes 0.18 the effective value, but 0.14 is still readable in the file and is a foot-gun."
+    lesson: "Duplicate keys silently resolve to the last one; consolidate to a single effective value and drop the stale one."
+    regression_gate: "OPEN -- dedupe max_ndvi to a single 0.18 in configs/targets.yaml."
+    status: open
+
+  - id: R10M10
+    round: 10
+    title: "L-only verification is not corroborated by the L-S differential"
+    detail: >
+      Kutch C049/C596 were verified in L-only mode with |L_HH - local median|
+      of 6.3-7.2 dB. On the same-date S-band DHNA granule the L-S Span
+      differential at the same footprints is only ~1.0 dB median, and just
+      3.6-4.8% of sampled pixels fall inside the 3.5-9.5 dB penetration band
+      (interpretation DIFFERENTIAL_OUTSIDE_PENETRATION_BAND).
+    lesson: "An L-only contrast is a SUSCEPTIBILITY surrogate, never evidence of cross-frequency subsurface penetration; any catalog entry promoted on the L-only surrogate must be re-tested against a co-registered L-S differential before its depth or burial claim is asserted."
+    regression_gate: "state/depth_inversion_round10_kutch.json records the negative result; catalog depth_model for C049/C596 now cites it; depth stays null."
+    status: open
+
+  - id: R10M11
+    round: 10
+    title: "Optical panel looked 'OK' while being ~all no-data"
+    detail: >
+      A single Sentinel-2 tile that merely INTERSECTS the 50 km Thar window
+      (which straddles MGRS rows) produced optical panels that were ~all NaN,
+      yet the fetch telemetry reported status OK and the chip drew blank
+      panels with 'valid 0%'.
+    lesson: "A panel must clear a minimum finite-coverage fraction (0.5) to be usable, and the search must require CONTAINMENT for the requested box; when the window cannot be contained, fetch per-candidate over a local box inside one tile."
+    regression_gate: "MIN_PANEL_VALID=0.5 in viz/diagnostic_chips.py; search_s2(require_contains=True); per-candidate crop-aligned optical fetch; tests/test_s2_optical.py + tests/test_gate4_vision_round10.py."
+    status: closed
+
+  - id: R10M12
+    round: 10
+    title: "Long Bhoonidhi transfers die and lose the partial file"
+    detail: >
+      The same-pass S-band CRNA granule (~1.2 GB) and the Kutch DHNA granule
+      (12.5 GB) both hit 'Read timed out'; the round-6 client discarded the
+      partial file, so gigabytes were re-downloaded and the fusion could not
+      run.
+    lesson: "Large downloads must stream resumably (HTTP Range / 206 append, 200 restart), keep the partial file on interruption, and record attempts + resumed bytes; the server may ignore Range, in which case a clean restart is the correct fallback."
+    regression_gate: "BhoonidhiClient.download resume logic; tests/test_bhoonidhi_resume.py (4 tests); tools/bhoonidhi_sband_round.py keeps partial_bytes_kept."
+    status: closed
+
+  - id: R10M13
+    round: 10
+    title: "A zero-result API response recorded as a network failure"
+    detail: >
+      Bhoonidhi answers a zero-result STAC search with HTTP 404 and
+      {"ErrorCode":"404","Description":"NO RESULTS FOUND"}. The client mapped
+      every non-200 to "search request failed", so the Sahara census could not
+      distinguish 'no granules over this AOI' from 'the query broke' -- and the
+      round-10 record initially overclaimed 'no S-band coverage'.
+    lesson: "An API's documented empty-result response is EVIDENCE, not an error: map it to its own status, verify with control queries against AOIs known to return data, and only then state absence."
+    regression_gate: "BhoonidhiClient._is_no_results -> status NO_RESULTS_FOUND (error None); tests/test_bhoonidhi_no_results.py; control-bbox diagnostic (Thar/Kutch/central-India return granules in the same session)."
+    status: closed
+
+invariants_non_negotiable:
+  - "ZERO_HALLUCINATION / 100% provenance: every artifact carries a SHA-256 sidecar manifest (UTC, seeds, EPSG, software hash); synthetic artifacts prefixed SYNTHETIC-."
+  - "ADVERSARIAL_FALSIFICATION: every candidate passes Gates 1-4 (and 2.5 when an orientation field is present) with a per-candidate JSONL rejection audit before the truth test."
+  - "DETERMINISTIC_REPRODUCIBILITY: seed 42, frozen package versions recorded in the audit certificate."
+  - "MEMORY_BOUNDED_STREAMING: byte-range HDF5 streaming over <=0.5 deg subtiles, 10 m -> 20 m block mean; no full-granule materialization."

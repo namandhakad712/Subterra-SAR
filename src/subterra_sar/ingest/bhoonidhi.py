@@ -39,6 +39,19 @@ def utc_now():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _is_no_results(resp):
+    """True when a 404 body is the service's NO RESULTS FOUND answer."""
+    text = getattr(resp, "text", "") or ""
+    if "NO RESULTS FOUND" in text.upper():
+        return True
+    try:
+        data = resp.json()
+    except Exception:  # noqa: BLE001
+        return False
+    return str((data or {}).get("Description", "")).strip().upper() in (
+        "NO RESULTS FOUND", "")
+
+
 class BhoonidhiError(RuntimeError):
     """Typed Bhoonidhi client error. NEVER carries credential values."""
 
@@ -157,6 +170,12 @@ class BhoonidhiClient:
                     url, json=body, headers=self._auth_headers(),
                     timeout=self._timeout)
                 tele["http"] = getattr(resp, "status_code", None)
+                if tele["http"] == 404 and _is_no_results(resp):
+                    # the service's documented zero-result answer: an honest
+                    # EMPTY census, not a broken query (round-10 Sahara)
+                    tele["status"] = "NO_RESULTS_FOUND"
+                    tele["error"] = None
+                    break
                 if tele["http"] != 200:
                     tele["status"] = f"HTTP_{tele['http']}"
                     tele["error"] = "search request failed"
@@ -195,24 +214,39 @@ class BhoonidhiClient:
                 self._sleep(wait)
 
     def download(self, item_id, collection, dest_path, max_bytes=None,
-                 max_attempts=4):
+                 max_attempts=5, resume=True, retry_wait_s=None):
         """GET /download?id=&collection= (Bearer), streamed to dest_path.
 
         Honors the documented download contract: 412 (concurrent downloads
         exceeded) and 429 (rate limited) wait and retry; 404 means the
         product is not on online storage; 504 restarts the transfer.
         Returns telemetry with the SHA-256 of the file as written.
+
+        Round-10 robustness (real failure 2026-12-01): S-band granules are
+        GB-scale and the server can drop a long transfer mid-stream
+        (`Read timed out` at ~947 MB). A partial file is now RESUMED with an
+        HTTP `Range: bytes=<size>-` request; a 206 appends, a 200 (server
+        ignored Range) restarts cleanly, a 416 restarts. The final digest is
+        always of the WHOLE file, and attempts/resumed bytes are recorded.
         """
         query = urlencode({"id": item_id, "collection": collection})
         url = f"{self._base}/download?{query}"
         attempt = 0
+        resumed_from = 0
+        if resume and os.path.exists(dest_path):
+            resumed_from = os.path.getsize(dest_path)
+        offset = resumed_from
         while True:
             attempt += 1
             self._pace_download()
             self._last_download_request = self._monotonic()
             started = self._monotonic()
+            headers = dict(self._auth_headers())
+            if offset:
+                headers["Range"] = f"bytes={offset}-"
+            attempt_offset = offset
             resp = self._transport.get(
-                url, headers=self._auth_headers(), stream=True,
+                url, headers=headers, stream=True,
                 timeout=self._timeout)
             code = getattr(resp, "status_code", None)
             if code in (412, 429):
@@ -236,28 +270,61 @@ class BhoonidhiClient:
                         "gateway timeout persisted after "
                         f"{attempt} attempts", 504)
                 continue
-            if code != 200:
+            if code == 416:
+                # requested range beyond EOF -> the partial file is corrupt
+                offset = 0
+                resume = False
+                if attempt >= max_attempts:
+                    raise BhoonidhiError(
+                        "DOWNLOAD_RANGE_REJECTED",
+                        "HTTP 416 persisted after "
+                        f"{attempt} attempts", 416)
+                continue
+            if code == 206:
+                mode = "ab"
+            elif code == 200:
+                # server ignored Range (or first attempt): write from scratch
+                offset = 0
+                mode = "wb"
+            else:
                 raise BhoonidhiError("DOWNLOAD_HTTP_ERROR",
                                      f"unexpected HTTP {code}", code)
-            digest = hashlib.sha256()
-            nbytes = 0
             parent = os.path.dirname(os.path.abspath(dest_path))
             if parent:
                 os.makedirs(parent, exist_ok=True)
-            with open(dest_path, "wb") as fh:
-                for chunk in resp.iter_content(chunk_size=CHUNK_BYTES):
-                    if not chunk:
-                        continue
-                    nbytes += len(chunk)
-                    if max_bytes is not None and nbytes > max_bytes:
-                        raise BhoonidhiError(
-                            "DOWNLOAD_TOO_LARGE",
-                            f"exceeded max_bytes={max_bytes}")
+            written = offset
+            try:
+                with open(dest_path, mode) as fh:
+                    for chunk in resp.iter_content(chunk_size=CHUNK_BYTES):
+                        if not chunk:
+                            continue
+                        written += len(chunk)
+                        if max_bytes is not None and written > max_bytes:
+                            raise BhoonidhiError(
+                                "DOWNLOAD_TOO_LARGE",
+                                f"exceeded max_bytes={max_bytes}")
+                        fh.write(chunk)
+            except BhoonidhiError:
+                raise
+            except Exception as exc:  # noqa: BLE001 -- transient transport
+                if attempt >= max_attempts:
+                    raise BhoonidhiError(
+                        "DOWNLOAD_INTERRUPTED",
+                        f"{type(exc).__name__}: {exc} persisted after "
+                        f"{attempt} attempts", None) from exc
+                offset = (os.path.getsize(dest_path)
+                          if os.path.exists(dest_path) else 0)
+                self._sleep(retry_wait_s if retry_wait_s is not None
+                            else 5.0)
+                continue
+            digest = hashlib.sha256()
+            with open(dest_path, "rb") as fh:
+                for chunk in iter(lambda: fh.read(CHUNK_BYTES), b""):
                     digest.update(chunk)
-                    fh.write(chunk)
             tele = {"endpoint": "/download", "item_id": item_id,
                     "collection": collection, "http": 200,
-                    "attempts": attempt, "bytes": nbytes,
+                    "attempts": attempt, "bytes": written,
+                    "resumed_from_bytes": attempt_offset,
                     "sha256": digest.hexdigest(),
                     "seconds": round(self._monotonic() - started, 3),
                     "utc": utc_now()}
