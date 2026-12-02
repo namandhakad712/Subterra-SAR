@@ -86,7 +86,75 @@ targets:
     subwindow_center: [30.70, 18.15]
     subwindow_basis: "Lower Wadi Howar reach documented by the Nile-mouth coordinates (18.199N, 30.741E; Wikipedia/Wikidata) and the Gala Abu Ahmed UNESCO tentative site (18.057N, 30.949E); Pachur & Kroepelin 1987; Jesse & Keding Lower Wadi Howar archaeology. Positive-control window on the wadi's ENE lower course; EXECUTED round-9 same-mode pair frame 151_D_079 (2026-10-22 <-> 2026-11-15)"
 
-# NISAR collections probed per target (validated + provisional short names)
+  # ---------------------------------------------------------------- round 11
+  # The two thin-sand Saraswati corridors and the GPR-verified Thar control
+  # asked for by the round-11 directive.  Coverage status is recorded with each
+  # target because a CMR bbox INTERSECTION is not an acquisition (rule R10M11,
+  # re-confirmed by R11M5): the L subtiles at the khajuwala centre are empty.
+  - id: "thar_khajuwala_anupgarh"
+    name: "Ghaggar-Saraswati Thin-Sand Paleovalley (Khajuwala-Anupgarh, Thar)"
+    bbox: [72.20, 28.45, 73.35, 29.25]
+    hypothesis: >-
+      Buried Ghaggar-Hakra / Saraswati paleo-valley beneath 1-3 m aeolian
+      sand (within L-band penetration, avoiding the 30 m mega-dunes to the
+      west). Kar 2020 PINSA 86:405 places the Anupgarh-Khajuwala reach here;
+      the target exists to test whether a same-mode L+S pair can recover a
+      thin-sand reach that the Thar core window cannot.
+    max_ndvi: 0.18
+    max_precip_7d_mm: 2.0
+    max_slope_deg: 12.0
+    temporal: ["2026-10-01", "2026-11-30"]
+    subwindow_center: [72.775, 28.85]
+    subwindow_basis: >-
+      centre of the directive bbox.  Coverage was probed by streaming the L
+      subtile on every candidate date: 084_A_016 intersects the bbox in CMR but
+      returns 0.0 valid pixels on both dates, while 012_A_016 is fully valid
+      (1.0) on 2026-10-25, 2026-11-06 and 2026-11-18.  The runnable same-mode
+      L+S pair is 012_A_016 2026-11-06 <-> 2026-11-18 (12 d, S-band on both);
+      its DHNA S-band granule is multi-GB and the fetch is blocked by an
+      auth-expiry that discards the partial file (state/round11_sweep.json,
+      rule R11M6), so the corridor is DATA_BLOCKED rather than NO_COVERAGE.
+
+  - id: "thar_jaisalmer_corridor"
+    name: "Thin-Sand Margin East of the Thar Mega-Dune Field (Jaisalmer)"
+    bbox: [70.85, 26.85, 71.45, 27.35]
+    hypothesis: >-
+      Thin-sand margin (1-3 m) east of the 30 m mega-dune field: the same
+      Saraswati system where sand cover stays inside L-band penetration.
+      The 034 same-pass pair does not image it (its S-band subtile at 71.05E
+      has zero columns), so the corridor needs its own L+S granule.
+    max_ndvi: 0.18
+    max_precip_7d_mm: 2.0
+    max_slope_deg: 12.0
+    temporal: ["2026-10-01", "2026-11-30"]
+    subwindow_center: [71.15, 27.10]
+    subwindow_basis: >-
+      centre of the directive bbox, ~30 km east of the thar_jaisalmer_core
+      course window; NO_COVERAGE in the round-10/11 034 pair (0-column S-band
+      subtile) -- recorded, not substituted by a neighbour window.
+
+  - id: "thar_jaisalmer_ne_gpr"
+    name: "Jaisalmer-NE GPR-Verified Paleochannel (positive control B)"
+    bbox: [70.94, 26.94, 71.16, 27.16]
+    hypothesis: >-
+      POSITIVE CONTROL B: Monika, Govil & Thakur (2022, Adv. Space Res.
+      70(12):3870) report ALOS PALSAR-2 plus ground-penetrating radar
+      confirmation of buried fluvial channels under thin sand ~20 km NE of
+      Jaisalmer. If a same-pass L+S fusion here recovers an in-band
+      sinuous reach, it calibrates the empirical Delta-sigma and burial
+      depth on a ground-truthed Thar channel rather than on the Sahara
+      control alone.
+    max_ndvi: 0.18
+    max_precip_7d_mm: 2.0
+    max_slope_deg: 12.0
+    temporal: ["2026-10-01", "2026-11-30"]
+    subwindow_center: [71.05, 27.05]
+    subwindow_basis: >-
+      25x25 km window at the published GPR site; NOT IMAGED by the round-10
+      034 same-pass pair (the CRNA granule returns a 0-column subtile here),
+      so Control B is NO_COVERAGE until a granule covering 71.05E is used.
+
+
 nisar_collections:
   - "NISAR_L2_GCOV_V1"
   - "NISAR_L2_GCOV_PROVISIONAL_V1"

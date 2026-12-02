@@ -292,6 +292,46 @@ mistakes:
       status; tests/test_osm_local_round11.py pins the uncovered-bbox case.
     status: closed
 
+  - id: R11M5
+    round: 11
+    title: "A CMR bbox intersection is not an acquisition"
+    detail: >
+      The cadence census listed frames 084_A_016 and 012_A_016 as covering the
+      Saraswati box because their CMR footprints intersect it.  Streaming a
+      50 km subtile at the corridor centre from 084_A_016 on both dates
+      returned shape (5000, 2642) with **0.0 valid pixels** -- the swath does
+      not image that area.  012_A_016 at the same centre returns 1.0 valid, so
+      the difference is real footprint, not a broken reader.
+    lesson: >
+      Coverage must be proven with valid pixels at the analysis window, not
+      inferred from a footprint polygon: check finite-data fraction on a small
+      preview read before committing to a granule (and record it as evidence).
+    regression_gate: >
+      tools/round11_sweep.py refuses a subtile with zero valid pixels
+      (_check) and configs/targets.yaml records the NO_COVERAGE status per
+      target; state/round11_sweep.json carries the valid fractions.
+    status: closed
+
+  - id: R11M6
+    round: 11
+    title: "A mid-transfer 401 wipes the partial S-band download"
+    detail: >
+      The 012_A_016 DHNA granule downloaded ~4.0 GB in 34 minutes and then
+      returned HTTP 401 (session expiry).  The partial file was NOT kept: the
+      retry started from zero, so a >4 GB granule cannot be completed inside one
+      auth window and every expiry restarts the transfer.  R10M12's resume path
+      handles timeouts but not an expired token.
+    lesson: >
+      Resumable download must treat 401/403 as "re-authenticate and continue
+      from the byte offset", and the partial file must survive any abort.  For
+      multi-GB granules, verify the per-session byte budget before planning a
+      fetch.
+    regression_gate: >
+      tools/round11_sweep.json records the failed attempt with its byte count
+      and status; the sweep itself is NOT_EXECUTED_DATA_BLOCKED rather than
+      silently skipped.
+    status: open
+
 invariants_non_negotiable:
   - "ZERO_HALLUCINATION / 100% provenance: every artifact carries a SHA-256 sidecar manifest (UTC, seeds, EPSG, software hash); synthetic artifacts prefixed SYNTHETIC-."
   - "ADVERSARIAL_FALSIFICATION: every candidate passes Gates 1-4 (and 2.5 when an orientation field is present) with a per-candidate JSONL rejection audit before the truth test."

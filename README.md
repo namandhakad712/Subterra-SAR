@@ -29,9 +29,15 @@ deterministic multi-agent orchestration pipeline.
 > coverage. The cadence census settles the temporal question: no same-mode
 > L+S pair exists for `164_D_075` (no S-band on the 035 date) or `113_A_015`
 > (single L granule, and its footprint does not even contain the Saraswati
-> box); frame `084_A_016` is the runnable route. The thin-sand sweep is
-> therefore **NOT_EXECUTED** with its three blockers recorded, and the catalog
-> stays at **6 features**, all depths null.
+> box); frame `084_A_016` was the census's candidate for that corridor, but
+> streaming its L subtile returns **0.0 valid pixels** on both dates — a CMR
+> footprint intersection is not an acquisition (`R11M5`). Frame `012_A_016`
+> **does** image the corridor (1.0 valid on 2026-10-25/11-06/11-18), so the
+> runnable same-mode pair is 11-06 ↔ 11-18 with S-band on both dates; its
+> multi-GB DHNA granule fetch dies at ~4 GB with HTTP 401 and **discards the
+> partial file** (`R11M6`), so the sweep is `NOT_EXECUTED_DATA_BLOCKED` with
+> the exact next step recorded. The catalog stays at **6 features**, all
+> depths null.
 >
 > **Mission status (updated 2026-12-01, ROUND 10 — LOCAL DUAL-BAND
 > VALIDATION):** Priority 1 executed the **same-pass L+S fusion on Thar
@@ -73,8 +79,8 @@ deterministic multi-agent orchestration pipeline.
 > store is initialised** at `state/memory/` under the `PASS_WADI_HOWAR`
 > evolution gate (round 9, 2026-12-01), and **Agent 7 verified 1/4
 > literature bounds** from bibliographic metadata (full-text extraction
-> still pending; `docs/verified_claims.jsonl`). **Tests: 240 collected /
-> 240 passed** (`outputs/pytest_report.txt`). The verified catalog still
+> still pending; `docs/verified_claims.jsonl`). **Tests: 249 collected /
+> 249 passed** (`outputs/pytest_report.txt`). The verified catalog still
 > holds **6 features — round 10 added none**; the round-10 limitations are
 > recorded, not hidden.
 

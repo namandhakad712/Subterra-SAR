@@ -1,0 +1,26 @@
+{
+ "artifact": "data\\live\\khajuwala_012_A_016_20261118_L_subtile.npz",
+ "band": "L",
+ "center_lon_lat": [
+  72.775,
+  28.85
+ ],
+ "epsg": 32643,
+ "granule_id": "NISAR_L2_PR_GCOV_036_012_A_016_4005_DHDH_A_20261118T002916_20261118T002950_P05036_N_F_J_001",
+ "granule_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_036_012_A_016_4005_DHDH_A_20261118T002916_20261118T002950_P05036_N_F_J_001/NISAR_L2_PR_GCOV_036_012_A_016_4005_DHDH_A_20261118T002916_20261118T002950_P05036_N_F_J_001.h5",
+ "half_m": 25000.0,
+ "hh_db_p1_p99": [
+  -24.589694065508972,
+  -6.009679421760998
+ ],
+ "pol_mode": "full",
+ "quad_pol": false,
+ "sha256": "54f0fb21fe84cb225eb9e1e768a8b9ed62b0e781fcdc14d1aa0504b9e7bd4787",
+ "shape": [
+  5000,
+  5000
+ ],
+ "token_fingerprint": "91acea3bc627",
+ "utc": "2026-12-02T16:19:44Z",
+ "valid_fraction": 1.0
+}

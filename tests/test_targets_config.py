@@ -39,7 +39,10 @@ def test_thar_has_one_effective_ndvi_threshold():
     cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
     thar = next(t for t in cfg["targets"] if t["id"] == "thar_jaisalmer_core")
     assert thar["max_ndvi"] == 0.18
-    assert CONFIG.read_text(encoding="utf-8").count("max_ndvi:") == 3
+    # exactly one threshold per target -- round 11 added the three Saraswati /
+    # GPR targets, so the count is now derived instead of hard-coded
+    assert CONFIG.read_text(encoding="utf-8").count("max_ndvi:") == \
+        len(cfg["targets"])
 
 
 def test_sahara_subwindow_basis_names_the_executed_frame():

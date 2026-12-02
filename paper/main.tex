@@ -168,11 +168,23 @@ deterministic and local: a coverage-checked Geofabrik extract supplies
 none, and an extract that does not reach the AOI fails loudly rather than
 passing with zero features.
 
+\paragraph{Round 11: corridor coverage is not a footprint intersection.}
+For the thin-sand Saraswati corridor the cadence census offered frame
+\texttt{084\_A\_016}, whose CMR footprint intersects the target box; streaming
+its L-band subtile at the corridor centre returned zero valid pixels on both
+dates, so the intersection was never an acquisition. Frame
+\texttt{012\_A\_016} images the corridor completely (all pixels valid on three
+dates), and its 2026-11-06 \(\leftrightarrow\) 2026-11-18 DHDH pair carries a
+same-pass S-band granule on both dates. That pair is the runnable sweep, but
+the multi-gigabyte DHNA transfer aborts at \(\approx4\)~GB with an HTTP 401 and
+discards the partial file, so the sweep is recorded as data-blocked with the
+resume defect frozen as a rule rather than reported as a null result.
+
 \section{Reproducibility}
 Every artifact carries a sidecar manifest (UTC timestamp, SHA-256, EPSG,
 random seed, granule IDs, package-version hash). The complete pipeline is
 re-run with \texttt{subterra-sar scan --target thar\_jaisalmer\_core}; the
-test suite (\texttt{pytest -v}) reports 240 collected / 240 passed
+test suite (\texttt{pytest -v}) reports 249 collected / 249 passed
 (\texttt{outputs/pytest\_report.txt}) and passes offline on synthetic radar
 tensors.
 

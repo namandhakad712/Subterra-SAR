@@ -57,9 +57,10 @@ def build():
             "incomplete gate inputs) ; P1_REPRODUCED (295 raw -> 11 -> 3 Gate-3 "
             "rejected -> 8 screened, geometrically identical to the 8 "
             "already-inspected round-10 chips) ; CONTROL_B_NO_COVERAGE (the 034 "
-            "S-band granule has no data at the GPR AOI) ; SWEEP_NOT_EXECUTED "
-            "(no same-mode L+S pair exists for the requested frames/frames that "
-            "cover the corridors) ; 0 new catalog entries"),
+            "S-band granule has no data at the GPR AOI) ; SWEEP_DATA_BLOCKED "
+            "(012_A_016 images the corridor and its same-mode L+S pair is "
+            "identified, but the multi-GB DHNA fetch dies on an expired token "
+            "and loses the partial file, R11M6) ; 0 new catalog entries"),
         "positive_control": {
             "artifact": "state/round11_controls.json",
             "baseline_recovered": controls.get("baseline_recovered"),
@@ -134,15 +135,20 @@ def build():
                 "same-date DHNA granule)."),
         },
         "sweep": {
-            "status": "NOT_EXECUTED",
+            "status": "NOT_EXECUTED_DATA_BLOCKED",
+            "artifact": "state/round11_sweep.json",
             "corridors": ["thar_khajuwala_anupgarh", "thar_jaisalmer_corridor"],
+            "frames": _read("state/round11_sweep.json", {}).get("frames"),
             "reasons": [
-                "no same-mode L+S 24-day pair exists for 164_D_075 (S-band "
-                "missing on the 035 date) or for 113_A_015 (single L granule)",
-                "the jaisalmer corridor lies outside the 034 S-band footprint "
-                "(0-column subtile) and outside the cached Thar course window",
-                "the khajuwala corridor is only covered by frame 084_A_016, "
-                "whose L+S pairs would need ~2.5 GB of new downloads",
+                "084_A_016 intersects the Saraswati box in CMR but images none "
+                "of it (0.0 valid pixels on both dates) - rule R11M5",
+                "012_A_016 images the corridor (1.0 valid on 2026-10-25/11-06/"
+                "11-18), so the runnable pair is 11-06 <-> 11-18 with S-band on "
+                "both dates",
+                "the DHNA S-band granule is multi-GB and the fetch dies at "
+                "~4 GB with HTTP 401, discarding the partial file - rule R11M6",
+                "the jaisalmer corridor has no S-band coverage in the 034 pair "
+                "(0-column subtile) and needs its own granule",
                 "the round-11 guards that were meant to make the sweep "
                 "trustworthy were falsified by Control A",
             ],
@@ -154,9 +160,10 @@ def build():
                      "holds 6 features, all depth_estimate_m null"),
         },
         "memory": {
-            "new_rules": ["R11M1", "R11M2", "R11M3", "R11M4"],
-            "open": ["R10M10", "R10M15", "R10M18", "R11M1", "R11M2", "R11M3"],
-            "closed": ["R11M4"],
+            "new_rules": ["R11M1", "R11M2", "R11M3", "R11M4", "R11M5", "R11M6"],
+            "open": ["R10M10", "R10M15", "R10M18", "R11M1", "R11M2", "R11M3",
+                     "R11M6"],
+            "closed": ["R11M4", "R11M5"],
         },
         "tests": tests,
         "limitations": [

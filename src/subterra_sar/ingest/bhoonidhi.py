@@ -214,7 +214,7 @@ class BhoonidhiClient:
                 self._sleep(wait)
 
     def download(self, item_id, collection, dest_path, max_bytes=None,
-                 max_attempts=5, resume=True, retry_wait_s=None):
+                 max_attempts=5, resume=True, retry_wait_s=None, reauth=None):
         """GET /download?id=&collection= (Bearer), streamed to dest_path.
 
         Honors the documented download contract: 412 (concurrent downloads
@@ -228,11 +228,18 @@ class BhoonidhiClient:
         HTTP `Range: bytes=<size>-` request; a 206 appends, a 200 (server
         ignored Range) restarts cleanly, a 416 restarts. The final digest is
         always of the WHOLE file, and attempts/resumed bytes are recorded.
+
+        Round-11 (R11M6, real failure 2026-12-02): a multi-GB DHNA transfer
+        hit HTTP 401 at ~4 GB -- the bearer token expires before the transfer
+        finishes.  ``reauth`` is an optional zero-argument callable that
+        refreshes the session; when supplied, a 401/403 refreshes and RESUMES
+        from the current offset instead of losing the partial file.
         """
         query = urlencode({"id": item_id, "collection": collection})
         url = f"{self._base}/download?{query}"
         attempt = 0
         resumed_from = 0
+        reauths = 0
         if resume and os.path.exists(dest_path):
             resumed_from = os.path.getsize(dest_path)
         offset = resumed_from
@@ -269,6 +276,24 @@ class BhoonidhiClient:
                         "DOWNLOAD_INTERRUPTED",
                         "gateway timeout persisted after "
                         f"{attempt} attempts", 504)
+                continue
+            if code in (401, 403):
+                # R11M6: the bearer token expires mid-transfer on multi-GB
+                # granules.  Refresh and RESUME from the current offset; never
+                # discard the partial file.
+                if attempt >= max_attempts:
+                    raise BhoonidhiError(
+                        "DOWNLOAD_AUTH_EXPIRED",
+                        f"HTTP {code} persisted after {attempt} attempts "
+                        f"({offset} bytes already on disk)", code)
+                if reauth is None:
+                    raise BhoonidhiError(
+                        "DOWNLOAD_AUTH_EXPIRED",
+                        f"HTTP {code}: no reauth callback supplied, so the "
+                        f"{offset}-byte partial cannot be resumed", code)
+                reauth()
+                reauths += 1
+                self._sleep(retry_wait_s if retry_wait_s is not None else 2.0)
                 continue
             if code == 416:
                 # requested range beyond EOF -> the partial file is corrupt
@@ -325,6 +350,7 @@ class BhoonidhiClient:
                     "collection": collection, "http": 200,
                     "attempts": attempt, "bytes": written,
                     "resumed_from_bytes": attempt_offset,
+                    "reauth_count": reauths,
                     "sha256": digest.hexdigest(),
                     "seconds": round(self._monotonic() - started, 3),
                     "utc": utc_now()}

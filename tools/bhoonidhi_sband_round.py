@@ -298,7 +298,13 @@ def main():
             entry = {"item_id": item_id}
             round_rec.setdefault("downloads", []).append(entry)
             try:
-                dl = client.download(item_id, NISAR_SSAR_GCOV, h5_path)
+                dl = client.download(
+                    item_id, NISAR_SSAR_GCOV, h5_path,
+                    # R11M6: refresh the bearer token and resume the transfer
+                    # from its current offset instead of losing the partial file
+                    reauth=lambda: client.authenticate(
+                        user_id=os.environ["BHOO_USERNAME"],
+                        password=os.environ["BHOO_PASSWORD"]))
                 entry["download"] = dl
                 for label, clon, clat, half in windows:
                     npz = os.path.join(
@@ -331,14 +337,16 @@ def main():
                     except Exception:  # noqa: BLE001
                         pass
             finally:
-                # round-10: keep a partial granule when the transfer was
-                # interrupted, so the next call RESUMES it with a Range
+                # round-10/11: keep a partial granule whenever the transfer was
+                # interrupted for ANY transient reason (timeout, 504, expired
+                # token -- R11M6), so the next call RESUMES it with a Range
                 # request instead of re-downloading GBs from zero. Only a
-                # completed extraction (or a fatal 404) clears the file.
+                # completed extraction, a not-online product or an oversized
+                # product clears the file.
                 keep = bool(os.path.exists(h5_path)) and (
                     entry.get("status") == "FAILED"
-                    and isinstance(entry.get("error"), str)
-                    and "DOWNLOAD_INTERRUPTED" in entry["error"])
+                    and not any(tag in str(entry.get("error", "")) for tag in
+                                ("PRODUCT_NOT_ONLINE", "DOWNLOAD_TOO_LARGE")))
                 if os.path.exists(h5_path) and not keep:
                     os.remove(h5_path)  # bounded runner disk
                 elif keep:
