@@ -6,7 +6,10 @@ targets:
     name: "Jaisalmer-Bikaner Parabolic Dune Corridor (Thar Desert)"
     bbox: [70.35, 26.65, 71.15, 27.35] # [lon_min, lat_min, lon_max, lat_max]
     hypothesis: "Buried Ghaggar-Hakra / Sarasvati tributary paleochannels beneath 1-4m aeolian sand"
-    max_ndvi: 0.14
+    # round-10d (rule R9M9): a single effective NDVI threshold. This block
+    # previously defined max_ndvi twice (0.14 then 0.18); YAML last-wins made
+    # 0.18 effective while the stale 0.14 remained readable.
+    max_ndvi: 0.18
     max_precip_7d_mm: 2.0
     max_slope_deg: 12.0
     temporal: ["2026-10-21", "2026-11-28"]
@@ -24,15 +27,13 @@ targets:
     # the 605-628 km easting corridor of the western sand sheet.
     elevation_band_m: [75.0, 150.0]
     easting_band_km: [605.0, 628.0]
-    # round-9: Gate 3 + farm mask use the 3-YEAR-MAXIMUM Sentinel-2 NDVI
-    # (single-date NDVI misses fallow blocks); farm threshold 0.18.
-    max_ndvi: 0.18
 
   - id: "kutch_northern_margin"
     name: "Great Rann of Kutch Paleoshoreline & Allah Bund Margin"
     bbox: [69.40, 23.85, 70.20, 24.40]
     hypothesis: "Buried distributary channels and coseismic uplift scarps"
-    max_ndvi: 0.15
+    # round-10d (rule R9M9): one effective NDVI threshold (0.18, the round-9
+    # 3-year-max farm mask); the earlier 0.15 here was dead YAML.
     max_precip_7d_mm: 2.0
     max_slope_deg: 10.0
     temporal: ["2026-10-21", "2026-11-28"]
@@ -77,11 +78,13 @@ targets:
     # 12-01, audit) additionally found a 163.5-km smooth corridor
     # (SI 1.31) from (29.13E, 16.65N) to (30.16E, 17.20N) whose SAR
     # window carried only one bright in-band ENE fragment. The verified
-    # choice: centre on the lower-wadi mouth reach -- frame 057_A_010
-    # (2005/4005 DHDH, 2026-10-28/11-09/11-21) covers it with 12/24-day
-    # same-mode pairs.
+    # choice: centre on the lower-wadi mouth reach. The EXECUTED round-9 pair
+    # was 151_D_079 (2005 DHDH, 2026-10-22 <-> 2026-11-15, 24 d) -- see
+    # state/run_manifest.json round9.same_mode_pairs. The earlier planning
+    # note naming 057_A_010 was stale (rule R9M8) and the orchestrator picks
+    # the covering frame from the live coverage probe anyway.
     subwindow_center: [30.70, 18.15]
-    subwindow_basis: "Lower Wadi Howar reach documented by the Nile-mouth coordinates (18.199N, 30.741E; Wikipedia/Wikidata) and the Gala Abu Ahmed UNESCO tentative site (18.057N, 30.949E); Pachur & Kroepelin 1987; Jesse & Keding Lower Wadi Howar archaeology. Positive-control window on the wadi's ENE lower course"
+    subwindow_basis: "Lower Wadi Howar reach documented by the Nile-mouth coordinates (18.199N, 30.741E; Wikipedia/Wikidata) and the Gala Abu Ahmed UNESCO tentative site (18.057N, 30.949E); Pachur & Kroepelin 1987; Jesse & Keding Lower Wadi Howar archaeology. Positive-control window on the wadi's ENE lower course; EXECUTED round-9 same-mode pair frame 151_D_079 (2026-10-22 <-> 2026-11-15)"
 
 # NISAR collections probed per target (validated + provisional short names)
 nisar_collections:

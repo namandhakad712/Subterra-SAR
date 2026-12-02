@@ -11,7 +11,7 @@
  "env": {
   "note": "Windows cp1252 audit-certificate failure fixed (explicit UTF-8); suite green before publish",
   "platform": "Windows 11 / Python 3.14.7",
-  "tests": "207 collected / 207 passed (offline suite, 5 min)"
+  "tests": "213 collected / 213 passed (offline suite, 2 min 34 s)"
  },
  "gate4_visual_review": {
   "artifact": "state/gate4_visual_review.jsonl",
@@ -37,8 +37,6 @@
  ],
  "memory_store": {
   "open_rules": [
-   "R9M8",
-   "R9M9",
    "R10M10",
    "R10M15"
   ],
@@ -46,8 +44,8 @@
   "provenance_sha256": {
    "1_episodic_runs.sqlite": "0767c0d80f6144c7ebad9d1bc2ce2151c4ce24b11d2e74cfac8a3bc2215321f7",
    "2_semantic_knowledge.json": "80572e2ed99d7b71e5a48a4a305650e9707603013b707b6c6f580429392edfaf",
-   "3_failure_registry.yaml": "d0973f8a544aeab591a949979109ab6ea0ba0e8db1da7f21b50a15b27a34c11c",
-   "4_evolution_generation.json": "087450a8b3d0ca7cb587e949e940e9a4238d2ca4f1480ca802dacd40e6fd5ebf"
+   "3_failure_registry.yaml": "5e7a293a386eda7c80a2103183f3008049aa2335f6f4e941f7b6c29f3e6c1c6b",
+   "4_evolution_generation.json": "10f9eaef09a3442a5bd09b6e29774b5ce0cf087ec2ad895a3dd498d089191f43"
   },
   "tiers": [
    "1_episodic_runs.sqlite",
@@ -537,5 +535,5 @@
    ]
   }
  },
- "utc": "2026-12-02T10:34:46Z"
+ "utc": "2026-12-02T11:00:22Z"
 }

@@ -28,7 +28,9 @@ def test_cert_renders_round10_section(tmp_path):
             "band_pass": {"delta_abs_max_db": 9.5, "l_hh_max_db": -8.0,
                           "rejected_fraction_of_eroded_valid": 0.0794},
             "funnel": {"raw_components": 286, "n_candidates": 11,
-                       "n_mc_significant": 11},
+                       "n_screened": 8, "n_gate_rejected": 3,
+                       "gate_rejection_codes": ["SURFACE_VEGETATION_OR_MOISTURE"],
+                       "n_mc_significant": 8},
             "catalog_status": "NOT_CATALOGED (single-date fusion)",
             "candidates": [{"candidate_id": "THAR-LS-R8-034-C1119",
                             "length_km": 4.07, "sinuosity": 1.2009,
@@ -60,7 +62,8 @@ def test_cert_renders_round10_section(tmp_path):
     text = out.read_text(encoding="utf-8")
     assert "## 1f. Round-10 records" in text
     assert "Round-9 band-pass ACTIVE" in text
-    assert "286 raw -> 11 candidates -> 11 MC-significant" in text
+    assert "286 raw -> 11 candidates -> 8 screened -> 8 MC-significant" in text
+    assert "Gates 1-3 rejected 3 candidate(s)" in text
     assert "kutch_northern_margin: census all=35 online=34" in text
     assert "no S-band coverage" in text
     assert "vision-agent-test" in text

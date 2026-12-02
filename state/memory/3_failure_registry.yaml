@@ -77,16 +77,16 @@ mistakes:
     title: "subwindow_basis still names frame 057_A_010"
     detail: "configs/targets.yaml sahara subwindow_basis comment still says frame 057_A_010, but the executed round-9 pair per run_manifest round9.same_mode_pairs is 151_D_079; the live chain actually selected its own covering frame (033/035_151_D_079)."
     lesson: "Planning comments drift from executed reality; the orchestrator selects the covering frame via the coverage probe, so the yaml 'subwindow_basis' label is advisory only. Reconcile the label with the executed pair."
-    regression_gate: "OPEN -- reconcile configs/targets.yaml:81 subwindow_basis with the executed 151_D_079 pair."
-    status: open
+    regression_gate: "configs/targets.yaml sahara subwindow_basis now names the EXECUTED frame 151_D_079 (2026-10-22 to 2026-11-15); tests/test_targets_config.py pins it."
+    status: closed
 
   - id: R9M9
     round: 9
     title: "Duplicate max_ndvi key in thar target config"
     detail: "configs/targets.yaml thar block defines max_ndvi twice (0.14 at line 9 and 0.18 at line 29); YAML last-wins makes 0.18 the effective value, but 0.14 is still readable in the file and is a foot-gun."
     lesson: "Duplicate keys silently resolve to the last one; consolidate to a single effective value and drop the stale one."
-    regression_gate: "OPEN -- dedupe max_ndvi to a single 0.18 in configs/targets.yaml."
-    status: open
+    regression_gate: "configs/targets.yaml has exactly one max_ndvi per target (thar 0.18, kutch 0.18, sahara 0.06); tests/test_targets_config.py rejects duplicate YAML keys."
+    status: closed
 
   - id: R10M10
     round: 10

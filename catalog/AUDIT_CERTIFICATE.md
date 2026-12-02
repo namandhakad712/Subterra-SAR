@@ -2,7 +2,7 @@
 
 - Run ID: `subterra-73827f09`
 - Started (UTC): 2026-11-30T13:59:45Z
-- Finished (UTC): 2026-12-02T10:34:46Z
+- Finished (UTC): 2026-12-02T11:00:22Z
 - Software manifest SHA-256: `a82f9ca5233675b8519b205ebe4845ab771c46cb847911cdfbc3cf464e2aa7ca`
 - Random seed: 42
 
@@ -162,7 +162,7 @@ Frozen parameters (positive-control-validated): `{"delta_sigma_sub_db_band": [3.
 ## 1f. Round-10 records: local workstation round (same-pass L+S under round-9 gates, dual-band depth, 6-panel visual Gate 4, Agent 7/8)
 
 - Round status: **PRIORITY1_EXECUTED (same-pass L+S under the round-9 band-pass; gates 1-3 wired: Gate 3 rejected 3 of 11 on 3-yr-max NDVI; real 6-panel Gate-4 review: 2 inspected + rejected, 6 abstained) ; PRIORITY2_EXECUTED (Kutch dual-band inversion -> differential outside the penetration band, no depth published; Wadi Howar: Bhoonidhi NO RESULTS FOUND) ; MEMORY/AGENT7 INITIALISED ; 0 new catalog entries**
-- Environment: Windows 11 / Python 3.14.7; tests 207 collected / 207 passed (offline suite, 5 min)
+- Environment: Windows 11 / Python 3.14.7; tests 213 collected / 213 passed (offline suite, 2 min 34 s)
 
 - Agent 8 memory store: ['1_episodic_runs.sqlite', '2_semantic_knowledge.json', '3_failure_registry.yaml', '4_evolution_generation.json']; evolution gate PASS_WADI_HOWAR (round 9, 2026-12-01)
 - Agent 7 claim verification: 1/4 VERIFIED from bibliographic metadata (docs/verified_claims.jsonl); the rest stay [UNVERIFIED] by design

@@ -465,7 +465,9 @@
      "l_granule": "NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001",
      "s_granule": "NISAR_S2_PR_GCOV_034_041_A_014_3700_DHNA_A_20261027T004446_20261027T004523_P00500_M_F_I_001",
      "span_basis": "dual_pol_HH_plus_2HV (DHNA)"
-    }
+    },
+    "contrast_model": "L_ONLY_TWO_SIDED_local_contrast |L_HH_dB - local_median(2.5 km)| on a DHDH pair -- a SUSCEPTIBILITY surrogate, NOT a cross-frequency L-S differential (delta_sigma_sub unobservable); round-10 dual-band inversion attempted on a same-date DHNA granule and found the differential outside the 3.5-9.5 dB band",
+    "contrast_property_semantics": "mean_delta_sigma_sub_db is the mean of the contrast model named above, in dB (positive = brighter than the local background)"
    },
    "provenance": {
     "acquisition_utc_primary": "2026-10-27T00:44:46Z",
@@ -1002,7 +1004,9 @@
      "l_granule": "NISAR_L2_PR_GCOV_034_041_A_014_4005_DHDH_A_20261027T004446_20261027T004521_P05036_N_F_J_001",
      "s_granule": "NISAR_S2_PR_GCOV_034_041_A_014_3700_DHNA_A_20261027T004446_20261027T004523_P00500_M_F_I_001",
      "span_basis": "dual_pol_HH_plus_2HV (DHNA)"
-    }
+    },
+    "contrast_model": "L_ONLY_TWO_SIDED_local_contrast |L_HH_dB - local_median(2.5 km)| on a DHDH pair -- a SUSCEPTIBILITY surrogate, NOT a cross-frequency L-S differential (delta_sigma_sub unobservable); round-10 dual-band inversion attempted on a same-date DHNA granule and found the differential outside the 3.5-9.5 dB band",
+    "contrast_property_semantics": "mean_delta_sigma_sub_db is the mean of the contrast model named above, in dB (positive = brighter than the local background)"
    },
    "monte_carlo": {
     "n": 1000,
@@ -2278,7 +2282,9 @@
      "GATE2",
      "GATE3",
      "GATE4"
-    ]
+    ],
+    "contrast_model": "L_ONLY_TWO_SIDED_local_contrast |L_HH_dB - local_median(2.5 km)| on a DHDH pair -- a SUSCEPTIBILITY surrogate, NOT a cross-frequency L-S differential (delta_sigma_sub unobservable)",
+    "contrast_property_semantics": "mean_delta_sigma_sub_db is the mean of the contrast model named above, in dB (positive = brighter than the local background)"
    },
    "monte_carlo": {
     "n": 1000,
@@ -2918,7 +2924,9 @@
      "GATE2",
      "GATE3",
      "GATE4"
-    ]
+    ],
+    "contrast_model": "L_ONLY_TWO_SIDED_local_contrast |L_HH_dB - local_median(2.5 km)| on a DHDH pair -- a SUSCEPTIBILITY surrogate, NOT a cross-frequency L-S differential (delta_sigma_sub unobservable)",
+    "contrast_property_semantics": "mean_delta_sigma_sub_db is the mean of the contrast model named above, in dB (positive = brighter than the local background)"
    },
    "monte_carlo": {
     "n": 1000,
@@ -3490,7 +3498,9 @@
      "GATE2",
      "GATE3",
      "GATE4"
-    ]
+    ],
+    "contrast_model": "L_ONLY_TWO_SIDED_local_contrast |L_HH_dB - local_median(2.5 km)| on a DHDH pair -- a SUSCEPTIBILITY surrogate, NOT a cross-frequency L-S differential (delta_sigma_sub unobservable)",
+    "contrast_property_semantics": "mean_delta_sigma_sub_db is the mean of the contrast model named above, in dB (positive = brighter than the local background)"
    },
    "monte_carlo": {
     "n": 1000,
@@ -4194,7 +4204,9 @@
      "GATE2",
      "GATE3",
      "GATE4"
-    ]
+    ],
+    "contrast_model": "L_ONLY_TWO_SIDED_local_contrast |L_HH_dB - local_median(2.5 km)| on a DHDH pair -- a SUSCEPTIBILITY surrogate, NOT a cross-frequency L-S differential (delta_sigma_sub unobservable)",
+    "contrast_property_semantics": "mean_delta_sigma_sub_db is the mean of the contrast model named above, in dB (positive = brighter than the local background)"
    },
    "monte_carlo": {
     "n": 1000,

@@ -37,9 +37,13 @@ def test_failure_registry_carries_rounds_6_to_9(store):
     assert len(ids) >= 8
     assert {"R6M1", "R7M2", "R9M5", "R9M8"} <= set(ids)
     assert all(m["lesson"] and m["regression_gate"] for m in reg["mistakes"])
-    open_ids = [m["id"] for m in reg["mistakes"]
-                if str(m.get("status")) != "closed"]
-    assert "R9M8" in open_ids and "R9M9" in open_ids
+    status = {m["id"]: str(m.get("status")) for m in reg["mistakes"]}
+    # the two config-hygiene rules were closed in round 10d (R9M8 frame note,
+    # R9M9 duplicate max_ndvi); the evidence-based ones stay open
+    assert status["R9M8"] == "closed"
+    assert status["R9M9"] == "closed"
+    assert status["R10M10"] == "open"      # L-only vs L-S corroboration
+    assert status["R10M15"] == "open"      # cross-mode temporal confound
     assert len(reg["invariants_non_negotiable"]) == 4
 
 
