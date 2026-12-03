@@ -32,6 +32,47 @@ def _read(rel, default=None):
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+def _sweep_block():
+    """The executed thin-sand sweep (two same-mode L+S dates, one corridor)."""
+    d = _read("state/round11_sweep.json", {}) or {}
+    da, db = d.get("date_a") or {}, d.get("date_b") or {}
+    return {
+        "status": d.get("status", "NOT_RUN"),
+        "corridors": ["thar_khajuwala_anupgarh", "thar_jaisalmer_corridor"],
+        "executed_corridor": d.get("target"),
+        "center_lon_lat": d.get("center_lon_lat"),
+        "half_m": d.get("half_m"),
+        "dates": [
+            {"label": "A", "l_granule": da.get("l_granule"),
+             "s_granule": da.get("s_granule"), "l_utc": da.get("l_utc"),
+             "valid_fraction": da.get("valid_fraction"),
+             "gate_inputs": da.get("gate_inputs"),
+             "funnel": da.get("funnel")},
+            {"label": "B", "l_granule": db.get("l_granule"),
+             "s_granule": db.get("s_granule"), "l_utc": db.get("l_utc"),
+             "valid_fraction": db.get("valid_fraction"),
+             "gate_inputs": db.get("gate_inputs"),
+             "funnel": db.get("funnel")},
+        ],
+        "persistence": d.get("persistence"),
+        "n_screened_a": d.get("n_screened_a"),
+        "n_screened_b": d.get("n_screened_b"),
+        "conclusion": (
+            "the khajuwala corridor was fused on both dates of a same-mode DHDH "
+            "pair (2026-11-06 and 2026-11-18) with gates 1/2/2.5/3 fully "
+            "populated (0 incomplete inputs), and produced 0 candidates on each "
+            "date, so no anomaly can persist; the jaisalmer corridor remains "
+            "uncovered by the 034 pair"),
+        "notes": [
+            "084_A_016 intersects the Saraswati box in CMR but images none of "
+            "it (0.0 valid pixels on both dates) - R11M5",
+            "012_A_016 images the corridor (1.0 valid on all three dates)",
+            "the DHNA granule is 12.6 GB; the fetch needed one reauth resume "
+            "(R11M6) and a Content-Range-validated append (R11M8)",
+        ],
+    }
+
+
 def build():
     controls = _read("state/round11_controls.json", {})
     census = _read("state/round11_cadence_census.json", {})
@@ -57,10 +98,10 @@ def build():
             "incomplete gate inputs) ; P1_REPRODUCED (295 raw -> 11 -> 3 Gate-3 "
             "rejected -> 8 screened, geometrically identical to the 8 "
             "already-inspected round-10 chips) ; CONTROL_B_NO_COVERAGE (the 034 "
-            "S-band granule has no data at the GPR AOI) ; SWEEP_DATA_BLOCKED "
-            "(012_A_016 images the corridor and its same-mode L+S pair is "
-            "identified, but the multi-GB DHNA fetch dies on an expired token "
-            "and loses the partial file, R11M6) ; 0 new catalog entries"),
+            "S-band granule has no data at the GPR AOI) ; SWEEP_EXECUTED "
+            "(khajuwala corridor, same-mode DHDH pair 2026-11-06 <-> 2026-11-18 "
+            "with S-band on both dates, all gates populated, 0 candidates on "
+            "both dates so nothing persists) ; 0 new catalog entries"),
         "positive_control": {
             "artifact": "state/round11_controls.json",
             "baseline_recovered": controls.get("baseline_recovered"),
@@ -134,25 +175,7 @@ def build():
                 "is frame 084_A_016 (L 2026-10-30/11-11/11-23, each with a "
                 "same-date DHNA granule)."),
         },
-        "sweep": {
-            "status": "NOT_EXECUTED_DATA_BLOCKED",
-            "artifact": "state/round11_sweep.json",
-            "corridors": ["thar_khajuwala_anupgarh", "thar_jaisalmer_corridor"],
-            "frames": _read("state/round11_sweep.json", {}).get("frames"),
-            "reasons": [
-                "084_A_016 intersects the Saraswati box in CMR but images none "
-                "of it (0.0 valid pixels on both dates) - rule R11M5",
-                "012_A_016 images the corridor (1.0 valid on 2026-10-25/11-06/"
-                "11-18), so the runnable pair is 11-06 <-> 11-18 with S-band on "
-                "both dates",
-                "the DHNA S-band granule is multi-GB and the fetch dies at "
-                "~4 GB with HTTP 401, discarding the partial file - rule R11M6",
-                "the jaisalmer corridor has no S-band coverage in the 034 pair "
-                "(0-column subtile) and needs its own granule",
-                "the round-11 guards that were meant to make the sweep "
-                "trustworthy were falsified by Control A",
-            ],
-        },
+        "sweep": {**_sweep_block(), "artifact": "state/round11_sweep.json"},
         "catalog": {
             "n_features": len(cat.get("features", [])),
             "changed": False,
@@ -160,10 +183,11 @@ def build():
                      "holds 6 features, all depth_estimate_m null"),
         },
         "memory": {
-            "new_rules": ["R11M1", "R11M2", "R11M3", "R11M4", "R11M5", "R11M6"],
+            "new_rules": ["R11M1", "R11M2", "R11M3", "R11M4", "R11M5", "R11M6",
+                          "R11M7", "R11M8"],
             "open": ["R10M10", "R10M15", "R10M18", "R11M1", "R11M2", "R11M3",
-                     "R11M6"],
-            "closed": ["R11M4", "R11M5"],
+                     "R11M7"],
+            "closed": ["R11M4", "R11M5", "R11M6", "R11M8"],
         },
         "tests": tests,
         "limitations": [

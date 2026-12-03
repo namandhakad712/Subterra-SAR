@@ -1,0 +1,21 @@
+{
+ "artifact": "outputs\\figures\\sweep_round11_thar_khajuwala_anupgarh-A_delta_plate_300dpi.png",
+ "l_granule": "NISAR_L2_PR_GCOV_035_012_A_016_4005_DHDH_A_20261106T002915_20261106T002950_P05036_N_F_J_001",
+ "l_npz_sha256": "5dcfa9b109ad1c587f02c0c6da2727193de946687192c5c1771445cff0dc2def",
+ "mode": "live same-pass L/S delta (real flight data)",
+ "s_granule": "NISAR_S2_UR_GCOV_035_012_A_016_3700_DHNA_A_20261106T002914_20261106T002951_P00500_M_F_I_001",
+ "s_npz_sha256": "25e809478fe7c0b1d45a556ef2ca0e9b16ecfd007c39495965d45ed4102cc036",
+ "s_pol_mode": "full",
+ "sha256": "3dae8d44acb9dc79723d95231630939670fcf81bdc62df2e5df73b762da5e021",
+ "software": {
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.3",
+  "scikit-image": "0.26.0",
+  "scipy": "1.18.1",
+  "shapely": "2.2.0"
+ },
+ "synthetic": false,
+ "target": "thar_jaisalmer_core",
+ "utc": "2026-12-03T08:59:39Z",
+ "window": "course_subwindow"
+}

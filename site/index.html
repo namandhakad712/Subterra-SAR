@@ -65,7 +65,7 @@
     auditing, and a deterministic multi-agent orchestration pipeline.</div>
     <div class="badges">
       <span class="badge ok">status: <b>round 10 · same-pass L+S under round-9 band-pass · 11 MC-significant, 0 new catalog entries</b></span>
-      <span class="badge">tests: <b>249 collected / 249 passed</b></span>
+      <span class="badge">tests: <b>253 collected / 253 passed</b></span>
       <span class="badge ok">live verified anomalies: <b>6 (catalog unchanged; round 10 added none)</b></span>
       <span class="badge">AOIs scanned live: <b>3/3 + Sahara positive control</b></span>
       <span class="badge">NISAR S-band granules found: <b>31/31 online</b></span>
@@ -99,10 +99,13 @@
     Saraswati corridor probe found that <b>084_A_016 images none of the box</b>
     (0.0 valid pixels on both dates — a CMR intersection is not an acquisition,
     <code>R11M5</code>) while <b>012_A_016 images all of it</b> (1.0 valid on
-    three dates), whose 11-06 ↔ 11-18 same-mode L+S pair is blocked by a
-    multi-GB DHNA fetch that dies at ~4&nbsp;GB with HTTP 401 and loses the
-    partial file (<code>R11M6</code>). The sweep is therefore
-    <b>DATA_BLOCKED</b>, not silently skipped.</p>
+    three dates). That corridor was <b>swept on both dates of its same-mode
+    DHDH pair</b> (2026-11-06 ↔ 2026-11-18, S-band DHNA on both — a 12.6&nbsp;GB
+    granule fetched with a re-authenticated resume, <code>R11M6</code>, and
+    Content-Range-validated appends, <code>R11M8</code>), with gates 1/2/2.5/3
+    fully populated: <b>173 → 0</b> and <b>209 → 0</b> candidates, so nothing
+    persists in either direction. Real target, real same-mode L+S pair,
+    <b>honest zero</b> at these thresholds.</p>
   </div>
   <div class="callout">
     <span class="t">SAME-PASS L+S UNDER THE ROUND-9 BAND-PASS: 11 MC-SIGNIFICANT, 0 CATALOGED.</span>
@@ -163,7 +166,7 @@
     <code>state/memory/</code> under the <b>PASS_WADI_HOWAR</b> evolution gate
     (round 9, 2026-12-01). Agent 7 verified <b>1/4</b> literature bounds from
     bibliographic metadata; the rest stay <code>[UNVERIFIED]</code> pending
-    full-text extraction. Tests: <b>249 collected / 249 passed</b>.</p>
+    full-text extraction. Tests: <b>253 collected / 253 passed</b>.</p>
   </div>
 </section>
 

@@ -32,11 +32,16 @@ deterministic multi-agent orchestration pipeline.
 > box); frame `084_A_016` was the census's candidate for that corridor, but
 > streaming its L subtile returns **0.0 valid pixels** on both dates — a CMR
 > footprint intersection is not an acquisition (`R11M5`). Frame `012_A_016`
-> **does** image the corridor (1.0 valid on 2026-10-25/11-06/11-18), so the
-> runnable same-mode pair is 11-06 ↔ 11-18 with S-band on both dates; its
-> multi-GB DHNA granule fetch dies at ~4 GB with HTTP 401 and **discards the
-> partial file** (`R11M6`), so the sweep is `NOT_EXECUTED_DATA_BLOCKED` with
-> the exact next step recorded. The catalog stays at **6 features**, all
+> **does** image the corridor (1.0 valid on 2026-10-25/11-06/11-18), and the
+> pair was **executed**: same-mode DHDH 2026-11-06 ↔ 2026-11-18, S-band DHNA on
+> both dates (12.6 GB granule, fetched with one re-authenticated resume —
+> `R11M6` — and Content-Range-validated appends, `R11M8`), gates 1/2/2.5/3 all
+> populated with **0 incomplete inputs**, **173 → 0** and **209 → 0**
+> candidates, so nothing persists in either direction
+> (`state/round11_sweep.json`). The corridor is a real thin-sand target with a
+> real same-mode L+S pair and simply yields no in-band sinuous structure at
+> these thresholds. The `thar_jaisalmer_corridor` remains uncovered (the 034
+> granule has no data at 71.05°E). The catalog stays at **6 features**, all
 > depths null.
 >
 > **Mission status (updated 2026-12-01, ROUND 10 — LOCAL DUAL-BAND
@@ -79,8 +84,8 @@ deterministic multi-agent orchestration pipeline.
 > store is initialised** at `state/memory/` under the `PASS_WADI_HOWAR`
 > evolution gate (round 9, 2026-12-01), and **Agent 7 verified 1/4
 > literature bounds** from bibliographic metadata (full-text extraction
-> still pending; `docs/verified_claims.jsonl`). **Tests: 249 collected /
-> 249 passed** (`outputs/pytest_report.txt`). The verified catalog still
+> still pending; `docs/verified_claims.jsonl`). **Tests: 253 collected /
+> 253 passed** (`outputs/pytest_report.txt`). The verified catalog still
 > holds **6 features — round 10 added none**; the round-10 limitations are
 > recorded, not hidden.
 

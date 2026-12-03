@@ -314,23 +314,22 @@ mistakes:
 
   - id: R11M6
     round: 11
-    title: "A mid-transfer 401 wipes the partial S-band download"
+    title: "A mid-transfer 401 used to wipe the partial S-band download"
     detail: >
       The 012_A_016 DHNA granule downloaded ~4.0 GB in 34 minutes and then
-      returned HTTP 401 (session expiry).  The partial file was NOT kept: the
-      retry started from zero, so a >4 GB granule cannot be completed inside one
-      auth window and every expiry restarts the transfer.  R10M12's resume path
-      handles timeouts but not an expired token.
+      returned HTTP 401 (session expiry).  The partial file was discarded by the
+      runner's cleanup, so a >4 GB granule could not be completed inside one
+      auth window and every expiry restarted the transfer.
     lesson: >
       Resumable download must treat 401/403 as "re-authenticate and continue
-      from the byte offset", and the partial file must survive any abort.  For
-      multi-GB granules, verify the per-session byte budget before planning a
-      fetch.
+      from the byte offset", and the partial file must survive any transient
+      abort.
     regression_gate: >
-      tools/round11_sweep.json records the failed attempt with its byte count
-      and status; the sweep itself is NOT_EXECUTED_DATA_BLOCKED rather than
-      silently skipped.
-    status: open
+      BhoonidhiClient.download(reauth=...) refreshes and resumes, and the runner
+      keeps the partial on any non-fatal failure; the 12.6 GB khajuwala granule
+      then completed with one reauth and was extracted
+      (state/round11_sweep.json).
+    status: closed
 
   - id: R11M7
     round: 11
@@ -352,6 +351,23 @@ mistakes:
       evidence in this rule; the sweep uses the resumable whole-granule GET
       (tools/bhoonidhi_sband_round.py) with reauth (R11M6).
     status: open
+
+  - id: R11M8
+    round: 11
+    title: "A 206 does not prove the requested byte range was served"
+    detail: >
+      The 12.6 GB DHNA download completed as a file of exactly the right length
+      that HDF5 refused to open ("message not aligned"): the resume had appended
+      a 206 body whose Content-Range started at 0, duplicating the head.  The
+      status code alone cannot distinguish "remaining bytes" from "whole object".
+    lesson: >
+      A resume must validate the server's Content-Range start byte against the
+      on-disk offset and refuse to append anything else; equal file length is
+      not integrity.
+    regression_gate: >
+      BhoonidhiClient raises DOWNLOAD_RANGE_MISMATCH before writing a byte;
+      tests/test_bhoonidhi_reauth.py::test_shifted_206_is_refused_not_appended.
+    status: closed
 
 invariants_non_negotiable:
   - "ZERO_HALLUCINATION / 100% provenance: every artifact carries a SHA-256 sidecar manifest (UTC, seeds, EPSG, software hash); synthetic artifacts prefixed SYNTHETIC-."

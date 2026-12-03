@@ -3,75 +3,73 @@
   72.775,
   28.85
  ],
- "frames": {
-  "012_A_016": {
-   "l_subtiles": {
-    "2026-10-25": "data/live/khajuwala_012_A_016_20261025_L_subtile.npz",
-    "2026-11-06": "data/live/khajuwala_012_A_016_20261106_L_subtile.npz",
-    "2026-11-18": "data/live/khajuwala_012_A_016_20261118_L_subtile.npz"
+ "date_a": {
+  "funnel": {
+   "n_barbs_pruned": 0,
+   "n_candidates": 0,
+   "n_screened": 0,
+   "prefilter_rejection_reasons": {
+    "CONTRAST_LT_4DB": 1,
+    "LENGTH_LT_2.0KM": 4,
+    "SPUR_LT_1.5KM": 167,
+    "STRAIGHT_GEOMETRY_SINUOSITY_LT_1.15": 1
    },
-   "note": "the L swath covers the corridor (1.0 valid on three dates); the same-pass S-band DHNA granule for 2026-11-06/11-18 is the blocker",
-   "same_mode_pairs": [
-    {
-     "a": "2026-11-06",
-     "b": "2026-11-18",
-     "days_apart": 12,
-     "mode": "DHDH",
-     "s_band_on_both_dates": true
-    },
-    {
-     "a": "2026-10-25",
-     "b": "2026-11-18",
-     "days_apart": 24,
-     "mode": "DHDH",
-     "note": "no S-band granule on 2026-10-25",
-     "s_band_on_both_dates": false
-    }
-   ],
-   "valid_fraction": {
-    "2026-10-25": 1.0,
-    "2026-11-06": 1.0,
-    "2026-11-18": 1.0
-   },
-   "verdict": "COVERED_L_BAND"
+   "raw_components": 173,
+   "rejection_codes": [],
+   "rejections": 0
   },
-  "084_A_016": {
-   "l_subtiles": {
-    "2026-10-30": "data/live/khajuwala_084_A_016_20261030_L_subtile.npz",
-    "2026-11-23": "data/live/khajuwala_084_A_016_20261123_L_subtile.npz"
+  "gate_inputs": {
+   "ndvi": "OK",
+   "osm": "OK",
+   "precip": "OK",
+   "slope": "OK"
+  },
+  "l_granule": "NISAR_L2_PR_GCOV_035_012_A_016_4005_DHDH_A_20261106T002915_20261106T002950_P05036_N_F_J_001",
+  "l_utc": "2026-11-06T00:29:15Z",
+  "record": "state\\ls_delta_round11_thar_khajuwala_anupgarh-Apair.json",
+  "s_granule": "NISAR_S2_UR_GCOV_035_012_A_016_3700_DHNA_A_20261106T002914_20261106T002951_P00500_M_F_I_001",
+  "valid_fraction": 1.0
+ },
+ "date_b": {
+  "funnel": {
+   "n_barbs_pruned": 0,
+   "n_candidates": 0,
+   "n_screened": 0,
+   "prefilter_rejection_reasons": {
+    "CONTRAST_LT_4DB": 1,
+    "LENGTH_LT_2.0KM": 6,
+    "SPUR_LT_1.5KM": 201,
+    "STRAIGHT_GEOMETRY_SINUOSITY_LT_1.15": 1
    },
-   "note": "CMR footprint intersects the Saraswati box, but both dates return 0.0 valid pixels in the 50 km window at 72.775,28.85",
-   "valid_fraction": {
-    "2026-10-30": 0.0,
-    "2026-11-23": 0.0
-   },
-   "verdict": "NO_COVERAGE"
-  }
+   "raw_components": 209,
+   "rejection_codes": [],
+   "rejections": 0
+  },
+  "gate_inputs": {
+   "ndvi": "OK",
+   "osm": "OK",
+   "precip": "OK",
+   "slope": "OK"
+  },
+  "l_granule": "NISAR_L2_PR_GCOV_036_012_A_016_4005_DHDH_A_20261118T002916_20261118T002950_P05036_N_F_J_001",
+  "l_utc": "2026-11-18T00:29:16Z",
+  "record": "state\\ls_delta_round11_thar_khajuwala_anupgarh-Bpair.json",
+  "s_granule": "NISAR_S2_UR_GCOV_036_012_A_016_3700_DHNA_A_20261118T002915_20261118T002952_P00500_M_F_I_001",
+  "valid_fraction": 1.0
  },
  "half_m": 25000.0,
- "next_step": "re-authenticate on 401 and resume from the byte offset (fix R11M6), or extract the subwindow server-side/byte-range from the DHNA granule instead of downloading it whole; then run tools/round11_sweep.py with the 2026-11-06/2026-11-18 pair.",
- "sband_download": {
-  "attempt": {
-   "bytes_reached": 4090000000,
-   "elapsed_min": 34,
-   "error": "BhoonidhiError: [DOWNLOAD_HTTP_ERROR] unexpected HTTP 401",
-   "note": "auth expiry at ~4 GB; the retry restarted from zero, so the granule cannot be completed in one session (R11M6)",
-   "partial_file_kept": false,
-   "rate_mb_per_min": 107
-  },
-  "item": "NISAR_S2_UR_GCOV_035_012_A_016_3700_DHNA_A_20261106T002914_20261106T002951_P00500_M_F_I_001",
-  "status": "BLOCKED_AUTH_EXPIRY"
+ "n_screened_a": 0,
+ "n_screened_b": 0,
+ "persistence": {
+  "a_to_b": [],
+  "b_to_a": [],
+  "bidirectional": false,
+  "min_persist_fraction": 0.25,
+  "n_candidates_a": 0,
+  "n_candidates_b": 0,
+  "n_persisting": 0
  },
- "status": "NOT_EXECUTED_DATA_BLOCKED",
+ "status": "EXECUTED_NO_CANDIDATES",
  "target": "thar_khajuwala_anupgarh",
- "tools": [
-  "tools/round11_sweep.py"
- ],
- "utc": "2026-12-02T00:00:00Z",
- "why_not_executed": [
-  "084_A_016 does not image the corridor despite intersecting it in CMR (0.0 valid pixels on two dates) -- R11M5",
-  "012_A_016 images it, but the only same-mode L+S pairs need a multi-GB DHNA S-band granule on both dates",
-  "the first DHNA fetch died at ~4 GB with HTTP 401 and lost the partial file, so the transfer cannot complete inside one auth window -- R11M6",
-  "the round-11 guards intended to make the sweep trustworthy were falsified by Control A and ship disabled (state/round11_controls.json)"
- ]
+ "utc": "2026-12-03T08:59:39Z"
 }

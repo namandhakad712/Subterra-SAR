@@ -175,9 +175,26 @@ def main():
                          "l_utc": args.b_utc,
                          "valid_fraction": round(b_valid, 4),
                          "record": str(rec_b_path.relative_to(ROOT)),
-                         "funnel": rec_b.get("detection")}
+                         "funnel": rec_b.get("detection"),
+                         "gate_inputs": {
+                             "osm": (rec_b.get("gate_inputs", {})
+                                     .get("osm") or {}).get("status"),
+                             "slope": (rec_b.get("gate_inputs", {})
+                                       .get("slope") or {}).get("status"),
+                             "ndvi": (rec_b.get("gate_inputs", {})
+                                      .get("ndvi") or {}).get("status"),
+                             "precip": (rec_b.get("gate_inputs", {})
+                                        .get("precip") or {}).get("status"),
+                         }}
         out["persistence"] = persistence(rec_a, rec_b,
                                          min_persist=args.min_persist)
+
+    n_a = (out["date_a"].get("funnel") or {}).get("n_screened") or 0
+    n_b = ((out.get("date_b") or {}).get("funnel") or {}).get("n_screened") or 0
+    out["status"] = ("EXECUTED_NO_CANDIDATES" if (n_a + n_b) == 0
+                     else "EXECUTED_WITH_CANDIDATES")
+    out["n_screened_a"] = n_a
+    out["n_screened_b"] = n_b
     out_path = Path(args.out) if args.out else (
         ROOT / "state" / f"{args.round}_sweep_{args.target}.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,295 @@
+{
+ "background_matching": {
+  "method": "median of Span_L-Span_S over dimmest tercile (featureless-sand proxy)",
+  "note": "delta_sigma_sub ~= 0 over featureless sand by construction",
+  "offset_db": -1.318
+ },
+ "center_lon_lat": [
+  72.775,
+  28.85
+ ],
+ "delta_model": "delta = 10log10(Span_L) - 10log10(Span_S), two-sided hunt |delta| > 3.5 dB (McCauley 1986 RR-1/RR-2); dimmest-tercile background matching",
+ "delta_sigma_sub_db_percentiles": {
+  "1": -3.852,
+  "25": -0.815,
+  "5": -2.487,
+  "50": 0.295,
+  "75": 1.479,
+  "95": 3.669,
+  "99": 5.928
+ },
+ "detection": {
+  "n_barbs_pruned": 0,
+  "n_candidates": 0,
+  "n_screened": 0,
+  "prefilter_rejection_reasons": {
+   "CONTRAST_LT_4DB": 1,
+   "LENGTH_LT_2.0KM": 4,
+   "SPUR_LT_1.5KM": 167,
+   "STRAIGHT_GEOMETRY_SINUOSITY_LT_1.15": 1
+  },
+  "raw_components": 173,
+  "rejection_codes": [],
+  "rejections": 0
+ },
+ "epsg": 32643,
+ "gate25": {
+  "status": "ABSTAIN_NO_ORIENTATION_FIELD"
+ },
+ "gate_completeness": {
+  "n_gate_records": 0,
+  "n_incomplete_inputs": 0,
+  "note": "INCOMPLETE_INPUTS means a gate lacked its input product (e.g. no NDVI); it is recorded rather than converted into a pass value"
+ },
+ "gate_inputs": {
+  "ndvi": {
+   "dates_used": [
+    {
+     "datetime": "2024-02-24T06:00:57.642000Z",
+     "id": "S2B_43RBN_20240224_0_L2A"
+    },
+    {
+     "datetime": "2024-10-01T06:00:58.767000Z",
+     "id": "S2B_43RBN_20241001_0_L2A"
+    },
+    {
+     "datetime": "2024-12-05T06:00:58.626000Z",
+     "id": "S2A_43RBN_20241205_0_L2A"
+    },
+    {
+     "datetime": "2024-10-11T06:00:55.488000Z",
+     "id": "S2B_43RBN_20241011_0_L2A"
+    },
+    {
+     "datetime": "2025-01-29T06:01:00.374000Z",
+     "id": "S2B_43RBN_20250129_0_L2A"
+    },
+    {
+     "datetime": "2025-02-13T06:01:22.618000Z",
+     "id": "S2C_43RBN_20250213_0_L2A"
+    },
+    {
+     "datetime": "2025-09-26T06:00:53.708000Z",
+     "id": "S2B_43RCN_20250926_0_L2A"
+    },
+    {
+     "datetime": "2025-10-16T06:00:53.490000Z",
+     "id": "S2B_43RCN_20251016_0_L2A"
+    },
+    {
+     "datetime": "2026-09-21T06:00:56.663000Z",
+     "id": "S2B_43RBN_20260921_0_L2A"
+    },
+    {
+     "datetime": "2026-08-22T06:00:49.974000Z",
+     "id": "S2B_43RCN_20260822_0_L2A"
+    },
+    {
+     "datetime": "2026-10-01T06:00:53.377000Z",
+     "id": "S2B_43RCN_20261001_0_L2A"
+    },
+    {
+     "datetime": "2026-06-03T06:00:53.940000Z",
+     "id": "S2B_43RBN_20260603_0_L2A"
+    }
+   ],
+   "farm_fraction_gt_0p18": 0.48907,
+   "items_found": {
+    "2024": 4,
+    "2025": 4,
+    "2026": 4
+   },
+   "items_per_year": 4,
+   "max_ndvi_p99": 0.8949,
+   "n_dates": 12,
+   "source": "Element84 earth-search STAC + sentinel-cogs (anonymous, no CDSE OAuth)",
+   "status": "OK",
+   "years": [
+    2024,
+    2025,
+    2026
+   ]
+  },
+  "osm": {
+   "bbox": [
+    72.51360218316172,
+    28.628536025978637,
+    73.03522129795836,
+    29.07086674906242
+   ],
+   "classes": {
+    "barrier": 2,
+    "canal": 128,
+    "road": 4595
+   },
+   "error": null,
+   "extract_bounds": [
+    69.1699,
+    23.0469,
+    80.1675,
+    36.1379
+   ],
+   "extracts_available": [
+    "C:\\Projects\\Subterra-SAR\\data\\aux\\osm\\northern-zone-latest.osm.pbf",
+    "C:\\Projects\\Subterra-SAR\\data\\aux\\osm\\western-zone-latest.osm.pbf"
+   ],
+   "fallback_used": false,
+   "grid_epsg": 32643,
+   "n_features": 4755,
+   "n_filtered_out": 30,
+   "n_lines": 4725,
+   "pbf": "C:\\Projects\\Subterra-SAR\\data\\aux\\osm\\northern-zone-latest.osm.pbf",
+   "pbf_bytes": 225583387,
+   "pbf_present": true,
+   "source": "osm-geofabrik-local",
+   "status": "OK",
+   "utc": "2026-12-03T08:47:07Z"
+  },
+  "precip": {
+   "daily_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "error": null,
+   "http_status": 200,
+   "lat": 28.8497,
+   "lon": 72.7744,
+   "missing_days_filled_with_zero": 0,
+   "n_days": 8,
+   "n_missing_days": 0,
+   "params": {
+    "daily": "precipitation_sum",
+    "end_date": "2026-11-04",
+    "latitude": 28.8497,
+    "longitude": 72.7744,
+    "start_date": "2026-10-28",
+    "timezone": "UTC"
+   },
+   "source": "open-meteo-era5-archive",
+   "status": "OK",
+   "url": "https://archive-api.open-meteo.com/v1/archive",
+   "utc": "2026-12-03T08:59:29Z"
+  },
+  "slope": {
+   "error": null,
+   "grid_epsg": 32643,
+   "max_slope_deg": 23.779,
+   "mean_slope_deg": 1.314,
+   "n_nan_filled": 0,
+   "shape": [
+    2500,
+    2500
+   ],
+   "source": "copernicus-dem-glo-30 (AWS open data, windowed COG)",
+   "status": "OK",
+   "tiles": [
+    "Copernicus_DSM_COG_10_N28_00_E072_00_DEM",
+    "Copernicus_DSM_COG_10_N28_00_E073_00_DEM",
+    "Copernicus_DSM_COG_10_N29_00_E072_00_DEM",
+    "Copernicus_DSM_COG_10_N29_00_E073_00_DEM"
+   ],
+   "utc": "2026-12-03T08:46:26Z"
+  },
+  "window_bbox": [
+   72.5136,
+   28.62854,
+   73.03522,
+   29.07087
+  ]
+ },
+ "gate_trace_n": 0,
+ "half_m": 25000.0,
+ "indicator_calibration": {
+  "frac_delta_gt_plus3.5": 0.05654,
+  "frac_delta_lt_minus3.5": 0.01539,
+  "note": "round-8 two-sided indicator (replaces the fixed S<-16 dB and scene-adaptive p2.5 co-pol indicators of round 7): BOTH RR-2 bright calcrete (+delta) and RR-1 dark fill (-delta) hunted; irrigated IGNP blocks are bright in BOTH bands -> delta ~ 0 and are separated by construction",
+  "two_sided_threshold_db": 3.5
+ },
+ "l_band": {
+  "acquisition_utc": null,
+  "granule_id": "NISAR_L2_PR_GCOV_035_012_A_016_4005_DHDH_A_20261106T002915_20261106T002950_P05036_N_F_J_001",
+  "pixel_m": 20.0,
+  "pol_mode": "dual (DHDH)",
+  "shape": [
+   2500,
+   2500
+  ],
+  "source": "ASF (EDL bearer route)"
+ },
+ "mode": "same-pass L/S SPAN-based TWO-SIDED delta_sigma_sub (round-8 surgical fix directive items 1+3)",
+ "resample": {
+  "co_registration": "both block-mean 2x2 / 2x2 to 20 m (aligned)",
+  "l_factor": 2,
+  "l_native_posting_m": 10.0,
+  "method": "block mean (radiometric area average)",
+  "nan_filled_with_scene_median": true,
+  "s_factor": 2,
+  "s_native_posting_m": 10.0,
+  "target_posting_m": 20.0,
+  "valid_fraction": 1.0
+ },
+ "round11_confound_guards": {
+  "applied": {
+   "min_aspect_ratio": 0.0,
+   "prune_barb_m": 0.0,
+   "shoulder_field": "raw_delta_db",
+   "shoulder_max_asym_db": 0.0,
+   "shoulder_offset_m": 0.0
+  },
+  "enabled": false,
+  "min_aspect_ratio": 0.0,
+  "note": "R10M18: the mesoscale high-pass removes the scene-scale gradient that produced 8 of 8 round-10 artefacts; the shoulder gate rejects step edges, the aspect gate rejects closed pans, and barbs < 200 m are pruned before the geometry gates",
+  "prune_barb_m": 0.0,
+  "shoulder_max_asym_db": 0.0,
+  "shoulder_offset_m": 0.0
+ },
+ "round11_highpass": {
+  "hp_p99_abs_db": 5.298,
+  "method": "delta_hp = delta - gaussian(delta, sigma) [nan-aware]",
+  "raw_delta_p99_abs_db": 5.298,
+  "sigma_m": 0.0,
+  "sigma_px": 0.0,
+  "valid_fraction": 0.983
+ },
+ "round9_band_pass": {
+  "basis": "Schaber et al. 1986 dry-sand band 3.5-9.5 dB; round-9 item 2",
+  "delta_abs_max_db": 9.5,
+  "l_hh_max_db": -8.0,
+  "rejected_fraction_of_eroded_valid": 0.01698,
+  "valid_fraction_after": 0.983
+ },
+ "s_band": {
+  "acquisition_utc": null,
+  "granule_id": "NISAR_S2_UR_GCOV_035_012_A_016_3700_DHNA_A_20261106T002914_20261106T002951_P00500_M_F_I_001",
+  "pixel_m": 20.0,
+  "pol_mode": "full",
+  "pol_note": "compact-pol co-pol covariance term RHRH mapped onto HH; background matching absorbs the systematic offset (caveat recorded)",
+  "source": "Bhoonidhi (Actions run; compact-pol CRNA)"
+ },
+ "s_hh_db_percentiles": {
+  "1": -18.173,
+  "25": -15.38,
+  "5": -17.089,
+  "50": -14.067,
+  "75": -12.459,
+  "95": -9.211,
+  "99": -6.742
+ },
+ "s_span_basis": "copol_only_RHRH (RVRV unavailable)",
+ "same_pass_check": {
+  "delta_seconds": 0,
+  "l_utc": null,
+  "s_utc": null,
+  "same_pass": true
+ },
+ "screened_candidates": [],
+ "status": "OK",
+ "utc": "2026-12-03T08:59:31Z",
+ "window": "course_subwindow"
+}

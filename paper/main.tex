@@ -175,16 +175,18 @@ its L-band subtile at the corridor centre returned zero valid pixels on both
 dates, so the intersection was never an acquisition. Frame
 \texttt{012\_A\_016} images the corridor completely (all pixels valid on three
 dates), and its 2026-11-06 \(\leftrightarrow\) 2026-11-18 DHDH pair carries a
-same-pass S-band granule on both dates. That pair is the runnable sweep, but
-the multi-gigabyte DHNA transfer aborts at \(\approx4\)~GB with an HTTP 401 and
-discards the partial file, so the sweep is recorded as data-blocked with the
-resume defect frozen as a rule rather than reported as a null result.
+same-pass S-band granule on both dates. That pair was fused with gates 1, 2,
+2.5 and 3 fully populated: \(173\) raw components yielded zero candidates on the
+first date and \(209\) yielded zero on the second, so no centreline persists in
+either direction. The multi-gigabyte DHNA transfer needed one re-authenticated
+resume and a Content-Range-validated append, and both defects are frozen as
+regression rules rather than hidden; the outcome itself is an honest zero.
 
 \section{Reproducibility}
 Every artifact carries a sidecar manifest (UTC timestamp, SHA-256, EPSG,
 random seed, granule IDs, package-version hash). The complete pipeline is
 re-run with \texttt{subterra-sar scan --target thar\_jaisalmer\_core}; the
-test suite (\texttt{pytest -v}) reports 249 collected / 249 passed
+test suite (\texttt{pytest -v}) reports 253 collected / 253 passed
 (\texttt{outputs/pytest\_report.txt}) and passes offline on synthetic radar
 tensors.
 

@@ -238,7 +238,7 @@ Round-10 limitations (recorded, not hidden):
 
 ## Round 11 — operators falsified, Gate 1 localised
 
-- Generated: 2026-12-02T17:37:58Z
+- Generated: 2026-12-03T09:28:58Z
 
 - Round status: **OPERATORS_FALSIFIED** — the R10M18 mesoscale high-pass and the three confound guards were tested against the frozen Wadi Howar positive control and every variant recovers fewer than 4/4; they ship disabled (opt-in).
 

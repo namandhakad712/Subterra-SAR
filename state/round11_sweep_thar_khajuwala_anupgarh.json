@@ -1,0 +1,36 @@
+{
+ "center_lon_lat": [
+  72.775,
+  28.85
+ ],
+ "date_a": {
+  "funnel": {
+   "n_barbs_pruned": 0,
+   "n_candidates": 0,
+   "n_screened": 0,
+   "prefilter_rejection_reasons": {
+    "CONTRAST_LT_4DB": 1,
+    "LENGTH_LT_2.0KM": 4,
+    "SPUR_LT_1.5KM": 167,
+    "STRAIGHT_GEOMETRY_SINUOSITY_LT_1.15": 1
+   },
+   "raw_components": 173,
+   "rejection_codes": [],
+   "rejections": 0
+  },
+  "gate_inputs": {
+   "ndvi": "OK",
+   "osm": "OK",
+   "precip": "OK",
+   "slope": "OK"
+  },
+  "l_granule": "NISAR_L2_PR_GCOV_035_012_A_016_4005_DHDH_A_20261106T002915_20261106T002950_P05036_N_F_J_001",
+  "l_utc": "2026-11-06T00:29:15Z",
+  "record": "state\\ls_delta_round11_thar_khajuwala_anupgarh-Apair.json",
+  "s_granule": "NISAR_S2_UR_GCOV_035_012_A_016_3700_DHNA_A_20261106T002914_20261106T002951_P00500_M_F_I_001",
+  "valid_fraction": 1.0
+ },
+ "half_m": 25000.0,
+ "target": "thar_khajuwala_anupgarh",
+ "utc": "2026-12-03T07:23:19Z"
+}

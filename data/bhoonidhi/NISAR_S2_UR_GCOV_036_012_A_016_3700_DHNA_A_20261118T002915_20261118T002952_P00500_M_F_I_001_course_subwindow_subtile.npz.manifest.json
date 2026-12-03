@@ -1,0 +1,19 @@
+{
+ "artifact": "data\\bhoonidhi\\NISAR_S2_UR_GCOV_036_012_A_016_3700_DHNA_A_20261118T002915_20261118T002952_P00500_M_F_I_001_course_subwindow_subtile.npz",
+ "center_lat": 28.85,
+ "center_lon": 72.775,
+ "collection": "NISAR_SSAR_GCOV",
+ "epsg": 32643,
+ "granule_id": "NISAR_S2_UR_GCOV_036_012_A_016_3700_DHNA_A_20261118T002915_20261118T002952_P00500_M_F_I_001",
+ "half_m": 25000.0,
+ "item_id": "NISAR_S2_UR_GCOV_036_012_A_016_3700_DHNA_A_20261118T002915_20261118T002952_P00500_M_F_I_001",
+ "mode": "NISAR S-band GCOV subtile (HH/HV)",
+ "sha256": "7bf517a9cfbfd108d330524bbcace33d317feaf6ea1623760f518ff11247016f",
+ "shape": [
+  5000,
+  5000
+ ],
+ "source": "bhoonidhi-api.nrsc.gov.in/download",
+ "utc": "2026-12-03T08:34:01Z",
+ "window": "course_subwindow"
+}
