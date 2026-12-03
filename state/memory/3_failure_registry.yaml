@@ -369,6 +369,28 @@ mistakes:
       tests/test_bhoonidhi_reauth.py::test_shifted_206_is_refused_not_appended.
     status: closed
 
+  - id: R11M9
+    round: 11
+    title: "No 24-day same-mode L+S pair exists over the Saraswati corridor"
+    detail: >
+      Frames whose L footprints cover the khajuwala box (012_A_016, 063_D_074,
+      084_A_016, 135_D_074) were cross-checked against the Bhoonidhi S-band
+      dates . Only 012_A_016 and 084_A_016 have same-date S-band
+      (084's L subtiles are empty -- R11M5; 012's S dates are 2026-11-06 and
+      2026-11-18, 12 days apart). The 24-day combination (2026-10-25 <->
+      2026-11-18) has no S-band granule on 2026-10-25, and 063_D_074 /
+      135_D_074 have 24-day L pairs but no same-date S-band at all.
+    lesson: >
+      A cadence requirement has to be validated against the actual acquisition
+      plan before it is written into a directive: the 12-day pair is the longest
+      same-mode L+S combination available here, so a persistence gate stated at
+      24 days cannot be satisfied by any granule selection for this window.
+    regression_gate: >
+      state/round11_sweep.json cadence_availability records the cross-check;
+      the executed sweep uses the 12-day pair and reports persistence over it,
+      rather than pretending the 24-day gate ran.
+    status: closed
+
 invariants_non_negotiable:
   - "ZERO_HALLUCINATION / 100% provenance: every artifact carries a SHA-256 sidecar manifest (UTC, seeds, EPSG, software hash); synthetic artifacts prefixed SYNTHETIC-."
   - "ADVERSARIAL_FALSIFICATION: every candidate passes Gates 1-4 (and 2.5 when an orientation field is present) with a per-candidate JSONL rejection audit before the truth test."

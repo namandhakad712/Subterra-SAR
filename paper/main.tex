@@ -185,7 +185,10 @@ second corridor was probed rather than assumed: \texttt{063\_D\_075} covers it
 on three DHDH dates but carries no same-date S-band granule, while
 \texttt{113\_A\_015} carries the same-pass S-band on 2026-11-13 but only one
 L date, so no same-mode L+S persistence pair exists there and the corridor was
-not padded with a single-date scan.
+not padded with a single-date scan. A cadence cross-check over the Saraswati box
+settles the 24-day requirement: only \texttt{012\_A\_016} has both coverage and
+same-date S-band, with 12 days between its covered dates, while the frames that
+do carry 24-day L pairs lack a same-date S-band granule entirely.
 
 \section{Reproducibility}
 Every artifact carries a sidecar manifest (UTC timestamp, SHA-256, EPSG,

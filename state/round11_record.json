@@ -321,6 +321,62 @@
  "status": "OPERATORS_FALSIFIED (the R10M18 high-pass and all three confound guards were tested against the frozen Wadi Howar positive control and every variant recovers fewer than 4/4; guards ship disabled) ; GATE1_LOCALISED (Geofabrik extracts, coverage-checked; Thar window 233 OSM lines, 0 incomplete gate inputs) ; P1_REPRODUCED (295 raw -> 11 -> 3 Gate-3 rejected -> 8 screened, geometrically identical to the 8 already-inspected round-10 chips) ; CONTROL_B_NO_COVERAGE (the 034 S-band granule has no data at the GPR AOI) ; SWEEP_EXECUTED (khajuwala corridor, same-mode DHDH pair 2026-11-06 <-> 2026-11-18 with S-band on both dates, all gates populated, 0 candidates on both dates so nothing persists) ; 0 new catalog entries",
  "sweep": {
   "artifact": "state/round11_sweep.json",
+  "cadence_availability": {
+   "corridor_bbox": [
+    72.2,
+    28.45,
+    73.35,
+    29.25
+   ],
+   "l_frames": {
+    "012_A_016": {
+     "dates": [
+      "2026-10-25",
+      "2026-11-06",
+      "2026-11-18"
+     ],
+     "max_same_mode_ls_gap_days": 12,
+     "s_same_date": [
+      "2026-11-06",
+      "2026-11-18"
+     ]
+    },
+    "063_D_074": {
+     "dates": [
+      "2026-10-28",
+      "2026-11-09",
+      "2026-11-21"
+     ],
+     "max_same_mode_ls_gap_days": null,
+     "s_same_date": []
+    },
+    "084_A_016": {
+     "dates": [
+      "2026-10-30",
+      "2026-11-11",
+      "2026-11-23"
+     ],
+     "max_same_mode_ls_gap_days": 24,
+     "note": "L subtiles are EMPTY at the corridor centre (R11M5)",
+     "s_same_date": [
+      "2026-10-30",
+      "2026-11-11",
+      "2026-11-23"
+     ]
+    },
+    "135_D_074": {
+     "dates": [
+      "2026-11-02",
+      "2026-11-14",
+      "2026-11-26"
+     ],
+     "max_same_mode_ls_gap_days": null,
+     "s_same_date": []
+    }
+   },
+   "note": "the only frame with both coverage and same-date S-band is 012_A_016, whose S-covered dates are 12 days apart; the 24-day combination lacks S-band on 2026-10-25. The executed sweep therefore uses the 12-day pair and reports persistence over it (R11M9).",
+   "verdict": "NO_24_DAY_SAME_MODE_LS_PAIR"
+  },
   "center_lon_lat": [
    72.775,
    28.85
@@ -394,7 +450,8 @@
    "084_A_016 intersects the Saraswati box in CMR but images none of it (0.0 valid pixels on both dates) - R11M5",
    "012_A_016 images the corridor (1.0 valid on all three dates)",
    "the DHNA granule is 12.6 GB; the fetch needed one reauth resume (R11M6) and a Content-Range-validated append (R11M8)",
-   "jaisalmer corridor probe: 063_D_075 (3 DHDH dates, no same-date S-band) and 113_A_015 (same-pass S-band, 1 L date) - neither supports same-mode L+S persistence"
+   "jaisalmer corridor probe: 063_D_075 (3 DHDH dates, no same-date S-band) and 113_A_015 (same-pass S-band, 1 L date) - neither supports same-mode L+S persistence",
+   "cadence cross-check over the khajuwala box: only 012_A_016 has coverage AND same-date S-band, with 12 days between its covered dates; no 24-day same-mode L+S pair exists in Oct-Dec 2026 (R11M9)"
   ],
   "persistence": {
    "a_to_b": [],
@@ -408,5 +465,5 @@
   "status": "EXECUTED_NO_CANDIDATES"
  },
  "tests": "see outputs/pytest_report.txt",
- "utc": "2026-12-03T09:39:03Z"
+ "utc": "2026-12-03T09:51:27Z"
 }

@@ -45,7 +45,12 @@ deterministic multi-agent orchestration pipeline.
 > pairs) but returns no same-date S-band granule, while `113_A_015` has the
 > same-pass S-band (2026-11-13) yet only **one** L date — so no same-mode L+S
 > persistence pair exists there and the corridor was not padded with a
-> single-date scan. The catalog stays at **6 features**, all depths null.
+> single-date scan. A final cadence cross-check settles the directive's 24-day
+> requirement: over the Saraswati box only `012_A_016` has both coverage and
+> same-date S-band, and its covered dates are **12 days** apart — the 24-day
+> combination lacks an S-band granule on 2026-10-25, and the frames that do
+> have 24-day L pairs (`063_D_074`, `135_D_074`) have no same-date S-band at
+> all (`R11M9`). The catalog stays at **6 features**, all depths null.
 >
 > **Mission status (updated 2026-12-01, ROUND 10 — LOCAL DUAL-BAND
 > VALIDATION):** Priority 1 executed the **same-pass L+S fusion on Thar

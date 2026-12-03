@@ -55,6 +55,7 @@ def _sweep_block():
              "funnel": db.get("funnel")},
         ],
         "persistence": d.get("persistence"),
+        "cadence_availability": d.get("cadence_availability"),
         "n_screened_a": d.get("n_screened_a"),
         "n_screened_b": d.get("n_screened_b"),
         "conclusion": (
@@ -74,6 +75,10 @@ def _sweep_block():
             "jaisalmer corridor probe: 063_D_075 (3 DHDH dates, no same-date "
             "S-band) and 113_A_015 (same-pass S-band, 1 L date) - neither "
             "supports same-mode L+S persistence",
+            "cadence cross-check over the khajuwala box: only 012_A_016 has "
+            "coverage AND same-date S-band, with 12 days between its covered "
+            "dates; no 24-day same-mode L+S pair exists in Oct-Dec 2026 "
+            "(R11M9)",
         ],
     }
 
