@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 import time
 from datetime import datetime, timezone
 from urllib.parse import urlencode
@@ -59,6 +60,25 @@ class BhoonidhiError(RuntimeError):
         super().__init__(f"[{code}] {message}")
         self.code = code
         self.http_status = http_status
+
+
+def _content_range_start(resp):
+    """Start byte of a 206 response ("Content-Range: bytes S-E/T"), or None.
+
+    R11M8: the gateway can answer 206 with the whole object, so the status code
+    alone does not prove the requested offset was honoured.
+    """
+    headers = getattr(resp, "headers", None)
+    if not headers:
+        return None
+    try:
+        value = headers.get("Content-Range") or headers.get("content-range")
+    except Exception:  # noqa: BLE001 - defensive: any header object shape
+        return None
+    if not value:
+        return None
+    match = re.match(r"bytes\s+(\d+)-", str(value).strip())
+    return int(match.group(1)) if match else None
 
 
 class BhoonidhiClient:
@@ -306,6 +326,19 @@ class BhoonidhiClient:
                         f"{attempt} attempts", 416)
                 continue
             if code == 206:
+                # R11M8: a 206 alone does not prove the server honoured our
+                # offset.  The Bhoonidhi gateway can answer 206 with the WHOLE
+                # object; appending that to a partial file yields a file of the
+                # right length but with duplicated head bytes and an HDF5 that
+                # will not open ("message not aligned").  Trust only the
+                # Content-Range start byte.
+                start = _content_range_start(resp)
+                if offset and (start is None or start != offset):
+                    raise BhoonidhiError(
+                        "DOWNLOAD_RANGE_MISMATCH",
+                        f"asked for bytes from {offset}, server sent "
+                        f"Content-Range start {start}: refusing to append a "
+                        "shifted stream", 206)
                 mode = "ab"
             elif code == 200:
                 # server ignored Range (or first attempt): write from scratch

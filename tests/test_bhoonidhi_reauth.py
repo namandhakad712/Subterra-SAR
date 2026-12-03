@@ -15,10 +15,13 @@ from subterra_sar.ingest.bhoonidhi import BhoonidhiClient, BhoonidhiError
 
 
 class _Resp:
-    def __init__(self, status, chunks=(), payload=None):
+    def __init__(self, status, chunks=(), payload=None, content_range=None):
         self.status_code = status
         self._chunks = list(chunks)
         self._payload = payload or {}
+        self.headers = {}
+        if content_range is not None:
+            self.headers["Content-Range"] = content_range
 
     def iter_content(self, chunk_size=1):
         for c in self._chunks:
@@ -36,12 +39,19 @@ class _AuthTransport:
         self.rest = rest
         self.gets = []
         self.posts = 0
+        self.offset = len(partial)
 
     def get(self, url, headers=None, stream=True, timeout=None):
         self.gets.append(dict(headers or {}))
         if len(self.gets) == 1:
             return _Resp(401)
-        return _Resp(206, chunks=[self.rest])
+        start = 0
+        rng = (headers or {}).get("Range")
+        if rng:
+            start = int(rng.split("=", 1)[1].rstrip("-"))
+        end = start + len(self.rest) - 1
+        return _Resp(206, chunks=[self.rest],
+                     content_range=f"bytes {start}-{end}/999")
 
     def post(self, url, json=None, headers=None, timeout=None):
         self.posts += 1
@@ -82,6 +92,31 @@ def test_401_without_reauth_is_a_named_error(tmp_path):
     assert "DOWNLOAD_AUTH_EXPIRED" in str(exc.value)
     # the partial file must NOT be removed by the client
     assert dest.read_bytes() == b"abc"
+
+
+def test_shifted_206_is_refused_not_appended(tmp_path):
+    """R11M8: a 206 whose Content-Range starts at 0 is the WHOLE object.
+
+    Appending it to a partial yields a file of the right length whose head is
+    duplicated -- an HDF5 that will not open ("message not aligned").  The
+    client must refuse before writing a byte.
+    """
+    dest = tmp_path / "granule.h5"
+    head = b"head-bytes"
+    dest.write_bytes(head)
+
+    class Shifted(_AuthTransport):
+        def get(self, url, headers=None, stream=True, timeout=None):
+            self.gets.append(dict(headers or {}))
+            return _Resp(206, chunks=[b"whole-object"],
+                         content_range="bytes 0-11/12")
+
+    client = BhoonidhiClient(transport=Shifted(), sleep=lambda *_: None)
+    client.authenticate("user", "pw")
+    with pytest.raises(BhoonidhiError) as exc:
+        client.download("ITEM", "NISAR_SSAR_GCOV", str(dest), max_attempts=1)
+    assert "DOWNLOAD_RANGE_MISMATCH" in str(exc.value)
+    assert dest.read_bytes() == head          # nothing appended
 
 
 def test_reauth_is_not_attempted_forever(tmp_path):

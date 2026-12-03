@@ -27,10 +27,16 @@ PAYLOAD = b"".join(bytes([i % 256]) * 1024 for i in range(8))  # 8 KiB
 
 
 class Resp:
-    def __init__(self, status_code=200, chunks=(), fail_after=None):
+    def __init__(self, status_code=200, chunks=(), fail_after=None,
+                 content_range=None):
         self.status_code = status_code
         self._chunks = list(chunks)
         self._fail_after = fail_after
+        # R11M8: a resume is only trustworthy when the server states the
+        # Content-Range start byte; the real gateway always sends it on a 206
+        self.headers = {}
+        if content_range is not None:
+            self.headers["Content-Range"] = content_range
 
     def iter_content(self, chunk_size=None):
         for i, c in enumerate(self._chunks):
@@ -70,7 +76,8 @@ def test_resume_after_midstream_timeout(tmp_path):
     resp1 = Resp(200, chunks=[PAYLOAD[:2048], PAYLOAD[2048:4096],
                               PAYLOAD[4096:]], fail_after=2)
     # second attempt: server honours Range -> 206 with the remaining bytes
-    resp2 = Resp(206, chunks=[PAYLOAD[4096:]])
+    resp2 = Resp(206, chunks=[PAYLOAD[4096:]],
+                 content_range="bytes 4096-8191/8192")
     client, transport = _client([resp1, resp2])
 
     tele = client.download("ITEM", NISAR_SSAR_GCOV, str(dest))
