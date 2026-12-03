@@ -180,7 +180,12 @@ same-pass S-band granule on both dates. That pair was fused with gates 1, 2,
 first date and \(209\) yielded zero on the second, so no centreline persists in
 either direction. The multi-gigabyte DHNA transfer needed one re-authenticated
 resume and a Content-Range-validated append, and both defects are frozen as
-regression rules rather than hidden; the outcome itself is an honest zero.
+regression rules rather than hidden; the outcome itself is an honest zero. The
+second corridor was probed rather than assumed: \texttt{063\_D\_075} covers it
+on three DHDH dates but carries no same-date S-band granule, while
+\texttt{113\_A\_015} carries the same-pass S-band on 2026-11-13 but only one
+L date, so no same-mode L+S persistence pair exists there and the corridor was
+not padded with a single-date scan.
 
 \section{Reproducibility}
 Every artifact carries a sidecar manifest (UTC timestamp, SHA-256, EPSG,

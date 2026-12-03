@@ -58,6 +58,41 @@
   "valid_fraction": 1.0
  },
  "half_m": 25000.0,
+ "jaisalmer_corridor_probe": {
+  "bbox": [
+   70.85,
+   26.85,
+   71.45,
+   27.35
+  ],
+  "l_frames_covering_bbox": [
+   {
+    "dates": [
+     "2026-10-28",
+     "2026-11-09",
+     "2026-11-21"
+    ],
+    "frame": "063_D_075",
+    "mode": "DHDH",
+    "s_band_same_date": false,
+    "same_mode_pairs_days": [
+     12,
+     24
+    ]
+   },
+   {
+    "dates": [
+     "2026-11-13"
+    ],
+    "frame": "113_A_015",
+    "mode": "DHDH",
+    "s_band_same_date": true,
+    "same_mode_pairs_days": []
+   }
+  ],
+  "note": "063_D_075 has real 12/24-day same-mode L pairs but no same-date S-band granule; 113_A_015 has the same-pass S-band granule but only one L date, so persistence is impossible. A single-date scan cannot be catalog-eligible under the round-9 temporal rule, so the corridor was not scanned rather than scanned and padded.",
+  "verdict": "NO_SAME_MODE_LS_PAIR"
+ },
  "n_screened_a": 0,
  "n_screened_b": 0,
  "persistence": {

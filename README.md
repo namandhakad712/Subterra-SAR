@@ -40,9 +40,12 @@ deterministic multi-agent orchestration pipeline.
 > candidates, so nothing persists in either direction
 > (`state/round11_sweep.json`). The corridor is a real thin-sand target with a
 > real same-mode L+S pair and simply yields no in-band sinuous structure at
-> these thresholds. The `thar_jaisalmer_corridor` remains uncovered (the 034
-> granule has no data at 71.05°E). The catalog stays at **6 features**, all
-> depths null.
+> these thresholds. The `thar_jaisalmer_corridor` was probed rather than
+> assumed: `063_D_075` covers it on three DHDH dates (12/24-day same-mode L
+> pairs) but returns no same-date S-band granule, while `113_A_015` has the
+> same-pass S-band (2026-11-13) yet only **one** L date — so no same-mode L+S
+> persistence pair exists there and the corridor was not padded with a
+> single-date scan. The catalog stays at **6 features**, all depths null.
 >
 > **Mission status (updated 2026-12-01, ROUND 10 — LOCAL DUAL-BAND
 > VALIDATION):** Priority 1 executed the **same-pass L+S fusion on Thar

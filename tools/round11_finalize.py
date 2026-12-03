@@ -61,14 +61,19 @@ def _sweep_block():
             "the khajuwala corridor was fused on both dates of a same-mode DHDH "
             "pair (2026-11-06 and 2026-11-18) with gates 1/2/2.5/3 fully "
             "populated (0 incomplete inputs), and produced 0 candidates on each "
-            "date, so no anomaly can persist; the jaisalmer corridor remains "
-            "uncovered by the 034 pair"),
+            "date, so no anomaly can persist; the jaisalmer corridor has no "
+            "same-mode L+S pair (063_D_075 has 12/24-day L pairs without "
+            "same-date S-band; 113_A_015 has the S-band but a single L date), "
+            "so it was not scanned rather than padded with a single-date run"),
         "notes": [
             "084_A_016 intersects the Saraswati box in CMR but images none of "
             "it (0.0 valid pixels on both dates) - R11M5",
             "012_A_016 images the corridor (1.0 valid on all three dates)",
             "the DHNA granule is 12.6 GB; the fetch needed one reauth resume "
             "(R11M6) and a Content-Range-validated append (R11M8)",
+            "jaisalmer corridor probe: 063_D_075 (3 DHDH dates, no same-date "
+            "S-band) and 113_A_015 (same-pass S-band, 1 L date) - neither "
+            "supports same-mode L+S persistence",
         ],
     }
 

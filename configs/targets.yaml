@@ -130,8 +130,15 @@ targets:
     subwindow_center: [71.15, 27.10]
     subwindow_basis: >-
       centre of the directive bbox, ~30 km east of the thar_jaisalmer_core
-      course window; NO_COVERAGE in the round-10/11 034 pair (0-column S-band
-      subtile) -- recorded, not substituted by a neighbour window.
+      course window.  Coverage probe (2026-12-03): the 034 same-pass pair does
+      not image it, but frame 063_D_075 covers the box on three DHDH dates
+      (2026-10-28, 2026-11-09, 2026-11-21) and frame 113_A_015 on 2026-11-13
+      with a same-pass S-band DHNA granule (2026-11-13T00:37:01Z).  063_D_075
+      has 034<->036 = 24 d and 034<->035 = 12 d same-mode L pairs, but no
+      same-date S-band granule was returned for that frame, while 113_A_015
+      offers only ONE L date, so no same-mode L+S persistence pair exists here
+      -- a single-date scan could not be catalog-eligible under the round-9
+      temporal rule.
 
   - id: "thar_jaisalmer_ne_gpr"
     name: "Jaisalmer-NE GPR-Verified Paleochannel (positive control B)"
