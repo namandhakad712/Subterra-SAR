@@ -4,6 +4,28 @@ Dual-frequency (L-band 24 cm + S-band 9.4 cm) **NISAR subsurface paleochannel
 discovery** with adversarial falsification, 100%-provenance auditing, and a
 deterministic multi-agent orchestration pipeline.
 
+> **Mission status (updated 2026-12-03, ROUND 12 — PROMINENCE GATE VALIDATED AT 1 km):**
+> round 12 replaced the broken step-edge guards with a **1-D normal-profile
+> prominence gate** (each 50 m station must beat BOTH shoulders by >= 2.5 dB,
+> which tolerates asymmetric banks and cannot pass a monotonic step edge). It
+> passed a **two-sided calibration at a 1 km shoulder offset**: Wadi Howar
+> recovers **4/4** at p < 0.001 and the 8 round-10 step-edge loci are rejected
+> **8/8**. The specified **160 m** offset is falsified — the control's field is
+> smoothed by a 2.5 km local median, so 160 m shoulders still sit inside the
+> anomaly (0/4 recovered, prominence 0.03-1.4 dB) (R12M1). Temporal
+> persistence is **decoupled** from S-band penetration: NISAR's repeat cycle is
+> 12 days, so a 12- or 24-day same-mode L pair at >= 0.70 overlap carries
+> persistence while a single co-registered S-band granule in the 3.5-9.5 dB band
+> carries the depth (R12M2, superseding R11M9). Target A
+> (Jaisalmer–Chandan–Lathi) has **no same-mode L+S pair** in the window; Target
+> B (Bikaner–Kolayat) was scanned on 2026-11-18 with the full gate chain and the
+> prominence gate enabled — **140 raw components, 0 candidates** (honest zero,
+> and the gate never fired, R12M3). The Kutch features now carry
+> corroboration_tier = L_ONLY_SURFACE_GEOMORPHIC_LS_DELTA_1DB, separating an
+> L-only surface detection from a dual-band subsurface one. Catalog stays at
+> **6 features**, every depth 
+ull.
+>
 > **Mission status (updated 2026-12-02, ROUND 11 — CONFOUND GUARDS
 > FALSIFIED, GATE 1 LOCALISED):** round 11 built the R10M18 mesoscale
 > high-pass (800 m) and three deterministic guards (skeleton barb pruning,
@@ -92,8 +114,8 @@ deterministic multi-agent orchestration pipeline.
 > store is initialised** at `state/memory/` under the `PASS_WADI_HOWAR`
 > evolution gate (round 9, 2026-12-01), and **Agent 7 verified 1/4
 > literature bounds** from bibliographic metadata (full-text extraction
-> still pending; `docs/verified_claims.jsonl`). **Tests: 253 collected /
-> 253 passed** (`outputs/pytest_report.txt`). The verified catalog still
+> still pending; `docs/verified_claims.jsonl`). **Tests: 264 collected /
+> 264 passed** (`outputs/pytest_report.txt`). The verified catalog still
 > holds **6 features — round 10 added none**; the round-10 limitations are
 > recorded, not hidden.
 

@@ -65,7 +65,7 @@
     auditing, and a deterministic multi-agent orchestration pipeline.</div>
     <div class="badges">
       <span class="badge ok">status: <b>round 10 · same-pass L+S under round-9 band-pass · 11 MC-significant, 0 new catalog entries</b></span>
-      <span class="badge">tests: <b>253 collected / 253 passed</b></span>
+      <span class="badge">tests: <b>264 collected / 264 passed</b></span>
       <span class="badge ok">live verified anomalies: <b>6 (catalog unchanged; round 10 added none)</b></span>
       <span class="badge">AOIs scanned live: <b>3/3 + Sahara positive control</b></span>
       <span class="badge">NISAR S-band granules found: <b>31/31 online</b></span>
@@ -77,6 +77,22 @@
 
 <section id="round10">
   <h2><span class="n">01</span>Round-10 local dual-band validation (2026-12-01)</h2>
+  <div class="callout">
+    <span class="t">ROUND 12: PROMINENCE GATE VALIDATED AT 1 km — 4/4 CONTROL, 8/8 STEP EDGES.</span>
+    <p>The 1-D normal-profile gate asks each 50&nbsp;m station to beat <b>both</b>
+    shoulders by &ge;&nbsp;2.5&nbsp;dB, so asymmetric banks are allowed and a
+    monotonic step edge cannot pass. Two-sided calibration at a <b>1&nbsp;km</b>
+    shoulder offset: Wadi Howar <b>4/4</b> at p&nbsp;&lt;&nbsp;0.001 and the 8
+    round-10 Thar loci rejected <b>8/8</b>. The specified 160&nbsp;m offset fails
+    the control (<b>0/4</b>) because the field is smoothed by a 2.5&nbsp;km local
+    median (<code>R12M1</code>). Persistence is now decoupled from S-band: a
+    12- or 24-day same-mode L pair (&ge;&nbsp;0.70 overlap) plus one
+    co-registered S-band granule in the 3.5&ndash;9.5&nbsp;dB band
+    (<code>R12M2</code>). Target A has no same-mode L+S pair; Target B was
+    scanned (2026-11-18) through the full chain: <b>140 raw &rarr; 0
+    candidates</b>, with the gate never reached (<code>R12M3</code>). Kutch
+    C049/C596 now carry <code>corroboration_tier = L_ONLY_SURFACE_GEOMORPHIC_LS_DELTA_1DB</code>.</p>
+  </div>
   <div class="callout">
     <span class="t">ROUND 11: THE GUARDS WERE FALSIFIED BY THE POSITIVE CONTROL — GATE 1 WAS NOT.</span>
     <p>The R10M18 mesoscale high-pass (800&nbsp;m) and three geometry guards
@@ -175,7 +191,7 @@
     <code>state/memory/</code> under the <b>PASS_WADI_HOWAR</b> evolution gate
     (round 9, 2026-12-01). Agent 7 verified <b>1/4</b> literature bounds from
     bibliographic metadata; the rest stay <code>[UNVERIFIED]</code> pending
-    full-text extraction. Tests: <b>253 collected / 253 passed</b>.</p>
+    full-text extraction. Tests: <b>264 collected / 264 passed</b>.</p>
   </div>
 </section>
 

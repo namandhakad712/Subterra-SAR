@@ -89,12 +89,22 @@ CONFOUND_GUARDS = {
     "shoulder_offset_m": 160.0,
     "shoulder_max_asym_db": 0.0,
     "min_aspect_ratio": 0.0,
+    # round-12: 1-D normal-profile prominence (center vs BOTH shoulders);
+    # opt-in via --prominence
+    "min_normal_prominence_db": 0.0,
+    "prominence_offset_m": 160.0,
+    "prominence_station_m": 50.0,
 }
 GUARD_PRESET = {
     "prune_barb_m": 200.0,
     "shoulder_offset_m": 160.0,
     "shoulder_max_asym_db": 2.0,
     "min_aspect_ratio": 3.0,
+}
+PROMINENCE_PRESET = {
+    "min_normal_prominence_db": 2.5,
+    "prominence_offset_m": 160.0,
+    "prominence_station_m": 50.0,
 }
 
 
@@ -955,6 +965,9 @@ def main():
                     help="opt-in mesoscale high-pass sigma in pixels; round-11 "
                          "measured 800 m (40 px) as falsified by the Wadi Howar "
                          "control, so the default is 0 (disabled)")
+    ap.add_argument("--prominence", action="store_true",
+                    help="enable the round-12 1-D normal-profile prominence "
+                         "gate (>=2.5 dB above BOTH shoulders)")
     ap.add_argument("--guards", action="store_true",
                     help="enable the round-11 shoulder / depression / barb "
                          "guards (falsified by the same control; diagnostic use)")
@@ -968,6 +981,8 @@ def main():
     globals()["HIGHPASS_SIGMA_PX"] = float(args.highpass_sigma)
     if args.guards and not args.no_guards:
         CONFOUND_GUARDS.update(GUARD_PRESET)
+    if args.prominence:
+        CONFOUND_GUARDS.update(PROMINENCE_PRESET)
     if args.center:
         parts = [p.strip() for p in args.center.split(",")]
         if len(parts) != 2:

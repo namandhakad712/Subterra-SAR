@@ -194,7 +194,8 @@ def two_sided_delta_sigma_sub_db(l_span_filt, s_span_filt):
 
 
 def two_sided_local_contrast_db(l_hh_db_filt, valid_mask=None,
-                                window_m=2500.0, pixel_m=20.0):
+                                window_m=2500.0, pixel_m=20.0,
+                                signed=False):
     """Two-sided local-background contrast |L_HH_dB - local median| (dB).
 
     L-only fallback (S-band absent): the local background is a ~window_m
@@ -203,6 +204,12 @@ def two_sided_local_contrast_db(l_hh_db_filt, valid_mask=None,
     positively (one-sided dark-only contrast inverted RR-2 reaches).
     valid_mask (e.g. the 500 m-eroded swath mask) excludes swath-edge
     garbage from every median.
+
+    Round 12: ``signed=True`` returns ``L_HH_dB - background`` instead of its
+    magnitude.  The detector still mines the magnitude (both RR limbs score),
+    but a profile gate must sample the SIGNED field: on the absolute field every
+    pixel carries a large positive value, so "center beats both shoulders" is
+    meaningless (measured: Wadi Howar shoulders sit at 4.8-6.2 dB on |.|).
     """
     img = np.asarray(l_hh_db_filt, np.float64)
     mask = (np.isfinite(img) if valid_mask is None
@@ -230,7 +237,8 @@ def two_sided_local_contrast_db(l_hh_db_filt, valid_mask=None,
             coarse = np.where(np.isnan(coarse), 0.0, coarse)
     from scipy.ndimage import zoom
     bg = zoom(coarse, block, order=1)[:H, :W]
-    return np.abs(img - bg)
+    out = img - bg
+    return out if signed else np.abs(out)
 
 
 def two_sided_anomaly_score(two_sided_delta, d_vol,

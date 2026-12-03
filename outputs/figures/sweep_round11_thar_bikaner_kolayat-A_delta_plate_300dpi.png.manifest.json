@@ -1,0 +1,21 @@
+{
+ "artifact": "outputs\\figures\\sweep_round11_thar_bikaner_kolayat-A_delta_plate_300dpi.png",
+ "l_granule": "NISAR_L2_PR_GCOV_036_012_A_016_4005_DHDH_A_20261118T002916_20261118T002950_P05036_N_F_J_001",
+ "l_npz_sha256": "948998f9df4886cecef1248191df97801e91b8b8af8ee53d5d93d9d488dbe350",
+ "mode": "live same-pass L/S delta (real flight data)",
+ "s_granule": "NISAR_S2_UR_GCOV_036_012_A_016_3700_DHNA_A_20261118T002915_20261118T002952_P00500_M_F_I_001",
+ "s_npz_sha256": "1d9ed2da094170e31c7ae7ff3cc88c4f87af325b7336003aeecd89b5520550cc",
+ "s_pol_mode": "full",
+ "sha256": "ce291e6b4446003b3ff260044dca2266cd59be78521cd7ed164fcad32db9b613",
+ "software": {
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.3",
+  "scikit-image": "0.26.0",
+  "scipy": "1.18.1",
+  "shapely": "2.2.0"
+ },
+ "synthetic": false,
+ "target": "thar_jaisalmer_core",
+ "utc": "2026-12-03T14:05:24Z",
+ "window": "course_subwindow"
+}

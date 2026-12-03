@@ -391,6 +391,67 @@ mistakes:
       rather than pretending the 24-day gate ran.
     status: closed
 
+  - id: R12M1
+    round: 12
+    title: "A profile gate's offset must exceed the field's smoothing scale"
+    detail: >
+      The 1-D normal-profile prominence gate at the specified +/-160 m offset
+      recovers 0/4 Wadi Howar segments: the control's contrast field is smoothed
+      by a 2.5 km local median, so both shoulders at 160 m still sit inside the
+      same broad anomaly (measured prominence 0.03-1.4 dB). At a 1 km offset the
+      shoulders reach undisturbed sand (median 1.95-5.75 dB), the control is
+      recovered 4/4 at p < 0.001, and the 8 round-10 step-edge loci are still
+      rejected 8/8.
+    lesson: >
+      A center-vs-shoulder test is only meaningful when the shoulders leave the
+      feature: calibrate the offset against the field's own correlation length,
+      and always run both sides of the calibration (positive control AND known
+      artefacts) before gating a scan.
+    regression_gate: >
+      state/round12_calibration_prominence{,_1km}.json and
+      state/round12_control_a_prominence{,_1km}.json record both offsets;
+      run_detection's prominence gate is opt-in with the offset as a parameter,
+      and tools/round11_sweep.py passes the validated 1000 m.
+    status: closed
+
+  - id: R12M2
+    round: 12
+    title: "NISAR's 12-day repeat makes the 24-day persistence requirement wrong"
+    detail: >
+      R11M9 treated a 24-day same-mode L+S pair as the persistence requirement
+      and concluded it was unsatisfiable. NISAR's repeat cycle is 12 days, so a
+      12-day (or 24-day) same-mode L pair is equally valid for persistence; the
+      S-band penetration check is a SEPARATE, single-date gate (at least one
+      co-registered granule inside 3.5-9.5 dB, which is also where the depth
+      comes from).
+    lesson: >
+      Do not couple two independent gates (temporal persistence of the L field,
+      cross-frequency penetration) into one acquisition requirement: coupling
+      them manufactured an impossible constraint and blocked a runnable scan.
+    regression_gate: >
+      tools/round11_sweep.py persistence() accepts a 12- or 24-day pair at
+      >=0.70 overlap and no longer requires S-band on both dates
+      (tests/test_sweep_persistence_round11.py).
+    status: closed
+
+  - id: R12M3
+    round: 12
+    title: "A gate can be validated on loci yet never exercised on a survivor"
+    detail: >
+      The Bikaner-Kolayat scan (2026-11-18, prominence gate enabled at 1 km)
+      produced 140 raw components and 0 candidates: the spur/length prefilters
+      consumed the whole component set before the prominence gate could fire, so
+      the gate's real-world behaviour on a surviving reach is still untested.
+    lesson: >
+      "Calibrated on known loci" is not "exercised in the field": report the
+      difference, and keep such a gate opt-in until a survivor has actually
+      passed through it.
+    regression_gate: >
+      state/round12_sweep_bikaner_kolayat.json records prominence rejections = 0
+      with the funnel that explains why; round-12 record limitations say the
+      same.
+    status: open
+
 invariants_non_negotiable:
   - "ZERO_HALLUCINATION / 100% provenance: every artifact carries a SHA-256 sidecar manifest (UTC, seeds, EPSG, software hash); synthetic artifacts prefixed SYNTHETIC-."
   - "ADVERSARIAL_FALSIFICATION: every candidate passes Gates 1-4 (and 2.5 when an orientation field is present) with a per-candidate JSONL rejection audit before the truth test."

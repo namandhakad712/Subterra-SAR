@@ -467,7 +467,9 @@
      "span_basis": "dual_pol_HH_plus_2HV (DHNA)"
     },
     "contrast_model": "L_ONLY_TWO_SIDED_local_contrast |L_HH_dB - local_median(2.5 km)| on a DHDH pair -- a SUSCEPTIBILITY surrogate, NOT a cross-frequency L-S differential (delta_sigma_sub unobservable); round-10 dual-band inversion attempted on a same-date DHNA granule and found the differential outside the 3.5-9.5 dB band",
-    "contrast_property_semantics": "mean_delta_sigma_sub_db is the mean of the contrast model named above, in dB (positive = brighter than the local background)"
+    "contrast_property_semantics": "mean_delta_sigma_sub_db is the mean of the contrast model named above, in dB (positive = brighter than the local background)",
+    "corroboration_tier": "L_ONLY_SURFACE_GEOMORPHIC_LS_DELTA_1DB",
+    "corroboration_tier_note": "Round-10/11 dual-band test: the same-date S-band DHNA granule shows a L-S differential of only ~1.0 dB at this footprint with 3.6-4.8% of pixels inside the 3.5-9.5 dB band, so this feature is an L-only surface geomorphic detection, NOT a dual-band subsurface detection; depth stays null."
    },
    "provenance": {
     "acquisition_utc_primary": "2026-10-27T00:44:46Z",
@@ -1006,7 +1008,9 @@
      "span_basis": "dual_pol_HH_plus_2HV (DHNA)"
     },
     "contrast_model": "L_ONLY_TWO_SIDED_local_contrast |L_HH_dB - local_median(2.5 km)| on a DHDH pair -- a SUSCEPTIBILITY surrogate, NOT a cross-frequency L-S differential (delta_sigma_sub unobservable); round-10 dual-band inversion attempted on a same-date DHNA granule and found the differential outside the 3.5-9.5 dB band",
-    "contrast_property_semantics": "mean_delta_sigma_sub_db is the mean of the contrast model named above, in dB (positive = brighter than the local background)"
+    "contrast_property_semantics": "mean_delta_sigma_sub_db is the mean of the contrast model named above, in dB (positive = brighter than the local background)",
+    "corroboration_tier": "L_ONLY_SURFACE_GEOMORPHIC_LS_DELTA_1DB",
+    "corroboration_tier_note": "Round-10/11 dual-band test: the same-date S-band DHNA granule shows a L-S differential of only ~1.0 dB at this footprint with 3.6-4.8% of pixels inside the 3.5-9.5 dB band, so this feature is an L-only surface geomorphic detection, NOT a dual-band subsurface detection; depth stays null."
    },
    "monte_carlo": {
     "n": 1000,
@@ -4284,7 +4288,7 @@
  "subterra_metadata": {
   "run_id": "subterra-c3677054",
   "generated_utc": "2026-12-01T14:05:09Z",
-  "live_data_status": "LIVE_VERIFIED_FEATURES_PRESENT (n=6) \u2014 round-9 frozen-parameter re-runs 2026-12-01: Sahara positive control RECOVERED (4 features on the documented lower Wadi Howar, all in-band 6.4-6.9 dB, SI 1.17-1.66); Kutch re-verified (C596 supersedes C443, same channel, in-band 6.29 dB); Thar western sand sheet: honest ZERO survivors after the round-9 dihedral band-pass purge (the 8 round-8 candidates were +17.4..+18.9 dB surface dihedral reflectors)",
+  "live_data_status": "LIVE_VERIFIED_FEATURES_PRESENT (n=6) — round-9 frozen-parameter re-runs 2026-12-01: Sahara positive control RECOVERED (4 features on the documented lower Wadi Howar, all in-band 6.4-6.9 dB, SI 1.17-1.66); Kutch re-verified (C596 supersedes C443, same channel, in-band 6.29 dB); Thar western sand sheet: honest ZERO survivors after the round-9 dihedral band-pass purge (the 8 round-8 candidates were +17.4..+18.9 dB surface dihedral reflectors)",
   "round9_bars": {
    "min_sinuosity": 1.15,
    "delta_sigma_sub_db_band": [

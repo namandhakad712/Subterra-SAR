@@ -190,11 +190,34 @@ settles the 24-day requirement: only \texttt{012\_A\_016} has both coverage and
 same-date S-band, with 12 days between its covered dates, while the frames that
 do carry 24-day L pairs lack a same-date S-band granule entirely.
 
+\paragraph{Round 12: a prominence gate that admits asymmetric banks.}
+The round-11 guards were replaced by a one-dimensional normal-profile
+prominence gate: at 50~m stations along the trunk the centre must beat
+\emph{both} shoulders by at least \SI{2.5}{dB} (bright: \(c-\max(l,r)\); dark:
+\(\min(l,r)-c\)). This tolerates the asymmetric banks of a real dune-field
+channel and cannot accept a monotonic step edge, whose centre lies between the
+shoulders. A two-sided calibration at a \SI{1}{km} shoulder offset recovers
+\(4/4\) lower-Wadi-Howar segments at \(p<0.001\) and rejects \(8/8\) round-10
+Thar step-edge loci; the specified \SI{160}{m} offset recovers \(0/4\) of the
+control, because that field is smoothed by a \SI{2.5}{km} local median and the
+near shoulders never leave the anomaly. Temporal persistence is now decoupled
+from cross-frequency penetration: NISAR repeats every 12~days, so a 12- or
+24-day same-mode L pair at \(\ge0.70\) overlap establishes persistence, while a
+single co-registered S-band granule inside the \(3.5\)--\(9.5\)~dB band
+provides the depth. Of the two hyper-arid targets, the Jaisalmer--Chandan--Lathi
+corridor has no same-mode L+S pair in the window, while the Bikaner--Kolayat
+margin was scanned on 2026-11-18 through the full gate chain and returned zero
+candidates from 140 raw components; the gate itself was never reached, which is
+recorded rather than presented as a validation on survivors. The two Kutch
+catalog features now carry the tier
+\texttt{L\_ONLY\_SURFACE\_GEOMORPHIC\_LS\_DELTA\_1DB}, marking them as L-only
+surface geomorphic detections rather than dual-band subsurface ones.
+
 \section{Reproducibility}
 Every artifact carries a sidecar manifest (UTC timestamp, SHA-256, EPSG,
 random seed, granule IDs, package-version hash). The complete pipeline is
 re-run with \texttt{subterra-sar scan --target thar\_jaisalmer\_core}; the
-test suite (\texttt{pytest -v}) reports 253 collected / 253 passed
+test suite (\texttt{pytest -v}) reports 264 collected / 264 passed
 (\texttt{outputs/pytest\_report.txt}) and passes offline on synthetic radar
 tensors.
 

@@ -1,0 +1,94 @@
+{
+ "all_rejected": true,
+ "calibration": "b_thar_step_edges",
+ "field": "034 same-pass Delta-sigma (L QPDH + S CRNA), signed",
+ "loci": [
+  {
+   "candidate_id": "THAR-LS-R8-034-C981",
+   "center_db": 5.01,
+   "extrema_fraction": 0.375,
+   "left_db": 5.38,
+   "median_prominence_db": -0.08,
+   "n_stations": 8,
+   "right_db": 3.35,
+   "verdict": "REJECT"
+  },
+  {
+   "candidate_id": "THAR-LS-R8-034-C1119",
+   "center_db": 5.58,
+   "extrema_fraction": 0.16666666666666666,
+   "left_db": 7.39,
+   "median_prominence_db": -1.41,
+   "n_stations": 18,
+   "right_db": 1.19,
+   "verdict": "REJECT"
+  },
+  {
+   "candidate_id": "THAR-LS-R8-034-C1256",
+   "center_db": 6.56,
+   "extrema_fraction": 0.5757575757575758,
+   "left_db": 6.39,
+   "median_prominence_db": 0.16,
+   "n_stations": 66,
+   "right_db": 6.88,
+   "verdict": "REJECT"
+  },
+  {
+   "candidate_id": "THAR-LS-R8-034-C1360",
+   "center_db": 4.57,
+   "extrema_fraction": 0.0,
+   "left_db": 7.56,
+   "median_prominence_db": -2.49,
+   "n_stations": 21,
+   "right_db": 0.94,
+   "verdict": "REJECT"
+  },
+  {
+   "candidate_id": "THAR-LS-R8-034-C1493",
+   "center_db": 6.62,
+   "extrema_fraction": 0.6071428571428571,
+   "left_db": 6.76,
+   "median_prominence_db": 0.24,
+   "n_stations": 28,
+   "right_db": 7.61,
+   "verdict": "REJECT"
+  },
+  {
+   "candidate_id": "THAR-LS-R8-034-C1872",
+   "center_db": 6.92,
+   "extrema_fraction": 0.5,
+   "left_db": 6.57,
+   "median_prominence_db": 0.34,
+   "n_stations": 8,
+   "right_db": 3.16,
+   "verdict": "REJECT"
+  },
+  {
+   "candidate_id": "THAR-LS-R8-034-C2606",
+   "center_db": 5.31,
+   "extrema_fraction": 0.5454545454545454,
+   "left_db": 6.31,
+   "median_prominence_db": 0.01,
+   "n_stations": 33,
+   "right_db": 5.38,
+   "verdict": "REJECT"
+  },
+  {
+   "candidate_id": "THAR-LS-R8-034-C3031",
+   "center_db": NaN,
+   "extrema_fraction": 0.0,
+   "left_db": NaN,
+   "median_prominence_db": null,
+   "n_stations": 0,
+   "right_db": NaN,
+   "verdict": "REJECT"
+  }
+ ],
+ "n_loci": 8,
+ "n_rejected": 8,
+ "offset_m": 160.0,
+ "station_m": 50.0,
+ "threshold_db": 2.5,
+ "utc": "2026-12-03T14:14:13Z",
+ "verdict": "PASS_REJECTS_ALL_8"
+}

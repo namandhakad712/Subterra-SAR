@@ -107,6 +107,10 @@ def main():
                     help="0 disables the bilateral shoulder gate")
     ap.add_argument("--min-aspect", type=float, default=3.0,
                     help="0 disables the closed-depression gate")
+    ap.add_argument("--prominence-db", type=float, default=0.0,
+                    help="round-12 normal-profile prominence threshold (0=off)")
+    ap.add_argument("--prominence-offset-m", type=float, default=160.0,
+                    help="shoulder sampling offset for the prominence gate")
     args = ap.parse_args()
 
     from subterra_sar.audit.truth_verifier import monte_carlo_spatial_test
@@ -179,7 +183,10 @@ def main():
               {"prune_barb_m": float(args.prune_barb_m),
                "shoulder_offset_m": 160.0,
                "shoulder_max_asym_db": float(args.shoulder_max_asym_db),
-               "min_aspect_ratio": float(args.min_aspect)})
+               "min_aspect_ratio": float(args.min_aspect),
+               "min_normal_prominence_db": float(args.prominence_db),
+               "prominence_offset_m": float(args.prominence_offset_m),
+               "prominence_station_m": 50.0})
     det = run_detection(
         score, contrast_f, d_vol, PIXEL_M, geo=geo,
         prefix="SAHARA-R11", valid_mask=finite,

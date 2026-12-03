@@ -1,0 +1,338 @@
+{
+ "artifacts": [
+  "state/round12_calibration_prominence.json",
+  "state/round12_calibration_prominence_1km.json",
+  "state/round12_control_a_prominence.json",
+  "state/round12_control_a_prominence_1km.json",
+  "state/round12_covering_frames.json",
+  "state/round12_sweep_bikaner_kolayat.json",
+  "catalog/verified_anomalies.geojson"
+ ],
+ "catalog": {
+  "change": "kutch_northern_margin-LIVE-C049 and C596 now carry corroboration_tier = L_ONLY_SURFACE_GEOMORPHIC_LS_DELTA_1DB with a note that the dual-band differential is ~1 dB (outside the penetration band), so they are L-only surface geomorphic detections, not dual-band subsurface detections; depth stays null",
+  "changed": true,
+  "n_features": 6
+ },
+ "covering_frames": {
+  "artifact": "state/round12_covering_frames.json",
+  "note": "a CMR intersection is not an imaging acquisition (R11M5); pixel coverage must be probed per frame",
+  "target_a": {
+   "bbox": [
+    70.85,
+    26.85,
+    71.55,
+    27.3
+   ],
+   "frames": {
+    "063_D_075": {
+     "l_dates": [
+      "20261028",
+      "20261109",
+      "20261121"
+     ],
+     "mode": "DHDH",
+     "s_same_date": [],
+     "usable_pairs": []
+    },
+    "113_A_015": {
+     "l_dates": [
+      "20261113"
+     ],
+     "mode": "DHDH",
+     "s_same_date": [
+      "20261113"
+     ],
+     "usable_pairs": []
+    }
+   },
+   "verdict": "NO_SAME_MODE_LS_PAIR"
+  },
+  "target_b": {
+   "bbox": [
+    72.35,
+    27.65,
+    73.15,
+    28.15
+   ],
+   "frames": {
+    "012_A_015": {
+     "l_dates": [
+      "20261025",
+      "20261106",
+      "20261118"
+     ],
+     "mode": "DHDH",
+     "s_same_date": [
+      "20261106",
+      "20261118"
+     ],
+     "usable_pairs": [
+      {
+       "a": "20261025",
+       "b": "20261106",
+       "days": 12,
+       "s_on_a": false,
+       "s_on_b": true
+      },
+      {
+       "a": "20261025",
+       "b": "20261118",
+       "days": 24,
+       "s_on_a": false,
+       "s_on_b": true
+      },
+      {
+       "a": "20261106",
+       "b": "20261118",
+       "days": 12,
+       "s_on_a": true,
+       "s_on_b": true
+      }
+     ]
+    },
+    "012_A_016": {
+     "l_dates": [
+      "20261025",
+      "20261106",
+      "20261118"
+     ],
+     "mode": "DHDH",
+     "s_same_date": [
+      "20261106",
+      "20261118"
+     ],
+     "usable_pairs": [
+      {
+       "a": "20261025",
+       "b": "20261106",
+       "days": 12,
+       "s_on_a": false,
+       "s_on_b": true
+      },
+      {
+       "a": "20261025",
+       "b": "20261118",
+       "days": 24,
+       "s_on_a": false,
+       "s_on_b": true
+      },
+      {
+       "a": "20261106",
+       "b": "20261118",
+       "days": 12,
+       "s_on_a": true,
+       "s_on_b": true
+      }
+     ]
+    },
+    "063_D_074": {
+     "l_dates": [
+      "20261028",
+      "20261109",
+      "20261121"
+     ],
+     "mode": "DHDH",
+     "s_same_date": [],
+     "usable_pairs": []
+    },
+    "135_D_074": {
+     "l_dates": [
+      "20261102",
+      "20261114",
+      "20261126"
+     ],
+     "mode": "DHDH",
+     "s_same_date": [],
+     "usable_pairs": []
+    },
+    "135_D_075": {
+     "l_dates": [
+      "20261102",
+      "20261114",
+      "20261126"
+     ],
+     "mode": "DHDH",
+     "s_same_date": [],
+     "usable_pairs": []
+    }
+   },
+   "usable_pairs": [
+    {
+     "a": "20261025",
+     "b": "20261106",
+     "days": 12,
+     "frame": "012_A_015",
+     "mode": "DHDH",
+     "s_on_a": false,
+     "s_on_b": true
+    },
+    {
+     "a": "20261025",
+     "b": "20261118",
+     "days": 24,
+     "frame": "012_A_015",
+     "mode": "DHDH",
+     "s_on_a": false,
+     "s_on_b": true
+    },
+    {
+     "a": "20261106",
+     "b": "20261118",
+     "days": 12,
+     "frame": "012_A_015",
+     "mode": "DHDH",
+     "s_on_a": true,
+     "s_on_b": true
+    },
+    {
+     "a": "20261025",
+     "b": "20261106",
+     "days": 12,
+     "frame": "012_A_016",
+     "mode": "DHDH",
+     "s_on_a": false,
+     "s_on_b": true
+    },
+    {
+     "a": "20261025",
+     "b": "20261118",
+     "days": 24,
+     "frame": "012_A_016",
+     "mode": "DHDH",
+     "s_on_a": false,
+     "s_on_b": true
+    },
+    {
+     "a": "20261106",
+     "b": "20261118",
+     "days": 12,
+     "frame": "012_A_016",
+     "mode": "DHDH",
+     "s_on_a": true,
+     "s_on_b": true
+    }
+   ],
+   "verdict": "USABLE_PAIR_FOUND"
+  }
+ },
+ "limitations": [
+  "The prominence gate is validated at a 1 km shoulder offset, not at the specified 160 m; the 160 m variant is falsified by the control and ships opt-in only (default off).",
+  "No candidate survived the funnel in either scanned corridor, so the gate has not been exercised on a real survivor yet -- only on the 11 calibration loci.",
+  "Target A has no same-mode L+S pair in the Oct-Dec 2026 window.",
+  "Target B persistence is not established: only the 2026-11-18 date had a co-registered S-band subtile in cache.",
+  "Gate 4 was not exercised because there were zero survivors (0 chips to review); the visual-review coverage rule is unchanged."
+ ],
+ "memory": {
+  "closed": [
+   "R11M4",
+   "R11M5",
+   "R11M6",
+   "R11M8",
+   "R12M1",
+   "R12M2"
+  ],
+  "new_rules": [
+   "R12M1",
+   "R12M2",
+   "R12M3"
+  ],
+  "open": [
+   "R10M10",
+   "R10M15",
+   "R10M18",
+   "R11M1",
+   "R11M2",
+   "R11M3",
+   "R11M7"
+  ]
+ },
+ "prominence_gate": {
+  "admissible_configuration": {
+   "both_sides_pass": true,
+   "offset_m": 1000.0,
+   "threshold_db": 2.5
+  },
+  "artifacts": [
+   "state/round12_calibration_prominence.json",
+   "state/round12_calibration_prominence_1km.json",
+   "state/round12_control_a_prominence.json",
+   "state/round12_control_a_prominence_1km.json"
+  ],
+  "calibration_at_1000m": {
+   "control_a_expected": 4,
+   "control_a_recovered": 4,
+   "control_a_verdict": "PASS_WADI_HOWAR_ROUND11",
+   "thar_loci_rejected": 8,
+   "thar_loci_total": 8,
+   "thar_verdict": "PASS_REJECTS_ALL_8"
+  },
+  "calibration_at_160m": {
+   "control_a_expected": 4,
+   "control_a_recovered": 0,
+   "control_a_verdict": "FAIL_WADI_HOWAR_ROUND11_GUARD_NOT_ACCEPTED",
+   "thar_loci_rejected": 8,
+   "thar_loci_total": 8,
+   "thar_verdict": "PASS_REJECTS_ALL_8"
+  },
+  "metric": "at 50 m stations: bright center - max(L,R) or dark min(L,R) - center",
+  "threshold_db": 2.5,
+  "why_160m_fails": "the Wadi Howar contrast field is smoothed by a 2.5 km local median, so at +/-160 m both shoulders still sit inside the same broad anomaly: measured prominence 0.03-1.4 dB, and the gate rejects all 7 candidates (0/4 recovered). At 1 km the shoulders reach undisturbed sand (median 1.95-5.75 dB) and the control is recovered while the Thar step edges stay rejected."
+ },
+ "round": 12,
+ "scan_target_b": {
+  "artifact": "state/round12_sweep_bikaner_kolayat.json",
+  "center_lon_lat": [
+   72.75,
+   27.9
+  ],
+  "date": {
+   "gate_inputs": {
+    "ndvi": "OK",
+    "osm": "OK",
+    "precip": "OK",
+    "slope": "OK"
+   },
+   "l_granule": "NISAR_L2_PR_GCOV_036_012_A_016_4005_DHDH_A_20261118T002916_20261118T002950_P05036_N_F_J_001",
+   "l_utc": "2026-11-18T00:29:16Z",
+   "s_granule": "NISAR_S2_UR_GCOV_036_012_A_016_3700_DHNA_A_20261118T002915_20261118T002952_P00500_M_F_I_001",
+   "valid_fraction": 0.9849
+  },
+  "funnel": {
+   "n_barbs_pruned": 0,
+   "n_candidates": 0,
+   "n_screened": 0,
+   "prefilter_rejection_reasons": {
+    "LENGTH_LT_2.0KM": 2,
+    "SPUR_LT_1.5KM": 138
+   },
+   "raw_components": 140,
+   "rejection_codes": [],
+   "rejections": 0
+  },
+  "persistence": "NOT_ESTABLISHED (the second date, 2026-10-25, has no co-registered S-band granule in this cache, so only one date could be fused)",
+  "prominence_gate": {
+   "enabled": true,
+   "note": "no candidate reached the gate: the component set was pruned to spurs before it, so the gate neither helped nor harmed this scan",
+   "offset_m": 1000.0,
+   "rejections": 0,
+   "threshold_db": 2.5
+  },
+  "status": "EXECUTED_NO_CANDIDATES",
+  "target": "thar_bikaner_kolayat"
+ },
+ "status": "PROMINENCE_GATE_VALIDATED_AT_1KM (center-vs-both-shoulders: 4/4 Wadi Howar recovered and 8/8 round-10 step-edge loci rejected at a 1 km shoulder offset; the specified 160 m offset recovers 0/4 on the same control and is therefore falsified) ; TEMPORAL_POLICY (12-day repeat accepted; persistence decoupled from single-date S-band penetration) ; TARGET_A_NO_PAIR ; TARGET_B_SCANNED_HONEST_ZERO (140 raw -> 0 candidates on 2026-11-18) ; KUTCH_TIER_SET ; 0 new catalog entries",
+ "temporal_policy": {
+  "accepted_pairs": [
+   "12-day",
+   "24-day"
+  ],
+  "artifact": "tools/round11_sweep.py persistence()",
+  "min_overlap": 0.7,
+  "mode_rule": "DHDH<->DHDH or QPDH<->QPDH only",
+  "repeat_cycle_days": 12,
+  "sband_rule": "at least ONE co-registered Bhoonidhi granule (DHNA/CRNA) over the footprint confirming 3.5 <= |delta_sigma_sub| <= 9.5 dB for the depth",
+  "supersedes": "R11M9 (which had wrongly treated 24 days as required)"
+ },
+ "tests": "see outputs/pytest_report.txt",
+ "utc": "2026-12-03T14:19:11Z"
+}

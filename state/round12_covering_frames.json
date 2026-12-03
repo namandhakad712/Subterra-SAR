@@ -1,0 +1,257 @@
+{
+ "provenance": {
+  "queries": [
+   {
+    "cmr_hits": 4,
+    "n_sband": 6,
+    "sband_status": "OK",
+    "target": "A_jaisalmer_chandan_lathi"
+   },
+   {
+    "cmr_hits": 17,
+    "n_sband": 7,
+    "sband_status": "OK",
+    "target": "B_bikaner_kolayat"
+   }
+  ]
+ },
+ "targets": {
+  "A_jaisalmer_chandan_lathi": {
+   "bbox": [
+    70.85,
+    26.85,
+    71.55,
+    27.3
+   ],
+   "frames": {
+    "063_D_075": {
+     "l_dates": [
+      "20261028",
+      "20261109",
+      "20261121"
+     ],
+     "mode": "DHDH",
+     "s_same_date": [],
+     "usable_pairs": []
+    },
+    "113_A_015": {
+     "l_dates": [
+      "20261113"
+     ],
+     "mode": "DHDH",
+     "s_same_date": [
+      "20261113"
+     ],
+     "usable_pairs": []
+    }
+   },
+   "l_hits": 4,
+   "note": "coverage is unverified: a CMR intersection is not an imaging acquisition (R11M5); stream an L subtile first",
+   "s_dates": [
+    "2026-10-04",
+    "2026-10-08",
+    "2026-10-20",
+    "2026-11-01",
+    "2026-11-13",
+    "2026-11-25"
+   ],
+   "s_granules": [
+    "NISAR_S2_UR_GCOV_036_113_A_015_3700_DHNA_A_20261125T003701_20261125T003738_P00500_M_F_I_001",
+    "NISAR_S2_UR_GCOV_035_113_A_015_3700_DHNA_A_20261113T003701_20261113T003737_P00500_M_F_I_001",
+    "NISAR_S2_UR_GCOV_034_113_A_015_3700_DHNA_A_20261101T003700_20261101T003737_P00500_M_F_I_001",
+    "NISAR_S2_PR_GCOV_033_113_A_015_3700_DHNA_A_20261020T003700_20261020T003736_P00500_M_F_I_001",
+    "NISAR_S2_PR_GCOV_032_113_A_015_3700_DHNA_A_20261008T003659_20261008T003736_P00500_M_F_I_001",
+    "NISAR_S2_PR_GCOV_032_063_D_075_2500_CRNA_A_20261004T135701_20261004T135737_P00500_M_F_I_001"
+   ],
+   "sband_status": "OK",
+   "usable_pairs": [],
+   "verdict": "NO_SAME_MODE_LS_PAIR"
+  },
+  "B_bikaner_kolayat": {
+   "bbox": [
+    72.35,
+    27.65,
+    73.15,
+    28.15
+   ],
+   "frames": {
+    "012_A_015": {
+     "l_dates": [
+      "20261025",
+      "20261106",
+      "20261118"
+     ],
+     "mode": "DHDH",
+     "s_same_date": [
+      "20261106",
+      "20261118"
+     ],
+     "usable_pairs": [
+      {
+       "a": "20261025",
+       "b": "20261106",
+       "days": 12,
+       "s_on_a": false,
+       "s_on_b": true
+      },
+      {
+       "a": "20261025",
+       "b": "20261118",
+       "days": 24,
+       "s_on_a": false,
+       "s_on_b": true
+      },
+      {
+       "a": "20261106",
+       "b": "20261118",
+       "days": 12,
+       "s_on_a": true,
+       "s_on_b": true
+      }
+     ]
+    },
+    "012_A_016": {
+     "l_dates": [
+      "20261025",
+      "20261106",
+      "20261118"
+     ],
+     "mode": "DHDH",
+     "s_same_date": [
+      "20261106",
+      "20261118"
+     ],
+     "usable_pairs": [
+      {
+       "a": "20261025",
+       "b": "20261106",
+       "days": 12,
+       "s_on_a": false,
+       "s_on_b": true
+      },
+      {
+       "a": "20261025",
+       "b": "20261118",
+       "days": 24,
+       "s_on_a": false,
+       "s_on_b": true
+      },
+      {
+       "a": "20261106",
+       "b": "20261118",
+       "days": 12,
+       "s_on_a": true,
+       "s_on_b": true
+      }
+     ]
+    },
+    "063_D_074": {
+     "l_dates": [
+      "20261028",
+      "20261109",
+      "20261121"
+     ],
+     "mode": "DHDH",
+     "s_same_date": [],
+     "usable_pairs": []
+    },
+    "135_D_074": {
+     "l_dates": [
+      "20261102",
+      "20261114",
+      "20261126"
+     ],
+     "mode": "DHDH",
+     "s_same_date": [],
+     "usable_pairs": []
+    },
+    "135_D_075": {
+     "l_dates": [
+      "20261102",
+      "20261114",
+      "20261126"
+     ],
+     "mode": "DHDH",
+     "s_same_date": [],
+     "usable_pairs": []
+    }
+   },
+   "l_hits": 17,
+   "note": "coverage is unverified: a CMR intersection is not an imaging acquisition (R11M5); stream an L subtile first",
+   "s_dates": [
+    "2026-10-04",
+    "2026-11-06",
+    "2026-11-18",
+    "2026-11-30"
+   ],
+   "s_granules": [
+    "NISAR_S2_PR_GCOV_037_012_A_016_3700_DHNA_A_20261130T002916_20261130T002952_P00500_M_F_I_001",
+    "NISAR_S2_PR_GCOV_037_012_A_015_3700_DHNA_A_20261130T002842_20261130T002919_P00500_M_F_I_001",
+    "NISAR_S2_UR_GCOV_036_012_A_016_3700_DHNA_A_20261118T002915_20261118T002952_P00500_M_F_I_001",
+    "NISAR_S2_UR_GCOV_036_012_A_015_3700_DHNA_A_20261118T002841_20261118T002918_P00500_M_F_I_001",
+    "NISAR_S2_UR_GCOV_035_012_A_016_3700_DHNA_A_20261106T002914_20261106T002951_P00500_M_F_I_001",
+    "NISAR_S2_UR_GCOV_035_012_A_015_3700_DHNA_A_20261106T002841_20261106T002918_P00500_M_F_I_001",
+    "NISAR_S2_PR_GCOV_032_063_D_074_2500_CRNA_A_20261004T135627_20261004T135704_P00500_M_F_I_001"
+   ],
+   "sband_status": "OK",
+   "usable_pairs": [
+    {
+     "a": "20261025",
+     "b": "20261106",
+     "days": 12,
+     "frame": "012_A_015",
+     "mode": "DHDH",
+     "s_on_a": false,
+     "s_on_b": true
+    },
+    {
+     "a": "20261025",
+     "b": "20261118",
+     "days": 24,
+     "frame": "012_A_015",
+     "mode": "DHDH",
+     "s_on_a": false,
+     "s_on_b": true
+    },
+    {
+     "a": "20261106",
+     "b": "20261118",
+     "days": 12,
+     "frame": "012_A_015",
+     "mode": "DHDH",
+     "s_on_a": true,
+     "s_on_b": true
+    },
+    {
+     "a": "20261025",
+     "b": "20261106",
+     "days": 12,
+     "frame": "012_A_016",
+     "mode": "DHDH",
+     "s_on_a": false,
+     "s_on_b": true
+    },
+    {
+     "a": "20261025",
+     "b": "20261118",
+     "days": 24,
+     "frame": "012_A_016",
+     "mode": "DHDH",
+     "s_on_a": false,
+     "s_on_b": true
+    },
+    {
+     "a": "20261106",
+     "b": "20261118",
+     "days": 12,
+     "frame": "012_A_016",
+     "mode": "DHDH",
+     "s_on_a": true,
+     "s_on_b": true
+    }
+   ],
+   "verdict": "USABLE_PAIR_FOUND"
+  }
+ },
+ "utc": "2026-12-03T13:16:47Z"
+}

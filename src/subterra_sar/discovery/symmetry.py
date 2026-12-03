@@ -36,6 +36,7 @@ __all__ = [
     "mesoscale_highpass",
     "prune_barbs",
     "shoulder_asymmetry_db",
+    "normal_profile_prominence_db",
     "aspect_ratio",
     "footprint_aspect",
     "is_closed_depression",
@@ -212,6 +213,114 @@ def shoulder_asymmetry_db(field_db, centers_rc, pixel_m=20.0, offset_m=160.0,
     out["left_db"] = float(np.median(left))
     out["right_db"] = float(np.median(right))
     out["asym_db"] = float(abs(out["left_db"] - out["right_db"]))
+    return out
+
+
+def normal_profile_prominence_db(field_db, centers_rc, pixel_m=20.0,
+                                 offset_m=160.0, station_m=50.0,
+                                 half_span_px=1, min_stations=8):
+    """1-D normal-profile prominence along a trunk (R12).
+
+    Round 11's bilateral shoulder gate asked the two banks to be EQUAL -- and
+    the Wadi Howar control showed real dune-field channels have asymmetric
+    banks (2/4 recovered).  This gate asks the right question instead: is the
+    centerline a true local EXTREMUM that beats BOTH shoulders?
+
+      * bright (RR-2): center - max(left, right) >= threshold
+      * dark   (RR-1): min(left, right) - center >= threshold
+
+    A monotonic step edge fails by construction: its center sits BETWEEN the
+    two shoulders, so neither inequality holds, no matter which way the edge
+    slopes or how bright one bank is.
+
+    Sampling is at ``station_m`` spacing along the smoothed trunk, three
+    samples across a ``half_span_px`` window per shoulder.  Returns the signed
+    per-station values plus the median prominence (the gate statistic), the
+    fraction of stations that are extrema, and the polarity split.
+    """
+    img = np.asarray(field_db, dtype=np.float64)
+    out = {
+        "median_prominence_db": float("nan"),
+        "mean_prominence_db": float("nan"),
+        "center_db": float("nan"),
+        "left_db": float("nan"),
+        "right_db": float("nan"),
+        "n_stations": 0,
+        "extrema_fraction": 0.0,
+        "polarity": "UNKNOWN",
+        "offset_m": float(offset_m),
+        "station_m": float(station_m),
+    }
+    pts = np.asarray(centers_rc, dtype=np.float64)
+    if pts.ndim != 2 or pts.shape[0] < 3 or not np.isfinite(img).any():
+        return out
+
+    sm = _smooth_centerline(pts)
+    # resample at station_m spacing along the smoothed trunk (pixel units)
+    step_px = max(float(station_m) / float(pixel_m), 1.0)
+    d = np.diff(sm, axis=0)
+    seg = np.hypot(d[:, 0], d[:, 1])
+    keep = np.concatenate([[True], seg > 0])
+    sm = sm[keep]
+    if sm.shape[0] < 3:
+        return out
+    d = np.diff(sm, axis=0)
+    seg = np.hypot(d[:, 0], d[:, 1])
+    cum = np.concatenate([[0.0], np.cumsum(seg)])
+    n = int(np.floor(cum[-1] / step_px)) + 1
+    if n < int(min_stations):
+        return out
+    targets = np.linspace(0.0, cum[-1], n)
+    rows = np.interp(targets, cum, sm[:, 0])
+    cols = np.interp(targets, cum, sm[:, 1])
+
+    # local tangent from the resampled trunk
+    tang = np.gradient(np.column_stack([rows, cols]), axis=0)
+    norm = np.hypot(tang[:, 0], tang[:, 1])
+    good = norm > 1e-9
+    if good.sum() < 3:
+        return out
+    tang = tang[good] / norm[good, None]
+    rows, cols = rows[good], cols[good]
+    unit = np.column_stack([-tang[:, 1], tang[:, 0]]) * (float(offset_m)
+                                                         / float(pixel_m))
+
+    centers, lefts, rights = [], [], []
+    for s in range(-int(half_span_px), int(half_span_px) + 1):
+        off = unit * (1.0 + s / max(float(offset_m) / float(pixel_m), 1.0))
+        cv, cok = _sample(img, rows, cols)
+        lv, lok = _sample(img, rows + off[:, 0], cols + off[:, 1])
+        rv, rok = _sample(img, rows - off[:, 0], cols - off[:, 1])
+        ok = cok & lok & rok
+        centers.append(cv[ok])
+        lefts.append(lv[ok])
+        rights.append(rv[ok])
+    if not centers:
+        return out
+    c = np.concatenate(centers)
+    l = np.concatenate(lefts)
+    r = np.concatenate(rights)
+    fin = np.isfinite(c) & np.isfinite(l) & np.isfinite(r)
+    c, l, r = c[fin], l[fin], r[fin]
+    if c.size < int(min_stations):
+        return out
+
+    bright = c - np.maximum(l, r)
+    dark = np.minimum(l, r) - c
+    is_extremum = (bright > 0) | (dark > 0)
+    prominence = np.where(bright > dark, bright, dark)  # signed: <0 = on a slope
+    out.update({
+        "median_prominence_db": float(np.median(prominence)),
+        "mean_prominence_db": float(np.mean(prominence)),
+        "center_db": float(np.median(c)),
+        "left_db": float(np.median(l)),
+        "right_db": float(np.median(r)),
+        "n_stations": int(c.size),
+        "extrema_fraction": float(is_extremum.mean()),
+        "polarity": ("BRIGHT_RR2" if np.median(bright) >= np.median(dark)
+                     else "DARK_RR1"),
+        "shoulder_gap_db": float(np.median(np.abs(l - r))),
+    })
     return out
 
 

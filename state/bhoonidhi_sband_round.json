@@ -1,13 +1,13 @@
 {
  "aoi_bbox": [
-  72.2,
-  28.45,
-  73.35,
-  29.25
+  70.35,
+  26.65,
+  71.15,
+  27.35
  ],
  "census": {
-  "all": 28,
-  "online": 28
+  "all": 33,
+  "online": 33
  },
  "census_file": "state\\bhoonidhi_sband_census.json",
  "collection": "NISAR_SSAR_GCOV",
@@ -16,108 +16,61 @@
   "missing_from_census": [],
   "note": "explicit --item-ids honored (same-pass L+S pairing / frame selection)",
   "requested": [
-   "NISAR_S2_UR_GCOV_036_012_A_016_3700_DHNA_A_20261118T002915_20261118T002952_P00500_M_F_I_001"
+   "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001"
   ],
   "selected": [
-   "NISAR_S2_UR_GCOV_036_012_A_016_3700_DHNA_A_20261118T002915_20261118T002952_P00500_M_F_I_001"
+   "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001"
   ]
  },
  "downloads": [
   {
    "download": {
-    "attempts": 3,
-    "bytes": 12600913329,
+    "attempts": 1,
+    "bytes": 3231384622,
     "collection": "NISAR_SSAR_GCOV",
     "endpoint": "/download",
     "http": 200,
-    "item_id": "NISAR_S2_UR_GCOV_036_012_A_016_3700_DHNA_A_20261118T002915_20261118T002952_P00500_M_F_I_001",
-    "reauth_count": 1,
-    "resumed_from_bytes": 4731174912,
-    "seconds": 3097.537,
-    "sha256": "3040d4736b6d59825d8d1eea8a73b6c98742c5840a2b6da2e7582ab7e08a838e",
-    "utc": "2026-12-03T08:33:47Z"
+    "item_id": "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001",
+    "reauth_count": 0,
+    "resumed_from_bytes": 0,
+    "seconds": 1028.676,
+    "sha256": "ab0d5b48d22075d9df461937e52f39ca302d48ce490ca9871e1b1a9f2de2b025",
+    "utc": "2026-12-03T11:19:01Z"
    },
-   "error": "MemoryError: Unable to allocate 959. MiB for an array with shape (11213, 11213) and data type float64",
-   "h5_tree_sample": [
-    "complex64",
-    "science",
-    "science/SSAR",
-    "science/SSAR/GCOV",
-    "science/SSAR/GCOV/grids",
-    "science/SSAR/GCOV/grids/frequencyA",
-    "science/SSAR/GCOV/grids/frequencyA/HHHH",
-    "science/SSAR/GCOV/grids/frequencyA/HHHV",
-    "science/SSAR/GCOV/grids/frequencyA/HVHV",
-    "science/SSAR/GCOV/grids/frequencyA/inputDataExceptionMask",
-    "science/SSAR/GCOV/grids/frequencyA/listOfCovarianceTerms",
-    "science/SSAR/GCOV/grids/frequencyA/listOfPolarizations",
-    "science/SSAR/GCOV/grids/frequencyA/mask",
-    "science/SSAR/GCOV/grids/frequencyA/numberOfLooks",
-    "science/SSAR/GCOV/grids/frequencyA/numberOfSubSwaths",
-    "science/SSAR/GCOV/grids/frequencyA/projection",
-    "science/SSAR/GCOV/grids/frequencyA/rtcGammaToSigmaFactor",
-    "science/SSAR/GCOV/grids/frequencyA/xCoordinateSpacing",
-    "science/SSAR/GCOV/grids/frequencyA/xCoordinates",
-    "science/SSAR/GCOV/grids/frequencyA/yCoordinateSpacing",
-    "science/SSAR/GCOV/grids/frequencyA/yCoordinates",
-    "science/SSAR/GCOV/metadata",
-    "science/SSAR/GCOV/metadata/attitude",
-    "science/SSAR/GCOV/metadata/attitude/attitudeType",
-    "science/SSAR/GCOV/metadata/attitude/eulerAngles",
-    "science/SSAR/GCOV/metadata/attitude/quaternions",
-    "science/SSAR/GCOV/metadata/attitude/time",
-    "science/SSAR/GCOV/metadata/calibrationInformation",
-    "science/SSAR/GCOV/metadata/calibrationInformation/crosstalk",
-    "science/SSAR/GCOV/metadata/calibrationInformation/crosstalk/projection",
-    "science/SSAR/GCOV/metadata/calibrationInformation/crosstalk/rxHorizontalCrosspol",
-    "science/SSAR/GCOV/metadata/calibrationInformation/crosstalk/rxVerticalCrosspol",
-    "science/SSAR/GCOV/metadata/calibrationInformation/crosstalk/txHorizontalCrosspol",
-    "science/SSAR/GCOV/metadata/calibrationInformation/crosstalk/txVerticalCrosspol",
-    "science/SSAR/GCOV/metadata/calibrationInformation/crosstalk/xCoordinates",
-    "science/SSAR/GCOV/metadata/calibrationInformation/crosstalk/yCoordinates",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/HH",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/HH/differentialDelay",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/HH/differentialPhase",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/HH/rfiLikelihood",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/HH/scaleFactor",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/HH/scaleFactorSlope",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/HV",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/HV/differentialDelay",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/HV/differentialPhase",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/HV/rfiLikelihood",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/HV/scaleFactor",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/HV/scaleFactorSlope",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/commonDelay",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/elevationAntennaPattern",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/elevationAntennaPattern/HH",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/elevationAntennaPattern/HV",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/elevationAntennaPattern/projection",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/elevationAntennaPattern/xCoordinates",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/elevationAntennaPattern/yCoordinates",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/faradayRotation",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/noiseEquivalentBackscatter",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/noiseEquivalentBackscatter/HH",
-    "science/SSAR/GCOV/metadata/calibrationInformation/frequencyA/noiseEquivalentBackscatter/HV"
-   ],
-   "item_id": "NISAR_S2_UR_GCOV_036_012_A_016_3700_DHNA_A_20261118T002915_20261118T002952_P00500_M_F_I_001",
-   "partial_bytes_kept": 12600913329,
-   "status": "FAILED",
+   "item_id": "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001",
    "subtiles": {
-    "course_subwindow": {
-     "epsg": 32643,
-     "granule_id": "NISAR_S2_UR_GCOV_036_012_A_016_3700_DHNA_A_20261118T002915_20261118T002952_P00500_M_F_I_001",
+    "aoi_bbox": {
+     "epsg": 32642,
+     "granule_id": "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001",
      "hh_db_p1_p99": [
-      -22.40513154089005,
-      -5.814868759935022
+      -19.768445746469474,
+      -8.2813181391074
      ],
-     "path": "data\\bhoonidhi\\NISAR_S2_UR_GCOV_036_012_A_016_3700_DHNA_A_20261118T002915_20261118T002952_P00500_M_F_I_001_course_subwindow_subtile.npz",
-     "pol_mode": "full",
-     "pol_note": null,
-     "sha256": "7bf517a9cfbfd108d330524bbcace33d317feaf6ea1623760f518ff11247016f",
+     "path": "data\\bhoonidhi\\NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001_aoi_bbox_subtile.npz",
+     "pol_mode": "compact",
+     "pol_note": "compact-pol covariance terms mapped: HH<-RHRH, HV<-RHRV, VV<-RVRV",
+     "sha256": "0d9a80336e83dc42d2c2d20f8dd27ce667bf235df8d18f4aa975bdb36a19d9cc",
      "shape": [
-      5000,
-      5000
+      3968,
+      2106
+     ],
+     "status": "OK",
+     "valid_fraction": 0.2231919936893055
+    },
+    "course_subwindow": {
+     "epsg": 32642,
+     "granule_id": "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001",
+     "hh_db_p1_p99": [
+      -46.23255038378551,
+      -9.663175051827457
+     ],
+     "path": "data\\bhoonidhi\\NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001_course_subwindow_subtile.npz",
+     "pol_mode": "compact",
+     "pol_note": "compact-pol covariance terms mapped: HH<-RHRH, HV<-RHRV, VV<-RVRV",
+     "sha256": "81e041733cc6079d8fc78a95ca995347accb4a1e70b50d5e61575a7c2fc64647",
+     "shape": [
+      2500,
+      2500
      ],
      "status": "OK",
      "valid_fraction": 1.0
@@ -127,21 +80,21 @@
  ],
  "extraction_windows": [
   {
-   "center_lat": 28.85,
-   "center_lon": 72.775,
+   "center_lat": 27.208,
+   "center_lon": 70.176,
    "half_m": 25000.0,
    "label": "course_subwindow"
   },
   {
-   "center_lat": 28.85,
-   "center_lon": 72.775,
-   "half_m": 56064.582943644884,
+   "center_lat": 27.0,
+   "center_lon": 70.75,
+   "half_m": 39674.73850906021,
    "label": "aoi_bbox"
   }
  ],
  "mode": "best-granule",
  "status": "OK",
- "target": "thar_khajuwala_anupgarh",
+ "target": "thar_jaisalmer_core",
  "telemetry_redacted": [
   {
    "endpoint": "/auth/token",
@@ -149,7 +102,7 @@
    "http": 200,
    "status": "OK",
    "token_type": "Bearer",
-   "utc": "2026-12-03T07:07:04Z"
+   "utc": "2026-12-03T11:01:47Z"
   },
   {
    "collections": [
@@ -159,9 +112,9 @@
    "error": null,
    "http": 200,
    "pages": 1,
-   "returned": 28,
+   "returned": 33,
    "status": "OK",
-   "utc": "2026-12-03T07:07:04Z"
+   "utc": "2026-12-03T11:01:47Z"
   },
   {
    "collections": [
@@ -171,32 +124,24 @@
    "error": null,
    "http": 200,
    "pages": 1,
-   "returned": 28,
+   "returned": 33,
    "status": "OK",
-   "utc": "2026-12-03T07:07:09Z"
+   "utc": "2026-12-03T11:01:48Z"
   },
   {
-   "endpoint": "/auth/token",
-   "expires_in": 1200,
-   "http": 200,
-   "status": "OK",
-   "token_type": "Bearer",
-   "utc": "2026-12-03T07:41:41Z"
-  },
-  {
-   "attempts": 3,
-   "bytes": 12600913329,
+   "attempts": 1,
+   "bytes": 3231384622,
    "collection": "NISAR_SSAR_GCOV",
    "endpoint": "/download",
    "http": 200,
-   "item_id": "NISAR_S2_UR_GCOV_036_012_A_016_3700_DHNA_A_20261118T002915_20261118T002952_P00500_M_F_I_001",
-   "reauth_count": 1,
-   "resumed_from_bytes": 4731174912,
-   "seconds": 3097.537,
-   "sha256": "3040d4736b6d59825d8d1eea8a73b6c98742c5840a2b6da2e7582ab7e08a838e",
-   "utc": "2026-12-03T08:33:47Z"
+   "item_id": "NISAR_S2_PR_GCOV_034_164_D_075_2500_CRNA_A_20261104T140521_20261104T140558_P00500_M_F_I_001",
+   "reauth_count": 0,
+   "resumed_from_bytes": 0,
+   "seconds": 1028.676,
+   "sha256": "ab0d5b48d22075d9df461937e52f39ca302d48ce490ca9871e1b1a9f2de2b025",
+   "utc": "2026-12-03T11:19:01Z"
   }
  ],
- "utc_end": "2026-12-03T08:34:55Z",
- "utc_start": "2026-12-03T07:07:01Z"
+ "utc_end": "2026-12-03T11:19:12Z",
+ "utc_start": "2026-12-03T11:01:44Z"
 }

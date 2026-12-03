@@ -265,3 +265,23 @@ Round-10 limitations (recorded, not hidden):
 **Catalog**: unchanged at 6 features, all depth null.
 
 <!-- ROUND11:END -->
+
+<!-- ROUND12:BEGIN -->
+
+## Round 12 — prominence gate validated at 1 km; targets A/B resolved
+
+- Generated: 2026-12-03T14:19:11Z
+
+- Round status: **PROMINENCE_GATE_VALIDATED_AT_1KM** — the 1-D normal-profile gate recovers the Wadi Howar control and rejects every round-10 step-edge locus at a 1 km shoulder offset; the specified 160 m offset fails the control and is falsified.
+
+| shoulder offset | Wadi Howar recovered | Thar loci rejected |
+| --- | --- | --- |
+| 160 m | 0/4 | 8/8 |
+| 1000 m | 4/4 | 8/8 |
+
+- **Temporal policy**: 12-day repeat cycle accepted; a 12- or 24-day same-mode L pair (>=0.70 overlap) plus at least one co-registered S-band granule carries persistence and depth separately.
+- **Target A** (Jaisalmer–Chandan–Lathi): no same-mode L+S pair exists in the window; recorded as NO_SAME_MODE_LS_PAIR.
+- **Target B** (Bikaner–Kolayat): scanned on 2026-11-18 with the full gate chain and the prominence gate enabled — 140 raw components, 0 candidates (honest zero); persistence not established because the second date lacked a cached S-band subtile.
+- **Kutch catalog**: C049/C596 carry `corroboration_tier = L_ONLY_SURFACE_GEOMORPHIC_LS_DELTA_1DB`, distinguishing them from dual-band subsurface detections.
+
+<!-- ROUND12:END -->

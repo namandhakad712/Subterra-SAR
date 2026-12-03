@@ -33,7 +33,8 @@ from datetime import datetime, timezone
 import numpy as np
 from scipy.ndimage import binary_dilation, distance_transform_edt, label
 
-from .symmetry import (aspect_ratio, footprint_aspect, prune_barbs,
+from .symmetry import (aspect_ratio, footprint_aspect,
+                       normal_profile_prominence_db, prune_barbs,
                        shoulder_asymmetry_db)
 
 try:
@@ -85,6 +86,11 @@ class Candidate:
     shoulder_asym_db: float = float("nan")
     shoulder_status: str = "UNKNOWN"
     n_barbs_pruned: int = 0
+    # round-12: 1-D normal-profile prominence (center vs BOTH shoulders)
+    normal_prominence_db: float = float("nan")
+    prominence_extrema_fraction: float = 0.0
+    prominence_polarity: str = "UNKNOWN"
+    prominence_stations: int = 0
 
     def to_dict(self):
         return {
@@ -110,6 +116,13 @@ class Candidate:
                                  else float(round(self.shoulder_asym_db, 2))),
             "shoulder_status": str(self.shoulder_status),
             "n_barbs_pruned": int(self.n_barbs_pruned),
+            "normal_prominence_db": (
+                None if not np.isfinite(self.normal_prominence_db)
+                else float(round(self.normal_prominence_db, 2))),
+            "prominence_extrema_fraction": float(
+                round(self.prominence_extrema_fraction, 3)),
+            "prominence_polarity": str(self.prominence_polarity),
+            "prominence_stations": int(self.prominence_stations),
         }
 
 
@@ -358,7 +371,9 @@ def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
                   bridge_gap_m=250.0, bridge_bearing_deg=20.0,
                   raw_delta_db=None, prune_barb_m=None,
                   shoulder_offset_m=160.0, shoulder_max_asym_db=None,
-                  min_aspect_ratio=None):
+                  min_aspect_ratio=None,
+                  min_normal_prominence_db=None, prominence_offset_m=160.0,
+                  prominence_station_m=50.0):
     """Full Agent 3 mining chain. Returns candidates + diagnostics.
 
     geo = {"x0", "y_top"} anchors the metric (north-up) frame; if omitted a
@@ -438,6 +453,9 @@ def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
         "shoulder_offset_m": float(shoulder_offset_m or 0.0),
         "shoulder_max_asym_db": float(shoulder_max_asym_db or 0.0),
         "min_aspect_ratio": float(min_aspect_ratio or 0.0),
+        "min_normal_prominence_db": float(min_normal_prominence_db or 0.0),
+        "prominence_offset_m": float(prominence_offset_m or 0.0),
+        "prominence_station_m": float(prominence_station_m or 0.0),
         "shoulder_field": ("raw_delta_db" if raw_delta_db is not None
                            else "delta_db"),
     }
@@ -495,6 +513,10 @@ def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
         shoulder = shoulder_asymmetry_db(
             raw_delta, [(int(sr[n]), int(sc[n])) for n in path_nodes],
             pixel_m=pixel_size_m, offset_m=shoulder_offset_m or 160.0)
+        prominence = normal_profile_prominence_db(
+            raw_delta, [(int(sr[n]), int(sc[n])) for n in path_nodes],
+            pixel_m=pixel_size_m, offset_m=prominence_offset_m or 160.0,
+            station_m=prominence_station_m or 50.0)
         cand = Candidate(
             component_id=comp_id, candidate_id=cid,
             skel_rows=sr, skel_cols=sc, mask=comp_mask, skeleton=skel,
@@ -511,6 +533,10 @@ def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
             shoulder_status=("MEASURED" if np.isfinite(shoulder["asym_db"])
                              else "UNKNOWN"),
             n_barbs_pruned=int(n_barbs),
+            normal_prominence_db=prominence["median_prominence_db"],
+            prominence_extrema_fraction=prominence["extrema_fraction"],
+            prominence_polarity=prominence["polarity"],
+            prominence_stations=int(prominence["n_stations"]),
         )
         n_barbs_total += int(n_barbs)
 
@@ -605,6 +631,28 @@ def run_detection(s_anom, delta_db, d_vol, pixel_size_m,
                             "shoulder_asym_db": round(cand.shoulder_asym_db, 2),
                             "offset_m": float(shoulder_offset_m or 160.0),
                             "sinuosity": round(sinuosity, 4)},
+                "utc": utc_now(),
+            })
+            continue
+
+        # round-12: 1-D normal-profile prominence.  A true buried reach is a
+        # local extremum that beats BOTH shoulders (banks may differ in level);
+        # a monotonic step edge has its center BETWEEN the shoulders and fails
+        # no matter how bright one bank is.
+        if (min_normal_prominence_db and min_normal_prominence_db > 0
+                and np.isfinite(cand.normal_prominence_db)
+                and cand.normal_prominence_db < float(min_normal_prominence_db)):
+            prefilter_rejections.append({
+                "stage": "CONFOUND_GUARD",
+                "code": "NORMAL_PROMINENCE_LT_%.1fDB" % min_normal_prominence_db,
+                "candidate_id": cid,
+                "metrics": {
+                    "normal_prominence_db": round(cand.normal_prominence_db, 2),
+                    "extrema_fraction": round(cand.prominence_extrema_fraction, 3),
+                    "polarity": cand.prominence_polarity,
+                    "stations": int(cand.prominence_stations),
+                    "offset_m": float(prominence_offset_m or 160.0),
+                    "sinuosity": round(sinuosity, 4)},
                 "utc": utc_now(),
             })
             continue

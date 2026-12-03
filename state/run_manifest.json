@@ -5471,5 +5471,30 @@
   "control_b": "NO_COVERAGE",
   "sweep": "EXECUTED_NO_CANDIDATES",
   "catalog_changed": false
+ },
+ "round12": {
+  "utc": "2026-12-03T14:19:11Z",
+  "status": "PROMINENCE_GATE_VALIDATED_AT_1KM (center-vs-both-shoulders: 4/4 Wadi Howar recovered and 8/8 round-10 step-edge loci rejected at a 1 km shoulder offset; the specified 160 m offset recovers 0/4 on the same control and is therefore falsified) ; TEMPORAL_POLICY (12-day repeat accepted; persistence decoupled from single-date S-band penetration) ; TARGET_A_NO_PAIR ; TARGET_B_SCANNED_HONEST_ZERO (140 raw -> 0 candidates on 2026-11-18) ; KUTCH_TIER_SET ; 0 new catalog entries",
+  "prominence_gate": {
+   "offset_m": 1000.0,
+   "threshold_db": 2.5,
+   "both_sides_pass": true
+  },
+  "temporal_policy": {
+   "repeat_cycle_days": 12,
+   "accepted_pairs": [
+    "12-day",
+    "24-day"
+   ],
+   "mode_rule": "DHDH<->DHDH or QPDH<->QPDH only",
+   "min_overlap": 0.7,
+   "sband_rule": "at least ONE co-registered Bhoonidhi granule (DHNA/CRNA) over the footprint confirming 3.5 <= |delta_sigma_sub| <= 9.5 dB for the depth",
+   "supersedes": "R11M9 (which had wrongly treated 24 days as required)",
+   "artifact": "tools/round11_sweep.py persistence()"
+  },
+  "target_a": "NO_SAME_MODE_LS_PAIR",
+  "target_b": "EXECUTED_NO_CANDIDATES",
+  "catalog_tier_set": true,
+  "catalog_changed": false
  }
 }

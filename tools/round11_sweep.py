@@ -58,7 +58,7 @@ def _check(path):
 
 
 def run_date(mod, tag, l_granule, s_granule, l_npz, center, round_tag,
-             live_gates, chips):
+             live_gates, chips, prominence_db=0.0, prominence_offset_m=1000.0):
     mod.set_round(round_tag)
     mod.set_center(center[0], center[1], 25000.0)
     mod.ROUND_TAG = round_tag
@@ -69,6 +69,10 @@ def run_date(mod, tag, l_granule, s_granule, l_npz, center, round_tag,
     mod.HIGHPASS_SIGMA_PX = 0.0
     for k in mod.CONFOUND_GUARDS:
         mod.CONFOUND_GUARDS[k] = 0.0
+    if prominence_db:
+        mod.CONFOUND_GUARDS["min_normal_prominence_db"] = float(prominence_db)
+        mod.CONFOUND_GUARDS["prominence_offset_m"] = float(prominence_offset_m)
+        mod.CONFOUND_GUARDS["prominence_station_m"] = 50.0
     pair = {
         "tag": str(tag), "l": l_granule, "s": s_granule,
         "l_url": ("https://nisar.asf.earthdatacloud.nasa.gov/NISAR/"
@@ -88,7 +92,16 @@ def _polyline(c):
     return LineString(c["geometry_lonlat"])
 
 
-def persistence(rec_a, rec_b, buffer_deg=0.004, min_persist=0.25):
+def persistence(rec_a, rec_b, buffer_deg=0.004, min_persist=0.70):
+    """Same-mode L temporal persistence (round-12 policy).
+
+    R12: NISAR's repeat cycle is 12 days, so a 12-day OR 24-day same-mode
+    (DHDH<->DHDH or QPDH<->QPDH) pair is acceptable for persistence; the
+    single-date S-band penetration check is a SEPARATE gate (at least one
+    co-registered Bhoonidhi granule in the 3.5-9.5 dB band, which is where the
+    burial depth comes from).  The overlap threshold is 0.70 of the buffered
+    centreline (raised from round 11's 0.25).
+    """
     a = rec_a.get("screened_candidates", [])
     b = rec_b.get("screened_candidates", [])
     from shapely.geometry import LineString
@@ -137,7 +150,10 @@ def main():
     ap.add_argument("--b-utc", default=None)
     ap.add_argument("--no-live-gates", action="store_true")
     ap.add_argument("--chips", action="store_true")
-    ap.add_argument("--min-persist", type=float, default=0.25)
+    ap.add_argument("--min-persist", type=float, default=0.70)
+    ap.add_argument("--prominence-db", type=float, default=0.0,
+                    help="round-12 normal-profile prominence gate (0=off)")
+    ap.add_argument("--prominence-offset-m", type=float, default=1000.0)
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
@@ -146,7 +162,8 @@ def main():
     a_npz, a_valid = _check(args.a_l)
     rec_a_path = run_date(mod, f"{args.target}-A", args.a_l_granule, args.a_s,
                           a_npz, (lon, lat), args.round,
-                          not args.no_live_gates, args.chips)
+                          not args.no_live_gates, args.chips,
+                          args.prominence_db, args.prominence_offset_m)
     out = {
         "utc": utc_now(),
         "target": args.target,
@@ -169,7 +186,8 @@ def main():
         b_npz, b_valid = _check(args.b_l)
         rec_b_path = run_date(mod, f"{args.target}-B", args.b_l_granule,
                               args.b_s, b_npz, (lon, lat), args.round,
-                              not args.no_live_gates, False)
+                              not args.no_live_gates, False,
+                              args.prominence_db, args.prominence_offset_m)
         rec_b = json.loads(rec_b_path.read_text(encoding="utf-8"))
         out["date_b"] = {"l_granule": args.b_l_granule, "s_granule": args.b_s,
                          "l_utc": args.b_utc,
