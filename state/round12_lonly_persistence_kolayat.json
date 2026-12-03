@@ -1,0 +1,46 @@
+{
+ "center_lon_lat": [
+  72.75,
+  27.9
+ ],
+ "chain": "L-only two-sided local contrast + prominence gate (>=2.5 dB at 1000.0 m)",
+ "date_a": {
+  "n_candidates": 1,
+  "n_raw": 402,
+  "status": "OK"
+ },
+ "date_b": {
+  "n_candidates": 0,
+  "n_raw": 380,
+  "status": "OK"
+ },
+ "dates": {
+  "a": "2026-11-06",
+  "b": "2026-11-18"
+ },
+ "persistence": {
+  "bidirectional": false,
+  "min_overlap": 0.7,
+  "n_candidates_a": 1,
+  "n_candidates_b": 0,
+  "n_persisting": 0,
+  "rows": [
+   {
+    "candidate_id": "KOL-A-C407",
+    "length_km": 2.04,
+    "overlap_with_b": 0.0,
+    "p_value": 0.000999000999000999,
+    "persists": false,
+    "prominence_db": 4.55,
+    "sinuosity": 1.5618
+   }
+  ]
+ },
+ "prominence_gate": {
+  "offset_m": 1000.0,
+  "threshold_db": 2.5
+ },
+ "sband_penetration": "NOT_EVALUATED: no persisting candidate or no S-band subtile supplied",
+ "target": "thar_bikaner_kolayat",
+ "utc": "2026-12-03T17:03:25Z"
+}

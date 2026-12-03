@@ -161,6 +161,45 @@ targets:
       034 same-pass pair (the CRNA granule returns a 0-column subtile here),
       so Control B is NO_COVERAGE until a granule covering 71.05E is used.
 
+  # ---------------------------------------------------------------- round 12
+  - id: "thar_jaisalmer_chandan_lathi"
+    name: "Jaisalmer-Chandan-Lathi Thin-Sand & GPR Corridor (Thar)"
+    bbox: [70.85, 26.85, 71.55, 27.30]
+    hypothesis: >-
+      Covers both Monika, Govil & Thakur (2022) GPR-confirmed buried fluvial
+      channels at 71.05E/27.05N and the Lathi-Chandan paleochannel aquifer at
+      71.32E/27.03N: a thin-sand test of whether a co-registered L+S pair
+      recovers a ground-truthed Thar reach.
+    max_ndvi: 0.18
+    max_precip_7d_mm: 2.0
+    max_slope_deg: 12.0
+    temporal: ["2026-10-01", "2026-12-31"]
+    subwindow_center: [71.20, 27.07]
+    subwindow_basis: >-
+      centre of the directive bbox.  Round-12 covering-frame census: the only
+      L frames are 063_D_075 (2026-10-28, 11-09, 11-21 - no same-date S-band)
+      and 113_A_015 (single L date 2026-11-13, whose same-pass S-band covers
+      the box but has no second L date to pair with).  Verdict:
+      NO_SAME_MODE_LS_PAIR in this window (state/round12_covering_frames.json).
+
+  - id: "thar_bikaner_kolayat"
+    name: "Bikaner-Kolayat Hyper-Arid Margin (Thar)"
+    bbox: [72.35, 27.65, 73.15, 28.15]
+    hypothesis: >-
+      Hyper-arid thin sand south of the IGNP wet irrigation zone: the driest
+      part of the Saraswati system with sand cover inside L-band penetration,
+      used to test a same-mode L+S pair away from the irrigated belt.
+    max_ndvi: 0.18
+    max_precip_7d_mm: 2.0
+    max_slope_deg: 12.0
+    temporal: ["2026-10-01", "2026-12-31"]
+    subwindow_center: [72.75, 27.90]
+    subwindow_basis: >-
+      centre of the directive bbox.  Round-12 census found six usable pairs;
+      the scanned one is 012_A_016 2026-11-18 (L 036 DHDH + S 036 DHNA).  The
+      12-day persistence partner is 2026-11-06 (L 035 DHDH + S 035 DHNA), whose
+      S-band granule is the required co-registered penetration check.
+
 
 nisar_collections:
   - "NISAR_L2_GCOV_V1"
