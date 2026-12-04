@@ -1,0 +1,71 @@
+{
+ "center_lon_lat": [
+  72.75,
+  27.9
+ ],
+ "date_a": {
+  "funnel": {
+   "n_barbs_pruned": 0,
+   "n_candidates": 0,
+   "n_screened": 0,
+   "prefilter_rejection_reasons": {
+    "LENGTH_LT_2.0KM": 3,
+    "SPUR_LT_1.5KM": 150
+   },
+   "raw_components": 153,
+   "rejection_codes": [],
+   "rejections": 0
+  },
+  "gate_inputs": {
+   "ndvi": "OK",
+   "osm": "OK",
+   "precip": "OK",
+   "slope": "OK"
+  },
+  "l_granule": "NISAR_L2_PR_GCOV_035_012_A_016_4005_DHDH_A_20261106T002915_20261106T002950_P05036_N_F_J_001",
+  "l_utc": "2026-11-06T00:29:15Z",
+  "record": "state\\ls_delta_round11_thar_bikaner_kolayat-Apair.json",
+  "s_granule": "NISAR_S2_UR_GCOV_035_012_A_016_3700_DHNA_A_20261106T002914_20261106T002951_P00500_M_F_I_001",
+  "valid_fraction": 0.9986
+ },
+ "date_b": {
+  "funnel": {
+   "n_barbs_pruned": 0,
+   "n_candidates": 0,
+   "n_screened": 0,
+   "prefilter_rejection_reasons": {
+    "LENGTH_LT_2.0KM": 2,
+    "SPUR_LT_1.5KM": 138
+   },
+   "raw_components": 140,
+   "rejection_codes": [],
+   "rejections": 0
+  },
+  "gate_inputs": {
+   "ndvi": "OK",
+   "osm": "OK",
+   "precip": "OK",
+   "slope": "OK"
+  },
+  "l_granule": "NISAR_L2_PR_GCOV_036_012_A_016_4005_DHDH_A_20261118T002916_20261118T002950_P05036_N_F_J_001",
+  "l_utc": "2026-11-18T00:29:16Z",
+  "record": "state\\ls_delta_round11_thar_bikaner_kolayat-Bpair.json",
+  "s_granule": "NISAR_S2_UR_GCOV_036_012_A_016_3700_DHNA_A_20261118T002915_20261118T002952_P00500_M_F_I_001",
+  "valid_fraction": 0.9849
+ },
+ "half_m": 25000.0,
+ "n_screened_a": 0,
+ "n_screened_b": 0,
+ "persistence": {
+  "a_to_b": [],
+  "b_to_a": [],
+  "bidirectional": false,
+  "min_persist_fraction": 0.7,
+  "n_candidates_a": 0,
+  "n_candidates_b": 0,
+  "n_persisting": 0
+ },
+ "status": "EXECUTED_NO_CANDIDATES",
+ "target": "thar_bikaner_kolayat",
+ "utc": "2026-12-04T11:02:20Z"
+}

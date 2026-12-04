@@ -18,9 +18,12 @@ deterministic multi-agent orchestration pipeline.
 > persistence while a single co-registered S-band granule in the 3.5-9.5 dB band
 > carries the depth (R12M2, superseding R11M9). Target A
 > (Jaisalmer–Chandan–Lathi) has **no same-mode L+S pair** in the window; Target
-> B (Bikaner–Kolayat) was scanned on 2026-11-18 with the full gate chain and the
-> prominence gate enabled — **140 raw components, 0 candidates** (honest zero,
-> and the gate never fired, R12M3). The Kutch features now carry
+> B (Bikaner–Kolayat) was scanned on **both dates of its 12-day same-mode
+> pair** (2026-11-06 ↔ 2026-11-18, S-band on both — 153 and 140 raw
+> components) with the full gate chain and the prominence gate enabled:
+> **0 candidates on either date**, so persistence at ≥ 0.70 overlap is **0**
+> and the gate never fired (R12M3). An L-only cross-check agrees (1
+> candidate on 11-06, 0 on 11-18). The Kutch features now carry
 > corroboration_tier = L_ONLY_SURFACE_GEOMORPHIC_LS_DELTA_1DB, separating an
 > L-only surface detection from a dual-band subsurface one. Catalog stays at
 > **6 features**, every depth 

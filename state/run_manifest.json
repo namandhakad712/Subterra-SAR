@@ -5473,8 +5473,8 @@
   "catalog_changed": false
  },
  "round12": {
-  "utc": "2026-12-03T14:19:11Z",
-  "status": "PROMINENCE_GATE_VALIDATED_AT_1KM (center-vs-both-shoulders: 4/4 Wadi Howar recovered and 8/8 round-10 step-edge loci rejected at a 1 km shoulder offset; the specified 160 m offset recovers 0/4 on the same control and is therefore falsified) ; TEMPORAL_POLICY (12-day repeat accepted; persistence decoupled from single-date S-band penetration) ; TARGET_A_NO_PAIR ; TARGET_B_SCANNED_HONEST_ZERO (140 raw -> 0 candidates on 2026-11-18) ; KUTCH_TIER_SET ; 0 new catalog entries",
+  "utc": "2026-12-04T11:53:55Z",
+  "status": "PROMINENCE_GATE_VALIDATED_AT_1KM (center-vs-both-shoulders: 4/4 Wadi Howar recovered and 8/8 round-10 step-edge loci rejected at a 1 km shoulder offset; the specified 160 m offset recovers 0/4 on the same control and is therefore falsified) ; TEMPORAL_POLICY (12-day repeat accepted; persistence decoupled from single-date S-band penetration) ; TARGET_A_NO_PAIR ; TARGET_B_SCANNED_HONEST_ZERO (140 raw -> 0 candidates on 2026-11-18) ; PERSISTENCE_ZERO (the 12-day same-mode pair 2026-11-06 <-> 2026-11-18 was fused on both dates, S-band on both: 153 and 140 raw components -> 0 candidates each, so nothing persists at >=0.70; the L-only cross-check found 1 candidate on 11-06 and 0 on 11-18) ; KUTCH_TIER_SET ; 0 new catalog entries",
   "prominence_gate": {
    "offset_m": 1000.0,
    "threshold_db": 2.5,

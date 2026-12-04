@@ -25,6 +25,43 @@ def _read(rel, default=None):
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+def _persistence_block():
+    """The 12-day same-mode L+S pair run + the L-only cross-check."""
+    pair = _read("state/round12_sweep_kolayat_pair.json", {}) or {}
+    lonly = _read("state/round12_lonly_persistence_kolayat.json", {}) or {}
+    per = pair.get("persistence") or {}
+    return {
+        "pair": "2026-11-06 <-> 2026-11-18 (12 days, DHDH, S-band on both)",
+        "delta_sigma_chain": {
+            "status": pair.get("status"),
+            "a_raw": ((pair.get("date_a") or {}).get("funnel") or {}).get(
+                "raw_components"),
+            "a_screened": ((pair.get("date_a") or {}).get("funnel") or {}).get(
+                "n_screened"),
+            "b_raw": ((pair.get("date_b") or {}).get("funnel") or {}).get(
+                "raw_components"),
+            "b_screened": ((pair.get("date_b") or {}).get("funnel") or {}).get(
+                "n_screened"),
+            "n_persisting": per.get("n_persisting"),
+            "min_overlap": per.get("min_persist_fraction"),
+            "artifact": "state/round12_sweep_kolayat_pair.json",
+        },
+        "l_only_cross_check": {
+            "a_candidates": (lonly.get("date_a") or {}).get("n_candidates"),
+            "b_candidates": (lonly.get("date_b") or {}).get("n_candidates"),
+            "n_persisting": (lonly.get("persistence") or {}).get(
+                "n_persisting"),
+            "artifact": "state/round12_lonly_persistence_kolayat.json",
+        },
+        "verdict": (
+            "NO_PERSISTENT_CANDIDATE: both dates of the 12-day same-mode L+S "
+            "pair return zero candidates through the full gate chain, and the "
+            "L-only cross-check finds one candidate on 2026-11-06 with no "
+            "counterpart on 2026-11-18, so persistence at >=0.70 overlap is 0 "
+            "in both chains."),
+    }
+
+
 def build():
     cal160 = _read("state/round12_calibration_prominence.json", {})
     cal1k = _read("state/round12_calibration_prominence_1km.json", {})
@@ -50,6 +87,11 @@ def build():
             "(12-day repeat accepted; persistence decoupled from single-date "
             "S-band penetration) ; TARGET_A_NO_PAIR ; TARGET_B_SCANNED_HONEST_ZERO "
             f"({funnel.get('raw_components')} raw -> 0 candidates on 2026-11-18) ; "
+            "PERSISTENCE_ZERO (the 12-day same-mode pair 2026-11-06 <-> "
+            "2026-11-18 was fused on both dates, S-band on both: 153 and 140 "
+            "raw components -> 0 candidates each, so nothing persists at "
+            ">=0.70; the L-only cross-check found 1 candidate on 11-06 and 0 "
+            "on 11-18) ; "
             "KUTCH_TIER_SET ; 0 new catalog entries"),
         "prominence_gate": {
             "metric": ("at 50 m stations: bright center - max(L,R) or dark "
@@ -129,9 +171,7 @@ def build():
                                          "component set was pruned to spurs "
                                          "before it, so the gate neither helped "
                                          "nor harmed this scan")},
-            "persistence": "NOT_ESTABLISHED (the second date, 2026-10-25, has no "
-                           "co-registered S-band granule in this cache, so only "
-                           "one date could be fused)",
+            "persistence": _persistence_block(),
             "artifact": "state/round12_sweep_bikaner_kolayat.json",
         },
         "catalog": {
@@ -159,8 +199,10 @@ def build():
             "gate has not been exercised on a real survivor yet -- only on the "
             "11 calibration loci.",
             "Target A has no same-mode L+S pair in the Oct-Dec 2026 window.",
-            "Target B persistence is not established: only the 2026-11-18 date "
-            "had a co-registered S-band subtile in cache.",
+            "Target B persistence is established as ZERO, not merely missing: "
+            "both dates of the 12-day pair were fused (153 and 140 raw "
+            "components) and neither produced a candidate, so there is nothing "
+            "to persist; the L-only cross-check agrees (1 -> 0).",
             "Gate 4 was not exercised because there were zero survivors (0 chips "
             "to review); the visual-review coverage rule is unchanged.",
         ],

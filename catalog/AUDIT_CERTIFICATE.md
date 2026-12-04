@@ -270,7 +270,7 @@ Round-10 limitations (recorded, not hidden):
 
 ## Round 12 — prominence gate validated at 1 km; targets A/B resolved
 
-- Generated: 2026-12-03T14:19:11Z
+- Generated: 2026-12-04T11:53:55Z
 
 - Round status: **PROMINENCE_GATE_VALIDATED_AT_1KM** — the 1-D normal-profile gate recovers the Wadi Howar control and rejects every round-10 step-edge locus at a 1 km shoulder offset; the specified 160 m offset fails the control and is falsified.
 

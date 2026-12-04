@@ -2,7 +2,7 @@
  "background_matching": {
   "method": "median of Span_L-Span_S over dimmest tercile (featureless-sand proxy)",
   "note": "delta_sigma_sub ~= 0 over featureless sand by construction",
-  "offset_db": -1.344
+  "offset_db": -1.631
  },
  "center_lon_lat": [
   72.75,
@@ -10,58 +10,29 @@
  ],
  "delta_model": "delta = 10log10(Span_L) - 10log10(Span_S), two-sided hunt |delta| > 3.5 dB (McCauley 1986 RR-1/RR-2); dimmest-tercile background matching",
  "delta_sigma_sub_db_percentiles": {
-  "1": -4.069,
-  "25": -0.84,
-  "5": -2.6,
-  "50": 0.232,
-  "75": 1.456,
-  "95": 3.801,
-  "99": 6.131
+  "1": -4.105,
+  "25": -0.896,
+  "5": -2.647,
+  "50": 0.197,
+  "75": 1.383,
+  "95": 3.717,
+  "99": 6.055
  },
  "detection": {
   "n_barbs_pruned": 0,
   "n_candidates": 0,
   "n_screened": 0,
   "prefilter_rejection_reasons": {
-   "LENGTH_LT_2.0KM": 2,
-   "SPUR_LT_1.5KM": 138
+   "LENGTH_LT_2.0KM": 3,
+   "SPUR_LT_1.5KM": 150
   },
-  "raw_components": 140,
+  "raw_components": 153,
   "rejection_codes": [],
   "rejections": 0
  },
  "epsg": 32643,
  "gate25": {
   "status": "ABSTAIN_NO_ORIENTATION_FIELD"
- },
- "gate4_chips": {
-  "chips": [],
-  "dem": {
-   "dem_pixel_m": 29.9848,
-   "grid_shape": [
-    2500,
-    2500
-   ],
-   "source": "s3://copernicus-dem-30m (anonymous)",
-   "status": "OK",
-   "tiles": [
-    "Copernicus_DSM_COG_10_N27_00_E072_00_DEM",
-    "Copernicus_DSM_COG_10_N27_00_E073_00_DEM",
-    "Copernicus_DSM_COG_10_N28_00_E072_00_DEM",
-    "Copernicus_DSM_COG_10_N28_00_E073_00_DEM"
-   ],
-   "valid_fraction": 0.9984
-  },
-  "n_chips": 0,
-  "s2_datetime_range": "2026-09-01T00:00:00Z/2026-12-01T00:00:00Z",
-  "s2_panels": {},
-  "s2_strategy": "per-candidate local bbox (~5 km) inside one tile",
-  "window_bbox": [
-   72.49109,
-   27.67845,
-   73.00789,
-   28.12099
-  ]
  },
  "gate_completeness": {
   "n_gate_records": 0,
@@ -171,7 +142,7 @@
    "pbf_present": true,
    "source": "osm-geofabrik-local",
    "status": "OK",
-   "utc": "2026-12-03T13:57:30Z"
+   "utc": "2026-12-04T10:55:19Z"
   },
   "precip": {
    "daily_mm": [
@@ -202,7 +173,7 @@
    "source": "open-meteo-era5-archive",
    "status": "OK",
    "url": "https://archive-api.open-meteo.com/v1/archive",
-   "utc": "2026-12-03T14:04:00Z"
+   "utc": "2026-12-04T11:02:02Z"
   },
   "slope": {
    "error": null,
@@ -222,7 +193,7 @@
     "Copernicus_DSM_COG_10_N28_00_E072_00_DEM",
     "Copernicus_DSM_COG_10_N28_00_E073_00_DEM"
    ],
-   "utc": "2026-12-03T13:56:38Z"
+   "utc": "2026-12-04T10:54:24Z"
   },
   "window_bbox": [
    72.49109,
@@ -234,14 +205,14 @@
  "gate_trace_n": 0,
  "half_m": 25000.0,
  "indicator_calibration": {
-  "frac_delta_gt_plus3.5": 0.06168,
-  "frac_delta_lt_minus3.5": 0.01908,
+  "frac_delta_gt_plus3.5": 0.05811,
+  "frac_delta_lt_minus3.5": 0.02012,
   "note": "round-8 two-sided indicator (replaces the fixed S<-16 dB and scene-adaptive p2.5 co-pol indicators of round 7): BOTH RR-2 bright calcrete (+delta) and RR-1 dark fill (-delta) hunted; irrigated IGNP blocks are bright in BOTH bands -> delta ~ 0 and are separated by construction",
   "two_sided_threshold_db": 3.5
  },
  "l_band": {
   "acquisition_utc": null,
-  "granule_id": "NISAR_L2_PR_GCOV_036_012_A_016_4005_DHDH_A_20261118T002916_20261118T002950_P05036_N_F_J_001",
+  "granule_id": "NISAR_L2_PR_GCOV_035_012_A_016_4005_DHDH_A_20261106T002915_20261106T002950_P05036_N_F_J_001",
   "pixel_m": 20.0,
   "pol_mode": "dual (DHDH)",
   "shape": [
@@ -260,7 +231,7 @@
   "s_factor": 2,
   "s_native_posting_m": 10.0,
   "target_posting_m": 20.0,
-  "valid_fraction": 0.9849
+  "valid_fraction": 0.9986
  },
  "round11_confound_guards": {
   "applied": {
@@ -284,36 +255,36 @@
   "shoulder_offset_m": 0.0
  },
  "round11_highpass": {
-  "hp_p99_abs_db": 5.364,
+  "hp_p99_abs_db": 5.36,
   "method": "delta_hp = delta - gaussian(delta, sigma) [nan-aware]",
-  "raw_delta_p99_abs_db": 5.364,
+  "raw_delta_p99_abs_db": 5.36,
   "sigma_m": 0.0,
   "sigma_px": 0.0,
-  "valid_fraction": 0.9577
+  "valid_fraction": 0.9784
  },
  "round9_band_pass": {
   "basis": "Schaber et al. 1986 dry-sand band 3.5-9.5 dB; round-9 item 2",
   "delta_abs_max_db": 9.5,
   "l_hh_max_db": -8.0,
-  "rejected_fraction_of_eroded_valid": 0.02408,
-  "valid_fraction_after": 0.9577
+  "rejected_fraction_of_eroded_valid": 0.01909,
+  "valid_fraction_after": 0.9784
  },
  "s_band": {
   "acquisition_utc": null,
-  "granule_id": "NISAR_S2_UR_GCOV_036_012_A_016_3700_DHNA_A_20261118T002915_20261118T002952_P00500_M_F_I_001",
+  "granule_id": "NISAR_S2_UR_GCOV_035_012_A_016_3700_DHNA_A_20261106T002914_20261106T002951_P00500_M_F_I_001",
   "pixel_m": 20.0,
   "pol_mode": "full",
   "pol_note": "compact-pol co-pol covariance term RHRH mapped onto HH; background matching absorbs the systematic offset (caveat recorded)",
   "source": "Bhoonidhi (Actions run; compact-pol CRNA)"
  },
  "s_hh_db_percentiles": {
-  "1": -17.392,
-  "25": -14.579,
-  "5": -16.271,
-  "50": -13.359,
-  "75": -11.982,
-  "95": -8.772,
-  "99": -6.238
+  "1": -17.288,
+  "25": -14.585,
+  "5": -16.191,
+  "50": -13.402,
+  "75": -11.902,
+  "95": -8.786,
+  "99": -6.474
  },
  "s_span_basis": "copol_only_RHRH (RVRV unavailable)",
  "same_pass_check": {
@@ -324,6 +295,6 @@
  },
  "screened_candidates": [],
  "status": "OK",
- "utc": "2026-12-03T14:04:02Z",
+ "utc": "2026-12-04T11:02:06Z",
  "window": "course_subwindow"
 }

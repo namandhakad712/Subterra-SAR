@@ -219,7 +219,7 @@
   "The prominence gate is validated at a 1 km shoulder offset, not at the specified 160 m; the 160 m variant is falsified by the control and ships opt-in only (default off).",
   "No candidate survived the funnel in either scanned corridor, so the gate has not been exercised on a real survivor yet -- only on the 11 calibration loci.",
   "Target A has no same-mode L+S pair in the Oct-Dec 2026 window.",
-  "Target B persistence is not established: only the 2026-11-18 date had a co-registered S-band subtile in cache.",
+  "Target B persistence is established as ZERO, not merely missing: both dates of the 12-day pair were fused (153 and 140 raw components) and neither produced a candidate, so there is nothing to persist; the L-only cross-check agrees (1 -> 0).",
   "Gate 4 was not exercised because there were zero survivors (0 chips to review); the visual-review coverage rule is unchanged."
  ],
  "memory": {
@@ -309,7 +309,26 @@
    "rejection_codes": [],
    "rejections": 0
   },
-  "persistence": "NOT_ESTABLISHED (the second date, 2026-10-25, has no co-registered S-band granule in this cache, so only one date could be fused)",
+  "persistence": {
+   "delta_sigma_chain": {
+    "a_raw": 153,
+    "a_screened": 0,
+    "artifact": "state/round12_sweep_kolayat_pair.json",
+    "b_raw": 140,
+    "b_screened": 0,
+    "min_overlap": 0.7,
+    "n_persisting": 0,
+    "status": "EXECUTED_NO_CANDIDATES"
+   },
+   "l_only_cross_check": {
+    "a_candidates": 1,
+    "artifact": "state/round12_lonly_persistence_kolayat.json",
+    "b_candidates": 0,
+    "n_persisting": 0
+   },
+   "pair": "2026-11-06 <-> 2026-11-18 (12 days, DHDH, S-band on both)",
+   "verdict": "NO_PERSISTENT_CANDIDATE: both dates of the 12-day same-mode L+S pair return zero candidates through the full gate chain, and the L-only cross-check finds one candidate on 2026-11-06 with no counterpart on 2026-11-18, so persistence at >=0.70 overlap is 0 in both chains."
+  },
   "prominence_gate": {
    "enabled": true,
    "note": "no candidate reached the gate: the component set was pruned to spurs before it, so the gate neither helped nor harmed this scan",
@@ -320,7 +339,7 @@
   "status": "EXECUTED_NO_CANDIDATES",
   "target": "thar_bikaner_kolayat"
  },
- "status": "PROMINENCE_GATE_VALIDATED_AT_1KM (center-vs-both-shoulders: 4/4 Wadi Howar recovered and 8/8 round-10 step-edge loci rejected at a 1 km shoulder offset; the specified 160 m offset recovers 0/4 on the same control and is therefore falsified) ; TEMPORAL_POLICY (12-day repeat accepted; persistence decoupled from single-date S-band penetration) ; TARGET_A_NO_PAIR ; TARGET_B_SCANNED_HONEST_ZERO (140 raw -> 0 candidates on 2026-11-18) ; KUTCH_TIER_SET ; 0 new catalog entries",
+ "status": "PROMINENCE_GATE_VALIDATED_AT_1KM (center-vs-both-shoulders: 4/4 Wadi Howar recovered and 8/8 round-10 step-edge loci rejected at a 1 km shoulder offset; the specified 160 m offset recovers 0/4 on the same control and is therefore falsified) ; TEMPORAL_POLICY (12-day repeat accepted; persistence decoupled from single-date S-band penetration) ; TARGET_A_NO_PAIR ; TARGET_B_SCANNED_HONEST_ZERO (140 raw -> 0 candidates on 2026-11-18) ; PERSISTENCE_ZERO (the 12-day same-mode pair 2026-11-06 <-> 2026-11-18 was fused on both dates, S-band on both: 153 and 140 raw components -> 0 candidates each, so nothing persists at >=0.70; the L-only cross-check found 1 candidate on 11-06 and 0 on 11-18) ; KUTCH_TIER_SET ; 0 new catalog entries",
  "temporal_policy": {
   "accepted_pairs": [
    "12-day",
@@ -334,5 +353,5 @@
   "supersedes": "R11M9 (which had wrongly treated 24 days as required)"
  },
  "tests": "see outputs/pytest_report.txt",
- "utc": "2026-12-03T14:19:11Z"
+ "utc": "2026-12-04T11:53:55Z"
 }
