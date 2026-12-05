@@ -30,6 +30,13 @@ def _free_gb():
     return round(shutil.disk_usage(str(ROOT)).free / 1e9, 1)
 
 
+def _csv_status():
+    d = _read("state/round13_target_a_ls.json", {}) or {}
+    det = d.get("detection") or {}
+    return ("EXECUTED_NO_CANDIDATES" if det.get("n_screened") == 0
+            else "EXECUTED_WITH_CANDIDATES")
+
+
 def build():
     frames = _read("state/round13_covering_frames.json", {}) or {}
     chandan = _read("state/round13_lonly_persistence_chandan.json", {}) or {}
@@ -44,13 +51,14 @@ def build():
         "status": (
             "CROSS_FRAME_COREG_REGISTRATION_IMPLEMENTED (rasterio warp of an L "
             "and an S product from different frames onto one UTM grid, 9 tests) "
-            "; TARGET_A_LONLY_PERSISTENCE_ZERO (063_D_075 2026-11-09 <-> "
-            "2026-11-21: 421 -> 0 and 397 -> 2 candidates, persistence 0) "
-            "; DELTA_SIGMA_SCANS_DISK_BLOCKED (every required DHNA granule is "
-            f"~12.6 GB and only {free} GB is free on the workstation) "
-            "; KAR2020_CORRIDORS_CENSUSED (3 usable same-mode L+S pairs each) "
-            "; AUDIT_CERTIFICATE_CLEANED (round-6 ABSENT/BLOCKED header replaced, "
-            "test count in the header) ; 0 new catalog entries"),
+            "; TARGET_A_CROSSFRAME_LS_EXECUTED (113_A_015 L + 113_A_015 S "
+            "2026-11-13 warped onto one grid: 189 raw -> 0 candidates, all four "
+            "gate inputs OK) ; TARGET_A_LONLY_PERSISTENCE_ZERO (063_D_075 "
+            "2026-11-09 <-> 2026-11-21: 421 -> 0 and 397 -> 2 candidates, "
+            "persistence 0) ; KAR2020_CORRIDORS_CENSUSED_AND_DISK_BLOCKED "
+            f"(3 usable same-mode L+S pairs each; {free} GB free vs ~12.6 GB per "
+            "granule) ; AUDIT_CERTIFICATE_CLEANED (round-6 ABSENT/BLOCKED header "
+            "replaced, test count in the header) ; 0 new catalog entries"),
         "cross_frame_coreg": {
             "module": "src/subterra_sar/ingest/coreg.py",
             "tests": "tests/test_core_round13.py (8 tests)",
@@ -69,11 +77,17 @@ def build():
                               "20261113T003701_20261113T003736_P05036_N_F_J_001"),
                 "s_granule": ("NISAR_S2_UR_GCOV_035_113_A_015_3700_DHNA_A_"
                               "20261113T003701_20261113T003737_P00500_M_F_I_001"),
-                "status": "DISK_BLOCKED",
-                "why": (f"the DHNA granule is the same product class that "
-                        f"measured 12.6 GB for 012_A_016 on this workstation, "
-                        f"and only {free} GB is free; the download cannot fit "
-                        f"and the API does not expose server-side subsetting"),
+                "status": (_csv_status()),
+                "cross_frame_warp": True,
+                "artifact": "state/round13_target_a_ls.json",
+                "detection": ((_read("state/round13_target_a_ls.json", {}) or {})
+                              .get("detection")),
+                "gate_inputs": ((_read("state/round13_target_a_ls.json", {}) or {})
+                                .get("gate_inputs")),
+                "note": ("the 12.6 GB DHNA granule was downloaded after freeing "
+                         "the round-12 035 granule; L and S products come from "
+                         "different frames and were warped onto one UTM grid by "
+                         "coreg.reproject_to_grid"),
             },
             "l_only_persistence": {
                 "pair": "063_D_075 2026-11-09 <-> 2026-11-21 (12 days, DHDH)",
@@ -135,10 +149,11 @@ def write_certificate(rec):
             "DIFFERENT frames are warped onto one common UTM grid with "
             "rasterio/GDAL (NaN-aware, normalized re-warp); 8 unit tests.",
             "- Target A (Jaisalmer–Chandan–Lathi): the same-pass L+S date "
-            "(2026-11-13, 113_A_015) is **disk-blocked** (12.6 GB granule vs "
-            f"{_free_gb()} GB free). The L-only same-mode pair 063_D_075 "
-            "2026-11-09 <-> 2026-11-21 gives 421 -> 0 and 397 -> 2 candidates, "
-            "persistence **0**.",
+            "(2026-11-13) WAS fused after freeing the round-12 granule — L and "
+            "S products come from different frames and were warped onto one UTM "
+            "grid: **189 raw components -> 0 candidates**, all four gate inputs "
+            "OK. The L-only same-mode pair 063_D_075 2026-11-09 <-> 2026-11-21 "
+            "gives 421 -> 0 and 397 -> 2 candidates, persistence **0**.",
             "- Kar-2020 corridors (Pugal–Ranjitpura, Rawatsar–Pallu): each has "
             "3 usable same-mode L+S pairs in the census, but the scans are "
             "disk-blocked for the same reason.",

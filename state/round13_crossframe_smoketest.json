@@ -1,0 +1,27 @@
+{
+ "center_lon_lat": [
+  72.75,
+  27.9
+ ],
+ "chain": "cross-frame L+S Delta-sigma: frozen round-9 band-pass + prominence 2.5 dB at 1000.0 m + gates + N=1000 MC",
+ "cross_frame": true,
+ "detection": {
+  "confound_guard_rejections": {},
+  "n_barbs_pruned": 0,
+  "n_candidates": 0,
+  "n_screened": 0,
+  "prefilter_rejection_reasons": {
+   "LENGTH_LT_2.0KM": 2,
+   "SPUR_LT_1.5KM": 137
+  },
+  "raw_components": 139
+ },
+ "gate_inputs": {},
+ "gate_trace_n": 0,
+ "l_npz": "kolayat_012_A_016_20261118_L_subtile.npz",
+ "n_incomplete_inputs": 0,
+ "s_npz": "NISAR_S2_UR_GCOV_036_012_A_016_3700_DHNA_A_20261118T002915_20261118T002952_P00500_M_F_I_001_kolayat_subtile.npz",
+ "screened_candidates": [],
+ "target": "thar_bikaner_kolayat",
+ "utc": "2026-12-05T15:27:31Z"
+}

@@ -18,4 +18,4 @@ tests/test_polarity_two_sided.py::test_erode_valid_mask_shrinks_by_500m
     ref = binary_erosion(valid, disk(25))
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-277 passed, 5 warnings in 175.99s (0:02:55)
+277 passed, 5 warnings in 399.29s (0:06:39)

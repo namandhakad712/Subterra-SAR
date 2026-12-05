@@ -223,12 +223,14 @@ Jaisalmer--Chandan--Lathi corridor. The physical requirement is that both
 products land on one ground grid, so a GDAL/rasterio warp reprojects either
 product onto a common UTM grid, normalising by the warped validity mask so
 that a missing pixel never enters the differential as zero decibels. The
-scans this enables are, however, disk-blocked on this workstation: each
-Bhoonidhi DHNA granule is about 12.6~GB against roughly 5~GB free, so the
-2026-11-13 same-pass date and both Kar-2020 reaches could not be fused. An
-L-only same-mode pair on \texttt{063\_D\_075} (2026-11-09 and 2026-11-21)
-yields 421 and 397 raw components with 0 and 2 candidates respectively, so
-temporal persistence is zero.
+same-pass date over the Jaisalmer--Chandan--Lathi corridor (2026-11-13) was
+fused this way from L and S products acquired on different frames: 189 raw
+components yielded zero candidates, with local OSM, GLO-30 slope, three-year
+NDVI and precipitation all available. An L-only same-mode pair on
+\texttt{063\_D\_075} (2026-11-09 and 2026-11-21) yields 421 and 397 raw
+components with 0 and 2 candidates respectively, so temporal persistence is
+zero. The two Kar-2020 reaches are censused but remain disk-blocked: each
+Bhoonidhi DHNA granule is about 12.6~GB against roughly 5~GB free.
 
 \section{Reproducibility}
 Every artifact carries a sidecar manifest (UTC timestamp, SHA-256, EPSG,

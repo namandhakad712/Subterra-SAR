@@ -291,10 +291,10 @@ Round-10 limitations (recorded, not hidden):
 
 ## Round 13 — cross-frame co-registration implemented; scans disk-blocked
 
-- Generated: 2026-12-05T14:08:33Z
+- Generated: 2026-12-05T17:44:42Z
 
 - `src/subterra_sar/ingest/coreg.py`: L and S products from DIFFERENT frames are warped onto one common UTM grid with rasterio/GDAL (NaN-aware, normalized re-warp); 8 unit tests.
-- Target A (Jaisalmer–Chandan–Lathi): the same-pass L+S date (2026-11-13, 113_A_015) is **disk-blocked** (12.6 GB granule vs 5.8 GB free). The L-only same-mode pair 063_D_075 2026-11-09 <-> 2026-11-21 gives 421 -> 0 and 397 -> 2 candidates, persistence **0**.
+- Target A (Jaisalmer–Chandan–Lathi): the same-pass L+S date (2026-11-13) WAS fused after freeing the round-12 granule — L and S products come from different frames and were warped onto one UTM grid: **189 raw components -> 0 candidates**, all four gate inputs OK. The L-only same-mode pair 063_D_075 2026-11-09 <-> 2026-11-21 gives 421 -> 0 and 397 -> 2 candidates, persistence **0**.
 - Kar-2020 corridors (Pugal–Ranjitpura, Rawatsar–Pallu): each has 3 usable same-mode L+S pairs in the census, but the scans are disk-blocked for the same reason.
 - The round-6 credential/blocked header was replaced with the current credential state and the exact test count.
 

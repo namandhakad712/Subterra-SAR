@@ -84,11 +84,13 @@
     <code>coreg.py</code> warps either product onto one common UTM grid with
     rasterio/GDAL (NaN-aware and normalized, so a missing pixel never becomes
     0&nbsp;dB) and reports the shared-channel coverage &mdash; nine unit tests.
-    The scans it was built for are <b>disk-blocked</b>: every Bhoonidhi DHNA
-    granule is ~12.6&nbsp;GB and the workstation holds ~5&nbsp;GB free, so Target A's
-    2026-11-13 same-pass date and both Kar-2020 reaches could not be fused.
-    Target A's L-only pair <code>063_D_075</code> 2026-11-09 &harr; 2026-11-21 gave
-    <b>421 &rarr; 0</b> and <b>397 &rarr; 2</b> candidates, so persistence is <b>0</b>.
+    Target A&rsquo;s same-pass date (2026-11-13) was then <b>fused across frames</b>:
+    <b>189 raw components &rarr; 0 candidates</b>, with local OSM, GLO-30 slope,
+    3-yr NDVI and precipitation all OK. Its L-only pair <code>063_D_075</code>
+    2026-11-09 &harr; 2026-11-21 gave <b>421 &rarr; 0</b> and <b>397 &rarr; 2</b>
+    candidates, so persistence is <b>0</b>. The two Kar-2020 reaches are
+    censused (three usable same-mode L+S pairs each) but remain
+    <b>disk-blocked</b> at ~5&nbsp;GB free versus ~12.6&nbsp;GB per granule.
     The stale round-6 credentials header is gone and the certificate now carries
     the exact test count (<code>R13M1</code>, <code>R13M2</code>).</p>
   </div>

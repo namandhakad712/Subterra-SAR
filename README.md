@@ -9,13 +9,14 @@ deterministic multi-agent orchestration pipeline.
 > discarded Target A's only same-pass acquisition. Round 13 replaces that with a
 > **ground-grid** requirement: `coreg.py` warps either product onto one common UTM
 > grid with rasterio/GDAL (NaN-aware, normalized, so a missing pixel never becomes
-> 0 dB) and reports the shared-channel coverage (9 tests). The scans it was built
-> for are **disk-blocked**: every Bhoonidhi DHNA granule is ~12.6 GB and the
-> workstation has ~5 GB free, so Target A's 2026-11-13 same-pass date and both
-> Kar-2020 reaches (Pugal-Ranjitpura, Rawatsar-Pallu - each with three usable
-> same-mode L+S pairs in the census) could not be fused. What did run: Target A's
-> L-only same-mode pair `063_D_075` 2026-11-09 to 2026-11-21, which yields
-> **421 -> 0** and **397 -> 2** candidates, so persistence at >= 0.70 is **0**.
+> 0 dB) and reports the shared-channel coverage (9 tests). Target A's same-pass
+> date (2026-11-13) was then **fused across frames** after freeing the round-12
+> granule: **189 raw components -> 0 candidates**, with local OSM, GLO-30 slope,
+> 3-year NDVI and precipitation all OK. Its L-only same-mode pair `063_D_075`
+> 2026-11-09 to 2026-11-21 yields **421 -> 0** and **397 -> 2** candidates, so
+> persistence at >= 0.70 is **0**. The two Kar-2020 reaches (Pugal-Ranjitpura,
+> Rawatsar-Pallu) are censused with three usable same-mode L+S pairs each but
+> remain **disk-blocked**: ~5 GB free against ~12.6 GB per DHNA granule.
 > The audit certificate's stale round-6 `Credentials: ABSENT` /
 > `BLOCKED_NO_CREDENTIALS` header is gone, replaced by the current credential
 > state and the exact test count. Catalog unchanged at **6 features**, depths

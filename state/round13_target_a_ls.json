@@ -1,0 +1,32 @@
+{
+ "center_lon_lat": [
+  71.15,
+  27.05
+ ],
+ "chain": "cross-frame L+S Delta-sigma: frozen round-9 band-pass + prominence 2.5 dB at 1000.0 m + gates + N=1000 MC",
+ "cross_frame": true,
+ "detection": {
+  "confound_guard_rejections": {},
+  "n_barbs_pruned": 0,
+  "n_candidates": 0,
+  "n_screened": 0,
+  "prefilter_rejection_reasons": {
+   "LENGTH_LT_2.0KM": 5,
+   "SPUR_LT_1.5KM": 184
+  },
+  "raw_components": 189
+ },
+ "gate_inputs": {
+  "ndvi": "OK",
+  "osm": "OK",
+  "precip": "OK",
+  "slope": "OK"
+ },
+ "gate_trace_n": 0,
+ "l_npz": "chandan_113_A_015_20261113_L_subtile.npz",
+ "n_incomplete_inputs": 0,
+ "s_npz": "NISAR_S2_UR_GCOV_035_113_A_015_3700_DHNA_A_20261113T003701_20261113T003737_P00500_M_F_I_001_course_subwindow_subtile.npz",
+ "screened_candidates": [],
+ "target": "thar_jaisalmer_chandan_lathi",
+ "utc": "2026-12-05T16:45:19Z"
+}
