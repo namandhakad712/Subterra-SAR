@@ -1,0 +1,153 @@
+{
+ "catalog": {
+  "changed": false,
+  "n_features": 6,
+  "note": "no candidate survived every gate; depths stay null"
+ },
+ "certificate": {
+  "round6_blocked_outcomes_replaced": true,
+  "round6_credentials_header_replaced": true,
+  "test_count_in_header": true
+ },
+ "cross_frame_coreg": {
+  "artifact": "state/round13_coreg_report.json",
+  "module": "src/subterra_sar/ingest/coreg.py",
+  "tests": "tests/test_core_round13.py (8 tests)",
+  "what": "GridSpec + reproject_to_grid (rasterio/GDAL, NaN-aware, normalized re-warp so a missing pixel never becomes 0 dB) and coregister_pair, which warps an L and an S subtile from ANY frames onto one common UTM grid and reports the shared-channel valid fraction"
+ },
+ "kar2020_corridors": {
+  "artifact": "state/round13_covering_frames.json",
+  "pugal_ranjitpura": {
+   "bbox": [
+    71.65,
+    28.15,
+    72.35,
+    28.65
+   ],
+   "usable_pairs": [
+    {
+     "a": "20261025",
+     "b": "20261106",
+     "days": 12,
+     "frame": "012_A_016",
+     "s_on_a": false,
+     "s_on_b": true
+    },
+    {
+     "a": "20261025",
+     "b": "20261118",
+     "days": 24,
+     "frame": "012_A_016",
+     "s_on_a": false,
+     "s_on_b": true
+    },
+    {
+     "a": "20261106",
+     "b": "20261118",
+     "days": 12,
+     "frame": "012_A_016",
+     "s_on_a": true,
+     "s_on_b": true
+    }
+   ],
+   "verdict": "USABLE_PAIR_FOUND"
+  },
+  "rawatsar_pallu": {
+   "bbox": [
+    73.8,
+    28.85,
+    74.5,
+    29.35
+   ],
+   "usable_pairs": [
+    {
+     "a": "20261030",
+     "b": "20261111",
+     "days": 12,
+     "frame": "084_A_016",
+     "s_on_a": true,
+     "s_on_b": true
+    },
+    {
+     "a": "20261030",
+     "b": "20261123",
+     "days": 24,
+     "frame": "084_A_016",
+     "s_on_a": true,
+     "s_on_b": true
+    },
+    {
+     "a": "20261111",
+     "b": "20261123",
+     "days": 12,
+     "frame": "084_A_016",
+     "s_on_a": true,
+     "s_on_b": true
+    }
+   ],
+   "verdict": "USABLE_PAIR_FOUND"
+  },
+  "status": "DISK_BLOCKED",
+  "why": "both corridors do have same-mode L+S pairs, but every scan needs at least one ~12.6 GB DHNA granule and the workstation has 5.8 GB free"
+ },
+ "limitations": [
+  "Only 5.8 GB is free on C: while each DHNA S-band granule is ~12.6 GB, so no Delta-sigma scan could run this round.",
+  "The cross-frame machinery is unit-tested but has not yet been run on a real cross-frame granule pair (that needs the same blocked download).",
+  "Target A's two L-only survivors were not visually inspected: they fail persistence, so they are not promotable.",
+  "Bhoonidhi exposes no server-side subsetting; a range-read attempt is throttled to 2 requests/minute (R11M7)."
+ ],
+ "memory": {
+  "closed": [
+   "R13M1"
+  ],
+  "new_rules": [
+   "R13M1",
+   "R13M2"
+  ],
+  "open": [
+   "R13M2"
+  ]
+ },
+ "round": 13,
+ "status": "CROSS_FRAME_COREG_REGISTRATION_IMPLEMENTED (rasterio warp of an L and an S product from different frames onto one UTM grid, 9 tests) ; TARGET_A_LONLY_PERSISTENCE_ZERO (063_D_075 2026-11-09 <-> 2026-11-21: 421 -> 0 and 397 -> 2 candidates, persistence 0) ; DELTA_SIGMA_SCANS_DISK_BLOCKED (every required DHNA granule is ~12.6 GB and only 5.8 GB is free on the workstation) ; KAR2020_CORRIDORS_CENSUSED (3 usable same-mode L+S pairs each) ; AUDIT_CERTIFICATE_CLEANED (round-6 ABSENT/BLOCKED header replaced, test count in the header) ; 0 new catalog entries",
+ "target_a_chandan_lathi": {
+  "center_lon_lat": [
+   71.15,
+   27.05
+  ],
+  "gate4": "NOT_EXERCISED: the two 2026-11-21 survivors fail persistence (0 of 2 persist), so none is promotable and no six-panel chip can be built without the missing S-band date",
+  "l_only_persistence": {
+   "a": {
+    "n_candidates": 0,
+    "n_raw": 421,
+    "status": "OK"
+   },
+   "artifact": "state/round13_lonly_persistence_chandan.json",
+   "b": {
+    "n_candidates": 2,
+    "n_raw": 397,
+    "status": "OK"
+   },
+   "pair": "063_D_075 2026-11-09 <-> 2026-11-21 (12 days, DHDH)",
+   "persistence": {
+    "bidirectional": false,
+    "min_overlap": 0.7,
+    "n_candidates_a": 0,
+    "n_candidates_b": 2,
+    "n_persisting": 0
+   },
+   "prominence_gate": {
+    "offset_m": 1000.0,
+    "threshold_db": 2.5
+   }
+  },
+  "same_pass_ls": {
+   "date": "2026-11-13",
+   "l_granule": "NISAR_L2_PR_GCOV_035_113_A_015_4005_DHDH_A_20261113T003701_20261113T003736_P05036_N_F_J_001",
+   "s_granule": "NISAR_S2_UR_GCOV_035_113_A_015_3700_DHNA_A_20261113T003701_20261113T003737_P00500_M_F_I_001",
+   "status": "DISK_BLOCKED",
+   "why": "the DHNA granule is the same product class that measured 12.6 GB for 012_A_016 on this workstation, and only 5.8 GB is free; the download cannot fit and the API does not expose server-side subsetting"
+  }
+ },
+ "utc": "2026-12-05T14:08:33Z"
+}

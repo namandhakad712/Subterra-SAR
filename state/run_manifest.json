@@ -5496,5 +5496,20 @@
   "target_b": "EXECUTED_NO_CANDIDATES",
   "catalog_tier_set": true,
   "catalog_changed": false
+ },
+ "round13": {
+  "utc": "2026-12-05T14:08:33Z",
+  "status": "CROSS_FRAME_COREG_REGISTRATION_IMPLEMENTED (rasterio warp of an L and an S product from different frames onto one UTM grid, 9 tests) ; TARGET_A_LONLY_PERSISTENCE_ZERO (063_D_075 2026-11-09 <-> 2026-11-21: 421 -> 0 and 397 -> 2 candidates, persistence 0) ; DELTA_SIGMA_SCANS_DISK_BLOCKED (every required DHNA granule is ~12.6 GB and only 5.8 GB is free on the workstation) ; KAR2020_CORRIDORS_CENSUSED (3 usable same-mode L+S pairs each) ; AUDIT_CERTIFICATE_CLEANED (round-6 ABSENT/BLOCKED header replaced, test count in the header) ; 0 new catalog entries",
+  "cross_frame_coreg": "src/subterra_sar/ingest/coreg.py",
+  "target_a": "DISK_BLOCKED",
+  "target_a_persistence": {
+   "bidirectional": false,
+   "min_overlap": 0.7,
+   "n_candidates_a": 0,
+   "n_candidates_b": 2,
+   "n_persisting": 0
+  },
+  "kar2020": "DISK_BLOCKED",
+  "catalog_changed": false
  }
 }

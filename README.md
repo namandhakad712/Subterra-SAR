@@ -4,6 +4,23 @@ Dual-frequency (L-band 24 cm + S-band 9.4 cm) **NISAR subsurface paleochannel
 discovery** with adversarial falsification, 100%-provenance auditing, and a
 deterministic multi-agent orchestration pipeline.
 
+> **Mission status (updated 2026-12-05, ROUND 13 - CROSS-FRAME CO-REGISTRATION):**
+> rounds 10-12 required an L and an S product to come from the *same frame*, which
+> discarded Target A's only same-pass acquisition. Round 13 replaces that with a
+> **ground-grid** requirement: `coreg.py` warps either product onto one common UTM
+> grid with rasterio/GDAL (NaN-aware, normalized, so a missing pixel never becomes
+> 0 dB) and reports the shared-channel coverage (9 tests). The scans it was built
+> for are **disk-blocked**: every Bhoonidhi DHNA granule is ~12.6 GB and the
+> workstation has ~5 GB free, so Target A's 2026-11-13 same-pass date and both
+> Kar-2020 reaches (Pugal-Ranjitpura, Rawatsar-Pallu - each with three usable
+> same-mode L+S pairs in the census) could not be fused. What did run: Target A's
+> L-only same-mode pair `063_D_075` 2026-11-09 to 2026-11-21, which yields
+> **421 -> 0** and **397 -> 2** candidates, so persistence at >= 0.70 is **0**.
+> The audit certificate's stale round-6 `Credentials: ABSENT` /
+> `BLOCKED_NO_CREDENTIALS` header is gone, replaced by the current credential
+> state and the exact test count. Catalog unchanged at **6 features**, depths
+> `null` (`R13M1`, `R13M2`).
+>
 > **Mission status (updated 2026-12-03, ROUND 12 — PROMINENCE GATE VALIDATED AT 1 km):**
 > round 12 replaced the broken step-edge guards with a **1-D normal-profile
 > prominence gate** (each 50 m station must beat BOTH shoulders by >= 2.5 dB,
@@ -117,8 +134,8 @@ ull.
 > store is initialised** at `state/memory/` under the `PASS_WADI_HOWAR`
 > evolution gate (round 9, 2026-12-01), and **Agent 7 verified 1/4
 > literature bounds** from bibliographic metadata (full-text extraction
-> still pending; `docs/verified_claims.jsonl`). **Tests: 264 collected /
-> 264 passed** (`outputs/pytest_report.txt`). The verified catalog still
+> still pending; `docs/verified_claims.jsonl`). **Tests: 277 collected /
+> 277 passed** (`outputs/pytest_report.txt`). The verified catalog still
 > holds **6 features — round 10 added none**; the round-10 limitations are
 > recorded, not hidden.
 

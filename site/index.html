@@ -65,7 +65,7 @@
     auditing, and a deterministic multi-agent orchestration pipeline.</div>
     <div class="badges">
       <span class="badge ok">status: <b>round 10 · same-pass L+S under round-9 band-pass · 11 MC-significant, 0 new catalog entries</b></span>
-      <span class="badge">tests: <b>264 collected / 264 passed</b></span>
+      <span class="badge">tests: <b>277 collected / 277 passed</b></span>
       <span class="badge ok">live verified anomalies: <b>6 (catalog unchanged; round 10 added none)</b></span>
       <span class="badge">AOIs scanned live: <b>3/3 + Sahara positive control</b></span>
       <span class="badge">NISAR S-band granules found: <b>31/31 online</b></span>
@@ -77,6 +77,21 @@
 
 <section id="round10">
   <h2><span class="n">01</span>Round-10 local dual-band validation (2026-12-01)</h2>
+  <div class="callout">
+    <span class="t">ROUND 13: PAIR BY GROUND GRID, NOT BY FRAME &mdash; SCANS DISK-BLOCKED.</span>
+    <p>Rounds 10&ndash;12 threw away any L+S combination whose products came from
+    different frames. Round 13 replaces that with a ground-grid requirement:
+    <code>coreg.py</code> warps either product onto one common UTM grid with
+    rasterio/GDAL (NaN-aware and normalized, so a missing pixel never becomes
+    0&nbsp;dB) and reports the shared-channel coverage &mdash; nine unit tests.
+    The scans it was built for are <b>disk-blocked</b>: every Bhoonidhi DHNA
+    granule is ~12.6&nbsp;GB and the workstation holds ~5&nbsp;GB free, so Target A's
+    2026-11-13 same-pass date and both Kar-2020 reaches could not be fused.
+    Target A's L-only pair <code>063_D_075</code> 2026-11-09 &harr; 2026-11-21 gave
+    <b>421 &rarr; 0</b> and <b>397 &rarr; 2</b> candidates, so persistence is <b>0</b>.
+    The stale round-6 credentials header is gone and the certificate now carries
+    the exact test count (<code>R13M1</code>, <code>R13M2</code>).</p>
+  </div>
   <div class="callout">
     <span class="t">ROUND 12: PROMINENCE GATE VALIDATED AT 1 km — 4/4 CONTROL, 8/8 STEP EDGES.</span>
     <p>The 1-D normal-profile gate asks each 50&nbsp;m station to beat <b>both</b>
@@ -194,7 +209,7 @@
     <code>state/memory/</code> under the <b>PASS_WADI_HOWAR</b> evolution gate
     (round 9, 2026-12-01). Agent 7 verified <b>1/4</b> literature bounds from
     bibliographic metadata; the rest stay <code>[UNVERIFIED]</code> pending
-    full-text extraction. Tests: <b>264 collected / 264 passed</b>.</p>
+    full-text extraction. Tests: <b>277 collected / 277 passed</b>.</p>
   </div>
 </section>
 

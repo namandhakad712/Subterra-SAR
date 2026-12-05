@@ -452,6 +452,44 @@ mistakes:
       same.
     status: open
 
+  - id: R13M1
+    round: 13
+    title: "\"Same frame\" was never the physical requirement -- same ground grid is"
+    detail: >
+      Rounds 10-12 discarded any L+S combination whose products came from
+      different frames, which threw away Target A's only same-pass pair (L on
+      113_A_015, S on the same track) whenever the census framed it by frame id.
+      The real requirement is that both products land on one ground grid:
+      rasterio/GDAL warp (src/subterra_sar/ingest/coreg.py) reprojects either
+      product onto a common UTM grid, NaN-aware and normalized, and reports the
+      shared-channel valid fraction.
+    lesson: >
+      Pair products by ground coverage and acquisition time, not by frame token;
+      a frame id is a provider bookkeeping field, not a geophysical property.
+      When the frame cannot be parsed, report UNKNOWN rather than assuming
+      same-frame (a renamed subtile carries its frame only inside granule_id).
+    regression_gate: >
+      src/subterra_sar/ingest/coreg.py + tests/test_core_round13.py (9 tests,
+      including the UNKNOWN-frame case) and state/round13_coreg_report.json.
+    status: closed
+
+  - id: R13M2
+    round: 13
+    title: "Disk headroom must be checked before scheduling a granule"
+    detail: >
+      Every Bhoonidhi DHNA S-band granule is ~12.6 GB and the workstation had
+      5.0 GB free, so Target A's same-pass date (2026-11-13) and both Kar-2020
+      corridor scans could not be run at all. The failure is environmental and
+      predictable, but it was discovered only after streaming the L subtiles.
+    lesson: >
+      Check free space against the expected granule size before a scan is
+      scheduled, and record DISK_BLOCKED with the two numbers rather than
+      leaving a scan silently unrun. Prefer servers that support subsetting.
+    regression_gate: >
+      state/round13_record.json records DISK_BLOCKED with the measured free
+      space and the granule class; the finalizer prints both.
+    status: open
+
 invariants_non_negotiable:
   - "ZERO_HALLUCINATION / 100% provenance: every artifact carries a SHA-256 sidecar manifest (UTC, seeds, EPSG, software hash); synthetic artifacts prefixed SYNTHETIC-."
   - "ADVERSARIAL_FALSIFICATION: every candidate passes Gates 1-4 (and 2.5 when an orientation field is present) with a per-candidate JSONL rejection audit before the truth test."

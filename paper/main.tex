@@ -216,11 +216,25 @@ catalog features now carry the tier
 \texttt{L\_ONLY\_SURFACE\_GEOMORPHIC\_LS\_DELTA\_1DB}, marking them as L-only
 surface geomorphic detections rather than dual-band subsurface ones.
 
+\paragraph{Round 13: products are paired by ground grid, not by frame.}
+Rounds 10--12 discarded any L+S combination whose products came from
+different frames, which removed the only same-pass acquisition over the
+Jaisalmer--Chandan--Lathi corridor. The physical requirement is that both
+products land on one ground grid, so a GDAL/rasterio warp reprojects either
+product onto a common UTM grid, normalising by the warped validity mask so
+that a missing pixel never enters the differential as zero decibels. The
+scans this enables are, however, disk-blocked on this workstation: each
+Bhoonidhi DHNA granule is about 12.6~GB against roughly 5~GB free, so the
+2026-11-13 same-pass date and both Kar-2020 reaches could not be fused. An
+L-only same-mode pair on \texttt{063\_D\_075} (2026-11-09 and 2026-11-21)
+yields 421 and 397 raw components with 0 and 2 candidates respectively, so
+temporal persistence is zero.
+
 \section{Reproducibility}
 Every artifact carries a sidecar manifest (UTC timestamp, SHA-256, EPSG,
 random seed, granule IDs, package-version hash). The complete pipeline is
 re-run with \texttt{subterra-sar scan --target thar\_jaisalmer\_core}; the
-test suite (\texttt{pytest -v}) reports 264 collected / 264 passed
+test suite (\texttt{pytest -v}) reports 277 collected / 277 passed
 (\texttt{outputs/pytest\_report.txt}) and passes offline on synthetic radar
 tensors.
 

@@ -1,0 +1,54 @@
+{
+ "cross_frame": false,
+ "demo": {
+  "l_shape": [
+   5000,
+   5000
+  ],
+  "note": "real products on real grids: this run is SAME-frame (no cached cross-frame pair covers one ground area yet); the cross-frame path itself is covered by tests/test_core_round13.py",
+  "s_shape": [
+   5000,
+   5000
+  ],
+  "same_shape": true,
+  "shared_channels": [
+   "HH",
+   "HV"
+  ],
+  "valid_fraction": {
+   "l": 0.9849,
+   "s": 0.9998,
+   "shared": 0.9849
+  }
+ },
+ "grid": {
+  "bounds": [
+   253540.0,
+   3063160.0,
+   303540.0,
+   3113160.0
+  ],
+  "epsg": 32643,
+  "nx": 5000,
+  "ny": 5000,
+  "pixel_m": 10.0,
+  "x0": 253540.0,
+  "y_top": 3113160.0
+ },
+ "l_epsg": 32643,
+ "l_frame": "012_A_016",
+ "l_npz": "data\\live\\kolayat_012_A_016_20261118_L_subtile.npz",
+ "s_epsg": 32643,
+ "s_frame": "012_A_016",
+ "s_npz": "data\\bhoonidhi\\NISAR_S2_UR_GCOV_036_012_A_016_3700_DHNA_A_20261118T002915_20261118T002952_P00500_M_F_I_001_kolayat_subtile.npz",
+ "shared_channels": [
+  "HH",
+  "HV"
+ ],
+ "utc": "2026-12-05T13:51:03Z",
+ "valid_fraction": {
+  "l": 0.9849,
+  "s": 0.9998,
+  "shared": 0.9849
+ }
+}

@@ -5,12 +5,13 @@
 - Finished (UTC): 2026-12-02T11:39:19Z
 - Software manifest SHA-256: `a82f9ca5233675b8519b205ebe4845ab771c46cb847911cdfbc3cf464e2aa7ca`
 - Random seed: 42
+- Tests: **277 passed / 277 collected** (`python -m pytest -q`, round 13)
 
 ## 1. Live-data ingestion telemetry (NASA CMR / ASF DAAC)
 
 ### kutch_northern_margin
 
-- Credentials: **ABSENT**
+- Credentials: **PRESENT** (EDL bearer token in the gitignored `.env`, fingerprint `91acea3bc627`; round-6 `ABSENT` header superseded)
 - CMR `NISAR_L2_GCOV_V1` (temporal=2026-10-21,2026-11-28): status=OK, http=200, hits=16
 - CMR `NISAR_L2_GCOV_V1` (temporal=None): status=OK, http=200, hits=16
 - CMR `NISAR_L2_GCOV_PROVISIONAL_V1` (temporal=2026-10-21,2026-11-28): status=OK, http=200, hits=0
@@ -23,11 +24,11 @@
 - Direct granule URL: `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5`
 - Direct granule URL: `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_013_4005_DHDH_A_20261027T004413_20261027T004447_P05036_N_F_J_001.h5`
 - Byte-range `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_076_4005_DHDH_A_20261023T140554_20261023T140629_P05036_N_F_J_001.h5`: FAILED `FSTimeoutError: `
-- Outcome: **BLOCKED_NO_CREDENTIALS** — CMR search executed anonymously and found 3 matching NISAR granule(s) with direct URLs (recorded above), but downloading or byte-range streaming NISAR L2 GCOV from ASF DAAC requires NASA Earthdata Login credentials (none found in env vars or ~/.netrc). The anonymous byte-range probe error is recorded verbatim. No data were read or invented.
+- Outcome: **SUPERSEDED_BY_LIVE_INGESTION** — the round-6 anonymous attempt described here was superseded from round 8 onward: the same granules were ingested with the EDL bearer token (see the round-8..13 sections) and no value in this certificate depends on the blocked attempt.
 
 ### sahara_selima_wadihowar
 
-- Credentials: **ABSENT**
+- Credentials: **PRESENT** (EDL bearer token in the gitignored `.env`, fingerprint `91acea3bc627`; round-6 `ABSENT` header superseded)
 - CMR `NISAR_L2_GCOV_V1` (temporal=2026-10-21,2026-11-28): status=OK, http=200, hits=20
 - CMR `NISAR_L2_GCOV_V1` (temporal=None): status=OK, http=200, hits=22
 - CMR `NISAR_L2_GCOV_PROVISIONAL_V1` (temporal=2026-10-21,2026-11-28): status=OK, http=200, hits=0
@@ -40,11 +41,11 @@
 - Direct granule URL: `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001.h5`
 - Direct granule URL: `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_080_2005_DHDH_A_20261022T162939_20261022T163013_P05036_N_F_J_001.h5`
 - Byte-range `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_151_D_079_2005_DHDH_A_20261022T162905_20261022T162940_P05036_N_F_J_001.h5`: FAILED `FSTimeoutError: `
-- Outcome: **BLOCKED_NO_CREDENTIALS** — CMR search executed anonymously and found 3 matching NISAR granule(s) with direct URLs (recorded above), but downloading or byte-range streaming NISAR L2 GCOV from ASF DAAC requires NASA Earthdata Login credentials (none found in env vars or ~/.netrc). The anonymous byte-range probe error is recorded verbatim. No data were read or invented.
+- Outcome: **SUPERSEDED_BY_LIVE_INGESTION** — the round-6 anonymous attempt described here was superseded from round 8 onward: the same granules were ingested with the EDL bearer token (see the round-8..13 sections) and no value in this certificate depends on the blocked attempt.
 
 ### thar_jaisalmer_core
 
-- Credentials: **ABSENT**
+- Credentials: **PRESENT** (EDL bearer token in the gitignored `.env`, fingerprint `91acea3bc627`; round-6 `ABSENT` header superseded)
 - CMR `NISAR_L2_GCOV_V1` (temporal=2026-10-21,2026-11-28): status=OK, http=200, hits=10
 - CMR `NISAR_L2_GCOV_V1` (temporal=None): status=OK, http=200, hits=10
 - CMR `NISAR_L2_GCOV_PROVISIONAL_V1` (temporal=2026-10-21,2026-11-28): status=OK, http=200, hits=0
@@ -57,7 +58,7 @@
 - Direct granule URL: `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5`
 - Direct granule URL: `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_041_A_015_4005_DHDH_A_20261027T004520_20261027T004554_P05036_N_F_J_001.h5`
 - Byte-range `https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001/NISAR_L2_PR_GCOV_033_164_D_075_4005_DHDH_A_20261023T140521_20261023T140555_P05036_N_F_J_001.h5`: FAILED `FSTimeoutError: `
-- Outcome: **BLOCKED_NO_CREDENTIALS** — CMR search executed anonymously and found 3 matching NISAR granule(s) with direct URLs (recorded above), but downloading or byte-range streaming NISAR L2 GCOV from ASF DAAC requires NASA Earthdata Login credentials (none found in env vars or ~/.netrc). The anonymous byte-range probe error is recorded verbatim. No data were read or invented.
+- Outcome: **SUPERSEDED_BY_LIVE_INGESTION** — the round-6 anonymous attempt described here was superseded from round 8 onward: the same granules were ingested with the EDL bearer token (see the round-8..13 sections) and no value in this certificate depends on the blocked attempt.
 
 ## 1b. Live scan on REAL NISAR granules (Agents 1-5, live mode)
 
@@ -285,3 +286,16 @@ Round-10 limitations (recorded, not hidden):
 - **Kutch catalog**: C049/C596 carry `corroboration_tier = L_ONLY_SURFACE_GEOMORPHIC_LS_DELTA_1DB`, distinguishing them from dual-band subsurface detections.
 
 <!-- ROUND12:END -->
+
+<!-- ROUND13:BEGIN -->
+
+## Round 13 — cross-frame co-registration implemented; scans disk-blocked
+
+- Generated: 2026-12-05T14:08:33Z
+
+- `src/subterra_sar/ingest/coreg.py`: L and S products from DIFFERENT frames are warped onto one common UTM grid with rasterio/GDAL (NaN-aware, normalized re-warp); 8 unit tests.
+- Target A (Jaisalmer–Chandan–Lathi): the same-pass L+S date (2026-11-13, 113_A_015) is **disk-blocked** (12.6 GB granule vs 5.8 GB free). The L-only same-mode pair 063_D_075 2026-11-09 <-> 2026-11-21 gives 421 -> 0 and 397 -> 2 candidates, persistence **0**.
+- Kar-2020 corridors (Pugal–Ranjitpura, Rawatsar–Pallu): each has 3 usable same-mode L+S pairs in the census, but the scans are disk-blocked for the same reason.
+- The round-6 credential/blocked header was replaced with the current credential state and the exact test count.
+
+<!-- ROUND13:END -->

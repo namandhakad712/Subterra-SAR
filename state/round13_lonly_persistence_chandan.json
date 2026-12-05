@@ -1,0 +1,36 @@
+{
+ "center_lon_lat": [
+  71.15,
+  27.05
+ ],
+ "chain": "L-only two-sided local contrast + prominence gate (>=2.5 dB at 1000.0 m)",
+ "date_a": {
+  "n_candidates": 0,
+  "n_raw": 421,
+  "status": "OK"
+ },
+ "date_b": {
+  "n_candidates": 2,
+  "n_raw": 397,
+  "status": "OK"
+ },
+ "dates": {
+  "a": "2026-11-09",
+  "b": "2026-11-21"
+ },
+ "persistence": {
+  "bidirectional": false,
+  "min_overlap": 0.7,
+  "n_candidates_a": 0,
+  "n_candidates_b": 2,
+  "n_persisting": 0,
+  "rows": []
+ },
+ "prominence_gate": {
+  "offset_m": 1000.0,
+  "threshold_db": 2.5
+ },
+ "sband_penetration": "NOT_EVALUATED: no persisting candidate or no S-band subtile supplied",
+ "target": "thar_jaisalmer_chandan_lathi",
+ "utc": "2026-12-05T12:07:22Z"
+}
