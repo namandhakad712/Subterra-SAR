@@ -33,6 +33,7 @@ dependencies = [
 earthdata = ["earthaccess"]
 geo = ["rasterio", "geopandas"]
 stac = ["pystac-client"]
+discovery = ["scikit-learn", "lightgbm"]
 dev = ["pytest"]
 
 [project.scripts]

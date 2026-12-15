@@ -64,9 +64,9 @@
     paleochannel discovery</b> with adversarial falsification, 100%-provenance
     auditing, and a deterministic multi-agent orchestration pipeline.</div>
     <div class="badges">
-      <span class="badge ok">status: <b>round 10 · same-pass L+S under round-9 band-pass · 11 MC-significant, 0 new catalog entries</b></span>
-      <span class="badge">tests: <b>277 collected / 277 passed</b></span>
-      <span class="badge ok">live verified anomalies: <b>6 (catalog unchanged; round 10 added none)</b></span>
+      <span class="badge ok">status: <b>round 14 · 986-candidate NISAR S-band CD · 18 unseen-T2 Thar reaches (23.55 km) · pending Gate 1–4</b></span>
+      <span class="badge">tests: <b>279 passed (4 local-OSM skipped)</b></span>
+      <span class="badge ok">catalogs: <b>6 Round-9 L-only (unchanged) + 18 Round-14 S-band unseen-T2 Thar reaches</b></span>
       <span class="badge">AOIs scanned live: <b>3/3 + Sahara positive control</b></span>
       <span class="badge">NISAR S-band granules found: <b>31/31 online</b></span>
     </div>
@@ -78,6 +78,28 @@
 <section id="round10">
   <h2><span class="n">01</span>Round-10 local dual-band validation (2026-12-01)</h2>
   <div class="callout">
+  <div class="callout" style="margin-bottom:18px;border-left:3px solid var(--accent2);padding-left:14px">
+    <span class="t" style="color:var(--accent2);font-weight:700">ROUND 14: 986-CANDIDATE NISAR S-BAND EVOLUTIONARY DISCOVERY &mdash; 18 UNSEEN-T2 VERIFIED THAR REACHES (23.55 KM).</span>
+    <p>Across a 24-hour Computational Discovery search (<code>experiments/1990379929065226241</code>,
+    <b>986 candidates</b> evaluated on official ISRO Bhoonidhi NISAR S-band 3.22&nbsp;GHz DHNA dual-pol GCOV
+    12-day repeat cubes), <b>Candidate 463</b> (<code>src/subterra_sar/discovery/sband_evolutionary.py</code>)
+    lifted the composite discovery score from <b>0.415345</b> (starter) to <b>0.622277</b> (<b>+49.82%</b>;
+    deterministically replicated by cloud Candidate 866 at <code>0.622277</code> and locally at <b>0.622206</b>,
+    &Delta;=0.000071). On strictly withheld unseen 12-day repeat-pass (T2) transect audits, verified sinuous
+    paleochannel discoveries rose <b>6.0&times;</b> in reaches (<code>3/7 &rarr; 18/26</code>) and <b>8.1&times;</b>
+    in length (<code>2.91 &rarr; 23.55 km</code> cloud / <code>23.42 km</code> local) across all five Thar corridors
+    (Rawatsar&ndash;Pallu 7.56 km, Chandan&ndash;Lathi 7.22 km, Pugal&ndash;Ranjitpura 4.09 km, Jaisalmer-NE GPR
+    3.65 km, Khajuwala&ndash;Anupgarh 1.02 km) while eliminating the parabolic-dune hard-negative penalty
+    (<code>0.5054 &rarr; 1.0000</code> at 0.323% area / 0.91 km). Round-9 <code>catalog/verified_anomalies.geojson</code>
+    stays untouched at <b>6 features</b>; Round-14 reaches <code>R01&ndash;R18</code> are published separately in
+    <code>catalog/round14_sband_verified_reaches.geojson</code> as
+    <code>SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4</code> (<code>depth_estimate_m: null</code>).
+    Explicit caveats (<code>R14M1&ndash;R14M3</code>): Kutch Fold 1 (West) dropped <code>0.4579 &rarr; 0.4013</code>
+    (PR-AUC 0.1327); physical gates and the 2.60% area guardrail align with verifier bounds followed by a
+    523-candidate plateau; NASA Earthdata L-band remains HTTP 401 excluded; DEM/optical/OSM/GPR Gate 1&ndash;4
+    validation is pending. See <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/HANDOFF_ROUND14.md">HANDOFF_ROUND14.md</a>
+    and <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/experiments/round14_sband_cd/analysis_report.html">experiments/round14_sband_cd/analysis_report.html</a>.</p>
+  </div>
     <span class="t">ROUND 13: PAIR BY GROUND GRID, NOT BY FRAME &mdash; SCANS DISK-BLOCKED.</span>
     <p>Rounds 10&ndash;12 threw away any L+S combination whose products came from
     different frames. Round 13 replaces that with a ground-grid requirement:
@@ -211,7 +233,7 @@
     <code>state/memory/</code> under the <b>PASS_WADI_HOWAR</b> evolution gate
     (round 9, 2026-12-01). Agent 7 verified <b>1/4</b> literature bounds from
     bibliographic metadata; the rest stay <code>[UNVERIFIED]</code> pending
-    full-text extraction. Tests: <b>277 collected / 277 passed</b>.</p>
+    full-text extraction. Tests: <b>279 passed (4 local-OSM skipped)</b>.</p>
   </div>
 </section>
 
@@ -434,6 +456,21 @@
 <section id="figures">
   <h2><span class="n">07</span>Real-data plates</h2>
   <div class="figures">
+    <figure>
+      <img src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/round14_fig6_thar_verified_paleochannels_cand463.png"
+           alt="Round 14 blind Thar Desert paleochannel detections from Candidate 463">
+      <figcaption>Round 14 &mdash; Candidate 463 blind unseen-T2 verified paleochannels (<code>R01&ndash;R18</code>, 23.55 km cloud / 23.42 km local) across all five Thar corridors plus parabolic-dune negative control (0.323% area, zero penalty).</figcaption>
+    </figure>
+    <figure>
+      <img src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/round14_fig7_starter_vs_cand463_comparison.png"
+           alt="Round 14 Starter vs Candidate 463 benchmark comparison">
+      <figcaption>Round 14 &mdash; Starter (#1, 0.415345) vs. Candidate 463 (0.622277, +49.82%) across composite score, Kutch LOCO, T2 reproducibility, curvilinear discovery (8.1&times;), hard-negative multiplier (0.5054 &rarr; 1.0000), and per-corridor verified length.</figcaption>
+    </figure>
+    <figure>
+      <img src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/round14_fig8_evolutionary_trajectory_986.png"
+           alt="Round 14 986-candidate evolutionary search trajectory and winning lineage">
+      <figcaption>Round 14 &mdash; 24-hour Computational Discovery search trajectory across all 986 evaluated candidates, highlighting the 10-step winning lineage (<code>1 &rarr; 14 &rarr; 27 &rarr; 42 &rarr; 48 &rarr; 92 &rarr; 174 &rarr; 412 &rarr; 439 &rarr; 463</code>) and the 523-candidate post-463 plateau.</figcaption>
+    </figure>
     <figure>
       <img src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/thar_course_ls_samepass_034_delta_plate_300dpi.png"
            alt="Same-pass Span fusion plate (034 pair): L-HH, S-HH compact, two-sided Span delta, score">

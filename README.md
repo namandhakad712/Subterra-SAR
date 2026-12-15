@@ -4,6 +4,36 @@ Dual-frequency (L-band 24 cm + S-band 9.4 cm) **NISAR subsurface paleochannel
 discovery** with adversarial falsification, 100%-provenance auditing, and a
 deterministic multi-agent orchestration pipeline.
 
+> **Mission status (updated 2026-12-15, ROUND 14 — NISAR S-BAND EVOLUTIONARY DISCOVERY, 986 CANDIDATES, 18 UNSEEN-T2 THAR REACHES / 23.55 KM):**
+> a 24-hour Computational Discovery evolutionary search (`experiments/1990379929065226241`,
+> **986 candidates** evaluated on official ISRO Bhoonidhi NISAR S-band `3.22 GHz`
+> `DHNA` dual-pol GCOV 12-day repeat cubes across Kutch and all five Thar Desert
+> corridors) produced **Candidate 463** (`src/subterra_sar/discovery/sband_evolutionary.py`),
+> raising the composite discovery score from **0.415345** (starter) to **0.622277**
+> (**+49.82%**; deterministically replicated in the cloud by Candidate 866 at
+> `0.622277` and locally at **0.622206**, Δ = `0.000071`). On strictly withheld
+> unseen 12-day repeat-pass (T2) transect audits (`>= 0.85 dB` dual-shoulder
+> prominence, `>= 65%` stability, `HH <= -10.5 dB`, `|rho| <= 0.17`), blind
+> verified paleochannel discoveries jumped **6.0x in reaches** (`3/7 -> 18/26`)
+> and **8.1x in length** (`2.91 km -> 23.55 km` cloud / `23.42 km` local) across
+> all five Thar corridors — breaking open sub-dB corridors where the starter found
+> 0 km (Rawatsar–Pallu `4/5`, `7.56 km`; Pugal–Ranjitpura `4/4`, `4.09 km`;
+> Khajuwala–Anupgarh `1/2`, `1.02 km`; Jaisalmer-NE GPR anchor `3/3`, `3.65 km`;
+> Chandan–Lathi `6/12`, `7.22 km`) while eliminating the parabolic-dune / road
+> hard-negative penalty (`1.511%` / `4.89 km`, multiplier `0.5054` -> `0.323%` /
+> `0.91 km`, multiplier **`1.0000`**). **Tiered honesty preserved:** Round-9's
+> Gate 1–4 + MC catalog (`catalog/verified_anomalies.geojson`, **6 features**) is
+> untouched; Round-14's 18 reaches (`R01`–`R18`) live separately in
+> `catalog/round14_sband_verified_reaches.geojson` as
+> `SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4` with `depth_estimate_m: null`.
+> Open caveats (`R14M1`–`R14M3`): Kutch Fold 1 (West) dropped (`0.4579 -> 0.4013`,
+> `PR-AUC = 0.1327`); Candidate 463's physical gates and `2.60%` truncation
+> guardrail align with verifier bounds followed by a 523-candidate plateau; NASA
+> Earthdata L-band (`NISAR_L2_GCOV_V1`) remains excluded due to HTTP 401;
+> independent SRTM/TanDEM-X DEM, optical, OSM, and GPR Gate 1–4 audits on
+> `R01`–`R18` are pending. Full handoff: `HANDOFF_ROUND14.md`; interactive search
+> report: `experiments/round14_sband_cd/analysis_report.html`.
+>
 > **Mission status (updated 2026-12-05, ROUND 13 - CROSS-FRAME CO-REGISTRATION):**
 > rounds 10-12 required an L and an S product to come from the *same frame*, which
 > discarded Target A's only same-pass acquisition. Round 13 replaces that with a

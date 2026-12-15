@@ -1,0 +1,12 @@
+{
+  "artifact": "catalog/round14_sband_verified_reaches.csv",
+  "round": 14,
+  "experiment_id": "experiments/1990379929065226241",
+  "candidate_id": 463,
+  "epsg": "EPSG:4326",
+  "seed": 42,
+  "synthetic": false,
+  "sha256": "c99f93065e10ea442d1bc27ae579739bd4961858fe728a18c0655e906e1b34e0",
+  "policy": "Tabular WGS84 coordinate and unseen-T2 verification metrics for R01-R18",
+  "utc": "2026-12-15T08:30:35Z"
+}

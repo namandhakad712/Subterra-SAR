@@ -232,11 +232,55 @@ components with 0 and 2 candidates respectively, so temporal persistence is
 zero. The two Kar-2020 reaches are censused but remain disk-blocked: each
 Bhoonidhi DHNA granule is about 12.6~GB against roughly 5~GB free.
 
+
+\paragraph{Round 14: evolutionary S-band curvilinear discovery across the Thar Desert.}
+To overcome the sub-decibel sand-sheet and dune-confounder bottleneck without
+requiring unavailable L-band downloads, Round~14 executed a 24-hour
+Computational Discovery evolutionary search (\texttt{experiments/1990379929065226241},
+986 evaluated candidates: 762 completed, 222 failed, 2 cancelled; 260 improved
+over starter) on official ISRO Bhoonidhi NISAR S-band (\SI{3.22}{GHz},
+\texttt{DHNA} dual-pol covariance \texttt{GCOV}, 12-day repeat) cubes spanning
+two Kutch leave-one-corridor-out (LOCO) validation folds, five blind Thar
+Desert corridors, and a Jaisalmer parabolic-dune/road hard-negative control.
+The leading evolved detector, Candidate~463 (\texttt{sband\_evolutionary.py},
+10-step winning lineage $1 \to 14 \to 27 \to 42 \to 48 \to 92 \to 174 \to 412
+\to 439 \to 463$), combines Refined Lee and guided despeckling, scene-MAD
+standardized multi-scale background anomalies, polarimetric span/depolarization/entropy,
+multi-field Frangi/Sato/Meijering curvilinear filters, 12-angle longitudinally
+integrated two-sided shoulder contrast with outer-shoulder dune-periodicity and
+structure-tensor suppression, a tri-ensemble classifier (LightGBM/ExtraTrees/Logistic
+with a deterministic NumPy fallback), 16-angle directional closing, and
+isoperimetric ($P^2/A \ge 28$) blob filtering. Candidate~463 raised the
+composite discovery score from 0.415345 (starter) to 0.622277 (+49.82\%,
+deterministically replicated by cloud Candidate~866 at 0.622277 and locally at
+0.622206, $\Delta = 0.000071$). On strictly withheld unseen 12-day repeat-pass
+(T2) transect audits ($\ge 0.85$~dB two-sided prominence, $\ge 65\%$ stability,
+$\mathrm{HH} \le -10.5$~dB, $|\rho| \le 0.17$), blind verified paleochannel
+discoveries increased $6.0\times$ in reaches ($3/7 \to 18/26$) and $8.1\times$
+in length ($2.91 \to 23.55$~km cloud / 23.42~km local) across all five Thar
+corridors---Jaisalmer-NE GPR anchor ($3/3$, 3.65~km, 2.492~dB), Chandan--Lathi
+($6/12$, 7.22~km), Pugal--Ranjitpura ($4/4$, 4.09~km from 0), Khajuwala--Anupgarh
+($1/2$, 1.02~km from 0), and Rawatsar--Pallu ($4/5$, 7.56~km from 0)---while
+eliminating the parabolic-dune hard-negative penalty ($1.511\%$ / 4.89~km,
+multiplier $0.5054 \to 0.323\%$ / 0.91~km, multiplier $1.0000$). Preserving
+tiered provenance, Round~9's six-feature catalog (\texttt{catalog/verified\_anomalies.geojson})
+remains unchanged while \texttt{R01}--\texttt{R18} are archived separately in
+\texttt{catalog/round14\_sband\_verified\_reaches.geojson} as
+\texttt{SBAND\_UNSEEN\_T2\_TRANSECT\_VERIFIED\_PENDING\_GATE4} with
+\texttt{depth\_estimate\_m = null}. Three explicit caveats remain open
+(\texttt{R14M1}--\texttt{R14M3}): Kutch Fold~1 (West) skill declined
+($0.4579 \to 0.4013$, PR-AUC 0.1327 despite \texttt{roc\_vs\_fp} = 0.9332);
+Candidate~463's physical gates ($\mathrm{HH} \le -10.7$~dB, $|\rho| \le 0.158$)
+and $>3.2\% \to 2.60\%$ area truncation align with verifier bounds followed by
+a 523-candidate plateau; and NASA Earthdata L-band (\texttt{NISAR\_L2\_GCOV\_V1})
+remained excluded by HTTP~401, leaving independent DEM/optical/OSM/GPR Gate~1--4
+corroboration and dual-band L$-$S burial-depth inversion for the next round.
+
 \section{Reproducibility}
 Every artifact carries a sidecar manifest (UTC timestamp, SHA-256, EPSG,
 random seed, granule IDs, package-version hash). The complete pipeline is
 re-run with \texttt{subterra-sar scan --target thar\_jaisalmer\_core}; the
-test suite (\texttt{pytest -v}) reports 277 collected / 277 passed
+test suite (\texttt{pytest -v}) reports 279 passed (4 local-OSM skipped when gitignored extract is absent)
 (\texttt{outputs/pytest\_report.txt}) and passes offline on synthetic radar
 tensors.
 

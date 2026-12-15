@@ -1,35 +1,76 @@
 {
- "candidate_round10_mutations": [
-  "P1: true same-pass L+S on Thar 164_D_075 under round-9 gates",
-  "P2: Bhoonidhi S-band for Kutch 041_A_014 + Wadi Howar 151_D_079 to populate burial depth d = |d|*delta_p_L/17.37",
-  "P3: H/alpha quad-pol, S2 SWIR clay, real VLM in Gate 4, dual-tier macro-valley Frangi, InSAR coherence"
- ],
- "gate_false_positive_precision": {
-  "controls": [
-   "thar_jaisalmer_core honest ZERO (L-only)",
-   "kutch_northern_margin-LIVE-C474 (SI 1.016, straight)",
-   "kutch_northern_margin-LIVE-C671 (SI 1.019, straight)",
-   "round8 thar +17.4..+18.9 dB dihedral reflectors"
+  "candidate_round10_mutations": [
+    "P1: true same-pass L+S on Thar 164_D_075 under round-9 gates",
+    "P2: Bhoonidhi S-band for Kutch 041_A_014 + Wadi Howar 151_D_079 to populate burial depth d = |d|*delta_p_L/17.37",
+    "P3: H/alpha quad-pol, S2 SWIR clay, real VLM in Gate 4, dual-tier macro-valley Frangi, InSAR coherence"
   ],
-  "required": "100% rejected"
- },
- "gate_positive_control": {
-  "decision_rule": "any candidate-parameter mutation MUST clear the Wadi Howar positive control at p < 0.001 on all 4 segments before it is frozen",
-  "last_outcome": "PASS_WADI_HOWAR (round 9, 2026-12-01)",
-  "required_recall": ">= 4/4 segments",
-  "target": "sahara_selima_wadihowar -- lower Wadi Howar (documented mouth 30.741E/18.199N; Gala Abu Ahmed 30.949E/18.057N; Wikipedia/Wikidata + McCauley et al. 1986 + Pachur & Kroepelin 1987)"
- },
- "generation": 1,
- "parent_rounds": [
-  "round6",
-  "round7",
-  "round8",
-  "round9"
- ],
- "provenance": {
-  "catalog_sha256": "a3f39ab2f2e2f477524048fe070eee8ffbba65db8d4f6396fefc831bfdf50e28",
-  "run_manifest_sha256": "fb37c3429c731687c9286c9f963ceb7cdc2e61bb19a0c4dbd87fac2e3408e049"
- },
- "schema": "subterra-sar/evolution-v1",
- "updated_utc": "2026-12-02T11:00:19Z"
+  "gate_false_positive_precision": {
+    "controls": [
+      "thar_jaisalmer_core honest ZERO (L-only)",
+      "kutch_northern_margin-LIVE-C474 (SI 1.016, straight)",
+      "kutch_northern_margin-LIVE-C671 (SI 1.019, straight)",
+      "round8 thar +17.4..+18.9 dB dihedral reflectors"
+    ],
+    "required": "100% rejected"
+  },
+  "gate_positive_control": {
+    "decision_rule": "any candidate-parameter mutation MUST clear the Wadi Howar positive control at p < 0.001 on all 4 segments before it is frozen",
+    "last_outcome": "PASS_WADI_HOWAR (round 9, 2026-12-01)",
+    "required_recall": ">= 4/4 segments",
+    "target": "sahara_selima_wadihowar -- lower Wadi Howar (documented mouth 30.741E/18.199N; Gala Abu Ahmed 30.949E/18.057N; Wikipedia/Wikidata + McCauley et al. 1986 + Pachur & Kroepelin 1987)"
+  },
+  "generation": 2,
+  "parent_rounds": [
+    "round6",
+    "round7",
+    "round8",
+    "round9",
+    "round10",
+    "round11",
+    "round12",
+    "round13",
+    "round14"
+  ],
+  "provenance": {
+    "catalog_sha256": "a3f39ab2f2e2f477524048fe070eee8ffbba65db8d4f6396fefc831bfdf50e28",
+    "run_manifest_sha256": "fb37c3429c731687c9286c9f963ceb7cdc2e61bb19a0c4dbd87fac2e3408e049"
+  },
+  "schema": "subterra-sar/evolution-v1",
+  "updated_utc": "2026-12-15T08:30:35Z",
+  "round14_sband_cd_evolution": {
+    "experiment_id": "experiments/1990379929065226241",
+    "candidates_total": 986,
+    "candidates_scored": 762,
+    "candidates_failed": 222,
+    "candidates_cancelled": 2,
+    "starter_score": 0.415345,
+    "best_candidate_id": 463,
+    "best_score_cloud": 0.622277,
+    "best_score_local": 0.622206,
+    "deterministic_replica_id": 866,
+    "runner_up_id": 890,
+    "runner_up_score": 0.621813,
+    "winning_lineage": [
+      1,
+      14,
+      27,
+      42,
+      48,
+      92,
+      174,
+      412,
+      439,
+      463
+    ],
+    "plateau_after_best": 523,
+    "verified_reaches_thar_unseen_t2": 18,
+    "verified_km_cloud": 23.55,
+    "verified_km_local": 23.42,
+    "hardneg_area_pct": 0.323,
+    "hardneg_penalty": 1.0,
+    "kutch_fold0_skill": 0.7413,
+    "kutch_fold1_skill": 0.4013,
+    "round14_catalog_sha256": "008802588235db7a0c7ede6b1ee435c6531f9cb94043e3f3ce5f5fea7f5996a5",
+    "promotion_status": "PENDING_INDEPENDENT_GATE4_AND_L_BAND_COREG"
+  }
 }

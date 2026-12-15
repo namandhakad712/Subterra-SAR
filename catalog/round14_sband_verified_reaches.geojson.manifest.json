@@ -1,0 +1,12 @@
+{
+  "artifact": "catalog/round14_sband_verified_reaches.geojson",
+  "round": 14,
+  "experiment_id": "experiments/1990379929065226241",
+  "candidate_id": 463,
+  "epsg": "EPSG:4326",
+  "seed": 42,
+  "synthetic": false,
+  "sha256": "008802588235db7a0c7ede6b1ee435c6531f9cb94043e3f3ce5f5fea7f5996a5",
+  "policy": "18 unseen-T2 transect-verified S-band Thar paleochannel reaches (Cand 463); pending Gate 1-4/optical/DEM/GPR before live-catalog promotion",
+  "utc": "2026-12-15T08:30:35Z"
+}

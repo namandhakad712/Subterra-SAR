@@ -1,0 +1,11 @@
+{
+  "artifact": "outputs/figures/round14_fig1_corridor_gallery_hh_depol_seas.png",
+  "round": 14,
+  "experiment_id": "experiments/1990379929065226241",
+  "candidate_id": 463,
+  "mode": "live (official ISRO Bhoonidhi NISAR S-band DHNA GCOV, 3.22 GHz)",
+  "seed": 42,
+  "synthetic": false,
+  "sha256": "e4a90bd51455c8b34faaebbbfb3470bbf89164acd4495e31d85b1f1807f1cb2e",
+  "utc": "2026-12-15T08:30:35Z"
+}
