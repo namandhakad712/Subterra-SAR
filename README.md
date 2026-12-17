@@ -4,6 +4,30 @@ Dual-frequency (L-band 24 cm + S-band 9.4 cm) **NISAR subsurface paleochannel
 discovery** with adversarial falsification, 100%-provenance auditing, and a
 deterministic multi-agent orchestration pipeline.
 
+> **Mission status (updated 2026-12-17, ROUND 15 / GENERATION-2 — INDEPENDENT COPERNICUS GLO-30 GATE 2 AUDIT + MULTI-MODAL 24H CD LAUNCH):**
+> independent **Copernicus DEM GLO-30 (30 m COG)** topographic auditing of all 18
+> Round-14 Thar Desert reaches (`catalog/round15_glo30_gate2_audit.csv`)
+> corroborated **17/18 reaches (22.40 km)** under loose Gate 2 (`slope <= 4.0°`,
+> `TPI_500m <= +2.5 m`) and **16/18 reaches (21.53 km)** under strict valley
+> ceilings (`slope <= 3.5°`, `TPI_500m <= +2.0 m`): all **4/4 Pugal–Ranjitpura**
+> reaches (`R10`–`R13`) lie in **-4.29 m to -5.14 m** depressions and **3/4
+> Rawatsar–Pallu** reaches (`R15, R17, R18`) sit in **-3.43 m to -3.87 m**
+> troughs, while **Khajuwala–Anupgarh `R14`** (`TPI_500m = +3.08 m`) is honestly
+> falsified as an elevated ridge and `R06` (`+2.34 m`) fails strict Gate 2.
+> Full float64 Cohen's *d* diagnostics on Kutch (`outputs/figures/round15_fig1_kutch_domain_shift_polsar_dem.png`)
+> pinpointed why Round-14 Kutch West (`C596`) collapsed (`HH_dry1 d_bg: -1.993 -> -0.480`)
+> and proved that **GLO-30 500 m TPI (`d_bg = -1.268`, `d_fp = -2.083`)**,
+> **monsoon HV (`-0.803` / `-2.027`)**, **monsoon HH (`-0.707` / `-2.387`)**, and
+> **Cloude–Pottier scattering angle α** restore sign-consistent cross-fold
+> separation. A zero-NaN 10-channel NISAR S-band `[C2]` + GLO-30 dataset and an
+> anti-gaming, worst-fold-anchored, multi-threshold (`0.40/0.50/0.60`) Gate 1+2
+> Computational Discovery experiment (`experiments/round15_gen2_multimodal_cd/`,
+> starter baseline **`0.211419`** vs. **`0.000000`** trivial constant; draft ID
+> `7260013705553772545`) is now in 24-hour cloud verification & launch.
+> Round-9 `catalog/verified_anomalies.geojson` remains untouched at **6 features**
+> (`depth_estimate_m: null` pending NASA Earthdata L-band JWT). Full handoff:
+> `HANDOFF_ROUND15_GEN2.md`.
+>
 > **Mission status (updated 2026-12-15, ROUND 14 — NISAR S-BAND EVOLUTIONARY DISCOVERY, 986 CANDIDATES, 18 UNSEEN-T2 THAR REACHES / 23.55 KM):**
 > a 24-hour Computational Discovery evolutionary search (`experiments/1990379929065226241`,
 > **986 candidates** evaluated on official ISRO Bhoonidhi NISAR S-band `3.22 GHz`

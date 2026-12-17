@@ -4,37 +4,36 @@ mistakes:
 - id: R6M1
   round: 6
   title: Same-pass fusion run without the round-9 gates
-  detail: 'The round-8 Thar same-pass L/S fusion (Span two-sided, 8 RR-2 candidates at +17.4..+18.9
-    dB) was executed with the pre-round-9 statistics; man-made IGNP canal-lining reflectors hijacked
-    the 99.5th percentile and hid the genuine buried channels.
+  detail: 'The round-8 Thar same-pass L/S fusion (Span two-sided, 8 RR-2 candidates at +17.4..+18.9 dB)
+    was executed with the pre-round-9 statistics; man-made IGNP canal-lining reflectors hijacked the 99.5th
+    percentile and hid the genuine buried channels.
 
     '
-  lesson: Physical band-pass (3.5<=|d|<=9.5 dB AND L-HH<=-8 dB) MUST be applied BEFORE MAD z and
-    the Frangi percentile, in both the L+S chain and the L-only chain.
-  regression_gate: round9.thar_frozen_rerun.dihedral_band_pass rejects 0.70% of valid pixels;
-    +18 dB spikes can no longer steal the percentile.
+  lesson: Physical band-pass (3.5<=|d|<=9.5 dB AND L-HH<=-8 dB) MUST be applied BEFORE MAD z and the Frangi
+    percentile, in both the L+S chain and the L-only chain.
+  regression_gate: round9.thar_frozen_rerun.dihedral_band_pass rejects 0.70% of valid pixels; +18 dB spikes
+    can no longer steal the percentile.
   status: closed
 - id: R7M2
   round: 7
   title: Unverified -18 dB S-band prior used as the fixed indicator
-  detail: 'The fixed S_HH < -16 dB (and -18 dB prior) indicator flagged 21% of pixels instead
-    of the intended 2-3%, because the real in-scene S median over the Thar course window is -13.57
-    dB.
+  detail: 'The fixed S_HH < -16 dB (and -18 dB prior) indicator flagged 21% of pixels instead of the intended
+    2-3%, because the real in-scene S median over the Thar course window is -13.57 dB.
 
     '
-  lesson: Calibrate indicators from in-scene statistics (scene-adaptive threshold = median - 6
-    dB) and record both the prior and the measured fraction in every output.
-  regression_gate: round7.ls_delta.fixed_minus16_fraction=0.21 recorded; live indicator threshold
-    is scene-adaptive p97 (5.268 dB in-band on Thar).
+  lesson: Calibrate indicators from in-scene statistics (scene-adaptive threshold = median - 6 dB) and
+    record both the prior and the measured fraction in every output.
+  regression_gate: round7.ls_delta.fixed_minus16_fraction=0.21 recorded; live indicator threshold is scene-adaptive
+    p97 (5.268 dB in-band on Thar).
   status: closed
 - id: R6M3
   round: 6
   title: CMR page_size=10 starved same-mode secondary selection
-  detail: cmr_granule_pairs returned only 10 granules, so a 24-day same-mode secondary was often
-    missing and temporal persistence could not be tested.
+  detail: cmr_granule_pairs returned only 10 granules, so a 24-day same-mode secondary was often missing
+    and temporal persistence could not be tested.
   lesson: Use CMR page_size=200 for every live scan; strict same-mode pairing DHDH<->DHDH / QPDH<->QPDH.
-  regression_gate: round9.same_mode_pairs for all three targets resolved DHDH 24-day pairs; QPDH
-    2026-11-04 cross-mode granule correctly SKIPPED.
+  regression_gate: round9.same_mode_pairs for all three targets resolved DHDH 24-day pairs; QPDH 2026-11-04
+    cross-mode granule correctly SKIPPED.
   status: closed
 - id: R8M4
   round: 8
@@ -45,203 +44,188 @@ mistakes:
     '
   lesson: The L-only surrogate is the two-sided local-background contrast |L_HH_dB - local_median(2.5
     km)|; both signs hunt at |d|>3.5 dB.
-  regression_gate: L_ONLY_TWO_SIDED_s_live (round-8) score_model recorded on every live feature;
-    Wadi Howar 6.4-6.9 dB in-band recovered under it.
+  regression_gate: L_ONLY_TWO_SIDED_s_live (round-8) score_model recorded on every live feature; Wadi
+    Howar 6.4-6.9 dB in-band recovered under it.
   status: closed
 - id: R9M5
   round: 9
   title: Catalog carried ruler-straight anthropogenic lines
-  detail: kutch_northern_margin C474/C671 (SI 1.016/1.019, bearing spread 0.00 deg) and C266 (dSigma
-    11.33 dB > 9.5 ceiling) were straight embankments / out-of-band reflectors, not natural channels.
+  detail: kutch_northern_margin C474/C671 (SI 1.016/1.019, bearing spread 0.00 deg) and C266 (dSigma 11.33
+    dB > 9.5 ceiling) were straight embankments / out-of-band reflectors, not natural channels.
   lesson: Natural-river geometry requires min_sinuosity 1.15, min_curvature_std_deg 0.05, min_rms_perp_dev_m
-    15.0; ruler-straight lines stay within ~1 px of a best-fit straight line and are rejected
-    deterministically before any gate.
-  regression_gate: round9.purge.purged = [C474, C671, C266]; catalog_before -> retained = [C049,
-    C443(->C596)].
+    15.0; ruler-straight lines stay within ~1 px of a best-fit straight line and are rejected deterministically
+    before any gate.
+  regression_gate: round9.purge.purged = [C474, C671, C266]; catalog_before -> retained = [C049, C443(->C596)].
   status: closed
 - id: R9M6
   round: 9
   title: Cross-mode QPDH vs DHDH secondary pairing
-  detail: A QPDH granule was paired against a DHDH secondary; the product-mode difference (co-pol
-    set, speckle, calibration) confounded with any true ground change.
-  lesson: Same-mode-only temporal pairing; record mode_pair and same_radar_mode on every verified
-    entry.
-  regression_gate: All verified entries carry temporal_persistence.mode_pair=['DHDH','DHDH'],
-    same_radar_mode=True.
+  detail: A QPDH granule was paired against a DHDH secondary; the product-mode difference (co-pol set,
+    speckle, calibration) confounded with any true ground change.
+  lesson: Same-mode-only temporal pairing; record mode_pair and same_radar_mode on every verified entry.
+  regression_gate: All verified entries carry temporal_persistence.mode_pair=['DHDH','DHDH'], same_radar_mode=True.
   status: closed
 - id: R6M7
   round: 6
   title: Swath-edge no-data garbage stole the Frangi threshold
-  detail: The 99.5th percentile Frangi threshold was computed over the full swath including no-data
-    pixels, so swath-edge NaN garbage set the detection floor.
+  detail: The 99.5th percentile Frangi threshold was computed over the full swath including no-data pixels,
+    so swath-edge NaN garbage set the detection floor.
   lesson: Threshold over valid pixels only; valid mask is the 500 m-eroded swath mask; GATE0 prefilter
     rejects a candidate if >15% of its skeleton footprint is invalid.
-  regression_gate: valid_mask_threshold recorded in run_detection; GATE0 INVALID_DATA_FRACTION
-    prefilter.
+  regression_gate: valid_mask_threshold recorded in run_detection; GATE0 INVALID_DATA_FRACTION prefilter.
   status: closed
 - id: R9M8
   round: 9
   title: subwindow_basis still names frame 057_A_010
-  detail: configs/targets.yaml sahara subwindow_basis comment still says frame 057_A_010, but
-    the executed round-9 pair per run_manifest round9.same_mode_pairs is 151_D_079; the live chain
-    actually selected its own covering frame (033/035_151_D_079).
-  lesson: Planning comments drift from executed reality; the orchestrator selects the covering
-    frame via the coverage probe, so the yaml 'subwindow_basis' label is advisory only. Reconcile
-    the label with the executed pair.
+  detail: configs/targets.yaml sahara subwindow_basis comment still says frame 057_A_010, but the executed
+    round-9 pair per run_manifest round9.same_mode_pairs is 151_D_079; the live chain actually selected
+    its own covering frame (033/035_151_D_079).
+  lesson: Planning comments drift from executed reality; the orchestrator selects the covering frame via
+    the coverage probe, so the yaml 'subwindow_basis' label is advisory only. Reconcile the label with
+    the executed pair.
   regression_gate: configs/targets.yaml sahara subwindow_basis now names the EXECUTED frame 151_D_079
     (2026-10-22 to 2026-11-15); tests/test_targets_config.py pins it.
   status: closed
 - id: R9M9
   round: 9
   title: Duplicate max_ndvi key in thar target config
-  detail: configs/targets.yaml thar block defines max_ndvi twice (0.14 at line 9 and 0.18 at line
-    29); YAML last-wins makes 0.18 the effective value, but 0.14 is still readable in the file
-    and is a foot-gun.
-  lesson: Duplicate keys silently resolve to the last one; consolidate to a single effective value
-    and drop the stale one.
-  regression_gate: configs/targets.yaml has exactly one max_ndvi per target (thar 0.18, kutch
-    0.18, sahara 0.06); tests/test_targets_config.py rejects duplicate YAML keys.
+  detail: configs/targets.yaml thar block defines max_ndvi twice (0.14 at line 9 and 0.18 at line 29);
+    YAML last-wins makes 0.18 the effective value, but 0.14 is still readable in the file and is a foot-gun.
+  lesson: Duplicate keys silently resolve to the last one; consolidate to a single effective value and
+    drop the stale one.
+  regression_gate: configs/targets.yaml has exactly one max_ndvi per target (thar 0.18, kutch 0.18, sahara
+    0.06); tests/test_targets_config.py rejects duplicate YAML keys.
   status: closed
 - id: R10M10
   round: 10
   title: L-only verification is not corroborated by the L-S differential
-  detail: 'Kutch C049/C596 were verified in L-only mode with |L_HH - local median| of 6.3-7.2
-    dB. On the same-date S-band DHNA granule the L-S Span differential at the same footprints
-    is only ~1.0 dB median, and just 3.6-4.8% of sampled pixels fall inside the 3.5-9.5 dB penetration
-    band (interpretation DIFFERENTIAL_OUTSIDE_PENETRATION_BAND).
+  detail: 'Kutch C049/C596 were verified in L-only mode with |L_HH - local median| of 6.3-7.2 dB. On the
+    same-date S-band DHNA granule the L-S Span differential at the same footprints is only ~1.0 dB median,
+    and just 3.6-4.8% of sampled pixels fall inside the 3.5-9.5 dB penetration band (interpretation DIFFERENTIAL_OUTSIDE_PENETRATION_BAND).
 
     '
-  lesson: An L-only contrast is a SUSCEPTIBILITY surrogate, never evidence of cross-frequency
-    subsurface penetration; any catalog entry promoted on the L-only surrogate must be re-tested
-    against a co-registered L-S differential before its depth or burial claim is asserted.
-  regression_gate: state/depth_inversion_round10_kutch.json records the negative result; catalog
-    depth_model for C049/C596 now cites it; depth stays null.
+  lesson: An L-only contrast is a SUSCEPTIBILITY surrogate, never evidence of cross-frequency subsurface
+    penetration; any catalog entry promoted on the L-only surrogate must be re-tested against a co-registered
+    L-S differential before its depth or burial claim is asserted.
+  regression_gate: state/depth_inversion_round10_kutch.json records the negative result; catalog depth_model
+    for C049/C596 now cites it; depth stays null.
   status: open
 - id: R10M11
   round: 10
   title: Optical panel looked 'OK' while being ~all no-data
-  detail: 'A single Sentinel-2 tile that merely INTERSECTS the 50 km Thar window (which straddles
-    MGRS rows) produced optical panels that were ~all NaN, yet the fetch telemetry reported status
-    OK and the chip drew blank panels with ''valid 0%''.
+  detail: 'A single Sentinel-2 tile that merely INTERSECTS the 50 km Thar window (which straddles MGRS
+    rows) produced optical panels that were ~all NaN, yet the fetch telemetry reported status OK and the
+    chip drew blank panels with ''valid 0%''.
 
     '
-  lesson: A panel must clear a minimum finite-coverage fraction (0.5) to be usable, and the search
-    must require CONTAINMENT for the requested box; when the window cannot be contained, fetch
-    per-candidate over a local box inside one tile.
-  regression_gate: MIN_PANEL_VALID=0.5 in viz/diagnostic_chips.py; search_s2(require_contains=True);
-    per-candidate crop-aligned optical fetch; tests/test_s2_optical.py + tests/test_gate4_vision_round10.py.
+  lesson: A panel must clear a minimum finite-coverage fraction (0.5) to be usable, and the search must
+    require CONTAINMENT for the requested box; when the window cannot be contained, fetch per-candidate
+    over a local box inside one tile.
+  regression_gate: MIN_PANEL_VALID=0.5 in viz/diagnostic_chips.py; search_s2(require_contains=True); per-candidate
+    crop-aligned optical fetch; tests/test_s2_optical.py + tests/test_gate4_vision_round10.py.
   status: closed
 - id: R10M12
   round: 10
   title: Long Bhoonidhi transfers die and lose the partial file
-  detail: 'The same-pass S-band CRNA granule (~1.2 GB) and the Kutch DHNA granule (12.5 GB) both
-    hit ''Read timed out''; the round-6 client discarded the partial file, so gigabytes were re-downloaded
-    and the fusion could not run.
+  detail: 'The same-pass S-band CRNA granule (~1.2 GB) and the Kutch DHNA granule (12.5 GB) both hit ''Read
+    timed out''; the round-6 client discarded the partial file, so gigabytes were re-downloaded and the
+    fusion could not run.
 
     '
-  lesson: Large downloads must stream resumably (HTTP Range / 206 append, 200 restart), keep the
-    partial file on interruption, and record attempts + resumed bytes; the server may ignore Range,
-    in which case a clean restart is the correct fallback.
-  regression_gate: BhoonidhiClient.download resume logic; tests/test_bhoonidhi_resume.py (4 tests);
-    tools/bhoonidhi_sband_round.py keeps partial_bytes_kept.
+  lesson: Large downloads must stream resumably (HTTP Range / 206 append, 200 restart), keep the partial
+    file on interruption, and record attempts + resumed bytes; the server may ignore Range, in which case
+    a clean restart is the correct fallback.
+  regression_gate: BhoonidhiClient.download resume logic; tests/test_bhoonidhi_resume.py (4 tests); tools/bhoonidhi_sband_round.py
+    keeps partial_bytes_kept.
   status: closed
 - id: R10M13
   round: 10
   title: A zero-result API response recorded as a network failure
   detail: 'Bhoonidhi answers a zero-result STAC search with HTTP 404 and {"ErrorCode":"404","Description":"NO
-    RESULTS FOUND"}. The client mapped every non-200 to "search request failed", so the Sahara
-    census could not distinguish ''no granules over this AOI'' from ''the query broke'' -- and
-    the round-10 record initially overclaimed ''no S-band coverage''.
+    RESULTS FOUND"}. The client mapped every non-200 to "search request failed", so the Sahara census
+    could not distinguish ''no granules over this AOI'' from ''the query broke'' -- and the round-10 record
+    initially overclaimed ''no S-band coverage''.
 
     '
-  lesson: 'An API''s documented empty-result response is EVIDENCE, not an error: map it to its
-    own status, verify with control queries against AOIs known to return data, and only then state
-    absence.'
+  lesson: 'An API''s documented empty-result response is EVIDENCE, not an error: map it to its own status,
+    verify with control queries against AOIs known to return data, and only then state absence.'
   regression_gate: BhoonidhiClient._is_no_results -> status NO_RESULTS_FOUND (error None); tests/test_bhoonidhi_no_results.py;
     control-bbox diagnostic (Thar/Kutch/central-India return granules in the same session).
   status: closed
 - id: R10M14
   round: 10
   title: A cross-mode comparison silently labelled 'same-mode'
-  detail: 'The dual-band temporal tool read the L granule id from the record''s flat keys only;
-    the 033 record nests it under l_band, so the product mode came back None and the tool printed
-    gate_status SAME_MODE -- exactly the fail-open labelling that would let a QPDH-vs-DHDH comparison
-    pose as the round-9 temporal gate.
+  detail: 'The dual-band temporal tool read the L granule id from the record''s flat keys only; the 033
+    record nests it under l_band, so the product mode came back None and the tool printed gate_status
+    SAME_MODE -- exactly the fail-open labelling that would let a QPDH-vs-DHDH comparison pose as the
+    round-9 temporal gate.
 
     '
-  lesson: A gate that cannot establish its precondition must say UNKNOWN, never the permissive
-    branch; record readers must handle every shape a producer writes, and a test must pin the
-    fail-safe direction.
-  regression_gate: gate_status(mode_a, mode_b) returns UNKNOWN_L_MODE when either token is missing;
-    tests/test_dualband_temporal_tool.py.
+  lesson: A gate that cannot establish its precondition must say UNKNOWN, never the permissive branch;
+    record readers must handle every shape a producer writes, and a test must pin the fail-safe direction.
+  regression_gate: gate_status(mode_a, mode_b) returns UNKNOWN_L_MODE when either token is missing; tests/test_dualband_temporal_tool.py.
   status: closed
 - id: R10M15
   round: 10
   title: Zero candidates on the second date is not a clean temporal falsification
-  detail: 'The 033 (12-day-earlier) fusion produced 0 candidates while 034 produced 11, so every
-    geometric overlap is 0. But 033 is a DHDH product while 034 is QPDH, and the in-band indicator
-    fraction differs 4x (0.0547 vs 0.1499) -- product mode and incidence can produce that gap
-    on their own.
+  detail: 'The 033 (12-day-earlier) fusion produced 0 candidates while 034 produced 11, so every geometric
+    overlap is 0. But 033 is a DHDH product while 034 is QPDH, and the in-band indicator fraction differs
+    4x (0.0547 vs 0.1499) -- product mode and incidence can produce that gap on their own.
 
     '
-  lesson: 'Report a temporal comparison with its confounds: distinguish ''not re-detected under
-    a different product mode'' from ''falsified by temporal persistence'', and keep the same-mode
-    gate status explicit.'
-  regression_gate: state/ls_dualband_temporal_034_033.json records cross_mode_l_band=true and
-    gate_status CROSS_MODE_EXPLORATORY; round10.temporal_dualband.conclusion states the confound.
+  lesson: 'Report a temporal comparison with its confounds: distinguish ''not re-detected under a different
+    product mode'' from ''falsified by temporal persistence'', and keep the same-mode gate status explicit.'
+  regression_gate: state/ls_dualband_temporal_034_033.json records cross_mode_l_band=true and gate_status
+    CROSS_MODE_EXPLORATORY; round10.temporal_dualband.conclusion states the confound.
   status: open
 - id: R10M16
   round: 10
   title: The 3-year-max NDVI product could never be produced
   detail: 'Two separate unpack bugs (the UTM->lon/lat corner conversion and the unused same conversion
     inside the asset reader) made every Sentinel-2 date raise ValueError, so NDVI was ALWAYS UNAVAILABLE.
-    Gate 3 then ran without its farm mask for rounds 8-10a, and the round-10 fusion survivors
-    included three features that a working Gate 3 immediately rejected (3-year-max NDVI > 0.18).
+    Gate 3 then ran without its farm mask for rounds 8-10a, and the round-10 fusion survivors included
+    three features that a working Gate 3 immediately rejected (3-year-max NDVI > 0.18).
 
     '
-  lesson: 'A product that is silently always-unavailable is a broken falsification gate, not a
-    missing input: exercise the fetcher against the live source once, and assert a non-None product
-    on a window known to contain vegetation.'
-  regression_gate: tests/test_ndvi_fetch.py asserts NDVI is computed; tools/verify_ndvi_live.py
-    returns OK with 12 dates; the live-gate fusion now rejects on 3-yr-max NDVI.
+  lesson: 'A product that is silently always-unavailable is a broken falsification gate, not a missing
+    input: exercise the fetcher against the live source once, and assert a non-None product on a window
+    known to contain vegetation.'
+  regression_gate: tests/test_ndvi_fetch.py asserts NDVI is computed; tools/verify_ndvi_live.py returns
+    OK with 12 dates; the live-gate fusion now rejects on 3-yr-max NDVI.
   status: closed
 - id: R10M17
   round: 10
   title: Absent moisture/infrastructure data silently became a pass
-  detail: 'Gate 3 substituted 0.0 mm for a MISSING precipitation product, so a candidate ''passed
-    moisture'' with no moisture data; Gate 1 reported a clean pass with zero OSM vectors when
-    every Overpass mirror was down. make_gate_context also defaulted precip to 0.0.
+  detail: 'Gate 3 substituted 0.0 mm for a MISSING precipitation product, so a candidate ''passed moisture''
+    with no moisture data; Gate 1 reported a clean pass with zero OSM vectors when every Overpass mirror
+    was down. make_gate_context also defaulted precip to 0.0.
 
     '
-  lesson: Every gate must declare its inputs and report INCOMPLETE_INPUTS when a product is missing;
-    a missing product is never a pass value, and the record must show which controls actually
-    ran.
-  regression_gate: gate1/gate2/gate3 metrics carry inputs + INCOMPLETE_INPUTS; precip default
-    is None; tests/test_gate_inputs_honesty.py.
+  lesson: Every gate must declare its inputs and report INCOMPLETE_INPUTS when a product is missing; a
+    missing product is never a pass value, and the record must show which controls actually ran.
+  regression_gate: gate1/gate2/gate3 metrics carry inputs + INCOMPLETE_INPUTS; precip default is None;
+    tests/test_gate_inputs_honesty.py.
   status: closed
 - id: R10M18
   round: 10
   title: Every Delta-sigma candidate of a single-pass fusion was a gradient-edge / interdune artefact
-  detail: 'All 8 survivors that reached the six-panel Gate-4 review (C981, C1119, C1256, C1360,
-    C1493, C1872, C2606, C3031) and every one was REJECTED: each sits either inside a dune-parallel
-    interdune corridor or directly on the red/white transition of the scene-scale Delta-sigma
-    field -- and one of them (C3031) carries a textbook in-band +7.58 dB contrast, so the round-9
-    amplitude band-pass cannot separate it from a buried channel. The low-frequency structure
-    of Delta-sigma is itself a candidate generator once Frangi ridges are mined at 640-1280 m
-    scales.
+  detail: 'All 8 survivors that reached the six-panel Gate-4 review (C981, C1119, C1256, C1360, C1493,
+    C1872, C2606, C3031) and every one was REJECTED: each sits either inside a dune-parallel interdune
+    corridor or directly on the red/white transition of the scene-scale Delta-sigma field -- and one of
+    them (C3031) carries a textbook in-band +7.58 dB contrast, so the round-9 amplitude band-pass cannot
+    separate it from a buried channel. The low-frequency structure of Delta-sigma is itself a candidate
+    generator once Frangi ridges are mined at 640-1280 m scales.
 
     '
-  lesson: 'Amplitude clipping is not a confound filter: a scene-scale brightness gradient produces
-    ridges whose mean |Delta-sigma| lands inside any band, and a dune-parallel corridor satisfies
-    the sinuosity bound. The contrast field must be HIGH-PASSED (plane-fit / large-scale background
-    residual) or a candidate must show its contrast holding on BOTH sides of the structure before
-    it can pass a gate at all.
+  lesson: 'Amplitude clipping is not a confound filter: a scene-scale brightness gradient produces ridges
+    whose mean |Delta-sigma| lands inside any band, and a dune-parallel corridor satisfies the sinuosity
+    bound. The contrast field must be HIGH-PASSED (plane-fit / large-scale background residual) or a candidate
+    must show its contrast holding on BOTH sides of the structure before it can pass a gate at all.
 
     '
-  regression_gate: 'round 11 must add a gradient guard (large-scale background subtraction or
-    a local z-score against a >= 20 km background) before topology mining and pin it with a dedicated
-    test; until that guard exists every round-10 Thar candidate stays unverified and out of the
-    catalog.
+  regression_gate: 'round 11 must add a gradient guard (large-scale background subtraction or a local
+    z-score against a >= 20 km background) before topology mining and pin it with a dedicated test; until
+    that guard exists every round-10 Thar candidate stays unverified and out of the catalog.
 
     '
   status: open
@@ -249,55 +233,54 @@ mistakes:
   round: 11
   title: The 800 m mesoscale high-pass destroys the Wadi Howar positive control
   detail: 'R10M18 proposed delta_hp = delta - gaussian(delta, 40 px = 800 m) to remove the scene-scale
-    gradient behind the round-10 artefacts.  On the frozen positive control (151_D_079, 2026-10-22,
-    lower Wadi Howar) it recovers 1/4 documented segments at p < 0.001 (baseline 4/4); at a 4
-    km sigma it recovers 2/4.  The L-only contrast is ALREADY a 2.5 km local-median high-pass,
-    so a second Gaussian removes the channel''s own low-frequency contrast rather than a separable
-    gradient.
+    gradient behind the round-10 artefacts.  On the frozen positive control (151_D_079, 2026-10-22, lower
+    Wadi Howar) it recovers 1/4 documented segments at p < 0.001 (baseline 4/4); at a 4 km sigma it recovers
+    2/4.  The L-only contrast is ALREADY a 2.5 km local-median high-pass, so a second Gaussian removes
+    the channel''s own low-frequency contrast rather than a separable gradient.
 
     '
-  lesson: '"Removes the artefacts" is only half of a guard''s acceptance test: a confound filter
-    is not admissible until it also preserves the positive control.  Frequency separation cannot
-    distinguish a scene-scale ramp from a broad buried channel, so the high-pass is rejected (kept
-    only behind an explicit flag).
+  lesson: '"Removes the artefacts" is only half of a guard''s acceptance test: a confound filter is not
+    admissible until it also preserves the positive control.  Frequency separation cannot distinguish
+    a scene-scale ramp from a broad buried channel, so the high-pass is rejected (kept only behind an
+    explicit flag).
 
     '
-  regression_gate: 'tools/round11_control_a.py records the ladder (baseline 4/4, 800 m 1/4, 4
-    km 2/4) in state/round11_controls.json; ls_delta_sigma.py defaults to --highpass-sigma 0 and
-    only enables the high-pass on request.
+  regression_gate: 'tools/round11_control_a.py records the ladder (baseline 4/4, 800 m 1/4, 4 km 2/4)
+    in state/round11_controls.json; ls_delta_sigma.py defaults to --highpass-sigma 0 and only enables
+    the high-pass on request.
 
     '
   status: open
 - id: R11M2
   round: 11
   title: Bilateral shoulder symmetry rejects real dune-field channels
-  detail: 'The +/-160 m shoulder gate (reject |median(left) - median(right)| > 2 dB) keeps 2/4
-    Wadi Howar segments: measured shoulder asymmetry on the true segments is 0.4-1.7 dB, and four
-    components of the correct geometry were rejected at > 2 dB.  In a dune field one bank is genuinely
-    under sand and the other exposed, so a symmetric cross-section is the exception.
+  detail: 'The +/-160 m shoulder gate (reject |median(left) - median(right)| > 2 dB) keeps 2/4 Wadi Howar
+    segments: measured shoulder asymmetry on the true segments is 0.4-1.7 dB, and four components of the
+    correct geometry were rejected at > 2 dB.  In a dune field one bank is genuinely under sand and the
+    other exposed, so a symmetric cross-section is the exception.
 
     '
-  lesson: 'Cross-sectional symmetry is a property of the SURFACE, not of burial: the step-edge
-    confound and a real channel overlap in asymmetry, so this operator cannot be used as a rejection
-    gate at 2 dB (it may still be reported as a per-candidate diagnostic).
+  lesson: 'Cross-sectional symmetry is a property of the SURFACE, not of burial: the step-edge confound
+    and a real channel overlap in asymmetry, so this operator cannot be used as a rejection gate at 2
+    dB (it may still be reported as a per-candidate diagnostic).
 
     '
-  regression_gate: 'state/round11_controls.json (variant shoulder_aspect_only: 2/4); CONFOUND_GUARDS
-    defaults to 0.0 in tools/ls_delta_sigma.py.
+  regression_gate: 'state/round11_controls.json (variant shoulder_aspect_only: 2/4); CONFOUND_GUARDS defaults
+    to 0.0 in tools/ls_delta_sigma.py.
 
     '
   status: open
 - id: R11M3
   round: 11
   title: Skeleton barb pruning deletes the load-bearing spurs
-  detail: 'Pruning lateral barbs < 200 m (1092 px on the Wadi Howar scene) drops the control from
-    4/4 to 0/4: in a dune-fragmented field the spurs are what connect fragments across the dunes
-    and keep the bridged path above the 1.5 km / 2 km length floors.  The "centipede" is load-bearing.
+  detail: 'Pruning lateral barbs < 200 m (1092 px on the Wadi Howar scene) drops the control from 4/4
+    to 0/4: in a dune-fragmented field the spurs are what connect fragments across the dunes and keep
+    the bridged path above the 1.5 km / 2 km length floors.  The "centipede" is load-bearing.
 
     '
-  lesson: 'A spur is not always noise: before pruning, test whether the pruned path still carries
-    the documented control; if pruning removes the connection that makes a reach detectable, it
-    must stay off.
+  lesson: 'A spur is not always noise: before pruning, test whether the pruned path still carries the
+    documented control; if pruning removes the connection that makes a reach detectable, it must stay
+    off.
 
     '
   regression_gate: 'state/round11_controls.json (variant guards_all: 0/4); prune_barb_m is a per-call
@@ -308,92 +291,89 @@ mistakes:
 - id: R11M4
   round: 11
   title: A Geofabrik 'zone' extract does not necessarily cover the target AOI
-  detail: 'The western-zone extract spans lat 14.37-25.45 and does NOT contain the Thar desert
-    (27.2 N).  Reading it for the Thar window returned zero features with status OK -- a clean-looking
-    Gate 1 pass with no data at all, which is exactly the R10M17 failure mode.  Rajasthan lives
-    in northern-zone (bounds reach 30+ N).
+  detail: 'The western-zone extract spans lat 14.37-25.45 and does NOT contain the Thar desert (27.2 N).  Reading
+    it for the Thar window returned zero features with status OK -- a clean-looking Gate 1 pass with no
+    data at all, which is exactly the R10M17 failure mode.  Rajasthan lives in northern-zone (bounds reach
+    30+ N).
 
     '
-  lesson: 'A local extract must be coverage-checked against the requested bbox; an uncovered bbox
-    is INCOMPLETE_INPUTS, and the extract''s bounds belong in the gate telemetry.
+  lesson: 'A local extract must be coverage-checked against the requested bbox; an uncovered bbox is INCOMPLETE_INPUTS,
+    and the extract''s bounds belong in the gate telemetry.
 
     '
-  regression_gate: 'osm_local.extract_bounds/_covers/pick_extract + BBOX_OUTSIDE_EXTRACT status;
-    tests/test_osm_local_round11.py pins the uncovered-bbox case.
+  regression_gate: 'osm_local.extract_bounds/_covers/pick_extract + BBOX_OUTSIDE_EXTRACT status; tests/test_osm_local_round11.py
+    pins the uncovered-bbox case.
 
     '
   status: closed
 - id: R11M5
   round: 11
   title: A CMR bbox intersection is not an acquisition
-  detail: 'The cadence census listed frames 084_A_016 and 012_A_016 as covering the Saraswati
-    box because their CMR footprints intersect it.  Streaming a 50 km subtile at the corridor
-    centre from 084_A_016 on both dates returned shape (5000, 2642) with **0.0 valid pixels**
-    -- the swath does not image that area.  012_A_016 at the same centre returns 1.0 valid, so
-    the difference is real footprint, not a broken reader.
+  detail: 'The cadence census listed frames 084_A_016 and 012_A_016 as covering the Saraswati box because
+    their CMR footprints intersect it.  Streaming a 50 km subtile at the corridor centre from 084_A_016
+    on both dates returned shape (5000, 2642) with **0.0 valid pixels** -- the swath does not image that
+    area.  012_A_016 at the same centre returns 1.0 valid, so the difference is real footprint, not a
+    broken reader.
 
     '
-  lesson: 'Coverage must be proven with valid pixels at the analysis window, not inferred from
-    a footprint polygon: check finite-data fraction on a small preview read before committing
-    to a granule (and record it as evidence).
+  lesson: 'Coverage must be proven with valid pixels at the analysis window, not inferred from a footprint
+    polygon: check finite-data fraction on a small preview read before committing to a granule (and record
+    it as evidence).
 
     '
-  regression_gate: 'tools/round11_sweep.py refuses a subtile with zero valid pixels (_check) and
-    configs/targets.yaml records the NO_COVERAGE status per target; state/round11_sweep.json carries
-    the valid fractions.
+  regression_gate: 'tools/round11_sweep.py refuses a subtile with zero valid pixels (_check) and configs/targets.yaml
+    records the NO_COVERAGE status per target; state/round11_sweep.json carries the valid fractions.
 
     '
   status: closed
 - id: R11M6
   round: 11
   title: A mid-transfer 401 used to wipe the partial S-band download
-  detail: 'The 012_A_016 DHNA granule downloaded ~4.0 GB in 34 minutes and then returned HTTP
-    401 (session expiry).  The partial file was discarded by the runner''s cleanup, so a >4 GB
-    granule could not be completed inside one auth window and every expiry restarted the transfer.
+  detail: 'The 012_A_016 DHNA granule downloaded ~4.0 GB in 34 minutes and then returned HTTP 401 (session
+    expiry).  The partial file was discarded by the runner''s cleanup, so a >4 GB granule could not be
+    completed inside one auth window and every expiry restarted the transfer.
 
     '
-  lesson: 'Resumable download must treat 401/403 as "re-authenticate and continue from the byte
-    offset", and the partial file must survive any transient abort.
+  lesson: 'Resumable download must treat 401/403 as "re-authenticate and continue from the byte offset",
+    and the partial file must survive any transient abort.
 
     '
-  regression_gate: 'BhoonidhiClient.download(reauth=...) refreshes and resumes, and the runner
-    keeps the partial on any non-fatal failure; the 12.6 GB khajuwala granule then completed with
-    one reauth and was extracted (state/round11_sweep.json).
+  regression_gate: 'BhoonidhiClient.download(reauth=...) refreshes and resumes, and the runner keeps the
+    partial on any non-fatal failure; the 12.6 GB khajuwala granule then completed with one reauth and
+    was extracted (state/round11_sweep.json).
 
     '
   status: closed
 - id: R11M7
   round: 11
   title: Byte-range streaming is rate-limited at the Bhoonidhi gateway
-  detail: 'Opening the multi-GB DHNA granule through fsspec with the bearer header (the mechanism
-    that works for the L-band ASF path) returns HTTP 429 after a handful of range requests: the
-    download endpoint''s 2-requests/minute budget applies per HTTP request, so chunked reads are
-    throttled far below useful throughput.  A whole-granule streamed GET, by contrast, sustained
-    ~107 MB/min.
+  detail: 'Opening the multi-GB DHNA granule through fsspec with the bearer header (the mechanism that
+    works for the L-band ASF path) returns HTTP 429 after a handful of range requests: the download endpoint''s
+    2-requests/minute budget applies per HTTP request, so chunked reads are throttled far below useful
+    throughput.  A whole-granule streamed GET, by contrast, sustained ~107 MB/min.
 
     '
-  lesson: 'For the S-band product the transport is "one long GET with resume", not "many small
-    range reads": the rate limiter is per request, so range streaming must be planned around it
-    (few, large ranges) or replaced by server-side subsetting.
+  lesson: 'For the S-band product the transport is "one long GET with resume", not "many small range reads":
+    the rate limiter is per request, so range streaming must be planned around it (few, large ranges)
+    or replaced by server-side subsetting.
 
     '
-  regression_gate: 'tools/bhoonidhi_sband_remote.py keeps the byte-range path with the 429 evidence
-    in this rule; the sweep uses the resumable whole-granule GET (tools/bhoonidhi_sband_round.py)
-    with reauth (R11M6).
+  regression_gate: 'tools/bhoonidhi_sband_remote.py keeps the byte-range path with the 429 evidence in
+    this rule; the sweep uses the resumable whole-granule GET (tools/bhoonidhi_sband_round.py) with reauth
+    (R11M6).
 
     '
   status: open
 - id: R11M8
   round: 11
   title: A 206 does not prove the requested byte range was served
-  detail: 'The 12.6 GB DHNA download completed as a file of exactly the right length that HDF5
-    refused to open ("message not aligned"): the resume had appended a 206 body whose Content-Range
-    started at 0, duplicating the head.  The status code alone cannot distinguish "remaining bytes"
-    from "whole object".
+  detail: 'The 12.6 GB DHNA download completed as a file of exactly the right length that HDF5 refused
+    to open ("message not aligned"): the resume had appended a 206 body whose Content-Range started at
+    0, duplicating the head.  The status code alone cannot distinguish "remaining bytes" from "whole object".
 
     '
-  lesson: 'A resume must validate the server''s Content-Range start byte against the on-disk offset
-    and refuse to append anything else; equal file length is not integrity.
+  lesson: 'A resume must validate the server''s Content-Range start byte against the on-disk offset and
+    refuse to append anything else; equal file length is not integrity.
 
     '
   regression_gate: 'BhoonidhiClient raises DOWNLOAD_RANGE_MISMATCH before writing a byte; tests/test_bhoonidhi_reauth.py::test_shifted_206_is_refused_not_appended.
@@ -403,99 +383,94 @@ mistakes:
 - id: R11M9
   round: 11
   title: No 24-day same-mode L+S pair exists over the Saraswati corridor
-  detail: 'Frames whose L footprints cover the khajuwala box (012_A_016, 063_D_074, 084_A_016,
-    135_D_074) were cross-checked against the Bhoonidhi S-band dates . Only 012_A_016 and 084_A_016
-    have same-date S-band (084''s L subtiles are empty -- R11M5; 012''s S dates are 2026-11-06
-    and 2026-11-18, 12 days apart). The 24-day combination (2026-10-25 <-> 2026-11-18) has no
-    S-band granule on 2026-10-25, and 063_D_074 / 135_D_074 have 24-day L pairs but no same-date
-    S-band at all.
+  detail: 'Frames whose L footprints cover the khajuwala box (012_A_016, 063_D_074, 084_A_016, 135_D_074)
+    were cross-checked against the Bhoonidhi S-band dates . Only 012_A_016 and 084_A_016 have same-date
+    S-band (084''s L subtiles are empty -- R11M5; 012''s S dates are 2026-11-06 and 2026-11-18, 12 days
+    apart). The 24-day combination (2026-10-25 <-> 2026-11-18) has no S-band granule on 2026-10-25, and
+    063_D_074 / 135_D_074 have 24-day L pairs but no same-date S-band at all.
 
     '
-  lesson: 'A cadence requirement has to be validated against the actual acquisition plan before
-    it is written into a directive: the 12-day pair is the longest same-mode L+S combination available
-    here, so a persistence gate stated at 24 days cannot be satisfied by any granule selection
-    for this window.
+  lesson: 'A cadence requirement has to be validated against the actual acquisition plan before it is
+    written into a directive: the 12-day pair is the longest same-mode L+S combination available here,
+    so a persistence gate stated at 24 days cannot be satisfied by any granule selection for this window.
 
     '
-  regression_gate: 'state/round11_sweep.json cadence_availability records the cross-check; the
-    executed sweep uses the 12-day pair and reports persistence over it, rather than pretending
-    the 24-day gate ran.
+  regression_gate: 'state/round11_sweep.json cadence_availability records the cross-check; the executed
+    sweep uses the 12-day pair and reports persistence over it, rather than pretending the 24-day gate
+    ran.
 
     '
   status: closed
 - id: R12M1
   round: 12
   title: A profile gate's offset must exceed the field's smoothing scale
-  detail: 'The 1-D normal-profile prominence gate at the specified +/-160 m offset recovers 0/4
-    Wadi Howar segments: the control''s contrast field is smoothed by a 2.5 km local median, so
-    both shoulders at 160 m still sit inside the same broad anomaly (measured prominence 0.03-1.4
-    dB). At a 1 km offset the shoulders reach undisturbed sand (median 1.95-5.75 dB), the control
-    is recovered 4/4 at p < 0.001, and the 8 round-10 step-edge loci are still rejected 8/8.
+  detail: 'The 1-D normal-profile prominence gate at the specified +/-160 m offset recovers 0/4 Wadi Howar
+    segments: the control''s contrast field is smoothed by a 2.5 km local median, so both shoulders at
+    160 m still sit inside the same broad anomaly (measured prominence 0.03-1.4 dB). At a 1 km offset
+    the shoulders reach undisturbed sand (median 1.95-5.75 dB), the control is recovered 4/4 at p < 0.001,
+    and the 8 round-10 step-edge loci are still rejected 8/8.
 
     '
-  lesson: 'A center-vs-shoulder test is only meaningful when the shoulders leave the feature:
-    calibrate the offset against the field''s own correlation length, and always run both sides
-    of the calibration (positive control AND known artefacts) before gating a scan.
+  lesson: 'A center-vs-shoulder test is only meaningful when the shoulders leave the feature: calibrate
+    the offset against the field''s own correlation length, and always run both sides of the calibration
+    (positive control AND known artefacts) before gating a scan.
 
     '
   regression_gate: 'state/round12_calibration_prominence{,_1km}.json and state/round12_control_a_prominence{,_1km}.json
-    record both offsets; run_detection''s prominence gate is opt-in with the offset as a parameter,
-    and tools/round11_sweep.py passes the validated 1000 m.
+    record both offsets; run_detection''s prominence gate is opt-in with the offset as a parameter, and
+    tools/round11_sweep.py passes the validated 1000 m.
 
     '
   status: closed
 - id: R12M2
   round: 12
   title: NISAR's 12-day repeat makes the 24-day persistence requirement wrong
-  detail: 'R11M9 treated a 24-day same-mode L+S pair as the persistence requirement and concluded
-    it was unsatisfiable. NISAR''s repeat cycle is 12 days, so a 12-day (or 24-day) same-mode
-    L pair is equally valid for persistence; the S-band penetration check is a SEPARATE, single-date
-    gate (at least one co-registered granule inside 3.5-9.5 dB, which is also where the depth
-    comes from).
+  detail: 'R11M9 treated a 24-day same-mode L+S pair as the persistence requirement and concluded it was
+    unsatisfiable. NISAR''s repeat cycle is 12 days, so a 12-day (or 24-day) same-mode L pair is equally
+    valid for persistence; the S-band penetration check is a SEPARATE, single-date gate (at least one
+    co-registered granule inside 3.5-9.5 dB, which is also where the depth comes from).
 
     '
-  lesson: 'Do not couple two independent gates (temporal persistence of the L field, cross-frequency
-    penetration) into one acquisition requirement: coupling them manufactured an impossible constraint
-    and blocked a runnable scan.
+  lesson: 'Do not couple two independent gates (temporal persistence of the L field, cross-frequency penetration)
+    into one acquisition requirement: coupling them manufactured an impossible constraint and blocked
+    a runnable scan.
 
     '
-  regression_gate: 'tools/round11_sweep.py persistence() accepts a 12- or 24-day pair at >=0.70
-    overlap and no longer requires S-band on both dates (tests/test_sweep_persistence_round11.py).
+  regression_gate: 'tools/round11_sweep.py persistence() accepts a 12- or 24-day pair at >=0.70 overlap
+    and no longer requires S-band on both dates (tests/test_sweep_persistence_round11.py).
 
     '
   status: closed
 - id: R12M3
   round: 12
   title: A gate can be validated on loci yet never exercised on a survivor
-  detail: 'The Bikaner-Kolayat scan (2026-11-18, prominence gate enabled at 1 km) produced 140
-    raw components and 0 candidates: the spur/length prefilters consumed the whole component set
-    before the prominence gate could fire, so the gate''s real-world behaviour on a surviving
-    reach is still untested.
+  detail: 'The Bikaner-Kolayat scan (2026-11-18, prominence gate enabled at 1 km) produced 140 raw components
+    and 0 candidates: the spur/length prefilters consumed the whole component set before the prominence
+    gate could fire, so the gate''s real-world behaviour on a surviving reach is still untested.
 
     '
-  lesson: '"Calibrated on known loci" is not "exercised in the field": report the difference,
-    and keep such a gate opt-in until a survivor has actually passed through it.
+  lesson: '"Calibrated on known loci" is not "exercised in the field": report the difference, and keep
+    such a gate opt-in until a survivor has actually passed through it.
 
     '
-  regression_gate: 'state/round12_sweep_bikaner_kolayat.json records prominence rejections = 0
-    with the funnel that explains why; round-12 record limitations say the same.
+  regression_gate: 'state/round12_sweep_bikaner_kolayat.json records prominence rejections = 0 with the
+    funnel that explains why; round-12 record limitations say the same.
 
     '
   status: open
 - id: R13M1
   round: 13
   title: '"Same frame" was never the physical requirement -- same ground grid is'
-  detail: 'Rounds 10-12 discarded any L+S combination whose products came from different frames,
-    which threw away Target A''s only same-pass pair (L on 113_A_015, S on the same track) whenever
-    the census framed it by frame id. The real requirement is that both products land on one ground
-    grid: rasterio/GDAL warp (src/subterra_sar/ingest/coreg.py) reprojects either product onto
-    a common UTM grid, NaN-aware and normalized, and reports the shared-channel valid fraction.
+  detail: 'Rounds 10-12 discarded any L+S combination whose products came from different frames, which
+    threw away Target A''s only same-pass pair (L on 113_A_015, S on the same track) whenever the census
+    framed it by frame id. The real requirement is that both products land on one ground grid: rasterio/GDAL
+    warp (src/subterra_sar/ingest/coreg.py) reprojects either product onto a common UTM grid, NaN-aware
+    and normalized, and reports the shared-channel valid fraction.
 
     '
-  lesson: 'Pair products by ground coverage and acquisition time, not by frame token; a frame
-    id is a provider bookkeeping field, not a geophysical property. When the frame cannot be parsed,
-    report UNKNOWN rather than assuming same-frame (a renamed subtile carries its frame only inside
-    granule_id).
+  lesson: 'Pair products by ground coverage and acquisition time, not by frame token; a frame id is a
+    provider bookkeeping field, not a geophysical property. When the frame cannot be parsed, report UNKNOWN
+    rather than assuming same-frame (a renamed subtile carries its frame only inside granule_id).
 
     '
   regression_gate: 'src/subterra_sar/ingest/coreg.py + tests/test_core_round13.py (9 tests, including
@@ -506,19 +481,17 @@ mistakes:
 - id: R13M2
   round: 13
   title: Disk headroom must be checked before scheduling a granule
-  detail: 'Every Bhoonidhi DHNA S-band granule is ~12.6 GB and the workstation had 5.0 GB free,
-    so Target A''s same-pass date (2026-11-13) and both Kar-2020 corridor scans could not be run
-    at all. The failure is environmental and predictable, but it was discovered only after streaming
-    the L subtiles.
+  detail: 'Every Bhoonidhi DHNA S-band granule is ~12.6 GB and the workstation had 5.0 GB free, so Target
+    A''s same-pass date (2026-11-13) and both Kar-2020 corridor scans could not be run at all. The failure
+    is environmental and predictable, but it was discovered only after streaming the L subtiles.
 
     '
-  lesson: 'Check free space against the expected granule size before a scan is scheduled, and
-    record DISK_BLOCKED with the two numbers rather than leaving a scan silently unrun. Prefer
-    servers that support subsetting.
+  lesson: 'Check free space against the expected granule size before a scan is scheduled, and record DISK_BLOCKED
+    with the two numbers rather than leaving a scan silently unrun. Prefer servers that support subsetting.
 
     '
-  regression_gate: 'state/round13_record.json records DISK_BLOCKED with the measured free space
-    and the granule class; the finalizer prints both.
+  regression_gate: 'state/round13_record.json records DISK_BLOCKED with the measured free space and the
+    granule class; the finalizer prints both.
 
     '
   status: open
@@ -526,48 +499,66 @@ mistakes:
   round: 14
   title: Kutch West Fold 1 LOCO generalization degraded despite Thar breakthrough
   detail: Across the 986-candidate NISAR S-band evolutionary search (experiments/1990379929065226241),
-    Candidate 463 raised overall S_discovery from 0.415345 to 0.622277 (+49.82%) and Fold 0 skill
-    from 0.6308 to 0.7413 (PR-AUC 0.6420), but Kutch West Fold 1 skill dropped from 0.4579 to
-    0.4013 (PR-AUC 0.1327, ROC-AUC 0.6455) even though bund rejection remained strong (roc_vs_fp
-    0.9332). 523 subsequent candidates failed to break this bottleneck.
-  lesson: 'Never treat a composite benchmark gain as uniform cross-corridor generalization: always
-    report per-fold LOCO metrics alongside Thar holdout gains and diagnose low-PR-AUC folds before
-    deployment.'
+    Candidate 463 raised overall S_discovery from 0.415345 to 0.622277 (+49.82%) and Fold 0 skill from
+    0.6308 to 0.7413 (PR-AUC 0.6420), but Kutch West Fold 1 skill dropped from 0.4579 to 0.4013 (PR-AUC
+    0.1327, ROC-AUC 0.6455) even though bund rejection remained strong (roc_vs_fp 0.9332). 523 subsequent
+    candidates failed to break this bottleneck.
+  lesson: 'Never treat a composite benchmark gain as uniform cross-corridor generalization: always report
+    per-fold LOCO metrics alongside Thar holdout gains and diagnose low-PR-AUC folds before deployment.'
   regression_gate: state/round14_candidate_463_cloud_metrics.json and tests/test_round14_sband_discovery.py
     explicitly record both Kutch Fold 0 (0.7413) and Fold 1 (0.4013).
   status: open
 - id: R14M2
   round: 14
   title: Metric-aligned physical gates and 2.60% area guardrail require independent Gate 1-4 cross-checks
-  detail: Candidate 463 evolved physical gates (HH <= -10.7 dB, |rho| <= 0.158) that closely track
-    the unseen-T2 verifier cutoffs (-10.5 dB, 0.17), and its >3.2% -> 2.60% truncation guardrail
-    visibly caps Chandan-Lathi and Pugal-Ranjitpura mask areas at exactly 2.600% to stay under
-    the evaluation's 4% area gate. While unseen pass T2 was strictly withheld during inference,
-    transect-level T2 verification is not equivalent to full Gate 1-4 (OSM, GLO-30/SRTM, optical/NDVI,
-    GPR) falsification.
+  detail: Candidate 463 evolved physical gates (HH <= -10.7 dB, |rho| <= 0.158) that closely track the
+    unseen-T2 verifier cutoffs (-10.5 dB, 0.17), and its >3.2% -> 2.60% truncation guardrail visibly caps
+    Chandan-Lathi and Pugal-Ranjitpura mask areas at exactly 2.600% to stay under the evaluation's 4%
+    area gate. While unseen pass T2 was strictly withheld during inference, transect-level T2 verification
+    is not equivalent to full Gate 1-4 (OSM, GLO-30/SRTM, optical/NDVI, GPR) falsification.
   lesson: Keep unseen-T2-verified S-band reaches in a dedicated Round 14 catalog tier (SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4)
-    and do not promote them into catalog/verified_anomalies.geojson until independent DEM, optical,
-    OSM, and GPR audits pass.
-  regression_gate: catalog/round14_sband_verified_reaches.geojson carries explicit verification_tier
-    and depth_estimate_m=null; catalog/verified_anomalies.geojson stays at 6 Round-9 features.
+    and do not promote them into catalog/verified_anomalies.geojson until independent DEM, optical, OSM,
+    and GPR audits pass.
+  regression_gate: catalog/round14_sband_verified_reaches.geojson carries explicit verification_tier and
+    depth_estimate_m=null; catalog/verified_anomalies.geojson stays at 6 Round-9 features.
   status: open
 - id: R14M3
   round: 14
   title: NASA Earthdata L-band (NISAR_L2_GCOV_V1) unavailable (HTTP 401) in cloud discovery environment
-  detail: Round 14 executed exclusively on official ISRO Bhoonidhi NISAR S-band (3.22 GHz DHNA
-    GCOV) scenes because NASA Earthdata Login returned HTTP 401 without a full Bearer JWT in the
-    cloud environment. Sahara Wadi Howar L-band and dual-band L-S burial-depth inversion therefore
-    remain excluded.
-  lesson: Report sensor-band exclusions plainly and keep depth_estimate_m=null whenever L-band
-    co-registration is absent; never extrapolate burial depth from S-band alone.
-  regression_gate: tests/test_round14_sband_discovery.py asserts depth_estimate_m is None on all
-    18 Round 14 reaches.
+  detail: Round 14 executed exclusively on official ISRO Bhoonidhi NISAR S-band (3.22 GHz DHNA GCOV) scenes
+    because NASA Earthdata Login returned HTTP 401 without a full Bearer JWT in the cloud environment.
+    Sahara Wadi Howar L-band and dual-band L-S burial-depth inversion therefore remain excluded.
+  lesson: Report sensor-band exclusions plainly and keep depth_estimate_m=null whenever L-band co-registration
+    is absent; never extrapolate burial depth from S-band alone.
+  regression_gate: tests/test_round14_sband_discovery.py asserts depth_estimate_m is None on all 18 Round
+    14 reaches.
   status: open
+- id: R15M1
+  round: 15
+  title: Single-pixel NaN in raw complex HHHV covariance propagated across boxcar multilook
+  detail: Raw 10m NISAR S-band HHHV_real/HHHV_imag subtile arrays contained isolated 1-of-1,048,576 NaNs;
+    scipy.ndimage.uniform_filter(5x5) propagated each single NaN into 5x5 patches before block averaging
+    and Cloude-Pottier eigendecomposition.
+  lesson: Always sanitize non-finite values in raw linear covariance channels prior to spatial multilooking
+    and assert zero NaN / zero Inf across every serialized tensor.
+  regression_gate: state/round15_gen2_record.json records zero_nan_zero_inf_verified=true across all 11
+    float arrays.
+  status: resolved
+- id: R15M2
+  round: 15
+  title: Second Jaisalmer dune orbit (orb041) fell outside NISAR S-band swath (100% NaN)
+  detail: thar_jaisalmer_core_neg_T0/T1 on orbit 041 had 1,048,576/1,048,576 NaN pixels outside the active
+    SAR swath; retaining it would corrupt multi-orbit hard-negative evaluation.
+  lesson: Verify spatial swath validity before including any hard-negative orbit; exclude swath-empty
+    acquisitions explicitly rather than backfilling.
+  regression_gate: Gen-2 uses 0-NaN jaisalmer_dunes_orb113 as the verified parabolic-dune hard-negative
+    control.
+  status: resolved
 invariants_non_negotiable:
-- 'ZERO_HALLUCINATION / 100% provenance: every artifact carries a SHA-256 sidecar manifest (UTC,
-  seeds, EPSG, software hash); synthetic artifacts prefixed SYNTHETIC-.'
-- 'ADVERSARIAL_FALSIFICATION: every candidate passes Gates 1-4 (and 2.5 when an orientation field
-  is present) with a per-candidate JSONL rejection audit before the truth test.'
+- 'ZERO_HALLUCINATION / 100% provenance: every artifact carries a SHA-256 sidecar manifest (UTC, seeds,
+  EPSG, software hash); synthetic artifacts prefixed SYNTHETIC-.'
+- 'ADVERSARIAL_FALSIFICATION: every candidate passes Gates 1-4 (and 2.5 when an orientation field is present)
+  with a per-candidate JSONL rejection audit before the truth test.'
 - 'DETERMINISTIC_REPRODUCIBILITY: seed 42, frozen package versions recorded in the audit certificate.'
-- 'MEMORY_BOUNDED_STREAMING: byte-range HDF5 streaming over <=0.5 deg subtiles, 10 m -> 20 m block
-  mean; no full-granule materialization.'
+- 'MEMORY_BOUNDED_STREAMING: byte-range HDF5 streaming over <=0.5 deg subtiles, 10 m -> 20 m block mean;
+  no full-granule materialization.'

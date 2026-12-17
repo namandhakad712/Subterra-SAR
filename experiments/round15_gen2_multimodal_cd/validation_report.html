@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>subterra_nisar_gen2_discovery — CD Notebook Preview</title>
+<style>
+  :root {
+    --app-background: #ffffff;
+    --app-foreground: #202124;
+    --app-card: #ffffff;
+    --app-border: #e8eaed;
+    --app-muted-foreground: #5f6368;
+    --app-input-gutter: #aab0b8;
+    --app-output-bg: #f8f9fa;
+  }
+  body {
+    font-family: 'Google Sans', 'Roboto', system-ui, -apple-system, sans-serif;
+    background: var(--app-background);
+    color: var(--app-foreground);
+    margin: 0;
+  }
+  pre, code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  /* Smooth scrolling for the whole page */
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+<div style="max-width:900px;margin:0 auto;padding:32px 16px">
+
+  <!-- Header -->
+  <div style="margin-bottom:24px">
+    <h1 style="font-size:24px;font-weight:700;margin-bottom:4px;color:var(--app-foreground)">
+      subterra_nisar_gen2_discovery
+    </h1>
+    <p style="font-size:14px;color:var(--app-muted-foreground)">
+      7 cells &middot; 3 code &middot; 4 markdown
+    </p>
+  </div>
+
+  <!-- Legend -->
+  <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:16px;font-size:12px;color:var(--app-muted-foreground)">
+    <span style="font-weight:600">Sections:</span>
+    <span style='display:inline-flex;align-items:center;gap:4px'><span style='width:10px;height:10px;border-radius:2px;background:#1a73e8'></span>Setup (frozen)</span><span style='display:inline-flex;align-items:center;gap:4px'><span style='width:10px;height:10px;border-radius:2px;background:#e37400'></span>Mutable code</span><span style='display:inline-flex;align-items:center;gap:4px'><span style='width:10px;height:10px;border-radius:2px;background:#0d652d'></span>Scoring (frozen)</span>
+  </div>
+
+  <!-- Cells -->
+  <div style='border-bottom:1px solid var(--app-border);padding:8px 0'><div style='display:flex;gap:12px'><div style='width:70px'></div><div style='flex:1;min-width:0;padding-top:4px'><h1 style='font-size:24px;font-weight:600;margin:8px 0;color:var(--app-foreground)'>SubTerra-SAR Generation-2: Multi-Modal NISAR S-Band Polarimetric <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>[C2]</code> + Copernicus GLO-30 Desert Paleochannel Discovery</h1>
+<h2 style='font-size:20px;font-weight:600;margin:8px 0;color:var(--app-foreground)'>Scientific Challenge</h2>
+<p style='font-size:14px;margin:4px 0;color:var(--app-foreground)'>Subsurface Holocene paleochannels (e.g., the buried Ghaggar–Hakra / Saraswati drainage network across the Thar Desert and Rann of Kutch, NW India) are masked beneath 0.5–3 m of dry aeolian sand, alluvial cover, and modern agriculture. Official <strong>ISRO Bhoonidhi NISAR S-band (3.22 GHz) dual-pol complex covariance (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>GCOV</code>)</strong> captures fine-grained, low-roughness smooth sand-filled paleochannel troughs (low co-pol <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>HH</code>, low cross-pol <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>HV</code>, low <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>|ρ_HH,HV|</code>, elevated Cloude–Pottier scattering angle <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>α</code>) across monsoon (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>T0</code>) and dry (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>T1</code>) acquisitions, while <strong>Copernicus GLO-30 30 m DEM</strong> adds macro- and meso-scale valley depression (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>dem_elev_m</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>dem_slope_deg</code>).</p>
+<h3 style='font-size:18px;font-weight:600;margin:8px 0;color:var(--app-foreground)'>Key Failure Modes to Overcome</h3>
+<ol style='list-style-type:decimal;list-style-position:inside;margin:4px 0;padding:0'>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><strong>Cross-Corridor Domain Shift (Kutch East vs. Kutch West)</strong>: Dry-pass <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>HH</code> contrast varies by &gt;4× between salt-flat and agricultural-alluvial basins, while engineered earthen bunds mimic linear radar features. Models must generalize simultaneously to <em>both</em> Kutch folds under strict leave-one-corridor-out (LOCO) validation, where evaluation anchors heavily on the <strong>worst fold</strong> and <strong>chance-corrected PR-AUC</strong>.</li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><strong>Blind Multi-Threshold Thar Discovery</strong>: Five diverse blind Thar corridors—spanning hyper-arid GPR-anchored channels, ultra-smooth sub-dB sand sheets, and irrigated farmland—are audited on a strictly withheld 12-day repeat dry pass (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>T2</code>) <strong>and</strong> independent Copernicus GLO-30 topographic valley geometry across <strong>three probability thresholds (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>0.40, 0.50, 0.60</code>)</strong> plus continuous top-quantile ranking (no hard area cliff; smooth well-calibrated probabilities are rewarded).</li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><strong>Parabolic-Dune Hard-Negative Rejection</strong>: Interdune corridors in the Jaisalmer dune field can produce dark radar streaks. True paleochannel detectors must suppress periodic parabolic dune swarms and linear highways across all operating points while preserving genuine sinuous fluvial networks.</li>
+</ol>
+<h2 style='font-size:20px;font-weight:600;margin:8px 0;color:var(--app-foreground)'>Data Contract (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>nisar_sband_glo30_inputs.npz</code>)</h2>
+<p style='font-size:14px;margin:4px 0;color:var(--app-foreground)'>All cubes have shape <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>(10, 512, 512)</code> at <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>20 m</code> UTM pixel spacing (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>10.24 × 10.24 km</code>), zero NaNs:</p>
+<ul style='list-style-type:disc;list-style-position:inside;margin:4px 0;padding:0'>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'>Channels <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>0..3</code> (Monsoon <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>T0</code>): <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>HH_monsoon_dB</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>HV_monsoon_dB</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>rho_monsoon</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>alpha_monsoon_deg</code></li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'>Channels <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>4..7</code> (Dry <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>T1</code>): <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>HH_dry1_dB</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>HV_dry1_dB</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>rho_dry1</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>alpha_dry1_deg</code></li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'>Channels <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>8..9</code> (Copernicus GLO-30 DEM): <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>dem_elev_m</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>dem_slope_deg</code></li>
+</ul>
+<h2 style='font-size:20px;font-weight:600;margin:8px 0;color:var(--app-foreground)'>Mutable Interface Contract</h2>
+<p style='font-size:14px;margin:4px 0;color:var(--app-foreground)'>The mutable code section must define two functions (no external label files, no hardcoded corridor names):</p>
+<ul style='list-style-type:disc;list-style-position:inside;margin:4px 0;padding:0'>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>fit_detector(train_cubes, pos_masks, bg_masks, fp_masks) -&gt; model</code></li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>train_cubes</code>: <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>np.ndarray</code> of shape <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>(N, 10, 512, 512)</code> (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>N=1</code> during each Kutch LOCO fold; <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>N=2</code> for blind Thar &amp; hard-negative inference)</li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>pos_masks</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>bg_masks</code>, <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>fp_masks</code>: boolean/uint8 arrays of shape <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>(N, 512, 512)</code> marking labeled paleochannel pixels, background pixels, and hard-negative bund pixels (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>fp_masks</code> may be all-zero in a fold).</li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>predict_cube(cube, model) -&gt; prob_map</code></li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>cube</code>: a single anonymous <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>(10, 512, 512)</code> array.</li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'>Returns a finite <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>np.float32</code> array of shape <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>(512, 512)</code> with values strictly in <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>[0.0, 1.0]</code>.</li>
+</ul>
+<h3 style='font-size:18px;font-weight:600;margin:8px 0;color:var(--app-foreground)'>Promising Research Directions to Explore</h3>
+<ul style='list-style-type:disc;list-style-position:inside;margin:4px 0;padding:0'>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><strong>Polarimetric + Seasonal Physics</strong>: Robust despeckling (Refined Lee / guided / bilateral on linear power or dB), seasonal moisture-retention contrast (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>T0 - T1</code>), Cloude–Pottier <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>α</code> &amp; dual-pol entropy proxies, cross-pol ratio <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>HV - HH</code>, and scene-invariant robust normalization (median/MAD or quantile scaling) to defeat cross-corridor radiometric shift.</li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><strong>Multi-Scale Geomorphometry</strong>: Multi-scale Topographic Position Index (<code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>TPI</code> at 150 m, 300 m, 500 m, 1000 m), black top-hat valley depth, cross-valley curvature, local drainage/flow depression, and SAR–DEM joint agreement.</li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><strong>Anisotropic Curvilinear &amp; Spectral Dune Suppression</strong>: Multi-scale Frangi/Sato/Meijering/Gabor vesselness on joint SAR+DEM fields, dual-shoulder perpendicular trough contrast, structure-tensor coherency, and 2D FFT / outer-shoulder periodicity suppression to reject rhythmic parabolic dunes while tracking meandering channels.</li>
+<li style='font-size:14px;margin-bottom:2px;color:var(--app-foreground)'><strong>Spatial &amp; Domain-Adapted Learning</strong>: Regularized tree/linear/neural ensembles, hard-negative mining on bunds, spatial context pooling, multi-resolution feature pyramids, probability calibration (smooth calibration across <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>0.40–0.60</code>), or lightweight convolutional / graph-based post-refinement.</li>
+</ul></div></div></div>
+<div style='border-bottom:1px solid var(--app-border);padding:8px 0'><div style='display:flex;gap:12px'><div style='width:70px;text-align:right;padding-top:8px;font-size:12px;font-family:monospace;color:var(--app-input-gutter)'>[1]:</div><div style='flex:1;min-width:0'><div style='display:flex;align-items:center;gap:8px;margin-bottom:4px'><span style='font-size:11px;padding:1px 8px;border-radius:10px;border:1px solid #1a73e8;color:#1a73e8'>Setup (frozen)</span></div><pre style='background:#f8f9fa;padding:12px;border-radius:4px;margin:0;font-size:13px;line-height:1.5;overflow-x:auto;font-family:"Source Code Pro",ui-monospace,monospace;color:var(--app-foreground)'><code><span style="color:#c678dd">import</span> os
+<span style="color:#c678dd">import</span> time
+<span style="color:#c678dd">import</span> math
+<span style="color:#c678dd">import</span> warnings
+<span style="color:#c678dd">from</span> pathlib <span style="color:#c678dd">import</span> Path
+<span style="color:#c678dd">import</span> numpy <span style="color:#c678dd">as</span> np
+<span style="color:#c678dd">import</span> scipy
+<span style="color:#c678dd">from</span> scipy <span style="color:#c678dd">import</span> ndimage
+<span style="color:#c678dd">from</span> scipy.ndimage <span style="color:#c678dd">import</span> gaussian_filter, uniform_filter, median_filter, binary_dilation
+<span style="color:#c678dd">from</span> sklearn.metrics <span style="color:#c678dd">import</span> roc_auc_score, average_precision_score
+<span style="color:#c678dd">from</span> skimage.filters <span style="color:#c678dd">import</span> sato, frangi, meijering
+<span style="color:#c678dd">from</span> skimage.morphology <span style="color:#c678dd">import</span> skeletonize, remove_small_objects, binary_closing, disk
+<span style="color:#c678dd">from</span> skimage.measure <span style="color:#c678dd">import</span> label
+
+warnings.filterwarnings(&quot;ignore&quot;)
+
+DATA_DIR = Path(os.environ.get(&quot;CD_DATA_DIR&quot;, &quot;/data/input&quot;))
+INPUTS_PATH = DATA_DIR / &quot;nisar_sband_glo30_inputs.npz&quot;
+assert INPUTS_PATH.exists(), f&quot;Missing input dataset at {INPUTS_PATH}&quot;
+
+_inp = np.load(INPUTS_PATH, allow_pickle=<span style="color:#c678dd">True</span>)
+CHANNEL_NAMES = [<span style="color:#e06c75">str</span>(x) <span style="color:#c678dd">for</span> x <span style="color:#c678dd">in</span> _inp[&quot;channel_names&quot;]]
+PIXEL_SPACING_M = <span style="color:#e06c75">float</span>(_inp[&quot;pixel_spacing_m&quot;])
+KUTCH_CUBES = _inp[&quot;kutch_cubes&quot;].astype(np.float32)       <span style="color:#7f848e;font-style:italic"># (2, 10, 512, 512)</span>
+THAR_EVAL_CUBES = _inp[&quot;thar_eval_cubes&quot;].astype(np.float32)  <span style="color:#7f848e;font-style:italic"># (5, 10, 512, 512)</span>
+HARDNEG_CUBE = _inp[&quot;hardneg_cube&quot;].astype(np.float32)     <span style="color:#7f848e;font-style:italic"># (10, 512, 512)</span>
+
+<span style="color:#e06c75">print</span>(f&quot;Loaded Gen-<span style="color:#d19a66">2</span> multi-modal cubes ({<span style="color:#e06c75">len</span>(CHANNEL_NAMES)} channels @ {PIXEL_SPACING_M:.0f} m):&quot;)
+<span style="color:#e06c75">print</span>(f&quot;  Channels: {CHANNEL_NAMES}&quot;)
+<span style="color:#e06c75">print</span>(f&quot;  Kutch={KUTCH_CUBES.shape}, Thar={THAR_EVAL_CUBES.shape}, HardNeg={HARDNEG_CUBE.shape}&quot;)</code></pre></div></div><div style='display:flex;gap:12px;padding:4px 0'><div style='width:70px;text-align:right;padding-top:8px;font-size:12px;font-family:monospace;color:var(--app-input-gutter)'>[1]:</div><div style='flex:1;min-width:0'><pre style='background:var(--app-output-bg);padding:12px;border-radius:4px;margin:0;font-size:13px;line-height:1.5;font-family:"Source Code Pro",ui-monospace,monospace;color:var(--app-foreground);opacity:0.9'>Loaded Gen-2 multi-modal cubes (10 channels @ 20 m):
+  Channels: [&#x27;HH_monsoon_dB&#x27;, &#x27;HV_monsoon_dB&#x27;, &#x27;rho_monsoon&#x27;, &#x27;alpha_monsoon_deg&#x27;, &#x27;HH_dry1_dB&#x27;, &#x27;HV_dry1_dB&#x27;, &#x27;rho_dry1&#x27;, &#x27;alpha_dry1_deg&#x27;, &#x27;dem_elev_m&#x27;, &#x27;dem_slope_deg&#x27;]
+  Kutch=(2, 10, 512, 512), Thar=(5, 10, 512, 512), HardNeg=(10, 512, 512)</pre></div></div></div>
+<div style='display:flex;align-items:center;gap:12px;margin:16px 0;padding:8px 0'><div style='flex:1;height:1px;background:#f59e0b'></div><span style='font-size:12px;font-weight:600;color:#f59e0b;white-space:nowrap'>Begin Mutable Section</span><div style='flex:1;height:1px;background:#f59e0b'></div></div>
+<div style='border-bottom:1px solid var(--app-border);padding:8px 0'><div style='display:flex;gap:12px'><div style='width:70px;text-align:right;padding-top:8px;font-size:12px;font-family:monospace;color:var(--app-input-gutter)'>[3]:</div><div style='flex:1;min-width:0'><div style='display:flex;align-items:center;gap:8px;margin-bottom:4px'><span style='font-size:11px;padding:1px 8px;border-radius:10px;border:1px solid #e37400;color:#e37400'>Mutable code</span></div><pre style='background:#f8f9fa;padding:12px;border-radius:4px;margin:0;font-size:13px;line-height:1.5;overflow-x:auto;font-family:"Source Code Pro",ui-monospace,monospace;color:var(--app-foreground)'><code><span style="color:#7f848e;font-style:italic"># Baseline Generation-2 Multi-Modal Paleochannel Detector</span>
+<span style="color:#7f848e;font-style:italic"># Combines 10-channel NISAR S-band [C2] polarimetry + Copernicus GLO-30 multi-scale topography</span>
+<span style="color:#7f848e;font-style:italic"># with scene-invariant robust standardization and a regularized HistGradientBoostingClassifier.</span>
+
+<span style="color:#c678dd">from</span> sklearn.ensemble <span style="color:#c678dd">import</span> HistGradientBoostingClassifier
+
+
+<span style="color:#c678dd">def</span> <span style="color:#61afef">_robust_z</span>(arr: np.ndarray, eps: <span style="color:#e06c75">float</span> = <span style="color:#d19a66">1e-4</span>) -&gt; np.ndarray:
+    &<span style="color:#7f848e;font-style:italic">#x27;&#x27;&#x27;Scene-invariant robust z-score using median and MAD.&#x27;&#x27;&#x27;</span>
+    med = <span style="color:#e06c75">float</span>(np.median(arr))
+    mad = <span style="color:#e06c75">float</span>(np.median(np.<span style="color:#e06c75">abs</span>(arr - med))) * <span style="color:#d19a66">1.4826</span>
+    scale = <span style="color:#e06c75">max</span>(mad, eps)
+    <span style="color:#c678dd">return</span> np.clip((arr - med) / scale, -<span style="color:#d19a66">6.0</span>, <span style="color:#d19a66">6.0</span>).astype(np.float32)
+
+
+<span style="color:#c678dd">def</span> <span style="color:#61afef">extract_multimodal_features</span>(cube: np.ndarray) -&gt; np.ndarray:
+    &<span style="color:#7f848e;font-style:italic">#x27;&#x27;&#x27;Extract scene-agnostic multi-modal SAR + PolSAR + GLO-30 DEM features -&gt; (F, 512, 512).&#x27;&#x27;&#x27;</span>
+    x = cube.astype(np.float32)
+    hh_m, hv_m, rho_m, alpha_m = x[<span style="color:#d19a66">0</span>], x[<span style="color:#d19a66">1</span>], x[<span style="color:#d19a66">2</span>], x[<span style="color:#d19a66">3</span>]
+    hh_d, hv_d, rho_d, alpha_d = x[<span style="color:#d19a66">4</span>], x[<span style="color:#d19a66">5</span>], x[<span style="color:#d19a66">6</span>], x[<span style="color:#d19a66">7</span>]
+    elev, slope = x[<span style="color:#d19a66">8</span>], x[<span style="color:#d19a66">9</span>]
+
+    <span style="color:#7f848e;font-style:italic"># Mild Gaussian despeckling of SAR channels</span>
+    hh_m_s = gaussian_filter(hh_m, sigma=<span style="color:#d19a66">1.2</span>)
+    hv_m_s = gaussian_filter(hv_m, sigma=<span style="color:#d19a66">1.2</span>)
+    hh_d_s = gaussian_filter(hh_d, sigma=<span style="color:#d19a66">1.2</span>)
+    hv_d_s = gaussian_filter(hv_d, sigma=<span style="color:#d19a66">1.2</span>)
+    rho_m_s = gaussian_filter(rho_m, sigma=<span style="color:#d19a66">1.2</span>)
+    rho_d_s = gaussian_filter(rho_d, sigma=<span style="color:#d19a66">1.2</span>)
+    alpha_m_s = gaussian_filter(alpha_m, sigma=<span style="color:#d19a66">1.5</span>)
+    alpha_d_s = gaussian_filter(alpha_d, sigma=<span style="color:#d19a66">1.5</span>)
+
+    <span style="color:#7f848e;font-style:italic"># Local trough contrasts relative to 240 m (12 px) surround</span>
+    hh_m_loc = hh_m_s - gaussian_filter(hh_m_s, sigma=<span style="color:#d19a66">12.0</span>)
+    hv_m_loc = hv_m_s - gaussian_filter(hv_m_s, sigma=<span style="color:#d19a66">12.0</span>)
+    hh_d_loc = hh_d_s - gaussian_filter(hh_d_s, sigma=<span style="color:#d19a66">12.0</span>)
+    hv_d_loc = hv_d_s - gaussian_filter(hv_d_s, sigma=<span style="color:#d19a66">12.0</span>)
+
+    <span style="color:#7f848e;font-style:italic"># Joint multi-temporal dark-channel field for curvilinear vesselness</span>
+    joint_dark = <span style="color:#d19a66">0.35</span> * _robust_z(-hh_d_s) + <span style="color:#d19a66">0.35</span> * _robust_z(-hh_m_s) + <span style="color:#d19a66">0.30</span> * _robust_z(-hv_m_s)
+    curv_sar = sato(joint_dark, sigmas=(<span style="color:#d19a66">1.5</span>, <span style="color:#d19a66">3.0</span>, <span style="color:#d19a66">5.0</span>), black_ridges=<span style="color:#c678dd">False</span>).astype(np.float32)
+
+    <span style="color:#7f848e;font-style:italic"># Multi-scale Copernicus GLO-30 geomorphometry</span>
+    tpi_200 = (elev - gaussian_filter(elev, sigma=<span style="color:#d19a66">10.0</span>)).astype(np.float32)
+    tpi_500 = (elev - gaussian_filter(elev, sigma=<span style="color:#d19a66">25.0</span>)).astype(np.float32)
+    slope_s = gaussian_filter(slope, sigma=<span style="color:#d19a66">1.2</span>).astype(np.float32)
+    curv_dem = sato(-tpi_500, sigmas=(<span style="color:#d19a66">2.0</span>, <span style="color:#d19a66">4.0</span>), black_ridges=<span style="color:#c678dd">False</span>).astype(np.float32)
+
+    <span style="color:#7f848e;font-style:italic"># Seasonal and polarimetric differences</span>
+    d_hh = (hh_m_s - hh_d_s).astype(np.float32)
+    d_hv = (hv_m_s - hv_d_s).astype(np.float32)
+    xpol_m = (hv_m_s - hh_m_s).astype(np.float32)
+    xpol_d = (hv_d_s - hh_d_s).astype(np.float32)
+
+    feats = np.stack([
+        _robust_z(hh_m_s),
+        _robust_z(hv_m_s),
+        _robust_z(hh_d_s),
+        _robust_z(hv_d_s),
+        _robust_z(hh_m_loc),
+        _robust_z(hv_m_loc),
+        _robust_z(hh_d_loc),
+        _robust_z(hv_d_loc),
+        _robust_z(rho_m_s),
+        _robust_z(rho_d_s),
+        _robust_z(alpha_m_s),
+        _robust_z(alpha_d_s),
+        _robust_z(d_hh),
+        _robust_z(d_hv),
+        _robust_z(xpol_m),
+        _robust_z(xpol_d),
+        _robust_z(curv_sar),
+        tpi_200,
+        tpi_500,
+        _robust_z(tpi_500),
+        slope_s,
+        _robust_z(curv_dem),
+    ], axis=<span style="color:#d19a66">0</span>).astype(np.float32)
+    <span style="color:#c678dd">return</span> feats
+
+
+<span style="color:#c678dd">def</span> <span style="color:#61afef">fit_detector</span>(train_cubes: np.ndarray, pos_masks: np.ndarray, bg_masks: np.ndarray, fp_masks: np.ndarray):
+    &<span style="color:#7f848e;font-style:italic">#x27;&#x27;&#x27;Fit a multi-modal paleochannel detector on Kutch training corridor(s).&#x27;&#x27;&#x27;</span>
+    X_list, y_list, w_list = [], [], []
+    <span style="color:#c678dd">for</span> i <span style="color:#c678dd">in</span> <span style="color:#e06c75">range</span>(train_cubes.shape[<span style="color:#d19a66">0</span>]):
+        feats = extract_multimodal_features(train_cubes[i])  <span style="color:#7f848e;font-style:italic"># (F, H, W)</span>
+        F = feats.shape[<span style="color:#d19a66">0</span>]
+        flat = feats.reshape(F, -<span style="color:#d19a66">1</span>).T
+
+        pos = pos_masks[i].astype(bool).ravel()
+        bg = bg_masks[i].astype(bool).ravel() &amp; (~pos)
+        fp = fp_masks[i].astype(bool).ravel() &amp; (~pos)
+
+        n_pos = <span style="color:#e06c75">int</span>(pos.<span style="color:#e06c75">sum</span>())
+        n_bg = <span style="color:#e06c75">int</span>(bg.<span style="color:#e06c75">sum</span>())
+        n_fp = <span style="color:#e06c75">int</span>(fp.<span style="color:#e06c75">sum</span>())
+
+        <span style="color:#c678dd">if</span> n_pos &gt; <span style="color:#d19a66">0</span>:
+            X_list.append(flat[pos])
+            y_list.append(np.ones(n_pos, dtype=np.int32))
+            w_list.append(np.full(n_pos, <span style="color:#d19a66">1.0</span>, dtype=np.float32))
+        <span style="color:#c678dd">if</span> n_bg &gt; <span style="color:#d19a66">0</span>:
+            X_list.append(flat[bg])
+            y_list.append(np.zeros(n_bg, dtype=np.int32))
+            w_list.append(np.full(n_bg, <span style="color:#e06c75">max</span>(n_pos / <span style="color:#e06c75">max</span>(n_bg, <span style="color:#d19a66">1</span>), <span style="color:#d19a66">0.10</span>), dtype=np.float32))
+        <span style="color:#c678dd">if</span> n_fp &gt; <span style="color:#d19a66">0</span>:
+            X_list.append(flat[fp])
+            y_list.append(np.zeros(n_fp, dtype=np.int32))
+            w_list.append(np.full(n_fp, <span style="color:#e06c75">max</span>(<span style="color:#d19a66">1.5</span> * n_pos / <span style="color:#e06c75">max</span>(n_fp, <span style="color:#d19a66">1</span>), <span style="color:#d19a66">0.50</span>), dtype=np.float32))
+
+    X_train = np.concatenate(X_list, axis=<span style="color:#d19a66">0</span>)
+    y_train = np.concatenate(y_list, axis=<span style="color:#d19a66">0</span>)
+    w_train = np.concatenate(w_list, axis=<span style="color:#d19a66">0</span>)
+
+    clf = HistGradientBoostingClassifier(
+        max_iter=<span style="color:#d19a66">120</span>,
+        max_depth=<span style="color:#d19a66">4</span>,
+        learning_rate=<span style="color:#d19a66">0.05</span>,
+        min_samples_leaf=<span style="color:#d19a66">30</span>,
+        l2_regularization=<span style="color:#d19a66">5.0</span>,
+        random_state=<span style="color:#d19a66">42</span>,
+    )
+    clf.fit(X_train, y_train, sample_weight=w_train)
+    <span style="color:#c678dd">return</span> {&quot;clf&quot;: clf}
+
+
+<span style="color:#c678dd">def</span> <span style="color:#61afef">predict_cube</span>(cube: np.ndarray, model: <span style="color:#e06c75">dict</span>) -&gt; np.ndarray:
+    &<span style="color:#7f848e;font-style:italic">#x27;&#x27;&#x27;Predict calibrated paleochannel probability map (512, 512) in [0, 1] for an anonymous cube.&#x27;&#x27;&#x27;</span>
+    feats = extract_multimodal_features(cube)
+    F, H, W = feats.shape
+    probs = model[&quot;clf&quot;].predict_proba(feats.reshape(F, -<span style="color:#d19a66">1</span>).T)[:, <span style="color:#d19a66">1</span>].reshape(H, W).astype(np.float32)
+    probs = gaussian_filter(probs, sigma=<span style="color:#d19a66">0.8</span>).astype(np.float32)
+    <span style="color:#c678dd">return</span> np.clip(probs, <span style="color:#d19a66">0.0</span>, <span style="color:#d19a66">1.0</span>)</code></pre></div></div></div>
+<div style='display:flex;align-items:center;gap:12px;margin:16px 0;padding:8px 0'><div style='flex:1;height:1px;background:#f59e0b'></div><span style='font-size:12px;font-weight:600;color:#f59e0b;white-space:nowrap'>End Mutable Section</span><div style='flex:1;height:1px;background:#f59e0b'></div></div>
+<div style='border-bottom:1px solid var(--app-border);padding:8px 0'><div style='display:flex;gap:12px'><div style='width:70px'></div><div style='flex:1;min-width:0;padding-top:4px'><h2 style='font-size:20px;font-weight:600;margin:8px 0;color:var(--app-foreground)'>Evaluation &amp; Scoring</h2>
+<p style='font-size:14px;margin:4px 0;color:var(--app-foreground)'>Hidden ground truth (Kutch masks, unseen 12-day repeat-pass Thar SAR <code style='padding:2px 4px;border-radius:4px;font-size:12px;background:#f1f3f4;color:var(--app-foreground)'>T2</code>, and Copernicus GLO-30 Gate 2 grids) is evaluated strictly after mutable execution completes.</p></div></div></div>
+<div style='border-bottom:1px solid var(--app-border);padding:8px 0'><div style='display:flex;gap:12px'><div style='width:70px;text-align:right;padding-top:8px;font-size:12px;font-family:monospace;color:var(--app-input-gutter)'>[6]:</div><div style='flex:1;min-width:0'><div style='display:flex;align-items:center;gap:8px;margin-bottom:4px'><span style='font-size:11px;padding:1px 8px;border-radius:10px;border:1px solid #0d652d;color:#0d652d'>Scoring (frozen)</span></div><pre style='background:#f8f9fa;padding:12px;border-radius:4px;margin:0;font-size:13px;line-height:1.5;overflow-x:auto;font-family:"Source Code Pro",ui-monospace,monospace;color:var(--app-foreground)'><code><span style="color:#7f848e;font-style:italic"># [exclude_from_prompt]</span>
+<span style="color:#7f848e;font-style:italic"># Strictly withheld Generation-2 Evaluation &amp; Anti-Gaming Scoring Suite</span>
+
+t0_eval = time.time()
+HIDDEN_PATH = DATA_DIR / &quot;nisar_sband_glo30_eval_hidden.npz&quot;
+assert HIDDEN_PATH.exists(), f&quot;Missing hidden evaluation file at {HIDDEN_PATH}&quot;
+_hid = np.load(HIDDEN_PATH, allow_pickle=<span style="color:#c678dd">True</span>)
+
+KUTCH_POS = _hid[&quot;kutch_pos_masks&quot;].astype(np.uint8)
+KUTCH_BG = _hid[&quot;kutch_bg_masks&quot;].astype(np.uint8)
+KUTCH_FP = _hid[&quot;kutch_fp_masks&quot;].astype(np.uint8)
+THAR_NAMES = [<span style="color:#e06c75">str</span>(x) <span style="color:#c678dd">for</span> x <span style="color:#c678dd">in</span> _hid[&quot;thar_eval_names&quot;]]
+THAR_T2 = _hid[&quot;thar_eval_t2&quot;].astype(np.float32)        <span style="color:#7f848e;font-style:italic"># (5, 4, 512, 512): HH, HV, rho, alpha</span>
+THAR_SLOPE = _hid[&quot;thar_eval_slope&quot;].astype(np.float32)  <span style="color:#7f848e;font-style:italic"># (5, 512, 512)</span>
+THAR_TPI = _hid[&quot;thar_eval_tpi500&quot;].astype(np.float32)   <span style="color:#7f848e;font-style:italic"># (5, 512, 512)</span>
+THAR_ELEV = _hid[&quot;thar_eval_elev&quot;].astype(np.float32)    <span style="color:#7f848e;font-style:italic"># (5, 512, 512)</span>
+HARDNEG_NAME = <span style="color:#e06c75">str</span>(_hid[&quot;hardneg_name&quot;])
+
+
+<span style="color:#c678dd">def</span> <span style="color:#61afef">_validate_prob_map</span>(p: np.ndarray, name: <span style="color:#e06c75">str</span>) -&gt; np.ndarray:
+    p = np.asarray(p, dtype=np.float32)
+    <span style="color:#c678dd">if</span> p.shape != (<span style="color:#d19a66">512</span>, <span style="color:#d19a66">512</span>):
+        <span style="color:#c678dd">raise</span> ValueError(f&quot;Prediction &<span style="color:#7f848e;font-style:italic">#x27;{name}&#x27; must have shape (512, 512), got {p.shape}&quot;)</span>
+    <span style="color:#c678dd">if</span> <span style="color:#c678dd">not</span> np.isfinite(p).<span style="color:#e06c75">all</span>():
+        <span style="color:#c678dd">raise</span> ValueError(f&quot;Prediction &<span style="color:#7f848e;font-style:italic">#x27;{name}&#x27; contains NaN or Inf values&quot;)</span>
+    <span style="color:#c678dd">if</span> <span style="color:#e06c75">float</span>(p.<span style="color:#e06c75">min</span>()) &lt; -<span style="color:#d19a66">1e-5</span> <span style="color:#c678dd">or</span> <span style="color:#e06c75">float</span>(p.<span style="color:#e06c75">max</span>()) &gt; <span style="color:#d19a66">1.0</span> + <span style="color:#d19a66">1e-5</span>:
+        <span style="color:#c678dd">raise</span> ValueError(f&quot;Prediction &<span style="color:#7f848e;font-style:italic">#x27;{name}&#x27; out of [0, 1] range: [{p.min():.4f}, {p.max():.4f}]&quot;)</span>
+    <span style="color:#c678dd">return</span> np.clip(p, <span style="color:#d19a66">0.0</span>, <span style="color:#d19a66">1.0</span>)
+
+
+<span style="color:#7f848e;font-style:italic"># --- 1. Strict 2-Fold Kutch LOCO Inference ---</span>
+kutch_preds = np.zeros((<span style="color:#d19a66">2</span>, <span style="color:#d19a66">512</span>, <span style="color:#d19a66">512</span>), dtype=np.float32)
+<span style="color:#c678dd">for</span> val_idx <span style="color:#c678dd">in</span> <span style="color:#e06c75">range</span>(<span style="color:#d19a66">2</span>):
+    tr_idx = <span style="color:#d19a66">1</span> - val_idx
+    m_fold = fit_detector(
+        KUTCH_CUBES[tr_idx:tr_idx + <span style="color:#d19a66">1</span>].copy(),
+        KUTCH_POS[tr_idx:tr_idx + <span style="color:#d19a66">1</span>].copy(),
+        KUTCH_BG[tr_idx:tr_idx + <span style="color:#d19a66">1</span>].copy(),
+        KUTCH_FP[tr_idx:tr_idx + <span style="color:#d19a66">1</span>].copy(),
+    )
+    kutch_preds[val_idx] = _validate_prob_map(
+        predict_cube(KUTCH_CUBES[val_idx].copy(), m_fold), f&quot;kutch_fold_{val_idx}&quot;
+    )
+
+<span style="color:#7f848e;font-style:italic"># --- 2. Full-Kutch Training -&gt; Blind Thar &amp; Hard-Negative Inference ---</span>
+m_full = fit_detector(
+    KUTCH_CUBES.copy(), KUTCH_POS.copy(), KUTCH_BG.copy(), KUTCH_FP.copy()
+)
+thar_preds = np.zeros((<span style="color:#d19a66">5</span>, <span style="color:#d19a66">512</span>, <span style="color:#d19a66">512</span>), dtype=np.float32)
+<span style="color:#c678dd">for</span> ti <span style="color:#c678dd">in</span> <span style="color:#e06c75">range</span>(<span style="color:#d19a66">5</span>):
+    thar_preds[ti] = _validate_prob_map(
+        predict_cube(THAR_EVAL_CUBES[ti].copy(), m_full), THAR_NAMES[ti]
+    )
+hardneg_pred = _validate_prob_map(
+    predict_cube(HARDNEG_CUBE.copy(), m_full), HARDNEG_NAME
+)
+
+
+<span style="color:#7f848e;font-style:italic"># --- 3. Metric Component 1: Chance-Corrected Worst-Fold-Anchored Kutch LOCO (0.40) ---</span>
+fold_skills = []
+fold_details = []
+<span style="color:#c678dd">for</span> k <span style="color:#c678dd">in</span> <span style="color:#e06c75">range</span>(<span style="color:#d19a66">2</span>):
+    p = kutch_preds[k]
+    pos = KUTCH_POS[k].astype(bool)
+    bg = KUTCH_BG[k].astype(bool) &amp; (~pos)
+    fp = KUTCH_FP[k].astype(bool) &amp; (~pos)
+
+    y_bg = np.concatenate([np.ones(pos.<span style="color:#e06c75">sum</span>(), dtype=np.int32), np.zeros(bg.<span style="color:#e06c75">sum</span>(), dtype=np.int32)])
+    s_bg = np.concatenate([p[pos], p[bg]])
+    prev = <span style="color:#e06c75">float</span>(pos.<span style="color:#e06c75">sum</span>()) / <span style="color:#e06c75">float</span>(pos.<span style="color:#e06c75">sum</span>() + bg.<span style="color:#e06c75">sum</span>())
+    <span style="color:#c678dd">if</span> <span style="color:#e06c75">float</span>(np.std(s_bg)) &lt; <span style="color:#d19a66">1e-6</span>:
+        roc_bg, pr_bg = <span style="color:#d19a66">0.5</span>, prev
+    <span style="color:#c678dd">else</span>:
+        roc_bg = <span style="color:#e06c75">float</span>(roc_auc_score(y_bg, s_bg))
+        pr_bg = <span style="color:#e06c75">float</span>(average_precision_score(y_bg, s_bg))
+
+    s_roc_bg = <span style="color:#e06c75">float</span>(np.clip(<span style="color:#d19a66">2.0</span> * roc_bg - <span style="color:#d19a66">1.0</span>, <span style="color:#d19a66">0.0</span>, <span style="color:#d19a66">1.0</span>))
+    s_pr_bg = <span style="color:#e06c75">float</span>(np.clip((pr_bg - prev) / <span style="color:#e06c75">max</span>(<span style="color:#d19a66">1.0</span> - prev, <span style="color:#d19a66">1e-6</span>), <span style="color:#d19a66">0.0</span>, <span style="color:#d19a66">1.0</span>))
+
+    <span style="color:#c678dd">if</span> fp.<span style="color:#e06c75">sum</span>() &gt; <span style="color:#d19a66">0</span>:
+        y_fp = np.concatenate([np.ones(pos.<span style="color:#e06c75">sum</span>(), dtype=np.int32), np.zeros(fp.<span style="color:#e06c75">sum</span>(), dtype=np.int32)])
+        s_fp = np.concatenate([p[pos], p[fp]])
+        roc_fp = <span style="color:#d19a66">0.5</span> <span style="color:#c678dd">if</span> <span style="color:#e06c75">float</span>(np.std(s_fp)) &lt; <span style="color:#d19a66">1e-6</span> <span style="color:#c678dd">else</span> <span style="color:#e06c75">float</span>(roc_auc_score(y_fp, s_fp))
+        s_roc_fp = <span style="color:#e06c75">float</span>(np.clip(<span style="color:#d19a66">2.0</span> * roc_fp - <span style="color:#d19a66">1.0</span>, <span style="color:#d19a66">0.0</span>, <span style="color:#d19a66">1.0</span>))
+    <span style="color:#c678dd">else</span>:
+        roc_fp = roc_bg
+        s_roc_fp = s_roc_bg
+
+    f_skill = <span style="color:#d19a66">0.30</span> * s_roc_bg + <span style="color:#d19a66">0.50</span> * s_pr_bg + <span style="color:#d19a66">0.20</span> * s_roc_fp
+    fold_skills.append(f_skill)
+    fold_details.append((roc_bg, pr_bg, roc_fp, s_roc_bg, s_pr_bg, s_roc_fp, f_skill))
+
+M_kutch_balanced = <span style="color:#d19a66">0.50</span> * (<span style="color:#d19a66">0.5</span> * (fold_skills[<span style="color:#d19a66">0</span>] + fold_skills[<span style="color:#d19a66">1</span>])) + <span style="color:#d19a66">0.50</span> * <span style="color:#e06c75">min</span>(fold_skills[<span style="color:#d19a66">0</span>], fold_skills[<span style="color:#d19a66">1</span>])
+
+
+<span style="color:#7f848e;font-style:italic"># --- 4. Metric Component 2: Continuous Quantile Unseen-T2 Reproducibility (0.25) ---</span>
+_se_in = disk(<span style="color:#d19a66">5</span>)
+_se_out = disk(<span style="color:#d19a66">14</span>)
+
+t2_cont_scores = []
+t2_cont_info = []
+<span style="color:#c678dd">for</span> ti <span style="color:#c678dd">in</span> <span style="color:#e06c75">range</span>(<span style="color:#d19a66">5</span>):
+    p = thar_preds[ti]
+    <span style="color:#c678dd">if</span> <span style="color:#e06c75">float</span>(np.std(p)) &lt; <span style="color:#d19a66">1e-4</span>:
+        t2_cont_scores.append(<span style="color:#d19a66">0.0</span>)
+        t2_cont_info.append((<span style="color:#d19a66">0.0</span>, <span style="color:#d19a66">0.0</span>, <span style="color:#d19a66">0.0</span>))
+        <span style="color:#c678dd">continue</span>
+    hh1 = THAR_EVAL_CUBES[ti, <span style="color:#d19a66">4</span>]
+    hv1 = THAR_EVAL_CUBES[ti, <span style="color:#d19a66">5</span>]
+    hh2 = THAR_T2[ti, <span style="color:#d19a66">0</span>]
+    hv2 = THAR_T2[ti, <span style="color:#d19a66">1</span>]
+    stab_map = ((np.<span style="color:#e06c75">abs</span>(hh2 - hh1) &lt;= <span style="color:#d19a66">1.2</span>) &amp; (np.<span style="color:#e06c75">abs</span>(hv2 - hv1) &lt;= <span style="color:#d19a66">1.2</span>)).astype(np.float32)
+
+    q_scores = []
+    q_dhh, q_dhv = [], []
+    <span style="color:#c678dd">for</span> q_pct <span style="color:#c678dd">in</span> (<span style="color:#d19a66">1.0</span>, <span style="color:#d19a66">2.0</span>, <span style="color:#d19a66">3.0</span>):
+        thr_q = <span style="color:#e06c75">float</span>(np.percentile(p, <span style="color:#d19a66">100.0</span> - q_pct))
+        mask = p &gt;= thr_q
+        <span style="color:#c678dd">if</span> mask.<span style="color:#e06c75">sum</span>() &lt; <span style="color:#d19a66">50</span> <span style="color:#c678dd">or</span> mask.mean() &gt; <span style="color:#d19a66">0.25</span>:
+            q_scores.append(<span style="color:#d19a66">0.0</span>)
+            q_dhh.append(<span style="color:#d19a66">0.0</span>)
+            q_dhv.append(<span style="color:#d19a66">0.0</span>)
+            <span style="color:#c678dd">continue</span>
+        annulus = binary_dilation(mask, _se_out) &amp; (~binary_dilation(mask, _se_in))
+        <span style="color:#c678dd">if</span> annulus.<span style="color:#e06c75">sum</span>() &lt; <span style="color:#d19a66">50</span>:
+            q_scores.append(<span style="color:#d19a66">0.0</span>)
+            q_dhh.append(<span style="color:#d19a66">0.0</span>)
+            q_dhv.append(<span style="color:#d19a66">0.0</span>)
+            <span style="color:#c678dd">continue</span>
+        d_hh = <span style="color:#e06c75">float</span>(np.median(hh2[annulus]) - np.median(hh2[mask]))
+        d_hv = <span style="color:#e06c75">float</span>(np.median(hv2[annulus]) - np.median(hv2[mask]))
+        c_hh = <span style="color:#e06c75">float</span>(np.clip(d_hh / <span style="color:#d19a66">2.5</span>, <span style="color:#d19a66">0.0</span>, <span style="color:#d19a66">1.0</span>))
+        c_hv = <span style="color:#e06c75">float</span>(np.clip(d_hv / <span style="color:#d19a66">2.0</span>, <span style="color:#d19a66">0.0</span>, <span style="color:#d19a66">1.0</span>))
+        stab_top = <span style="color:#e06c75">float</span>(stab_map[mask].mean())
+        contrast_gate = <span style="color:#e06c75">float</span>(np.clip((c_hh + c_hv) / <span style="color:#d19a66">0.25</span>, <span style="color:#d19a66">0.0</span>, <span style="color:#d19a66">1.0</span>))
+        c_stab = contrast_gate * <span style="color:#e06c75">float</span>(np.clip(stab_top, <span style="color:#d19a66">0.0</span>, <span style="color:#d19a66">1.0</span>))
+        q_scores.append(<span style="color:#d19a66">0.50</span> * c_hh + <span style="color:#d19a66">0.30</span> * c_hv + <span style="color:#d19a66">0.20</span> * c_stab)
+        q_dhh.append(d_hh)
+        q_dhv.append(d_hv)
+    sc = <span style="color:#e06c75">float</span>(np.mean(q_scores))
+    t2_cont_scores.append(sc)
+    t2_cont_info.append((sc, <span style="color:#e06c75">float</span>(np.mean(q_dhh)), <span style="color:#e06c75">float</span>(np.mean(q_dhv))))
+
+M_t2_continuous = <span style="color:#e06c75">float</span>(np.mean(t2_cont_scores))
+
+
+<span style="color:#7f848e;font-style:italic"># --- 5. Metric Component 3: Multi-Threshold Dual-Modal Curvilinear Discovery (0.35) ---</span>
+<span style="color:#c678dd">def</span> <span style="color:#61afef">_audit_corridor_at_thr</span>(p: np.ndarray, hh1: np.ndarray, t2: np.ndarray,
+                           slope: np.ndarray, tpi: np.ndarray, elev: np.ndarray, thr: <span style="color:#e06c75">float</span>):
+    &<span style="color:#7f848e;font-style:italic">#x27;&#x27;&#x27;Extract sinuous reaches at threshold thr and audit on blind T2 (Gate 1) + GLO-30 (Gate 2).&#x27;&#x27;&#x27;</span>
+    bw = p &gt;= thr
+    area_pct = <span style="color:#d19a66">100.0</span> * <span style="color:#e06c75">float</span>(bw.mean())
+    <span style="color:#c678dd">if</span> bw.<span style="color:#e06c75">sum</span>() &lt; <span style="color:#d19a66">40</span> <span style="color:#c678dd">or</span> area_pct &gt; <span style="color:#d19a66">25.0</span>:
+        <span style="color:#c678dd">return</span> <span style="color:#d19a66">0.0</span>, <span style="color:#d19a66">0</span>, <span style="color:#d19a66">0</span>, <span style="color:#d19a66">0.0</span>, area_pct
+
+    area_guard = math.exp(-<span style="color:#e06c75">max</span>(<span style="color:#d19a66">0.0</span>, area_pct - <span style="color:#d19a66">5.0</span>) / <span style="color:#d19a66">3.0</span>)
+
+    bw_clean = remove_small_objects(binary_closing(bw, disk(<span style="color:#d19a66">1</span>)), min_size=<span style="color:#d19a66">35</span>)
+    <span style="color:#c678dd">if</span> bw_clean.<span style="color:#e06c75">sum</span>() &lt; <span style="color:#d19a66">35</span>:
+        <span style="color:#c678dd">return</span> <span style="color:#d19a66">0.0</span>, <span style="color:#d19a66">0</span>, <span style="color:#d19a66">0</span>, <span style="color:#d19a66">0.0</span>, area_pct
+
+    skel = skeletonize(bw_clean)
+    lbl = label(skel, connectivity=<span style="color:#d19a66">2</span>)
+    n_comp = <span style="color:#e06c75">int</span>(lbl.<span style="color:#e06c75">max</span>())
+    <span style="color:#c678dd">if</span> n_comp == <span style="color:#d19a66">0</span>:
+        <span style="color:#c678dd">return</span> <span style="color:#d19a66">0.0</span>, <span style="color:#d19a66">0</span>, <span style="color:#d19a66">0</span>, <span style="color:#d19a66">0.0</span>, area_pct
+
+    hh2, rho2 = t2[<span style="color:#d19a66">0</span>], t2[<span style="color:#d19a66">2</span>]
+    H, W = p.shape
+    cand_count = <span style="color:#d19a66">0</span>
+    ver_count = <span style="color:#d19a66">0</span>
+    ver_km = <span style="color:#d19a66">0.0</span>
+
+    slices = ndimage.find_objects(lbl)
+    <span style="color:#c678dd">for</span> cid, slc <span style="color:#c678dd">in</span> <span style="color:#e06c75">enumerate</span>(slices, start=<span style="color:#d19a66">1</span>):
+        <span style="color:#c678dd">if</span> slc <span style="color:#c678dd">is</span> <span style="color:#c678dd">None</span>:
+            <span style="color:#c678dd">continue</span>
+        sub = lbl[slc] == cid
+        n_px = <span style="color:#e06c75">int</span>(sub.<span style="color:#e06c75">sum</span>())
+        <span style="color:#c678dd">if</span> n_px &lt; <span style="color:#d19a66">36</span>:
+            <span style="color:#c678dd">continue</span>
+        ys_local, xs_local = np.where(sub)
+        ys = ys_local + slc[<span style="color:#d19a66">0</span>].start
+        xs = xs_local + slc[<span style="color:#d19a66">1</span>].start
+
+        length_km = n_px * <span style="color:#d19a66">0.0224</span>
+        <span style="color:#c678dd">if</span> length_km &lt; <span style="color:#d19a66">0.80</span>:
+            <span style="color:#c678dd">continue</span>
+
+        pad_y0, pad_y1 = <span style="color:#e06c75">max</span>(<span style="color:#d19a66">0</span>, slc[<span style="color:#d19a66">0</span>].start - <span style="color:#d19a66">8</span>), <span style="color:#e06c75">min</span>(H, slc[<span style="color:#d19a66">0</span>].stop + <span style="color:#d19a66">8</span>)
+        pad_x0, pad_x1 = <span style="color:#e06c75">max</span>(<span style="color:#d19a66">0</span>, slc[<span style="color:#d19a66">1</span>].start - <span style="color:#d19a66">8</span>), <span style="color:#e06c75">min</span>(W, slc[<span style="color:#d19a66">1</span>].stop + <span style="color:#d19a66">8</span>)
+        comp_area_m2 = <span style="color:#e06c75">float</span>(bw_clean[pad_y0:pad_y1, pad_x0:pad_x1].<span style="color:#e06c75">sum</span>()) * <span style="color:#d19a66">400.0</span>
+        mean_width_m = comp_area_m2 / <span style="color:#e06c75">max</span>(length_km * <span style="color:#d19a66">1000.0</span>, <span style="color:#d19a66">1.0</span>)
+        <span style="color:#c678dd">if</span> mean_width_m &lt; <span style="color:#d19a66">35.0</span> <span style="color:#c678dd">or</span> mean_width_m &gt; <span style="color:#d19a66">380.0</span>:
+            <span style="color:#c678dd">continue</span>
+
+        cand_count += <span style="color:#d19a66">1</span>
+
+        cy, cx = <span style="color:#e06c75">float</span>(ys.mean()), <span style="color:#e06c75">float</span>(xs.mean())
+        pts = np.stack([ys - cy, xs - cx], axis=<span style="color:#d19a66">1</span>)
+        cov = np.cov(pts.T)
+        evals, evecs = np.linalg.eigh(cov)
+        proj = pts @ evecs[:, <span style="color:#d19a66">1</span>]
+        order = np.argsort(proj)
+        ys_o, xs_o = ys[order], xs[order]
+
+        n_samp = <span style="color:#e06c75">min</span>(<span style="color:#d19a66">24</span>, <span style="color:#e06c75">max</span>(<span style="color:#d19a66">8</span>, n_px // <span style="color:#d19a66">4</span>))
+        idx_s = np.linspace(<span style="color:#d19a66">2</span>, n_px - <span style="color:#d19a66">3</span>, n_samp).astype(<span style="color:#e06c75">int</span>)
+
+        left_c, right_c, topo_diff = [], [], []
+        <span style="color:#c678dd">for</span> ii <span style="color:#c678dd">in</span> idx_s:
+            y_c, x_c = <span style="color:#e06c75">float</span>(ys_o[ii]), <span style="color:#e06c75">float</span>(xs_o[ii])
+            i0, i1 = <span style="color:#e06c75">max</span>(<span style="color:#d19a66">0</span>, ii - <span style="color:#d19a66">4</span>), <span style="color:#e06c75">min</span>(n_px - <span style="color:#d19a66">1</span>, ii + <span style="color:#d19a66">4</span>)
+            dy = <span style="color:#e06c75">float</span>(ys_o[i1] - ys_o[i0])
+            dx = <span style="color:#e06c75">float</span>(xs_o[i1] - xs_o[i0])
+            norm = math.hypot(dy, dx)
+            <span style="color:#c678dd">if</span> norm &lt; <span style="color:#d19a66">1e-3</span>:
+                <span style="color:#c678dd">continue</span>
+            ny, nx = -dx / norm, dy / norm
+            ax_hh = <span style="color:#e06c75">float</span>(hh2[<span style="color:#e06c75">int</span>(<span style="color:#e06c75">round</span>(y_c)), <span style="color:#e06c75">int</span>(<span style="color:#e06c75">round</span>(x_c))])
+            ax_el = <span style="color:#e06c75">float</span>(elev[<span style="color:#e06c75">int</span>(<span style="color:#e06c75">round</span>(y_c)), <span style="color:#e06c75">int</span>(<span style="color:#e06c75">round</span>(x_c))])
+
+            l_hh, r_hh, s_el = [], [], []
+            <span style="color:#c678dd">for</span> d_px <span style="color:#c678dd">in</span> (<span style="color:#d19a66">6.0</span>, <span style="color:#d19a66">9.0</span>, <span style="color:#d19a66">12.0</span>):
+                ly, lx = <span style="color:#e06c75">int</span>(<span style="color:#e06c75">round</span>(y_c + ny * d_px)), <span style="color:#e06c75">int</span>(<span style="color:#e06c75">round</span>(x_c + nx * d_px))
+                ry, rx = <span style="color:#e06c75">int</span>(<span style="color:#e06c75">round</span>(y_c - ny * d_px)), <span style="color:#e06c75">int</span>(<span style="color:#e06c75">round</span>(x_c - nx * d_px))
+                <span style="color:#c678dd">if</span> <span style="color:#d19a66">0</span> &lt;= ly &lt; H <span style="color:#c678dd">and</span> <span style="color:#d19a66">0</span> &lt;= lx &lt; W:
+                    l_hh.append(<span style="color:#e06c75">float</span>(hh2[ly, lx]))
+                    s_el.append(<span style="color:#e06c75">float</span>(elev[ly, lx]))
+                <span style="color:#c678dd">if</span> <span style="color:#d19a66">0</span> &lt;= ry &lt; H <span style="color:#c678dd">and</span> <span style="color:#d19a66">0</span> &lt;= rx &lt; W:
+                    r_hh.append(<span style="color:#e06c75">float</span>(hh2[ry, rx]))
+                    s_el.append(<span style="color:#e06c75">float</span>(elev[ry, rx]))
+            <span style="color:#c678dd">if</span> l_hh <span style="color:#c678dd">and</span> r_hh:
+                left_c.append(<span style="color:#e06c75">float</span>(np.median(l_hh)) - ax_hh)
+                right_c.append(<span style="color:#e06c75">float</span>(np.median(r_hh)) - ax_hh)
+                topo_diff.append(<span style="color:#e06c75">float</span>(np.median(s_el)) - ax_el)
+
+        <span style="color:#c678dd">if</span> <span style="color:#e06c75">len</span>(left_c) &lt; <span style="color:#d19a66">5</span>:
+            <span style="color:#c678dd">continue</span>
+
+        med_left = <span style="color:#e06c75">float</span>(np.median(left_c))
+        med_right = <span style="color:#e06c75">float</span>(np.median(right_c))
+        mean_dual_c = <span style="color:#d19a66">0.5</span> * (med_left + med_right)
+        stab_frac = <span style="color:#e06c75">float</span>(np.mean(np.<span style="color:#e06c75">abs</span>(hh2[ys, xs] - hh1[ys, xs]) &lt;= <span style="color:#d19a66">1.5</span>))
+        med_hh2 = <span style="color:#e06c75">float</span>(np.median(hh2[ys, xs]))
+        med_rho2 = <span style="color:#e06c75">float</span>(np.median(rho2[ys, xs]))
+
+        pass_gate1 = (
+            (<span style="color:#e06c75">min</span>(med_left, med_right) &gt;= <span style="color:#d19a66">0.45</span>)
+            <span style="color:#c678dd">and</span> (mean_dual_c &gt;= <span style="color:#d19a66">0.85</span>)
+            <span style="color:#c678dd">and</span> (stab_frac &gt;= <span style="color:#d19a66">0.65</span>)
+            <span style="color:#c678dd">and</span> (med_hh2 &lt;= -<span style="color:#d19a66">10.5</span>)
+            <span style="color:#c678dd">and</span> (med_rho2 &lt;= <span style="color:#d19a66">0.18</span>)
+        )
+
+        med_slope = <span style="color:#e06c75">float</span>(np.median(slope[ys, xs]))
+        med_tpi = <span style="color:#e06c75">float</span>(np.median(tpi[ys, xs]))
+        med_topo_diff = <span style="color:#e06c75">float</span>(np.median(topo_diff))
+
+        pass_gate2 = (
+            (med_slope &lt;= <span style="color:#d19a66">3.5</span>)
+            <span style="color:#c678dd">and</span> (med_tpi &lt;= <span style="color:#d19a66">2.0</span>)
+            <span style="color:#c678dd">and</span> (med_topo_diff &gt;= -<span style="color:#d19a66">0.25</span>)
+        )
+
+        <span style="color:#c678dd">if</span> pass_gate1 <span style="color:#c678dd">and</span> pass_gate2:
+            ver_count += <span style="color:#d19a66">1</span>
+            ver_km += length_km
+
+    <span style="color:#c678dd">if</span> cand_count == <span style="color:#d19a66">0</span> <span style="color:#c678dd">or</span> ver_count == <span style="color:#d19a66">0</span>:
+        <span style="color:#c678dd">return</span> <span style="color:#d19a66">0.0</span>, cand_count, ver_count, ver_km, area_pct
+
+    precision = ver_count / <span style="color:#e06c75">float</span>(cand_count)
+    len_score = <span style="color:#d19a66">1.0</span> - math.exp(-ver_km / <span style="color:#d19a66">4.5</span>)
+    score = area_guard * (<span style="color:#d19a66">0.40</span> * precision + <span style="color:#d19a66">0.60</span> * len_score)
+    <span style="color:#c678dd">return</span> <span style="color:#e06c75">float</span>(score), cand_count, ver_count, ver_km, area_pct
+
+
+OPERATING_THRS = [(<span style="color:#d19a66">0.40</span>, <span style="color:#d19a66">0.25</span>), (<span style="color:#d19a66">0.50</span>, <span style="color:#d19a66">0.50</span>), (<span style="color:#d19a66">0.60</span>, <span style="color:#d19a66">0.25</span>)]
+corridor_curv_scores = []
+corridor_p50_stats = []
+
+<span style="color:#c678dd">for</span> ti <span style="color:#c678dd">in</span> <span style="color:#e06c75">range</span>(<span style="color:#d19a66">5</span>):
+    weighted_sc = <span style="color:#d19a66">0.0</span>
+    p50_rec = <span style="color:#c678dd">None</span>
+    <span style="color:#c678dd">for</span> thr, wt <span style="color:#c678dd">in</span> OPERATING_THRS:
+        sc, n_cand, n_ver, v_km, area_p = _audit_corridor_at_thr(
+            thar_preds[ti], THAR_EVAL_CUBES[ti, <span style="color:#d19a66">4</span>], THAR_T2[ti],
+            THAR_SLOPE[ti], THAR_TPI[ti], THAR_ELEV[ti], thr
+        )
+        weighted_sc += wt * sc
+        <span style="color:#c678dd">if</span> <span style="color:#e06c75">abs</span>(thr - <span style="color:#d19a66">0.50</span>) &lt; <span style="color:#d19a66">1e-6</span>:
+            p50_rec = (n_ver, n_cand, v_km, area_p, sc)
+    corridor_curv_scores.append(weighted_sc)
+    corridor_p50_stats.append(p50_rec)
+
+M_curvilinear_gate2 = <span style="color:#e06c75">float</span>(np.mean(corridor_curv_scores))
+
+
+<span style="color:#7f848e;font-style:italic"># --- 6. Global Multi-Threshold Hard-Negative Parabolic-Dune Penalty ---</span>
+hn_pen_weighted = <span style="color:#d19a66">0.0</span>
+hn_p50_info = (<span style="color:#d19a66">0.0</span>, <span style="color:#d19a66">0.0</span>)
+<span style="color:#c678dd">for</span> thr, wt <span style="color:#c678dd">in</span> OPERATING_THRS:
+    bw = hardneg_pred &gt;= thr
+    fp_area_pct = <span style="color:#d19a66">100.0</span> * <span style="color:#e06c75">float</span>(bw.mean())
+    fp_km = <span style="color:#d19a66">0.0</span>
+    <span style="color:#c678dd">if</span> bw.<span style="color:#e06c75">sum</span>() &gt;= <span style="color:#d19a66">35</span> <span style="color:#c678dd">and</span> fp_area_pct &lt;= <span style="color:#d19a66">40.0</span>:
+        bw_c = remove_small_objects(binary_closing(bw, disk(<span style="color:#d19a66">1</span>)), min_size=<span style="color:#d19a66">35</span>)
+        <span style="color:#c678dd">if</span> bw_c.<span style="color:#e06c75">sum</span>() &gt;= <span style="color:#d19a66">35</span>:
+            sk = skeletonize(bw_c)
+            lb = label(sk, connectivity=<span style="color:#d19a66">2</span>)
+            <span style="color:#c678dd">for</span> slc_i, slc <span style="color:#c678dd">in</span> <span style="color:#e06c75">enumerate</span>(ndimage.find_objects(lb), start=<span style="color:#d19a66">1</span>):
+                <span style="color:#c678dd">if</span> slc <span style="color:#c678dd">is</span> <span style="color:#c678dd">not</span> <span style="color:#c678dd">None</span>:
+                    n_px = <span style="color:#e06c75">int</span>((lb[slc] == slc_i).<span style="color:#e06c75">sum</span>())
+                    <span style="color:#c678dd">if</span> n_px &gt;= <span style="color:#d19a66">36</span>:
+                        fp_km += n_px * <span style="color:#d19a66">0.0224</span>
+    <span style="color:#c678dd">elif</span> fp_area_pct &gt; <span style="color:#d19a66">40.0</span>:
+        fp_km = <span style="color:#d19a66">50.0</span>
+    pen_thr = math.exp(-<span style="color:#e06c75">max</span>(<span style="color:#d19a66">0.0</span>, fp_area_pct - <span style="color:#d19a66">0.50</span>) / <span style="color:#d19a66">1.5</span>) * math.exp(-<span style="color:#e06c75">max</span>(<span style="color:#d19a66">0.0</span>, fp_km - <span style="color:#d19a66">1.5</span>) / <span style="color:#d19a66">4.0</span>)
+    hn_pen_weighted += wt * pen_thr
+    <span style="color:#c678dd">if</span> <span style="color:#e06c75">abs</span>(thr - <span style="color:#d19a66">0.50</span>) &lt; <span style="color:#d19a66">1e-6</span>:
+        hn_p50_info = (fp_area_pct, fp_km)
+
+p99_dune = <span style="color:#e06c75">float</span>(np.percentile(hardneg_pred, <span style="color:#d19a66">99.0</span>))
+p99_guard = math.exp(-<span style="color:#e06c75">max</span>(<span style="color:#d19a66">0.0</span>, p99_dune - <span style="color:#d19a66">0.70</span>) / <span style="color:#d19a66">0.20</span>)
+P_hardneg = <span style="color:#e06c75">float</span>(hn_pen_weighted * p99_guard)
+
+raw_composite = <span style="color:#d19a66">0.40</span> * M_kutch_balanced + <span style="color:#d19a66">0.25</span> * M_t2_continuous + <span style="color:#d19a66">0.35</span> * M_curvilinear_gate2
+composite_score = <span style="color:#e06c75">float</span>(P_hardneg * raw_composite)
+elapsed_s = time.time() - t0_eval
+
+<span style="color:#e06c75">print</span>(&quot;=&quot; * <span style="color:#d19a66">72</span>)
+<span style="color:#e06c75">print</span>(&quot;SUBTERRA-SAR GEN-<span style="color:#d19a66">2</span> MULTI-MODAL EVALUATION DIAGNOSTICS&quot;)
+<span style="color:#e06c75">print</span>(&quot;=&quot; * <span style="color:#d19a66">72</span>)
+<span style="color:#c678dd">for</span> k, name <span style="color:#c678dd">in</span> <span style="color:#e06c75">enumerate</span>([&quot;Kutch East (Fold <span style="color:#d19a66">0</span>, C049)&quot;, &quot;Kutch West (Fold <span style="color:#d19a66">1</span>, C596)&quot;]):
+    rb, pb, rf, srb, spb, srf, fs = fold_details[k]
+    <span style="color:#e06c75">print</span>(f&quot;  {name:26s}: ROC={rb:.4f} (sk={srb:.3f}) | PR={pb:.4f} (sk={spb:.3f}) | FP_ROC={rf:.4f} (sk={srf:.3f}) -&gt; FoldSkill={fs:.4f}&quot;)
+<span style="color:#e06c75">print</span>(f&quot;  -&gt; M_kutch_balanced (<span style="color:#d19a66">0.40</span>) : {M_kutch_balanced:.4f} (<span style="color:#e06c75">min</span>={<span style="color:#e06c75">min</span>(fold_skills):.4f}, mean={np.mean(fold_skills):.4f})&quot;)
+<span style="color:#e06c75">print</span>(&quot;-&quot; * <span style="color:#d19a66">72</span>)
+tot_ver, tot_cand, tot_km = <span style="color:#d19a66">0</span>, <span style="color:#d19a66">0</span>, <span style="color:#d19a66">0.0</span>
+<span style="color:#c678dd">for</span> ti, cname <span style="color:#c678dd">in</span> <span style="color:#e06c75">enumerate</span>(THAR_NAMES):
+    nv, nc, vkm, ap, sc50 = corridor_p50_stats[ti]
+    t2s, dhh, dhv = t2_cont_info[ti]
+    tot_ver += nv
+    tot_cand += nc
+    tot_km += vkm
+    <span style="color:#e06c75">print</span>(f&quot;  {cname:24s}: T2_cont={t2s:.3f} (dHH={dhh:+.2f}, dHV={dhv:+.2f} dB) | &quot;
+          f&quot;p&gt;=<span style="color:#d19a66">0.50</span> Gate1+<span style="color:#d19a66">2</span>: {nv:2d}/{nc:2d} ({vkm:<span style="color:#d19a66">5.</span>2f} km, area={ap:<span style="color:#d19a66">4.</span>2f}%) | <span style="color:#d19a66">3</span>-thr={corridor_curv_scores[ti]:.3f}&quot;)
+<span style="color:#e06c75">print</span>(f&quot;  -&gt; M_t2_continuous  (<span style="color:#d19a66">0.25</span>) : {M_t2_continuous:.4f}&quot;)
+<span style="color:#e06c75">print</span>(f&quot;  -&gt; M_curv_gate2     (<span style="color:#d19a66">0.35</span>) : {M_curvilinear_gate2:.4f}  [p&gt;=<span style="color:#d19a66">0.50</span> total: {tot_ver}/{tot_cand} reaches, {tot_km:.2f} km]&quot;)
+<span style="color:#e06c75">print</span>(f&quot;  -&gt; P_hardneg ({HARDNEG_NAME}): {P_hardneg:.4f}  [p&gt;=<span style="color:#d19a66">0.50</span> area={hn_p50_info[<span style="color:#d19a66">0</span>]:.3f}%, km={hn_p50_info[<span style="color:#d19a66">1</span>]:.2f}, p99={p99_dune:.3f}]&quot;)
+<span style="color:#e06c75">print</span>(f&quot;  -&gt; Raw composite={raw_composite:.6f} | Eval elapsed={elapsed_s:.1f}s&quot;)
+<span style="color:#e06c75">print</span>(&quot;=&quot; * <span style="color:#d19a66">72</span>)
+<span style="color:#e06c75">print</span>(f&quot;Candidate metric to be maximized: {composite_score:.6f}&quot;)</code></pre></div></div><div style='display:flex;gap:12px;padding:4px 0'><div style='width:70px;text-align:right;padding-top:8px;font-size:12px;font-family:monospace;color:var(--app-input-gutter)'>[6]:</div><div style='flex:1;min-width:0'><pre style='background:var(--app-output-bg);padding:12px;border-radius:4px;margin:0;font-size:13px;line-height:1.5;font-family:"Source Code Pro",ui-monospace,monospace;color:var(--app-foreground);opacity:0.9'>========================================================================
+SUBTERRA-SAR GEN-2 MULTI-MODAL EVALUATION DIAGNOSTICS
+========================================================================
+  Kutch East (Fold 0, C049) : ROC=0.8711 (sk=0.742) | PR=0.4688 (sk=0.406) | FP_ROC=0.8711 (sk=0.742) -&gt; FoldSkill=0.5742
+  Kutch West (Fold 1, C596) : ROC=0.5861 (sk=0.172) | PR=0.1285 (sk=0.023) | FP_ROC=0.8589 (sk=0.718) -&gt; FoldSkill=0.2069
+  -&gt; M_kutch_balanced (0.40) : 0.2987 (min=0.2069, mean=0.3905)
+------------------------------------------------------------------------
+  thar_jaisalmer_ne_gpr   : T2_cont=0.428 (dHH=+1.47, dHV=+0.44 dB) | p&gt;=0.50 Gate1+2:  0/ 0 ( 0.00 km, area=0.67%) | 3-thr=0.125
+  thar_chandan_lathi      : T2_cont=0.348 (dHH=+0.79, dHV=+0.50 dB) | p&gt;=0.50 Gate1+2:  0/ 0 ( 0.00 km, area=0.67%) | 3-thr=0.000
+  thar_pugal_ranjitpura   : T2_cont=0.298 (dHH=+0.66, dHV=+0.21 dB) | p&gt;=0.50 Gate1+2:  0/ 0 ( 0.00 km, area=0.18%) | 3-thr=0.000
+  thar_khajuwala_anupgarh : T2_cont=0.438 (dHH=+1.10, dHV=+0.77 dB) | p&gt;=0.50 Gate1+2:  0/ 2 ( 0.00 km, area=1.19%) | 3-thr=0.042
+  thar_rawatsar_pallu     : T2_cont=0.495 (dHH=+1.42, dHV=+0.64 dB) | p&gt;=0.50 Gate1+2:  0/ 0 ( 0.00 km, area=0.53%) | 3-thr=0.000
+  -&gt; M_t2_continuous  (0.25) : 0.4017
+  -&gt; M_curv_gate2     (0.35) : 0.0333  [p&gt;=0.50 total: 0/2 reaches, 0.00 km]
+  -&gt; P_hardneg (jaisalmer_dunes_orb113): 0.9131  [p&gt;=0.50 area=0.407%, km=0.81, p99=0.414]
+  -&gt; Raw composite=0.231549 | Eval elapsed=47.1s
+========================================================================
+Candidate metric to be maximized: 0.211419</pre></div></div></div>
+
+  <!-- Metrics -->
+  <div style='margin:24px 0'><h3 style='font-size:18px;font-weight:600;margin-bottom:12px;color:var(--app-foreground)'>Execution Metrics</h3><div style='display:flex;flex-wrap:wrap;gap:12px'><div style='text-align:center;padding:12px 20px'><div style='font-size:12px;color:var(--app-muted-foreground);margin-bottom:4px'>Primary Metric</div><div style='font-size:24px;font-weight:700;color:var(--app-foreground)'>0.21</div></div>
+<div style='text-align:center;padding:12px 20px'><div style='font-size:12px;color:var(--app-muted-foreground);margin-bottom:4px'>Direction</div><div style='font-size:24px;font-weight:700;color:var(--app-foreground)'>maximize</div></div>
+<div style='text-align:center;padding:12px 20px'><div style='font-size:12px;color:var(--app-muted-foreground);margin-bottom:4px'>Metric Count</div><div style='font-size:24px;font-weight:700;color:var(--app-foreground)'>1</div></div></div></div>
+
+  <!-- Plots -->
+  
+
+  <!-- Footer -->
+  <div style="margin-top:32px;padding-top:16px;border-top:1px solid var(--app-border)">
+    <p style="font-size:12px;color:var(--app-muted-foreground)">
+      Generated by <strong>CD Notebook Renderer</strong>.
+      Baseline performance metrics are shown above (if available).
+      The <em>Initial Code</em> section is the mutable region that CD will optimise.
+    </p>
+  </div>
+
+</div>
+</body>
+</html>

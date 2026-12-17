@@ -1,6 +1,6 @@
 {
   "schema": "subterra-sar/semantic-v1",
-  "updated_utc": "2026-12-15T08:30:35Z",
+  "updated_utc": "2026-12-17T10:13:59Z",
   "note": "Tier 2 -- empirically calibrated geophysical priors discovered in flight (rounds 6-9). Every value carries its source so no prior is silently reused.",
   "dry_sand_medium": {
     "epsilon_prime": 2.55,
@@ -175,5 +175,37 @@
       "caveat": "Gates closely track T2 verifier thresholds (-10.5 dB, 0.17) and 4% coverage ceiling (see R14M2)."
     },
     "source": "state/round14_candidate_463_cloud_metrics.json; state/round14_sband_empirical_summary.json"
+  },
+  "round15_gen2_multimodal_priors": {
+    "kutch_domain_shift_physics": {
+      "east_c049_hh_dry1_d_bg": -1.9932,
+      "west_c596_hh_dry1_d_bg": -0.4801,
+      "west_c596_hv_monsoon_d_bg": -0.8028,
+      "west_c596_hv_monsoon_d_fp": -2.0266,
+      "west_c596_hh_monsoon_d_fp": -2.3865,
+      "east_c049_alpha_dry1_d_bg": 1.6393,
+      "west_c596_tpi500_d_bg": -1.2682,
+      "west_c596_tpi500_d_fp": -2.0828,
+      "east_c049_tpi500_d_bg": -0.7417
+    },
+    "glo30_gate2_validation_of_round14": {
+      "loose_pass": "17/18 (22.40 km; slope <= 4.0 deg, TPI_500m <= +2.5 m)",
+      "strict_pass": "16/18 (21.53 km; slope <= 3.5 deg, TPI_500m <= +2.0 m)",
+      "pugal_trough_tpi500_m": [
+        -5.14,
+        -4.29
+      ],
+      "rawatsar_trough_tpi500_m": [
+        -3.87,
+        -3.43
+      ],
+      "falsified_ridge": "R14 Khajuwala-Anupgarh (TPI_500m = +3.08 m)"
+    },
+    "gen2_anti_gaming_objective": {
+      "formula": "S_gen2 = P_hardneg * (0.40 * M_kutch_balanced + 0.25 * M_t2_continuous + 0.35 * M_curvilinear_gate2)",
+      "starter_score": 0.211419,
+      "trivial_constant_score": 0.0,
+      "draft_experiment_id": "7260013705553772545"
+    }
   }
 }

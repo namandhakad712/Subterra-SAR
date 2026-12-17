@@ -1,0 +1,12 @@
+{
+  "artifact": "outputs/figures/round15_fig2_thar_r14_glo30_gate2_audit.png",
+  "svg_companion": "outputs/figures/round15_fig2_thar_r14_glo30_gate2_audit.svg",
+  "description": "Independent Copernicus GLO-30 30m DEM Gate 2 topographic audit (slope and 500m TPI) of all 18 Round 14 Thar Desert reaches R01-R18",
+  "round": 15,
+  "mode": "live (ISRO Bhoonidhi NISAR S-band DHNA GCOV 3.22 GHz + Copernicus DEM GLO-30 30m COG)",
+  "seed": 42,
+  "synthetic": false,
+  "sha256": "b6588cb5d21b3c6cdfa7b5b53b7e3120cf0e4fec6571910a05e65dd977649695",
+  "svg_sha256": "c2faac3b244fdfce429889a1f2a9ec57365c971d527975423470c73617b3be70",
+  "utc": "2026-12-17T10:13:59Z"
+}

@@ -1,0 +1,349 @@
+{
+  "round": 15,
+  "generation": "gen2_multimodal_sband_glo30",
+  "generated_utc": "2026-12-17T10:13:59Z",
+  "status": "GLO30_GATE2_AUDIT_COMPLETE_AND_GEN2_24H_SEARCH_LAUNCHING",
+  "scientific_breakthroughs": {
+    "kutch_domain_shift_diagnosis": {
+      "summary": "Proved why Round 14 Kutch West (Fold 1, C596) collapsed (0.4579 -> 0.4013, PR-AUC 0.1327): dry-pass HH_dry1 separability drops from d=-1.993 (East) to d=-0.480 (West), whereas Copernicus GLO-30 500m TPI (West d_bg=-1.268, d_fp=-2.083; East d_bg=-0.742), monsoon HV (West d_bg=-0.803, d_fp=-2.027; East d_bg=-1.069), monsoon HH (West d_bg=-0.707, d_fp=-2.387; East d_bg=-1.473), and Cloude-Pottier alpha (East +1.639/+1.126, West +0.169/+0.289) retain sign-consistent separation across both folds.",
+      "kutch_cohen_d": {
+        "kutch_east_c049": {
+          "n_pos": 531,
+          "n_bg": 4501,
+          "n_fp": 0,
+          "channels": {
+            "HH_monsoon_dB": {
+              "pos_mean": -16.6273,
+              "bg_mean": -13.832,
+              "d_bg": -1.4731,
+              "d_fp": null,
+              "d_bg_nweighted": -1.1457
+            },
+            "HV_monsoon_dB": {
+              "pos_mean": -18.6479,
+              "bg_mean": -17.4119,
+              "d_bg": -1.0693,
+              "d_fp": null,
+              "d_bg_nweighted": -0.8688
+            },
+            "rho_monsoon": {
+              "pos_mean": 0.1209,
+              "bg_mean": 0.1377,
+              "d_bg": -0.2544,
+              "d_fp": null,
+              "d_bg_nweighted": -0.2429
+            },
+            "alpha_monsoon_deg": {
+              "pos_mean": 36.6937,
+              "bg_mean": 30.3435,
+              "d_bg": 1.1261,
+              "d_fp": null,
+              "d_bg_nweighted": 0.9984
+            },
+            "HH_dry1_dB": {
+              "pos_mean": -17.4716,
+              "bg_mean": -13.799,
+              "d_bg": -1.9932,
+              "d_fp": null,
+              "d_bg_nweighted": -1.5875
+            },
+            "HV_dry1_dB": {
+              "pos_mean": -17.9712,
+              "bg_mean": -16.6707,
+              "d_bg": -1.2344,
+              "d_fp": null,
+              "d_bg_nweighted": -1.0403
+            },
+            "rho_dry1": {
+              "pos_mean": 0.1203,
+              "bg_mean": 0.1348,
+              "d_bg": -0.2148,
+              "d_fp": null,
+              "d_bg_nweighted": -0.2015
+            },
+            "alpha_dry1_deg": {
+              "pos_mean": 42.9828,
+              "bg_mean": 33.2642,
+              "d_bg": 1.6393,
+              "d_fp": null,
+              "d_bg_nweighted": 1.4595
+            },
+            "dem_elev_m": {
+              "pos_mean": 1.0,
+              "bg_mean": 4.4063,
+              "d_bg": -1.2549,
+              "d_fp": null,
+              "d_bg_nweighted": -0.9382
+            },
+            "dem_slope_deg": {
+              "pos_mean": 0.0005,
+              "bg_mean": 1.5404,
+              "d_bg": -1.3974,
+              "d_fp": null,
+              "d_bg_nweighted": -1.0447
+            },
+            "dem_tpi_500m": {
+              "pos_mean": -4.8908,
+              "bg_mean": -3.0236,
+              "d_bg": -0.7417,
+              "d_fp": null,
+              "d_bg_nweighted": -0.5631
+            }
+          }
+        },
+        "kutch_west_c596_fps": {
+          "n_pos": 556,
+          "n_bg": 4606,
+          "n_fp": 987,
+          "channels": {
+            "HH_monsoon_dB": {
+              "pos_mean": -16.0193,
+              "bg_mean": -14.327,
+              "d_bg": -0.7072,
+              "d_fp": -2.3865,
+              "d_bg_nweighted": -0.5527
+            },
+            "HV_monsoon_dB": {
+              "pos_mean": -18.4111,
+              "bg_mean": -17.1383,
+              "d_bg": -0.8028,
+              "d_fp": -2.0266,
+              "d_bg_nweighted": -0.6306
+            },
+            "rho_monsoon": {
+              "pos_mean": 0.1358,
+              "bg_mean": 0.1355,
+              "d_bg": 0.0033,
+              "d_fp": -0.7123,
+              "d_bg_nweighted": 0.0032
+            },
+            "alpha_monsoon_deg": {
+              "pos_mean": 35.2223,
+              "bg_mean": 33.5309,
+              "d_bg": 0.2887,
+              "d_fp": 0.3808,
+              "d_bg_nweighted": 0.261
+            },
+            "HH_dry1_dB": {
+              "pos_mean": -15.2738,
+              "bg_mean": -14.1747,
+              "d_bg": -0.4801,
+              "d_fp": -1.7978,
+              "d_bg_nweighted": -0.3915
+            },
+            "HV_dry1_dB": {
+              "pos_mean": -17.6026,
+              "bg_mean": -16.7827,
+              "d_bg": -0.5637,
+              "d_fp": -1.7879,
+              "d_bg_nweighted": -0.4497
+            },
+            "rho_dry1": {
+              "pos_mean": 0.1218,
+              "bg_mean": 0.1319,
+              "d_bg": -0.1355,
+              "d_fp": -0.7226,
+              "d_bg_nweighted": -0.1259
+            },
+            "alpha_dry1_deg": {
+              "pos_mean": 35.3714,
+              "bg_mean": 34.325,
+              "d_bg": 0.1687,
+              "d_fp": 0.2124,
+              "d_bg_nweighted": 0.1641
+            },
+            "dem_elev_m": {
+              "pos_mean": 3.4579,
+              "bg_mean": 4.4827,
+              "d_bg": -1.0043,
+              "d_fp": -1.4654,
+              "d_bg_nweighted": -0.8674
+            },
+            "dem_slope_deg": {
+              "pos_mean": 0.9615,
+              "bg_mean": 0.5529,
+              "d_bg": 0.464,
+              "d_fp": -0.0339,
+              "d_bg_nweighted": 0.6621
+            },
+            "dem_tpi_500m": {
+              "pos_mean": -1.1807,
+              "bg_mean": -0.2155,
+              "d_bg": -1.2682,
+              "d_fp": -2.0828,
+              "d_bg_nweighted": -1.3657
+            }
+          }
+        }
+      }
+    },
+    "independent_glo30_gate2_audit_of_round14": {
+      "source": "Copernicus DEM GLO-30 30m COG (AWS Open Data, 8 tiles N24E069..N29E074, bilinearly warped to exact 20m UTM grids)",
+      "total_reaches_audited": 18,
+      "total_length_km": 23.42,
+      "loose_pass_count": 17,
+      "loose_pass_km": 22.4,
+      "loose_criteria": {
+        "slope_deg_max": 4.0,
+        "tpi_500m_max": 2.5
+      },
+      "strict_pass_count": 16,
+      "strict_pass_km": 21.53,
+      "strict_criteria": {
+        "slope_deg_max": 3.5,
+        "tpi_500m_max": 2.0
+      },
+      "falsified_reaches_strict": [
+        {
+          "reach_id": "R14",
+          "corridor": "thar_khajuwala_anupgarh",
+          "length_km": 1.02,
+          "slope_deg": 0.81,
+          "tpi_500m": 3.08,
+          "verdict": "FALSIFIED_ELEVATED_RIDGE"
+        },
+        {
+          "reach_id": "R06",
+          "corridor": "thar_chandan_lathi",
+          "length_km": 0.87,
+          "slope_deg": 1.38,
+          "tpi_500m": 2.34,
+          "verdict": "BORDERLINE_FAILS_STRICT_PASSES_LOOSE"
+        }
+      ],
+      "deepest_buried_troughs": [
+        {
+          "corridor": "thar_pugal_ranjitpura",
+          "reaches": [
+            "R10",
+            "R11",
+            "R12",
+            "R13"
+          ],
+          "tpi_500m_range_m": [
+            -5.14,
+            -4.29
+          ],
+          "pass_strict": "4/4"
+        },
+        {
+          "corridor": "thar_rawatsar_pallu",
+          "reaches": [
+            "R15",
+            "R17",
+            "R18"
+          ],
+          "tpi_500m_range_m": [
+            -3.87,
+            -3.43
+          ],
+          "pass_strict": "4/4 (incl. R16 at +0.49 m)"
+        }
+      ],
+      "audit_csv": "catalog/round15_glo30_gate2_audit.csv"
+    }
+  },
+  "dataset_gen2": {
+    "channels": [
+      "HH_monsoon_dB",
+      "HV_monsoon_dB",
+      "rho_monsoon",
+      "alpha_monsoon_deg",
+      "HH_dry1_dB",
+      "HV_dry1_dB",
+      "rho_dry1",
+      "alpha_dry1_deg",
+      "dem_elev_m",
+      "dem_slope_deg"
+    ],
+    "pixel_spacing_m": 20.0,
+    "grid_shape": [
+      512,
+      512
+    ],
+    "corridors": {
+      "kutch_labeled": [
+        "kutch_east_c049",
+        "kutch_west_c596_fps"
+      ],
+      "thar_blind_eval": [
+        "thar_jaisalmer_ne_gpr",
+        "thar_chandan_lathi",
+        "thar_pugal_ranjitpura",
+        "thar_khajuwala_anupgarh",
+        "thar_rawatsar_pallu"
+      ],
+      "hardneg_control": "jaisalmer_dunes_orb113",
+      "excluded_swath_empty": "thar_jaisalmer_core_neg_orb041 (100% NaN outside NISAR orbit 041 swath)"
+    },
+    "zero_nan_zero_inf_verified": true,
+    "inputs_npz_bytes": 30874500,
+    "inputs_npz_sha256": "5f2d1eccd5ce8d9be3292b5b5f12e755c392a83104efc2e56adc7bfc9f81092e",
+    "eval_hidden_npz_bytes": 14566754,
+    "eval_hidden_npz_sha256": "d39dcdeaa6aae09515c596729a14d6f10076f7f4b36eb6aff26cd1fe005af721"
+  },
+  "gen2_experiment": {
+    "draft_experiment_id": "7260013705553772545",
+    "title": "SubTerra-SAR Gen-2: NISAR S-Band and Copernicus GLO-30 Discovery",
+    "duration_tier": "LONG (~24 hours, up to 24,000 candidates)",
+    "state": "PREFLIGHT_VERIFYING_AND_LAUNCHING",
+    "objective_formula": "S_gen2 = P_hardneg * (0.40 * M_kutch_balanced + 0.25 * M_t2_continuous + 0.35 * M_curvilinear_gate2)",
+    "anti_gaming_guarantees": [
+      "Chance-corrected Kutch skill anchored on worst fold (0.5*mean + 0.5*min) so constant/random baseline scores 0.000000",
+      "Continuous top-quantile (1%, 2%, 3%) blind unseen-T2 local annulus contrast eliminating the 4% area cliff and 2.60% truncation hack",
+      "Multi-operating-point (thr in {0.40, 0.50, 0.60}, weights 0.25/0.50/0.25) dual-modal Gate 1 (unseen T2 SAR) + Gate 2 (GLO-30 slope <= 3.5 deg, TPI_500m <= +2.0 m, shoulder-axis elev >= -0.25 m)",
+      "Multi-threshold Jaisalmer parabolic-dune P_hardneg multiplier plus smooth p99 > 0.70 tail guard"
+    ],
+    "local_validation": {
+      "cd_ready": true,
+      "trivial_constant_score": 0.0,
+      "starter_baseline_score": 0.211419,
+      "starter_M_kutch_balanced": 0.2987,
+      "starter_kutch_east_fold_skill": 0.5742,
+      "starter_kutch_west_fold_skill": 0.2069,
+      "starter_M_t2_continuous": 0.4017,
+      "starter_M_curv_gate2": 0.0333,
+      "starter_P_hardneg": 0.9131,
+      "starter_hardneg_area_pct": 0.407,
+      "starter_hardneg_km": 0.81,
+      "starter_hardneg_p99": 0.414
+    },
+    "artifacts": [
+      "experiments/round15_gen2_multimodal_cd/experiment_plan.md",
+      "experiments/round15_gen2_multimodal_cd/subterra_nisar_gen2_discovery.ipynb",
+      "experiments/round15_gen2_multimodal_cd/validation_report.html",
+      "experiments/round15_gen2_multimodal_cd/smoke_test_outputs.json",
+      "experiments/round15_gen2_multimodal_cd/r14_reaches_glo30_gate2_audit.csv",
+      "catalog/round15_glo30_gate2_audit.csv",
+      "outputs/figures/round15_fig1_kutch_domain_shift_polsar_dem.png",
+      "outputs/figures/round15_fig2_thar_r14_glo30_gate2_audit.png"
+    ]
+  },
+  "catalogs": {
+    "round9_verified_anomalies_count": 6,
+    "round9_catalog_changed": false,
+    "round14_sband_reaches_count": 18,
+    "round14_sband_reaches_glo30_gate2_loose_pass": 17,
+    "round14_sband_reaches_glo30_gate2_strict_pass": 16,
+    "depth_estimate_m": null
+  },
+  "caveats": [
+    "NASA Earthdata L-band (NISAR_L2_GCOV_V1) remains excluded (HTTP 401 without full Earthdata Bearer JWT); Wadi Howar L-band and dual-band L-S burial-depth inversion remain unavailable (depth_estimate_m = null).",
+    "Optical/NDVI (Gate 3), OSM infrastructure (Gate 1), and VLM/GPR visual review (Gate 4) remain pending before any Round 14 or Gen-2 reach is eligible for promotion into catalog/verified_anomalies.geojson.",
+    "Gen-2 24-hour search (draft experiment 7260013705553772545) is currently in background pre-flight verification and launch; winning Gen-2 candidates will be archived in Round 15b upon completion."
+  ],
+  "figures": {
+    "round15_fig1_kutch_domain_shift_polsar_dem": {
+      "png_sha256": "c79057ee92393f78d19dd72372990f2bba3e4a8ec7844be6ffd238d96958644f",
+      "svg_sha256": "062b23273115954dbe183a719ed7410b970e3e7fd12da1d3da1cbbc55fc643df",
+      "png_bytes": 142468
+    },
+    "round15_fig2_thar_r14_glo30_gate2_audit": {
+      "png_sha256": "b6588cb5d21b3c6cdfa7b5b53b7e3120cf0e4fec6571910a05e65dd977649695",
+      "svg_sha256": "c2faac3b244fdfce429889a1f2a9ec57365c971d527975423470c73617b3be70",
+      "png_bytes": 167854
+    }
+  },
+  "pytest_passed": 283,
+  "pytest_skipped": 4
+}

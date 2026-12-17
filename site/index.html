@@ -64,9 +64,9 @@
     paleochannel discovery</b> with adversarial falsification, 100%-provenance
     auditing, and a deterministic multi-agent orchestration pipeline.</div>
     <div class="badges">
-      <span class="badge ok">status: <b>round 14 · 986-candidate NISAR S-band CD · 18 unseen-T2 Thar reaches (23.55 km) · pending Gate 1–4</b></span>
-      <span class="badge">tests: <b>279 passed (4 local-OSM skipped)</b></span>
-      <span class="badge ok">catalogs: <b>6 Round-9 L-only (unchanged) + 18 Round-14 S-band unseen-T2 Thar reaches</b></span>
+      <span class="badge ok">status: <b>round 15 / gen-2 · 16/18 strict GLO-30 Gate 2 corroborated · 24h multi-modal CD launching</b></span>
+      <span class="badge">tests: <b>283 passed (4 local-OSM skipped)</b></span>
+      <span class="badge ok">catalogs: <b>6 Round-9 L-only (unchanged) + 18 Round-14 S-band reaches (16/18 strict GLO-30 Gate 2)</b></span>
       <span class="badge">AOIs scanned live: <b>3/3 + Sahara positive control</b></span>
       <span class="badge">NISAR S-band granules found: <b>31/31 online</b></span>
     </div>
@@ -78,6 +78,27 @@
 <section id="round10">
   <h2><span class="n">01</span>Round-10 local dual-band validation (2026-12-01)</h2>
   <div class="callout">
+  <div class="callout" style="margin-bottom:18px;border-left:3px solid var(--accent);padding-left:14px">
+    <span class="t" style="color:var(--accent);font-weight:700">ROUND 15 / GEN-2: INDEPENDENT COPERNICUS GLO-30 GATE 2 AUDIT (17/18 LOOSE, 16/18 STRICT) &amp; 10-CHANNEL MULTI-MODAL 24H CD LAUNCH.</span>
+    <p>Independent <b>Copernicus DEM GLO-30 (30&nbsp;m COG)</b> topographic auditing of all 18 Round-14 Thar Desert reaches
+    (<code>catalog/round15_glo30_gate2_audit.csv</code>) corroborated <b>17/18 reaches (22.40&nbsp;km)</b> under loose Gate 2
+    (<code>slope &le; 4.0&deg;</code>, <code>TPI_500m &le; +2.5&nbsp;m</code>) and <b>16/18 reaches (21.53&nbsp;km)</b> under strict
+    valley ceilings (<code>slope &le; 3.5&deg;</code>, <code>TPI_500m &le; +2.0&nbsp;m</code>). All <b>4/4 Pugal&ndash;Ranjitpura</b>
+    reaches (<code>R10&ndash;R13</code>) sit in <b>&minus;4.29 to &minus;5.14&nbsp;m</b> depressions and <b>3/4 Rawatsar&ndash;Pallu</b>
+    reaches (<code>R15, R17, R18</code>) lie in <b>&minus;3.43 to &minus;3.87&nbsp;m</b> troughs, while Khajuwala&ndash;Anupgarh
+    <code>R14</code> (<code>TPI_500m = +3.08&nbsp;m</code>) is honestly falsified as an elevated ridge and Chandan&ndash;Lathi
+    <code>R06</code> (<code>+2.34&nbsp;m</code>) fails strict Gate 2. Full float64 Cohen&rsquo;s <i>d</i> diagnostics explained
+    Round-14&rsquo;s Kutch West Fold 1 collapse (<code>HH_dry1 d_bg: &minus;1.993 &rarr; &minus;0.480</code>) and proved that
+    <b>GLO-30 500&nbsp;m TPI</b> (<code>d_bg = &minus;1.268</code>, <code>d_fp = &minus;2.083</code>), <b>monsoon HV</b>
+    (<code>&minus;0.803 / &minus;2.027</code>), <b>monsoon HH</b> (<code>&minus;0.707 / &minus;2.387</code>), and
+    <b>Cloude&ndash;Pottier &alpha;</b> provide sign-consistent cross-fold separation. A zero-NaN 10-channel NISAR S-band
+    <code>[C2]</code> + GLO-30 dataset and an anti-gaming, worst-fold-anchored, multi-threshold (<code>0.40/0.50/0.60</code>)
+    Gate 1+2 Computational Discovery experiment (draft <code>7260013705553772545</code>; starter baseline <b>0.211419</b> vs.
+    <b>0.000000</b> trivial constant) is now in 24-hour cloud verification and launch. See
+    <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/HANDOFF_ROUND15_GEN2.md">HANDOFF_ROUND15_GEN2.md</a>,
+    <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/round15_glo30_gate2_audit.csv">round15_glo30_gate2_audit.csv</a>, and
+    <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/experiments/round15_gen2_multimodal_cd/validation_report.html">validation_report.html</a>.</p>
+  </div>
   <div class="callout" style="margin-bottom:18px;border-left:3px solid var(--accent2);padding-left:14px">
     <span class="t" style="color:var(--accent2);font-weight:700">ROUND 14: 986-CANDIDATE NISAR S-BAND EVOLUTIONARY DISCOVERY &mdash; 18 UNSEEN-T2 VERIFIED THAR REACHES (23.55 KM).</span>
     <p>Across a 24-hour Computational Discovery search (<code>experiments/1990379929065226241</code>,
@@ -456,6 +477,16 @@
 <section id="figures">
   <h2><span class="n">07</span>Real-data plates</h2>
   <div class="figures">
+    <figure>
+      <img src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/round15_fig1_kutch_domain_shift_polsar_dem.png"
+      alt="Round 15 Kutch East vs West multi-modal Cohen d separability across NISAR S-band, PolSAR alpha, and Copernicus GLO-30">
+      <figcaption>Round 15 / Gen-2 &mdash; Kutch East (<code>C049</code>) vs. West (<code>C596</code>) multi-modal Cohen&rsquo;s <i>d</i> audit explaining Round-14 Fold 1 collapse and showing how Copernicus GLO-30 500&nbsp;m TPI (<code>d = &minus;1.268 / &minus;2.083</code>), monsoon HV/HH, and Cloude&ndash;Pottier &alpha; restore cross-fold separation.</figcaption>
+    </figure>
+    <figure>
+      <img src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/round15_fig2_thar_r14_glo30_gate2_audit.png"
+      alt="Round 15 independent Copernicus GLO-30 Gate 2 topographic audit of Round 14 Thar reaches R01-R18">
+      <figcaption>Round 15 / Gen-2 &mdash; Independent Copernicus GLO-30 30&nbsp;m DEM Gate 2 audit of all 18 Round-14 Thar reaches (<code>R01&ndash;R18</code>): 17/18 loose pass, 16/18 strict pass, Pugal <code>R10&ndash;R13</code> in &minus;4.29 to &minus;5.14&nbsp;m troughs, and Khajuwala <code>R14</code> honestly falsified at <code>+3.08&nbsp;m</code> TPI.</figcaption>
+    </figure>
     <figure>
       <img src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/round14_fig6_thar_verified_paleochannels_cand463.png"
            alt="Round 14 blind Thar Desert paleochannel detections from Candidate 463">

@@ -1,0 +1,22 @@
+{
+  "success": true,
+  "cd_ready": true,
+  "cell_outputs": {
+    "1": "Loaded Gen-2 multi-modal cubes (10 channels @ 20 m):\n  Channels: ['HH_monsoon_dB', 'HV_monsoon_dB', 'rho_monsoon', 'alpha_monsoon_deg', 'HH_dry1_dB', 'HV_dry1_dB', 'rho_dry1', 'alpha_dry1_deg', 'dem_elev_m', 'dem_slope_deg']\n  Kutch=(2, 10, 512, 512), Thar=(5, 10, 512, 512), HardNeg=(10, 512, 512)",
+    "3": "",
+    "6": "========================================================================\nSUBTERRA-SAR GEN-2 MULTI-MODAL EVALUATION DIAGNOSTICS\n========================================================================\n  Kutch East (Fold 0, C049) : ROC=0.8711 (sk=0.742) | PR=0.4688 (sk=0.406) | FP_ROC=0.8711 (sk=0.742) -> FoldSkill=0.5742\n  Kutch West (Fold 1, C596) : ROC=0.5861 (sk=0.172) | PR=0.1285 (sk=0.023) | FP_ROC=0.8589 (sk=0.718) -> FoldSkill=0.2069\n  -> M_kutch_balanced (0.40) : 0.2987 (min=0.2069, mean=0.3905)\n------------------------------------------------------------------------\n  thar_jaisalmer_ne_gpr   : T2_cont=0.428 (dHH=+1.47, dHV=+0.44 dB) | p>=0.50 Gate1+2:  0/ 0 ( 0.00 km, area=0.67%) | 3-thr=0.125\n  thar_chandan_lathi      : T2_cont=0.348 (dHH=+0.79, dHV=+0.50 dB) | p>=0.50 Gate1+2:  0/ 0 ( 0.00 km, area=0.67%) | 3-thr=0.000\n  thar_pugal_ranjitpura   : T2_cont=0.298 (dHH=+0.66, dHV=+0.21 dB) | p>=0.50 Gate1+2:  0/ 0 ( 0.00 km, area=0.18%) | 3-thr=0.000\n  thar_khajuwala_anupgarh : T2_cont=0.438 (dHH=+1.10, dHV=+0.77 dB) | p>=0.50 Gate1+2:  0/ 2 ( 0.00 km, area=1.19%) | 3-thr=0.042\n  thar_rawatsar_pallu     : T2_cont=0.495 (dHH=+1.42, dHV=+0.64 dB) | p>=0.50 Gate1+2:  0/ 0 ( 0.00 km, area=0.53%) | 3-thr=0.000\n  -> M_t2_continuous  (0.25) : 0.4017\n  -> M_curv_gate2     (0.35) : 0.0333  [p>=0.50 total: 0/2 reaches, 0.00 km]\n  -> P_hardneg (jaisalmer_dunes_orb113): 0.9131  [p>=0.50 area=0.407%, km=0.81, p99=0.414]\n  -> Raw composite=0.231549 | Eval elapsed=47.1s\n========================================================================\nCandidate metric to be maximized: 0.211419"
+  },
+  "metrics": {
+    "primary_metric": 0.211419,
+    "direction": "maximize",
+    "supplemental": null,
+    "metric_count": 1,
+    "metric_error": null
+  },
+  "plots": {},
+  "plots_by_cell": {},
+  "detected_packages": [],
+  "stderr": "OpenBLAS WARNING - could not determine the L2 cache size on this system, assuming 256k\nOpenBLAS WARNING - could not determine the L2 cache size on this system, assuming 256k",
+  "error": null,
+  "format_errors": []
+}

@@ -5530,5 +5530,36 @@
   "round14_verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
   "round9_catalog_changed": false,
   "pytest_passed": 279
+ },
+ "round15_gen2": {
+  "utc": "2026-12-17T10:13:59Z",
+  "status": "GLO30_GATE2_AUDIT_COMPLETE_AND_GEN2_24H_SEARCH_LAUNCHING",
+  "glo30_gate2_audit": {
+   "total_reaches": 18,
+   "loose_pass": 17,
+   "loose_pass_km": 22.4,
+   "strict_pass": 16,
+   "strict_pass_km": 21.53,
+   "falsified_strict": [
+    "R14 (Khajuwala-Anupgarh, TPI=+3.08m)",
+    "R06 (Chandan-Lathi, TPI=+2.34m, passes loose)"
+   ],
+   "audit_csv": "catalog/round15_glo30_gate2_audit.csv"
+  },
+  "kutch_domain_shift_key_d": {
+   "east_hh_dry1_d_bg": -1.9932,
+   "west_hh_dry1_d_bg": -0.4801,
+   "west_hv_monsoon_d_bg": -0.8028,
+   "west_tpi500_d_bg": -1.2682,
+   "west_tpi500_d_fp": -2.0828
+  },
+  "gen2_experiment_draft_id": "7260013705553772545",
+  "gen2_starter_score": 0.211419,
+  "gen2_trivial_score": 0.0,
+  "gen2_zero_nan_verified": true,
+  "round9_catalog_changed": false,
+  "record_path": "state/round15_gen2_record.json",
+  "pytest_passed": 283,
+  "pytest_skipped": 4
  }
 }

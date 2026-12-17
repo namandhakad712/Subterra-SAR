@@ -5,7 +5,7 @@
 - Finished (UTC): 2026-12-02T11:39:19Z
 - Software manifest SHA-256: `a82f9ca5233675b8519b205ebe4845ab771c46cb847911cdfbc3cf464e2aa7ca`
 - Random seed: 42
-- Tests: **279 passed / 279 collected** (`python -m pytest -v`, round 14; 4 local-OSM tests skipped when gitignored extract is absent)
+- Tests: **283 passed / 283 run** (`python -m pytest -v`, round 15 / gen-2; 4 local-OSM tests skipped when gitignored extract is absent)
 
 ## 1. Live-data ingestion telemetry (NASA CMR / ASF DAAC)
 
@@ -314,3 +314,15 @@ Round-10 limitations (recorded, not hidden):
 - Explicit caveats (`R14M1`–`R14M3`): Kutch Fold 1 (West) dropped `0.4579 -> 0.4013` (`PR-AUC = 0.1327`, `roc_vs_fp = 0.9332`); Candidate 463 physical gates (`HH <= -10.7 dB`, `|rho| <= 0.158`) and `>3.2% -> 2.60%` truncation align with verifier bounds followed by a 523-candidate plateau; NASA Earthdata L-band (`NISAR_L2_GCOV_V1`) remains excluded due to HTTP 401 (`depth_estimate_m = null`); independent SRTM/TanDEM-X DEM, optical, OSM, and GPR Gate 1–4 audits on `R01`–`R18` are pending.
 
 <!-- ROUND14:END -->
+
+<!-- ROUND15:BEGIN -->
+
+## Round 15 / Gen-2 — independent Copernicus GLO-30 Gate 2 audit & 10-channel multi-modal CD launch
+
+- Generated: 2026-12-17T10:13:59Z
+- Independent Copernicus DEM GLO-30 (30 m COG, 8 tiles `N24E069`..`N29E074`) Gate 2 topographic audit of Round-14 reaches `R01`–`R18` (`catalog/round15_glo30_gate2_audit.csv`): **17/18 loose pass (`22.40 km`; `slope <= 4.0°`, `TPI_500m <= +2.5 m`)**, **16/18 strict pass (`21.53 km`; `slope <= 3.5°`, `TPI_500m <= +2.0 m`)**; Pugal `R10`–`R13` in `-4.29` to `-5.14 m` depressions, Rawatsar `R15, R17, R18` in `-3.43` to `-3.87 m` troughs; Khajuwala `R14` (`TPI_500m = +3.08 m`) honestly falsified as an elevated ridge and `R06` (`+2.34 m`) fails strict Gate 2.
+- Kutch East (`C049`) vs. West (`C596`) float64 Cohen's *d* diagnosis (`outputs/figures/round15_fig1_kutch_domain_shift_polsar_dem.png`): dry-pass `HH_dry1` drops `-1.993 -> -0.480` across folds, whereas GLO-30 500 m TPI (`West d_bg = -1.268`, `d_fp = -2.083`), monsoon `HV` (`-0.803 / -2.027`), monsoon `HH` (`-0.707 / -2.387`), and Cloude–Pottier `alpha` restore sign-consistent separation.
+- Generation-2 10-channel zero-NaN multi-modal experiment (`experiments/round15_gen2_multimodal_cd/`, draft `7260013705553772545`, `LONG` 24-hour tier): anti-gaming chance-corrected worst-fold-anchored Gate 1+2 objective scores **`0.000000`** on trivial constant predictions and **`0.211419`** deterministically on the HistGBDT starter baseline (`cd_ready = true`), now in cloud pre-flight verification & launch.
+- Tiered invariants preserved: Round-9 `catalog/verified_anomalies.geojson` untouched at **6 features**; `depth_estimate_m = null` (NASA Earthdata L-band HTTP 401); Gate 1/3/4 remain required prior to catalog promotion.
+
+<!-- ROUND15:END -->

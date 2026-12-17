@@ -1,0 +1,12 @@
+{
+  "artifact": "outputs/figures/round15_fig1_kutch_domain_shift_polsar_dem.png",
+  "svg_companion": "outputs/figures/round15_fig1_kutch_domain_shift_polsar_dem.svg",
+  "description": "Kutch East (C049) vs West (C596) multi-modal Cohen d separability across NISAR S-band [C2], Cloude-Pottier alpha, and Copernicus GLO-30 topography",
+  "round": 15,
+  "mode": "live (ISRO Bhoonidhi NISAR S-band DHNA GCOV 3.22 GHz + Copernicus DEM GLO-30 30m COG)",
+  "seed": 42,
+  "synthetic": false,
+  "sha256": "c79057ee92393f78d19dd72372990f2bba3e4a8ec7844be6ffd238d96958644f",
+  "svg_sha256": "062b23273115954dbe183a719ed7410b970e3e7fd12da1d3da1cbbc55fc643df",
+  "utc": "2026-12-17T10:13:59Z"
+}

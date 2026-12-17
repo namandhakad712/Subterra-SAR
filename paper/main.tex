@@ -276,11 +276,45 @@ a 523-candidate plateau; and NASA Earthdata L-band (\texttt{NISAR\_L2\_GCOV\_V1}
 remained excluded by HTTP~401, leaving independent DEM/optical/OSM/GPR Gate~1--4
 corroboration and dual-band L$-$S burial-depth inversion for the next round.
 
+\paragraph{Round 15 (Generation-2): independent Copernicus GLO-30 Gate 2 falsification and multi-modal discovery architecture.}
+To audit \texttt{R01}--\texttt{R18} against an independent sensor modality and
+resolve caveats \texttt{R14M1}--\texttt{R14M2}, Round~15 co-registered eight
+official Copernicus DEM GLO-30 (\SI{30}{m} COG) tiles onto the exact
+\SI{20}{m} UTM corridor grids and computed full-precision Cohen's~$d$ channel
+separability across both Kutch folds. Independent Gate~2 topographic auditing
+(\texttt{catalog/round15\_glo30\_gate2\_audit.csv}) corroborated 17/18
+Round~14 reaches (\SI{22.40}{km}) under loose criteria (slope
+$\le \SI{4.0}{\degree}$, $\mathrm{TPI}_{500\mathrm{m}} \le +\SI{2.5}{m}$) and
+16/18 reaches (\SI{21.53}{km}) under strict valley ceilings (slope
+$\le \SI{3.5}{\degree}$, $\mathrm{TPI}_{500\mathrm{m}} \le +\SI{2.0}{m}$):
+all four Pugal--Ranjitpura reaches (\texttt{R10}--\texttt{R13}) occupy
+$-\SI{4.29}{m}$ to $-\SI{5.14}{m}$ troughs and three Rawatsar--Pallu reaches
+(\texttt{R15}, \texttt{R17}, \texttt{R18}) sit in $-\SI{3.43}{m}$ to
+$-\SI{3.87}{m}$ depressions, whereas Khajuwala--Anupgarh \texttt{R14}
+($\mathrm{TPI}_{500\mathrm{m}} = +\SI{3.08}{m}$) is falsified as an elevated
+ridge and Chandan--Lathi \texttt{R06} ($+\SI{2.34}{m}$) fails the strict
+ceiling. Across Kutch, dry-pass $\mathrm{HH}_{\mathrm{dry1}}$ separability
+drops from $d_{\mathrm{bg}} = -1.993$ (East \texttt{C049}) to $-0.480$
+(West \texttt{C596}), explaining Fold~1's decline, whereas GLO-30
+$\mathrm{TPI}_{500\mathrm{m}}$ ($d_{\mathrm{bg}} = -1.268$,
+$d_{\mathrm{fp}} = -2.083$), monsoon $\mathrm{HV}$ ($-0.803 / -2.027$),
+monsoon $\mathrm{HH}$ ($-0.707 / -2.387$), and Cloude--Pottier scattering
+angle~$\alpha$ preserve sign-consistent separation across both folds.
+Generation-2 (\texttt{experiments/round15\_gen2\_multimodal\_cd/}, draft
+experiment \texttt{7260013705553772545}) fuses all 10 zero-NaN NISAR S-band
+$[\mathbf{C}_2]$ and GLO-30 channels under a chance-corrected,
+worst-fold-anchored, continuous top-quantile unseen-T2 and multi-threshold
+($p \in \{0.40, 0.50, 0.60\}$) Gate~1+2 objective ($S_{\mathrm{gen2}} = 0.000000$
+for constant predictions; $0.211419$ for the multi-modal starter baseline) now
+entering a 24-hour evolutionary search. Round~9's six-feature catalog stays
+untouched and \texttt{depth\_estimate\_m} remains \texttt{null} pending NASA
+Earthdata L-band access.
+
 \section{Reproducibility}
 Every artifact carries a sidecar manifest (UTC timestamp, SHA-256, EPSG,
 random seed, granule IDs, package-version hash). The complete pipeline is
 re-run with \texttt{subterra-sar scan --target thar\_jaisalmer\_core}; the
-test suite (\texttt{pytest -v}) reports 279 passed (4 local-OSM skipped when gitignored extract is absent)
+test suite (\texttt{pytest -v}) reports 283 passed (4 local-OSM skipped when gitignored extract is absent)
 (\texttt{outputs/pytest\_report.txt}) and passes offline on synthetic radar
 tensors.
 

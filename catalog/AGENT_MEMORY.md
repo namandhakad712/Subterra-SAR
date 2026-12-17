@@ -6,6 +6,15 @@
 > ENTRIES ON KUTCH**; 8 same-pass fusion candidates MC-passed; Sahara
 > positive-control target live; 122/122 tests).
 
+## 0. ROUND 15 / GEN-2 (2026-12-17) — COPERNICUS GLO-30 GATE 2 AUDIT & MULTI-MODAL 24H CD LAUNCH
+
+| Item | Result |
+|---|---|
+| **1. Independent GLO-30 Gate 2 Audit of Round 14 (`R01`–`R18`)** | Co-registered 8 official Copernicus DEM GLO-30 30 m COG tiles (`N24E069`..`N29E074`) onto exact 20 m UTM grids: **17/18 reaches (`22.40 km`)** pass loose Gate 2 (`slope <= 4.0°`, `TPI_500m <= +2.5 m`) and **16/18 reaches (`21.53 km`)** pass strict valley ceilings (`slope <= 3.5°`, `TPI_500m <= +2.0 m`). All 4/4 Pugal–Ranjitpura reaches (`R10`–`R13`) sit in **-4.29 to -5.14 m** depressions; Rawatsar `R15, R17, R18` sit in **-3.43 to -3.87 m** troughs. Khajuwala `R14` (`TPI_500m = +3.08 m`) is **falsified as an elevated ridge**; Chandan–Lathi `R06` (`+2.34 m`) fails strict Gate 2. Archived in `catalog/round15_glo30_gate2_audit.csv`. |
+| **2. Kutch West Domain-Shift Physics (`R14M1` Diagnosis)** | Full float64 Cohen's *d* audit proves dry-pass `HH_dry1` collapses from `d_bg = -1.993` (East `C049`) to `-0.480` (West `C596`), whereas **GLO-30 TPI-500m (`West d_bg = -1.268`, `d_fp = -2.083`; East `-0.742`)**, **monsoon HV (`-0.803` / `-2.027`)**, **monsoon HH (`-0.707` / `-2.387`)**, and **Cloude–Pottier α** remain sign-consistent across both folds. |
+| **3. Zero-NaN Gen-2 Multi-Modal Dataset & Anti-Gaming CD Launch** | Built 10-channel NISAR S-band `[C2]` + GLO-30 dataset (`0` NaNs across all 11 float arrays; fixed 1-px complex NaN propagation `R15M1`; excluded swath-empty `orb041` dune orbit `R15M2`). Leak-proof, chance-corrected, worst-fold-anchored, multi-threshold (`0.40/0.50/0.60`) Gate 1+2 objective scores **`0.000000`** on trivial constant predictions and **`0.211419`** on the HistGBDT starter (`M_kutch_balanced = 0.2987`, `M_t2_continuous = 0.4017`, `M_curv_gate2 = 0.0333`, `P_hardneg = 0.9131`). Draft 24-hour CD experiment **`7260013705553772545`** is in background pre-flight verification & launch. |
+| **4. Invariants & Open Caveats** | Round-9 `catalog/verified_anomalies.geojson` untouched at **6 features**; `depth_estimate_m: null` (NASA Earthdata L-band HTTP 401); Gate 1 (OSM), Gate 3 (NDVI/SWIR), and Gate 4 (VLM/GPR) remain required before catalog promotion. Handoff: `HANDOFF_ROUND15_GEN2.md`. |
+
 ## 0. ROUND 14 (2026-12-15) — NISAR S-BAND EVOLUTIONARY DISCOVERY (986 CANDIDATES, 18 UNSEEN-T2 THAR REACHES)
 
 | Item | Result |

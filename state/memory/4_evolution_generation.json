@@ -19,7 +19,7 @@
     "required_recall": ">= 4/4 segments",
     "target": "sahara_selima_wadihowar -- lower Wadi Howar (documented mouth 30.741E/18.199N; Gala Abu Ahmed 30.949E/18.057N; Wikipedia/Wikidata + McCauley et al. 1986 + Pachur & Kroepelin 1987)"
   },
-  "generation": 2,
+  "generation": 3,
   "parent_rounds": [
     "round6",
     "round7",
@@ -29,7 +29,8 @@
     "round11",
     "round12",
     "round13",
-    "round14"
+    "round14",
+    "round15_gen2"
   ],
   "provenance": {
     "catalog_sha256": "a3f39ab2f2e2f477524048fe070eee8ffbba65db8d4f6396fefc831bfdf50e28",
@@ -72,5 +73,14 @@
     "kutch_fold1_skill": 0.4013,
     "round14_catalog_sha256": "008802588235db7a0c7ede6b1ee435c6531f9cb94043e3f3ce5f5fea7f5996a5",
     "promotion_status": "PENDING_INDEPENDENT_GATE4_AND_L_BAND_COREG"
+  },
+  "round15_gen2_multimodal_cd": {
+    "utc": "2026-12-17T10:13:59Z",
+    "draft_experiment_id": "7260013705553772545",
+    "status": "PREFLIGHT_VERIFYING_AND_LAUNCHING_24H_LONG",
+    "channels": 10,
+    "glo30_gate2_audit_of_r14": "17/18 loose (22.40 km), 16/18 strict (21.53 km), R14 falsified (+3.08 m TPI)",
+    "starter_score": 0.211419,
+    "trivial_constant_score": 0.0
   }
 }

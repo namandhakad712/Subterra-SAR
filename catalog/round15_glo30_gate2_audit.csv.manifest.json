@@ -1,0 +1,9 @@
+{
+  "artifact": "catalog/round15_glo30_gate2_audit.csv",
+  "round": 15,
+  "mode": "live (Copernicus DEM GLO-30 30m COG cross-audit of Round 14 R01-R18 reaches)",
+  "seed": 42,
+  "synthetic": false,
+  "sha256": "ce676fdf833dbacb82513b34d6175528a1ebac57866427adf1dfc62f81807ac8",
+  "utc": "2026-12-17T10:13:59Z"
+}
