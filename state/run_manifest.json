@@ -5511,5 +5511,24 @@
   },
   "kar2020": "DISK_BLOCKED",
   "catalog_changed": false
+ },
+ "round14": {
+  "utc": "2026-12-15T08:46:56Z",
+  "status": "SBAND_EVOLUTIONARY_DISCOVERY_COMPLETED (986 candidates evaluated across 24h cloud CD run experiments/1990379929065226241; Candidate 463 composite 0.622277 vs 0.415345 starter [+49.82%], replicated at 0.622206 locally [delta 0.000071] and 0.622277 by cloud Candidate 866) ; THAR_18_UNSEEN_T2_REACHES_DISCOVERED (18/26 verified reaches across all 5 Thar corridors totaling 23.55 km cloud / 23.42 km local vs 3/7 reaches / 2.91 km starter; 6x reaches, 8.1x length; hard-negative parabolic-dune penalty eliminated 0.5054 -> 1.0000 at 0.323% area / 0.91 km) ; TIERED_CATALOG_SEPARATION_PRESERVED (Round-9 catalog/verified_anomalies.geojson untouched at 6 features; Round-14 18 reaches archived in catalog/round14_sband_verified_reaches.geojson as SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4 with depth_estimate_m=null) ; CAVEATS_LOGGED (R14M1 Kutch Fold 1 West drop 0.4579->0.4013 PR-AUC=0.1327; R14M2 metric-aligned physical gates & 2.60% truncation guardrail + 523-candidate plateau; R14M3 NASA Earthdata L-band HTTP 401 exclusion & pending DEM/optical/OSM/GPR Gate 1-4 validation)",
+  "experiment_id": "experiments/1990379929065226241",
+  "total_candidates": 986,
+  "best_candidate_id": "463",
+  "starter_score": 0.415345,
+  "best_cloud_score": 0.622277,
+  "best_local_score": 0.622206,
+  "verified_reaches_total": 18,
+  "verified_km_cloud": 23.55,
+  "verified_km_local": 23.42,
+  "hardneg_penalty": 1.0,
+  "detector_module": "src/subterra_sar/discovery/sband_evolutionary.py",
+  "round14_catalog": "catalog/round14_sband_verified_reaches.geojson",
+  "round14_verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
+  "round9_catalog_changed": false,
+  "pytest_passed": 279
  }
 }

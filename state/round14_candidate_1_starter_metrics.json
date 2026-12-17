@@ -1,0 +1,122 @@
+{
+  "primary_metric": 0.415345,
+  "M_kutch_loco": 0.5444,
+  "M_t2_repro": 0.5816,
+  "M_curvilinear_discovery": 0.0771,
+  "hardneg_area_pct": 1.511,
+  "hardneg_cand_km": 4.89,
+  "hardneg_penalty": 0.5054,
+  "verified_reaches_total": 3,
+  "verified_km_total": 2.91,
+  "runtime_seconds": 7.33,
+  "kutch": {
+    "fold0": {
+      "pr_auc": 0.4847,
+      "roc_auc": 0.9189,
+      "roc_vs_fp": null,
+      "skill": 0.6308
+    },
+    "fold1": {
+      "pr_auc": 0.1654,
+      "roc_auc": 0.6831,
+      "roc_vs_fp": 0.9625,
+      "skill": 0.4579
+    }
+  },
+  "thar": {
+    "thar_jaisalmer_ne_gpr": {
+      "area_pct": 2.687,
+      "t2_repro": 0.6223,
+      "t2_contrast_db": 2.469,
+      "cand_reaches": 5,
+      "cand_km": 5.21,
+      "verified_reaches": 1,
+      "verified_km": 1.25,
+      "curv_score": 0.212
+    },
+    "thar_chandan_lathi": {
+      "area_pct": 2.005,
+      "t2_repro": 0.7081,
+      "t2_contrast_db": 2.438,
+      "cand_reaches": 2,
+      "cand_km": 1.66,
+      "verified_reaches": 2,
+      "verified_km": 1.66,
+      "curv_score": 0.4917
+    },
+    "thar_pugal_ranjitpura": {
+      "area_pct": 0.04,
+      "t2_repro": 0.1238,
+      "t2_contrast_db": 1.195,
+      "cand_reaches": 0,
+      "cand_km": 0,
+      "verified_reaches": 0,
+      "verified_km": 0.0,
+      "curv_score": 0.0
+    },
+    "thar_khajuwala_anupgarh": {
+      "area_pct": 1.004,
+      "t2_repro": 0.715,
+      "t2_contrast_db": 2.953,
+      "cand_reaches": 0,
+      "cand_km": 0,
+      "verified_reaches": 0,
+      "verified_km": 0.0,
+      "curv_score": 0.0
+    },
+    "thar_rawatsar_pallu": {
+      "area_pct": 0.901,
+      "t2_repro": 0.6978,
+      "t2_contrast_db": 1.711,
+      "cand_reaches": 0,
+      "cand_km": 0,
+      "verified_reaches": 0,
+      "verified_km": 0.0,
+      "curv_score": 0.0
+    }
+  },
+  "verified_reaches": [
+    {
+      "corridor": "thar_jaisalmer_ne_gpr",
+      "len_km": 1.25,
+      "si": 1.17,
+      "mid_lon_lat": [
+        71.04424,
+        27.04162
+      ],
+      "prom_t2_db": 3.62,
+      "both_sh_frac": 1.0,
+      "stab_12d_frac": 0.82,
+      "hh_t2_db": -13.48,
+      "rho_t2": 0.148
+    },
+    {
+      "corridor": "thar_chandan_lathi",
+      "len_km": 0.86,
+      "si": 1.68,
+      "mid_lon_lat": [
+        71.33892,
+        27.03125
+      ],
+      "prom_t2_db": 1.34,
+      "both_sh_frac": 0.82,
+      "stab_12d_frac": 0.82,
+      "hh_t2_db": -15.87,
+      "rho_t2": 0.132
+    },
+    {
+      "corridor": "thar_chandan_lathi",
+      "len_km": 0.8,
+      "si": 1.29,
+      "mid_lon_lat": [
+        71.34799,
+        27.02154
+      ],
+      "prom_t2_db": 2.13,
+      "both_sh_frac": 1.0,
+      "stab_12d_frac": 0.82,
+      "hh_t2_db": -16.25,
+      "rho_t2": 0.151
+    }
+  ]
+}

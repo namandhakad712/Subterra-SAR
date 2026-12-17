@@ -6,6 +6,16 @@
 > ENTRIES ON KUTCH**; 8 same-pass fusion candidates MC-passed; Sahara
 > positive-control target live; 122/122 tests).
 
+## 0. ROUND 14 (2026-12-15) — NISAR S-BAND EVOLUTIONARY DISCOVERY (986 CANDIDATES, 18 UNSEEN-T2 THAR REACHES)
+
+| Item | Result |
+|---|---|
+| **1. 24-hour Cloud CD Run (`experiments/1990379929065226241`)** | **986 candidates** evaluated (`762` completed, `222` failed, `2` cancelled; `260` beat starter) on 100% real ISRO Bhoonidhi NISAR S-band (`3.22 GHz`, `DHNA` dual-pol GCOV 12-day repeat) cubes across Kutch + 5 Thar corridors. Winner **Candidate 463** reached **0.622277** (+49.82% vs starter `0.415345`), deterministically replicated in cloud by **Candidate 866** (`0.622277`) and locally at **0.622206** (`Δ = 0.000071`). Winning 10-step lineage: `1 -> 14 -> 27 -> 42 -> 48 -> 92 -> 174 -> 412 -> 439 -> 463`. |
+| **2. Blind Unseen-T2 Thar Breakthrough** | Strictly withheld 12-day repeat pass T2 verified **18/26 reaches (23.55 km cloud / 23.42 km local)** vs starter **3/7 (2.91 km)** — **6.0x** reaches, **8.1x** length (`M_curvilinear_discovery: 0.0771 -> 0.6272`; `M_t2_repro: 0.5816 -> 0.6853`): Jaisalmer-NE GPR `3/3` (`3.65 km`, `2.492 dB`), Chandan–Lathi `6/12` (`7.22 km`), Pugal–Ranjitpura `4/4` (`4.09 km` from 0), Khajuwala–Anupgarh `1/2` (`1.02 km` from 0), Rawatsar–Pallu `4/5` (`7.56 km` from 0). |
+| **3. Hard-Negative Elimination** | Parabolic-dune / road control dropped from `1.511%` (`4.89 km`, penalty `0.5054`) to `0.323%` (`0.91 km`, penalty **`1.0000`**), completely removing the starter's 49.5% penalty. |
+| **4. Production Code, Catalog & 4-Tier Memory** | Exported `src/subterra_sar/discovery/sband_evolutionary.py` (37 features + pure-NumPy fallback), archived `experiments/round14_sband_cd/` (incl. `analysis_report.html`), published 18 reaches separately in `catalog/round14_sband_verified_reaches.{geojson,csv}` (`SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4`, `depth_estimate_m: null`) while keeping Round-9 `catalog/verified_anomalies.geojson` untouched at **6 features**, added 8 SHA-256-manifested figures (`round14_fig1..8`), and updated all 4 tiers of `state/memory/` (`generation: 2`, `R14M1`–`R14M3`). |
+| **5. Honest Caveats (`R14M1`–`R14M3`)** | **R14M1:** Kutch Fold 1 (West) dropped `0.4579 -> 0.4013` (`PR-AUC 0.1327`, `roc_vs_fp 0.9332`). **R14M2:** Physical gates (`HH <= -10.7 dB`, `|rho| <= 0.158`) and `>3.2% -> 2.60%` truncation align with verifier bounds; 523 post-463 candidates plateaued. **R14M3:** NASA Earthdata L-band HTTP 401 (`depth_estimate_m: null`); independent DEM/optical/OSM/GPR Gate 1–4 checks on `R01`–`R18` pending. |
+
 ## 0. ROUND 8 (2026-11-30 evening) — WHAT HAPPENED (read this first)
 
 User's surgical fix directive (visual audit: ~50 km sinuous channel visible

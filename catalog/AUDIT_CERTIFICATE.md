@@ -5,7 +5,7 @@
 - Finished (UTC): 2026-12-02T11:39:19Z
 - Software manifest SHA-256: `a82f9ca5233675b8519b205ebe4845ab771c46cb847911cdfbc3cf464e2aa7ca`
 - Random seed: 42
-- Tests: **277 passed / 277 collected** (`python -m pytest -q`, round 13)
+- Tests: **279 passed / 279 collected** (`python -m pytest -v`, round 14; 4 local-OSM tests skipped when gitignored extract is absent)
 
 ## 1. Live-data ingestion telemetry (NASA CMR / ASF DAAC)
 
@@ -299,3 +299,18 @@ Round-10 limitations (recorded, not hidden):
 - The round-6 credential/blocked header was replaced with the current credential state and the exact test count.
 
 <!-- ROUND13:END -->
+
+<!-- ROUND14:BEGIN -->
+
+## Round 14 — NISAR S-band evolutionary curvilinear discovery (986 candidates, 18 unseen-T2 Thar reaches)
+
+- Generated: 2026-12-15T08:46:56Z
+- Cloud experiment: `experiments/1990379929065226241` (`986` evaluated candidates: `762` completed, `222` failed, `2` cancelled; `260` beat starter).
+- Composite score: **0.415345** (Candidate 1 starter) -> **0.622277** (Candidate 463 cloud, **+49.82%**; deterministically replicated by cloud Candidate 866 at `0.622277` and independently locally at **0.622206**, delta `0.000071`).
+- Blind unseen-T2 Thar discoveries (12-day repeat pass strictly withheld during inference): **3/7** reaches (**2.91 km**) -> **18/26** reaches (**23.55 km** cloud / **23.42 km** local; **6.0x** reaches, **8.1x** length; `M_curvilinear_discovery`: `0.0771` -> `0.6272`; `M_t2_repro`: `0.5816` -> `0.6853`).
+- Parabolic-dune / road hard-negative control: area `1.511%` (`4.89 km`, penalty `0.5054`) -> `0.323%` (`0.91 km`, penalty **`1.0000`**, 49.5% starter penalty eliminated).
+- Tiered catalog separation preserved: Round-9 `catalog/verified_anomalies.geojson` stays untouched at **6 features**; Round-14 reaches `R01`–`R18` are archived separately in `catalog/round14_sband_verified_reaches.geojson` with `verification_tier = SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4` and `depth_estimate_m = null`.
+- Production module & archive: `src/subterra_sar/discovery/sband_evolutionary.py`, `experiments/round14_sband_cd/` (incl. `analysis_report.html` and `candidates_all_986.csv`), `outputs/figures/round14_fig1_*`..`round14_fig8_*` with SHA-256 sidecars, and 4-tier memory store updated (`generation = 2`).
+- Explicit caveats (`R14M1`–`R14M3`): Kutch Fold 1 (West) dropped `0.4579 -> 0.4013` (`PR-AUC = 0.1327`, `roc_vs_fp = 0.9332`); Candidate 463 physical gates (`HH <= -10.7 dB`, `|rho| <= 0.158`) and `>3.2% -> 2.60%` truncation align with verifier bounds followed by a 523-candidate plateau; NASA Earthdata L-band (`NISAR_L2_GCOV_V1`) remains excluded due to HTTP 401 (`depth_estimate_m = null`); independent SRTM/TanDEM-X DEM, optical, OSM, and GPR Gate 1–4 audits on `R01`–`R18` are pending.
+
+<!-- ROUND14:END -->

@@ -1,0 +1,815 @@
+{
+  "type": "FeatureCollection",
+  "name": "round14_sband_verified_reaches",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "metadata": {
+    "round": 14,
+    "generated_utc": "2026-12-15T08:30:35Z",
+    "experiment_id": "experiments/1990379929065226241",
+    "candidate_id": 463,
+    "n_reaches": 18,
+    "total_length_km_local_catalog": 23.42,
+    "total_length_km_cloud": 23.55,
+    "verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
+    "note": "Separate from Round 9 catalog/verified_anomalies.geojson (6 L-only Gate 1-4 + MC features) until independent Gate 1-4 / optical / DEM / GPR verification completes."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "round14-R01",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            71.04991,
+            27.09307
+          ],
+          [
+            71.04706,
+            27.09699
+          ],
+          [
+            71.04233,
+            27.09805
+          ]
+        ]
+      },
+      "properties": {
+        "reach_id": "R01",
+        "corridor": "thar_jaisalmer_ne_gpr",
+        "length_km": 1.11,
+        "sinuosity_index": 1.19,
+        "t2_prominence_db": 2.84,
+        "both_shoulder_frac": 1.0,
+        "stability_12d_frac": 0.83,
+        "hh_t2_db": -15.21,
+        "rho_t2": 0.154,
+        "sensor": "ISRO Bhoonidhi NISAR S-band 3.22 GHz DHNA GCOV (20 m)",
+        "experiment_id": "experiments/1990379929065226241",
+        "candidate_id": 463,
+        "verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
+        "depth_estimate_m": null,
+        "depth_inversion_status": "L_BAND_UNAVAILABLE_HTTP_401",
+        "independent_validation_pending": [
+          "SRTM/TanDEM-X/GLO-30 micro-topography",
+          "Sentinel-2/historical optical imagery",
+          "Local OSM + 3-yr NDVI + Gate 1-4 audit",
+          "Published GPR transects"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "round14-R02",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            71.02978,
+            27.08398
+          ],
+          [
+            71.02507,
+            27.08558
+          ],
+          [
+            71.02135,
+            27.08608
+          ]
+        ]
+      },
+      "properties": {
+        "reach_id": "R02",
+        "corridor": "thar_jaisalmer_ne_gpr",
+        "length_km": 1.06,
+        "sinuosity_index": 1.22,
+        "t2_prominence_db": 2.29,
+        "both_shoulder_frac": 0.69,
+        "stability_12d_frac": 0.69,
+        "hh_t2_db": -15.07,
+        "rho_t2": 0.123,
+        "sensor": "ISRO Bhoonidhi NISAR S-band 3.22 GHz DHNA GCOV (20 m)",
+        "experiment_id": "experiments/1990379929065226241",
+        "candidate_id": 463,
+        "verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
+        "depth_estimate_m": null,
+        "depth_inversion_status": "L_BAND_UNAVAILABLE_HTTP_401",
+        "independent_validation_pending": [
+          "SRTM/TanDEM-X/GLO-30 micro-topography",
+          "Sentinel-2/historical optical imagery",
+          "Local OSM + 3-yr NDVI + Gate 1-4 audit",
+          "Published GPR transects"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "round14-R03",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            71.075,
+            27.06491
+          ],
+          [
+            71.07883,
+            27.06999
+          ],
+          [
+            71.0852,
+            27.07143
+          ]
+        ]
+      },
+      "properties": {
+        "reach_id": "R03",
+        "corridor": "thar_jaisalmer_ne_gpr",
+        "length_km": 1.48,
+        "sinuosity_index": 1.19,
+        "t2_prominence_db": 3.16,
+        "both_shoulder_frac": 0.85,
+        "stability_12d_frac": 0.7,
+        "hh_t2_db": -14.94,
+        "rho_t2": 0.109,
+        "sensor": "ISRO Bhoonidhi NISAR S-band 3.22 GHz DHNA GCOV (20 m)",
+        "experiment_id": "experiments/1990379929065226241",
+        "candidate_id": 463,
+        "verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
+        "depth_estimate_m": null,
+        "depth_inversion_status": "L_BAND_UNAVAILABLE_HTTP_401",
+        "independent_validation_pending": [
+          "SRTM/TanDEM-X/GLO-30 micro-topography",
+          "Sentinel-2/historical optical imagery",
+          "Local OSM + 3-yr NDVI + Gate 1-4 audit",
+          "Published GPR transects"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "round14-R04",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            71.33737,
+            27.02957
+          ],
+          [
+            71.34022,
+            27.03574
+          ],
+          [
+            71.34719,
+            27.03662
+          ]
+        ]
+      },
+      "properties": {
+        "reach_id": "R04",
+        "corridor": "thar_chandan_lathi",
+        "length_km": 1.66,
+        "sinuosity_index": 1.33,
+        "t2_prominence_db": 1.63,
+        "both_shoulder_frac": 0.65,
+        "stability_12d_frac": 0.87,
+        "hh_t2_db": -15.86,
+        "rho_t2": 0.117,
+        "sensor": "ISRO Bhoonidhi NISAR S-band 3.22 GHz DHNA GCOV (20 m)",
+        "experiment_id": "experiments/1990379929065226241",
+        "candidate_id": 463,
+        "verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
+        "depth_estimate_m": null,
+        "depth_inversion_status": "L_BAND_UNAVAILABLE_HTTP_401",
+        "independent_validation_pending": [
+          "SRTM/TanDEM-X/GLO-30 micro-topography",
+          "Sentinel-2/historical optical imagery",
+          "Local OSM + 3-yr NDVI + Gate 1-4 audit",
+          "Published GPR transects"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "round14-R05",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            71.34405,
+            27.02151
+          ],
+          [
+            71.34878,
+            27.0208
+          ],
+          [
+            71.35234,
+            27.02264
+          ]
+        ]
+      },
+      "properties": {
+        "reach_id": "R05",
+        "corridor": "thar_chandan_lathi",
+        "length_km": 1.06,
+        "sinuosity_index": 1.28,
+        "t2_prominence_db": 1.98,
+        "both_shoulder_frac": 0.73,
+        "stability_12d_frac": 0.73,
+        "hh_t2_db": -15.8,
+        "rho_t2": 0.15,
+        "sensor": "ISRO Bhoonidhi NISAR S-band 3.22 GHz DHNA GCOV (20 m)",
+        "experiment_id": "experiments/1990379929065226241",
+        "candidate_id": 463,
+        "verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
+        "depth_estimate_m": null,
+        "depth_inversion_status": "L_BAND_UNAVAILABLE_HTTP_401",
+        "independent_validation_pending": [
+          "SRTM/TanDEM-X/GLO-30 micro-topography",
+          "Sentinel-2/historical optical imagery",
+          "Local OSM + 3-yr NDVI + Gate 1-4 audit",
+          "Published GPR transects"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "round14-R06",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            71.28576,
+            27.01904
+          ],
+          [
+            71.28207,
+            27.02064
+          ],
+          [
+            71.27856,
+            27.02187
+          ]
+        ]
+      },
+      "properties": {
+        "reach_id": "R06",
+        "corridor": "thar_chandan_lathi",
+        "length_km": 0.87,
+        "sinuosity_index": 1.12,
+        "t2_prominence_db": 1.73,
+        "both_shoulder_frac": 0.82,
+        "stability_12d_frac": 0.82,
+        "hh_t2_db": -14.27,
+        "rho_t2": 0.143,
+        "sensor": "ISRO Bhoonidhi NISAR S-band 3.22 GHz DHNA GCOV (20 m)",
+        "experiment_id": "experiments/1990379929065226241",
+        "candidate_id": 463,
+        "verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
+        "depth_estimate_m": null,
+        "depth_inversion_status": "L_BAND_UNAVAILABLE_HTTP_401",
+        "independent_validation_pending": [
+          "SRTM/TanDEM-X/GLO-30 micro-topography",
+          "Sentinel-2/historical optical imagery",
+          "Local OSM + 3-yr NDVI + Gate 1-4 audit",
+          "Published GPR transects"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "round14-R07",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            71.30259,
+            27.01389
+          ],
+          [
+            71.30401,
+            27.00963
+          ],
+          [
+            71.30041,
+            27.00581
+          ]
+        ]
+      },
+      "properties": {
+        "reach_id": "R07",
+        "corridor": "thar_chandan_lathi",
+        "length_km": 1.16,
+        "sinuosity_index": 1.25,
+        "t2_prominence_db": 2.49,
+        "both_shoulder_frac": 0.87,
+        "stability_12d_frac": 0.67,
+        "hh_t2_db": -14.85,
+        "rho_t2": 0.111,
+        "sensor": "ISRO Bhoonidhi NISAR S-band 3.22 GHz DHNA GCOV (20 m)",
+        "experiment_id": "experiments/1990379929065226241",
+        "candidate_id": 463,
+        "verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
+        "depth_estimate_m": null,
+        "depth_inversion_status": "L_BAND_UNAVAILABLE_HTTP_401",
+        "independent_validation_pending": [
+          "SRTM/TanDEM-X/GLO-30 micro-topography",
+          "Sentinel-2/historical optical imagery",
+          "Local OSM + 3-yr NDVI + Gate 1-4 audit",
+          "Published GPR transects"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "round14-R08",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            71.34007,
+            27.00443
+          ],
+          [
+            71.33458,
+            27.0066
+          ],
+          [
+            71.33014,
+            27.01109
+          ]
+        ]
+      },
+      "properties": {
+        "reach_id": "R08",
+        "corridor": "thar_chandan_lathi",
+        "length_km": 1.5,
+        "sinuosity_index": 1.21,
+        "t2_prominence_db": 1.89,
+        "both_shoulder_frac": 0.67,
+        "stability_12d_frac": 0.67,
+        "hh_t2_db": -14.86,
+        "rho_t2": 0.132,
+        "sensor": "ISRO Bhoonidhi NISAR S-band 3.22 GHz DHNA GCOV (20 m)",
+        "experiment_id": "experiments/1990379929065226241",
+        "candidate_id": 463,
+        "verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
+        "depth_estimate_m": null,
+        "depth_inversion_status": "L_BAND_UNAVAILABLE_HTTP_401",
+        "independent_validation_pending": [
+          "SRTM/TanDEM-X/GLO-30 micro-topography",
+          "Sentinel-2/historical optical imagery",
+          "Local OSM + 3-yr NDVI + Gate 1-4 audit",
+          "Published GPR transects"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "round14-R09",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            71.28547,
+            27.00443
+          ],
+          [
+            71.28238,
+            27.00619
+          ],
+          [
+            71.27929,
+            27.00796
+          ]
+        ]
+      },
+      "properties": {
+        "reach_id": "R09",
+        "corridor": "thar_chandan_lathi",
+        "length_km": 0.87,
+        "sinuosity_index": 1.2,
+        "t2_prominence_db": 2.6,
+        "both_shoulder_frac": 0.91,
+        "stability_12d_frac": 0.91,
+        "hh_t2_db": -15.47,
+        "rho_t2": 0.119,
+        "sensor": "ISRO Bhoonidhi NISAR S-band 3.22 GHz DHNA GCOV (20 m)",
+        "experiment_id": "experiments/1990379929065226241",
+        "candidate_id": 463,
+        "verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
+        "depth_estimate_m": null,
+        "depth_inversion_status": "L_BAND_UNAVAILABLE_HTTP_401",
+        "independent_validation_pending": [
+          "SRTM/TanDEM-X/GLO-30 micro-topography",
+          "Sentinel-2/historical optical imagery",
+          "Local OSM + 3-yr NDVI + Gate 1-4 audit",
+          "Published GPR transects"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "round14-R10",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            71.93316,
+            28.43445
+          ],
+          [
+            71.9297,
+            28.43085
+          ],
+          [
+            71.92664,
+            28.42708
+          ]
+        ]
+      },
+      "properties": {
+        "reach_id": "R10",
+        "corridor": "thar_pugal_ranjitpura",
+        "length_km": 1.13,
+        "sinuosity_index": 1.09,
+        "t2_prominence_db": 1.02,
+        "both_shoulder_frac": 0.71,
+        "stability_12d_frac": 0.71,
+        "hh_t2_db": -14.14,
+        "rho_t2": 0.121,
+        "sensor": "ISRO Bhoonidhi NISAR S-band 3.22 GHz DHNA GCOV (20 m)",
+        "experiment_id": "experiments/1990379929065226241",
+        "candidate_id": 463,
+        "verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
+        "depth_estimate_m": null,
+        "depth_inversion_status": "L_BAND_UNAVAILABLE_HTTP_401",
+        "independent_validation_pending": [
+          "SRTM/TanDEM-X/GLO-30 micro-topography",
+          "Sentinel-2/historical optical imagery",
+          "Local OSM + 3-yr NDVI + Gate 1-4 audit",
+          "Published GPR transects"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "round14-R11",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            72.0179,
+            28.43272
+          ],
+          [
+            72.02091,
+            28.43107
+          ],
+          [
+            72.0245,
+            28.43052
+          ]
+        ]
+      },
+      "properties": {
+        "reach_id": "R11",
+        "corridor": "thar_pugal_ranjitpura",
+        "length_km": 1.12,
+        "sinuosity_index": 1.62,
+        "t2_prominence_db": 0.9,
+        "both_shoulder_frac": 0.77,
+        "stability_12d_frac": 0.85,
+        "hh_t2_db": -13.99,
+        "rho_t2": 0.109,
+        "sensor": "ISRO Bhoonidhi NISAR S-band 3.22 GHz DHNA GCOV (20 m)",
+        "experiment_id": "experiments/1990379929065226241",
+        "candidate_id": 463,
+        "verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
+        "depth_estimate_m": null,
+        "depth_inversion_status": "L_BAND_UNAVAILABLE_HTTP_401",
+        "independent_validation_pending": [
+          "SRTM/TanDEM-X/GLO-30 micro-topography",
+          "Sentinel-2/historical optical imagery",
+          "Local OSM + 3-yr NDVI + Gate 1-4 audit",
+          "Published GPR transects"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "round14-R12",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            71.92956,
+            28.36834
+          ],
+          [
+            71.93019,
+            28.37133
+          ],
+          [
+            71.93396,
+            28.37133
+          ]
+        ]
+      },
+      "properties": {
+        "reach_id": "R12",
+        "corridor": "thar_pugal_ranjitpura",
+        "length_km": 0.86,
+        "sinuosity_index": 1.59,
+        "t2_prominence_db": 1.52,
+        "both_shoulder_frac": 0.75,
+        "stability_12d_frac": 0.83,
+        "hh_t2_db": -14.56,
+        "rho_t2": 0.144,
+        "sensor": "ISRO Bhoonidhi NISAR S-band 3.22 GHz DHNA GCOV (20 m)",
+        "experiment_id": "experiments/1990379929065226241",
+        "candidate_id": 463,
+        "verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
+        "depth_estimate_m": null,
+        "depth_inversion_status": "L_BAND_UNAVAILABLE_HTTP_401",
+        "independent_validation_pending": [
+          "SRTM/TanDEM-X/GLO-30 micro-topography",
+          "Sentinel-2/historical optical imagery",
+          "Local OSM + 3-yr NDVI + Gate 1-4 audit",
+          "Published GPR transects"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "round14-R13",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            71.93563,
+            28.3701
+          ],
+          [
+            71.93785,
+            28.36753
+          ],
+          [
+            71.93454,
+            28.36538
+          ]
+        ]
+      },
+      "properties": {
+        "reach_id": "R13",
+        "corridor": "thar_pugal_ranjitpura",
+        "length_km": 0.96,
+        "sinuosity_index": 1.79,
+        "t2_prominence_db": 1.12,
+        "both_shoulder_frac": 0.62,
+        "stability_12d_frac": 0.92,
+        "hh_t2_db": -14.39,
+        "rho_t2": 0.112,
+        "sensor": "ISRO Bhoonidhi NISAR S-band 3.22 GHz DHNA GCOV (20 m)",
+        "experiment_id": "experiments/1990379929065226241",
+        "candidate_id": 463,
+        "verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
+        "depth_estimate_m": null,
+        "depth_inversion_status": "L_BAND_UNAVAILABLE_HTTP_401",
+        "independent_validation_pending": [
+          "SRTM/TanDEM-X/GLO-30 micro-topography",
+          "Sentinel-2/historical optical imagery",
+          "Local OSM + 3-yr NDVI + Gate 1-4 audit",
+          "Published GPR transects"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "round14-R14",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            72.78614,
+            28.84476
+          ],
+          [
+            72.7851,
+            28.8405
+          ],
+          [
+            72.78632,
+            28.83628
+          ]
+        ]
+      },
+      "properties": {
+        "reach_id": "R14",
+        "corridor": "thar_khajuwala_anupgarh",
+        "length_km": 1.02,
+        "sinuosity_index": 1.09,
+        "t2_prominence_db": 2.65,
+        "both_shoulder_frac": 0.8,
+        "stability_12d_frac": 0.67,
+        "hh_t2_db": -15.01,
+        "rho_t2": 0.146,
+        "sensor": "ISRO Bhoonidhi NISAR S-band 3.22 GHz DHNA GCOV (20 m)",
+        "experiment_id": "experiments/1990379929065226241",
+        "candidate_id": 463,
+        "verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
+        "depth_estimate_m": null,
+        "depth_inversion_status": "L_BAND_UNAVAILABLE_HTTP_401",
+        "independent_validation_pending": [
+          "SRTM/TanDEM-X/GLO-30 micro-topography",
+          "Sentinel-2/historical optical imagery",
+          "Local OSM + 3-yr NDVI + Gate 1-4 audit",
+          "Published GPR transects"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "round14-R15",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.11984,
+            29.15646
+          ],
+          [
+            74.12388,
+            29.15296
+          ],
+          [
+            74.12976,
+            29.15092
+          ]
+        ]
+      },
+      "properties": {
+        "reach_id": "R15",
+        "corridor": "thar_rawatsar_pallu",
+        "length_km": 1.38,
+        "sinuosity_index": 1.21,
+        "t2_prominence_db": 1.72,
+        "both_shoulder_frac": 0.84,
+        "stability_12d_frac": 0.79,
+        "hh_t2_db": -14.38,
+        "rho_t2": 0.14,
+        "sensor": "ISRO Bhoonidhi NISAR S-band 3.22 GHz DHNA GCOV (20 m)",
+        "experiment_id": "experiments/1990379929065226241",
+        "candidate_id": 463,
+        "verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
+        "depth_estimate_m": null,
+        "depth_inversion_status": "L_BAND_UNAVAILABLE_HTTP_401",
+        "independent_validation_pending": [
+          "SRTM/TanDEM-X/GLO-30 micro-topography",
+          "Sentinel-2/historical optical imagery",
+          "Local OSM + 3-yr NDVI + Gate 1-4 audit",
+          "Published GPR transects"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "round14-R16",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.12331,
+            29.13499
+          ],
+          [
+            74.11813,
+            29.12765
+          ],
+          [
+            74.12653,
+            29.11841
+          ]
+        ]
+      },
+      "properties": {
+        "reach_id": "R16",
+        "corridor": "thar_rawatsar_pallu",
+        "length_km": 2.88,
+        "sinuosity_index": 1.54,
+        "t2_prominence_db": 1.02,
+        "both_shoulder_frac": 0.62,
+        "stability_12d_frac": 0.68,
+        "hh_t2_db": -12.78,
+        "rho_t2": 0.12,
+        "sensor": "ISRO Bhoonidhi NISAR S-band 3.22 GHz DHNA GCOV (20 m)",
+        "experiment_id": "experiments/1990379929065226241",
+        "candidate_id": 463,
+        "verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
+        "depth_estimate_m": null,
+        "depth_inversion_status": "L_BAND_UNAVAILABLE_HTTP_401",
+        "independent_validation_pending": [
+          "SRTM/TanDEM-X/GLO-30 micro-topography",
+          "Sentinel-2/historical optical imagery",
+          "Local OSM + 3-yr NDVI + Gate 1-4 audit",
+          "Published GPR transects"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "round14-R17",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.12323,
+            29.09583
+          ],
+          [
+            74.11884,
+            29.09318
+          ],
+          [
+            74.12125,
+            29.08715
+          ]
+        ]
+      },
+      "properties": {
+        "reach_id": "R17",
+        "corridor": "thar_rawatsar_pallu",
+        "length_km": 1.56,
+        "sinuosity_index": 1.59,
+        "t2_prominence_db": 1.3,
+        "both_shoulder_frac": 0.59,
+        "stability_12d_frac": 0.68,
+        "hh_t2_db": -13.74,
+        "rho_t2": 0.158,
+        "sensor": "ISRO Bhoonidhi NISAR S-band 3.22 GHz DHNA GCOV (20 m)",
+        "experiment_id": "experiments/1990379929065226241",
+        "candidate_id": 463,
+        "verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
+        "depth_estimate_m": null,
+        "depth_inversion_status": "L_BAND_UNAVAILABLE_HTTP_401",
+        "independent_validation_pending": [
+          "SRTM/TanDEM-X/GLO-30 micro-topography",
+          "Sentinel-2/historical optical imagery",
+          "Local OSM + 3-yr NDVI + Gate 1-4 audit",
+          "Published GPR transects"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "round14-R18",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.14502,
+            29.07088
+          ],
+          [
+            74.15146,
+            29.0748
+          ],
+          [
+            74.15694,
+            29.07005
+          ]
+        ]
+      },
+      "properties": {
+        "reach_id": "R18",
+        "corridor": "thar_rawatsar_pallu",
+        "length_km": 1.74,
+        "sinuosity_index": 1.5,
+        "t2_prominence_db": 3.26,
+        "both_shoulder_frac": 0.67,
+        "stability_12d_frac": 0.75,
+        "hh_t2_db": -13.79,
+        "rho_t2": 0.129,
+        "sensor": "ISRO Bhoonidhi NISAR S-band 3.22 GHz DHNA GCOV (20 m)",
+        "experiment_id": "experiments/1990379929065226241",
+        "candidate_id": 463,
+        "verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
+        "depth_estimate_m": null,
+        "depth_inversion_status": "L_BAND_UNAVAILABLE_HTTP_401",
+        "independent_validation_pending": [
+          "SRTM/TanDEM-X/GLO-30 micro-topography",
+          "Sentinel-2/historical optical imagery",
+          "Local OSM + 3-yr NDVI + Gate 1-4 audit",
+          "Published GPR transects"
+        ]
+      }
+    }
+  ]
+}

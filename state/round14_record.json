@@ -1,0 +1,113 @@
+{
+ "catalogs": {
+  "depth_estimate_m": null,
+  "round14_sband_reaches_count": 18,
+  "round14_sband_reaches_path": "catalog/round14_sband_verified_reaches.geojson",
+  "round14_sband_reaches_sha256": "008802588235db7a0c7ede6b1ee435c6531f9cb94043e3f3ce5f5fea7f5996a5",
+  "round14_verification_tier": "SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4",
+  "round9_catalog_changed": false,
+  "round9_verified_anomalies_count": 6,
+  "round9_verified_anomalies_path": "catalog/verified_anomalies.geojson",
+  "round9_verified_anomalies_sha256": "29e237a30675390e3dfb6fcc61fc85a24098b869536a281ae15ba24f0fd1f4f9"
+ },
+ "caveats_open": [
+  "R14M1: Kutch Fold 1 (West) skill dropped 0.4579 -> 0.4013 (PR-AUC 0.1327, ROC-AUC 0.6455) despite roc_vs_fp=0.9332.",
+  "R14M2: Candidate 463 physical gates (HH<=-10.7 dB, |rho|<=0.158) and >3.2%->2.60% truncation guardrail align with the unseen-T2 verifier cutoffs; 523 subsequent candidates plateaued without beating 0.622277.",
+  "R14M3: NASA Earthdata L-band (NISAR_L2_GCOV_V1) excluded due to HTTP 401 authentication rejection (depth_estimate_m remains null); DEM/optical/OSM/GPR Gate 1-4 corroboration of R01-R18 is pending."
+ ],
+ "code_and_artifacts": {
+  "detector_module": "src/subterra_sar/discovery/sband_evolutionary.py",
+  "experiment_archive": "experiments/round14_sband_cd/",
+  "figures": [
+   "outputs/figures/round14_fig1_corridor_gallery_hh_depol_seas.png",
+   "outputs/figures/round14_fig2_kutch_polarimetric_separation.png",
+   "outputs/figures/round14_fig3_thar_temporal_stability_and_spectra.png",
+   "outputs/figures/round14_fig4_multimodal_curvilinear_discovery.png",
+   "outputs/figures/round14_fig5_rawatsar_and_round10_hardneg.png",
+   "outputs/figures/round14_fig6_thar_verified_paleochannels_cand463.png",
+   "outputs/figures/round14_fig7_starter_vs_cand463_comparison.png",
+   "outputs/figures/round14_fig8_evolutionary_trajectory_986.png"
+  ],
+  "handoff_doc": "HANDOFF_ROUND14.md",
+  "interactive_report": "experiments/round14_sband_cd/analysis_report.html",
+  "tests_module": "tests/test_round14_sband_discovery.py"
+ },
+ "experiment": {
+  "beat_starter_count": 260,
+  "best_cloud_score": 0.622277,
+  "best_id": "463",
+  "best_local_score": 0.622206,
+  "candidates_after_last_improvement": 523,
+  "dashboard_url": "https://labs.google.com/science/computational-discovery/run/1990379929065226241",
+  "exact_cloud_replica_id": "866",
+  "experiment_id": "experiments/1990379929065226241",
+  "improvement_abs": 0.206932,
+  "improvement_pct": 49.82,
+  "runner_up_id": "890",
+  "runner_up_score": 0.621813,
+  "sensor_data": "Official ISRO Bhoonidhi NISAR S-band (3.22 GHz, DHNA dual-pol complex covariance GCOV, 12-day repeat)",
+  "starter_id": "1",
+  "starter_score": 0.415345,
+  "status_counts": {
+   "STATUS_CANCELLED": 2,
+   "STATUS_COMPLETED": 762,
+   "STATUS_FAILED": 222
+  },
+  "total_candidates": 986,
+  "winning_lineage_ids": [
+   "1",
+   "14",
+   "27",
+   "42",
+   "48",
+   "92",
+   "174",
+   "412",
+   "439",
+   "463"
+  ]
+ },
+ "metrics_comparison": {
+  "starter_candidate_1": {
+   "M_curvilinear_discovery": 0.0771,
+   "M_kutch_loco": 0.5444,
+   "M_t2_repro": 0.5816,
+   "hardneg_area_pct": 1.511,
+   "hardneg_cand_km": 4.89,
+   "hardneg_penalty": 0.5054,
+   "primary_metric": 0.415345,
+   "verified_km_total": 2.91,
+   "verified_reaches_total": 3
+  },
+  "winner_candidate_463_cloud": {
+   "M_curvilinear_discovery": 0.6272,
+   "M_kutch_loco": 0.5713,
+   "M_t2_repro": 0.6853,
+   "hardneg_area_pct": 0.323,
+   "hardneg_cand_km": 0.91,
+   "hardneg_penalty": 1.0,
+   "kutch_fold0_skill": 0.7413,
+   "kutch_fold1_pr_auc": 0.1327,
+   "kutch_fold1_roc_vs_fp": 0.9332,
+   "kutch_fold1_skill": 0.4013,
+   "primary_metric": 0.622277,
+   "verified_km_total": 23.55,
+   "verified_reaches_total": 18
+  },
+  "winner_candidate_463_local": {
+   "M_curvilinear_discovery": 0.6263,
+   "M_kutch_loco": 0.5713,
+   "M_t2_repro": 0.6859,
+   "hardneg_area_pct": 0.323,
+   "hardneg_cand_km": 0.91,
+   "hardneg_penalty": 1.0,
+   "primary_metric": 0.622206,
+   "verified_km_total": 23.42,
+   "verified_reaches_total": 18
+  }
+ },
+ "pytest_passed": 279,
+ "round": 14,
+ "status": "SBAND_EVOLUTIONARY_DISCOVERY_COMPLETED (986 candidates evaluated across 24h cloud CD run experiments/1990379929065226241; Candidate 463 composite 0.622277 vs 0.415345 starter [+49.82%], replicated at 0.622206 locally [delta 0.000071] and 0.622277 by cloud Candidate 866) ; THAR_18_UNSEEN_T2_REACHES_DISCOVERED (18/26 verified reaches across all 5 Thar corridors totaling 23.55 km cloud / 23.42 km local vs 3/7 reaches / 2.91 km starter; 6x reaches, 8.1x length; hard-negative parabolic-dune penalty eliminated 0.5054 -> 1.0000 at 0.323% area / 0.91 km) ; TIERED_CATALOG_SEPARATION_PRESERVED (Round-9 catalog/verified_anomalies.geojson untouched at 6 features; Round-14 18 reaches archived in catalog/round14_sband_verified_reaches.geojson as SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4 with depth_estimate_m=null) ; CAVEATS_LOGGED (R14M1 Kutch Fold 1 West drop 0.4579->0.4013 PR-AUC=0.1327; R14M2 metric-aligned physical gates & 2.60% truncation guardrail + 523-candidate plateau; R14M3 NASA Earthdata L-band HTTP 401 exclusion & pending DEM/optical/OSM/GPR Gate 1-4 validation)",
+ "utc": "2026-12-15T08:46:56Z"
+}

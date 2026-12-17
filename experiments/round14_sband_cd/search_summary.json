@@ -1,0 +1,181 @@
+{
+ "n": 986,
+ "status_counts": {
+  "STATUS_COMPLETED": 762,
+  "STATUS_FAILED": 222,
+  "STATUS_CANCELLED": 2
+ },
+ "scored": 762,
+ "beat_starter": 260,
+ "starter": {
+  "id": "1",
+  "score": 0.415345
+ },
+ "best": {
+  "id": "463",
+  "score": 0.622277
+ },
+ "improvement_vs_starter": 0.20693199999999995,
+ "pct_change_vs_starter": 49.821714478325234,
+ "last_improvement_at_candidate": "463",
+ "candidates_after_last_improvement": 523,
+ "lineage": [
+  {
+   "id": "1",
+   "score": 0.415345,
+   "delta_vs_parent": null,
+   "children": 19
+  },
+  {
+   "id": "14",
+   "score": 0.431375,
+   "delta_vs_parent": 0.01602999999999999,
+   "children": 6
+  },
+  {
+   "id": "27",
+   "score": 0.483832,
+   "delta_vs_parent": 0.052456999999999976,
+   "children": 4
+  },
+  {
+   "id": "42",
+   "score": 0.53482,
+   "delta_vs_parent": 0.05098799999999998,
+   "children": 2
+  },
+  {
+   "id": "48",
+   "score": 0.563396,
+   "delta_vs_parent": 0.028576000000000046,
+   "children": 18
+  },
+  {
+   "id": "92",
+   "score": 0.568977,
+   "delta_vs_parent": 0.005580999999999947,
+   "children": 27
+  },
+  {
+   "id": "174",
+   "score": 0.585368,
+   "delta_vs_parent": 0.016391000000000044,
+   "children": 88
+  },
+  {
+   "id": "412",
+   "score": 0.593155,
+   "delta_vs_parent": 0.007786999999999988,
+   "children": 9
+  },
+  {
+   "id": "439",
+   "score": 0.619902,
+   "delta_vs_parent": 0.026746999999999965,
+   "children": 11
+  },
+  {
+   "id": "463",
+   "score": 0.622277,
+   "delta_vs_parent": 0.002375000000000016,
+   "children": 207
+  }
+ ],
+ "top10": [
+  {
+   "id": "463",
+   "score": 0.622277,
+   "parent": "439"
+  },
+  {
+   "id": "866",
+   "score": 0.622277,
+   "parent": "463"
+  },
+  {
+   "id": "890",
+   "score": 0.621813,
+   "parent": "463"
+  },
+  {
+   "id": "439",
+   "score": 0.619902,
+   "parent": "412"
+  },
+  {
+   "id": "639",
+   "score": 0.618707,
+   "parent": "463"
+  },
+  {
+   "id": "823",
+   "score": 0.617563,
+   "parent": "463"
+  },
+  {
+   "id": "871",
+   "score": 0.609789,
+   "parent": "463"
+  },
+  {
+   "id": "818",
+   "score": 0.60722,
+   "parent": "463"
+  },
+  {
+   "id": "685",
+   "score": 0.598641,
+   "parent": "463"
+  },
+  {
+   "id": "777",
+   "score": 0.598321,
+   "parent": "463"
+  }
+ ],
+ "top10_spread": 0.023955999999999977,
+ "hubs": [
+  {
+   "id": "463",
+   "children": 207
+  },
+  {
+   "id": "174",
+   "children": 88
+  },
+  {
+   "id": "92",
+   "children": 27
+  },
+  {
+   "id": "1",
+   "children": 19
+  },
+  {
+   "id": "48",
+   "children": 18
+  },
+  {
+   "id": "439",
+   "children": 11
+  },
+  {
+   "id": "412",
+   "children": 9
+  },
+  {
+   "id": "14",
+   "children": 6
+  }
+ ],
+ "plateau_at_best_parent": {
+  "parent": "439",
+  "parent_score": 0.619902,
+  "children": 11,
+  "children_scored": 7,
+  "children_better_than_parent": 1,
+  "children_score_best": 0.622277,
+  "children_score_worst": 0.243131
+ },
+ "precision": 3
+}

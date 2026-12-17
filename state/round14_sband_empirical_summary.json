@@ -1,0 +1,461 @@
+{
+  "corridor_stats": {
+    "kutch_west_c596_fps": {
+      "n_dates": 2,
+      "dates": [
+        "2026-08-28",
+        "2026-11-20"
+      ],
+      "HH_p05_50_95": [
+        -17.28,
+        -15.29,
+        -8.4
+      ],
+      "HV_p05_50_95": [
+        -18.8,
+        -17.49,
+        -13.23
+      ],
+      "depol_p05_50_95": [
+        -5.38,
+        -2.38,
+        -0.24
+      ],
+      "rho_p50_95": [
+        0.133,
+        0.274
+      ],
+      "dSeasHH_p05_50_95": [
+        -2.19,
+        0.05,
+        2.58
+      ],
+      "anomHH_std_p05_95": [
+        1.43,
+        -1.88,
+        2.86
+      ],
+      "r_mon_dry_hh": 0.838
+    },
+    "kutch_east_c049": {
+      "n_dates": 2,
+      "dates": [
+        "2026-08-28",
+        "2026-11-20"
+      ],
+      "HH_p05_50_95": [
+        -15.77,
+        -12.75,
+        -9.94
+      ],
+      "HV_p05_50_95": [
+        -18.23,
+        -16.12,
+        -14.06
+      ],
+      "depol_p05_50_95": [
+        -5.58,
+        -3.31,
+        -1.19
+      ],
+      "rho_p50_95": [
+        0.14,
+        0.288
+      ],
+      "dSeasHH_p05_50_95": [
+        -3.23,
+        -0.14,
+        2.1
+      ],
+      "anomHH_std_p05_95": [
+        1.25,
+        -2.04,
+        2.11
+      ],
+      "r_mon_dry_hh": 0.654
+    },
+    "thar_jaisalmer_ne_gpr": {
+      "n_dates": 3,
+      "dates": [
+        "2026-08-21",
+        "2026-11-25",
+        "2026-12-07"
+      ],
+      "HH_p05_50_95": [
+        -15.48,
+        -12.52,
+        -8.94
+      ],
+      "HV_p05_50_95": [
+        -17.62,
+        -15.82,
+        -13.7
+      ],
+      "depol_p05_50_95": [
+        -6.07,
+        -3.39,
+        -0.44
+      ],
+      "rho_p50_95": [
+        0.147,
+        0.252
+      ],
+      "dSeasHH_p05_50_95": [
+        -1.96,
+        0.44,
+        3.02
+      ],
+      "anomHH_std_p05_95": [
+        1.19,
+        -1.91,
+        1.98
+      ],
+      "r12_hh": 0.858,
+      "r12_hv": 0.527,
+      "r_mon_dry_hh": 0.687,
+      "mad12_hh_db": 0.686,
+      "mad12_hv_db": 0.908
+    },
+    "thar_chandan_lathi": {
+      "n_dates": 3,
+      "dates": [
+        "2026-08-21",
+        "2026-11-25",
+        "2026-12-07"
+      ],
+      "HH_p05_50_95": [
+        -15.97,
+        -13.95,
+        -11.17
+      ],
+      "HV_p05_50_95": [
+        -19.3,
+        -18.07,
+        -16.42
+      ],
+      "depol_p05_50_95": [
+        -6.21,
+        -4.07,
+        -2.44
+      ],
+      "rho_p50_95": [
+        0.147,
+        0.251
+      ],
+      "dSeasHH_p05_50_95": [
+        -3.09,
+        -0.97,
+        2.49
+      ],
+      "anomHH_std_p05_95": [
+        0.99,
+        -1.56,
+        1.62
+      ],
+      "r12_hh": 0.723,
+      "r12_hv": 0.525,
+      "r_mon_dry_hh": 0.288,
+      "mad12_hh_db": 0.721,
+      "mad12_hv_db": 0.676
+    },
+    "thar_pugal_ranjitpura": {
+      "n_dates": 3,
+      "dates": [
+        "2026-08-26",
+        "2026-11-18",
+        "2026-11-30"
+      ],
+      "HH_p05_50_95": [
+        -14.33,
+        -13.22,
+        -12.08
+      ],
+      "HV_p05_50_95": [
+        -17.97,
+        -16.87,
+        -15.82
+      ],
+      "depol_p05_50_95": [
+        -5.08,
+        -3.65,
+        -2.29
+      ],
+      "rho_p50_95": [
+        0.131,
+        0.221
+      ],
+      "dSeasHH_p05_50_95": [
+        -1.95,
+        -0.49,
+        0.98
+      ],
+      "anomHH_std_p05_95": [
+        0.37,
+        -0.62,
+        0.57
+      ],
+      "r12_hh": 0.393,
+      "r12_hv": 0.33,
+      "r_mon_dry_hh": 0.28,
+      "mad12_hh_db": 0.613,
+      "mad12_hv_db": 0.623
+    },
+    "thar_khajuwala_anupgarh": {
+      "n_dates": 3,
+      "dates": [
+        "2026-08-26",
+        "2026-11-18",
+        "2026-11-30"
+      ],
+      "HH_p05_50_95": [
+        -15.18,
+        -12.4,
+        -8.8
+      ],
+      "HV_p05_50_95": [
+        -19.14,
+        -17.55,
+        -14.77
+      ],
+      "depol_p05_50_95": [
+        -7.41,
+        -5.04,
+        -2.93
+      ],
+      "rho_p50_95": [
+        0.151,
+        0.269
+      ],
+      "dSeasHH_p05_50_95": [
+        -5.09,
+        -0.86,
+        2.02
+      ],
+      "anomHH_std_p05_95": [
+        1.41,
+        -2.1,
+        2.42
+      ],
+      "r12_hh": 0.715,
+      "r12_hv": 0.529,
+      "r_mon_dry_hh": 0.516,
+      "mad12_hh_db": 1.001,
+      "mad12_hv_db": 0.911
+    }
+  },
+  "kutch_roc_auc": {
+    "HH_dry": 0.9415,
+    "HV_dry": 0.9285,
+    "HV_HH": 0.7093,
+    "rho": 0.6903,
+    "dSeas_HH": 0.4664,
+    "anom_HH": 0.9911
+  },
+  "candidates": {
+    "kutch_west_c596_fps": [
+      {
+        "site": "kutch_west_c596_fps",
+        "mode": "DARK_FILL_RR1",
+        "len_km": 1.28,
+        "SI": 1.429,
+        "anom_db": -2.86,
+        "prom_db": 1.58,
+        "prom_z": 1.54,
+        "sh_frac": 0.74,
+        "persist_12d": null,
+        "mad12_db": null,
+        "hh_db": -15.5,
+        "depol_db": -2.13,
+        "rho": 0.124,
+        "dseas_db": -0.36,
+        "mid_lon_lat": [
+          69.6509,
+          24.2613
+        ],
+        "start_lon_lat": [
+          69.6486,
+          24.2649
+        ],
+        "end_lon_lat": [
+          69.6542,
+          24.2587
+        ]
+      }
+    ],
+    "kutch_east_c049": [
+      {
+        "site": "kutch_east_c049",
+        "mode": "SEASONAL_MOISTURE",
+        "len_km": 1.93,
+        "SI": 1.482,
+        "anom_db": -2.57,
+        "prom_db": 2.51,
+        "prom_z": 3.59,
+        "sh_frac": 0.81,
+        "persist_12d": null,
+        "mad12_db": null,
+        "hh_db": -14.04,
+        "depol_db": -3.47,
+        "rho": 0.122,
+        "dseas_db": -4.25,
+        "mid_lon_lat": [
+          69.8914,
+          24.2805
+        ],
+        "start_lon_lat": [
+          69.8983,
+          24.2832
+        ],
+        "end_lon_lat": [
+          69.8855,
+          24.2834
+        ]
+      },
+      {
+        "site": "kutch_east_c049",
+        "mode": "SEASONAL_MOISTURE",
+        "len_km": 1.22,
+        "SI": 1.52,
+        "anom_db": -3.03,
+        "prom_db": 2.9,
+        "prom_z": 4.16,
+        "sh_frac": 0.96,
+        "persist_12d": null,
+        "mad12_db": null,
+        "hh_db": -12.31,
+        "depol_db": -4.79,
+        "rho": 0.128,
+        "dseas_db": -5.26,
+        "mid_lon_lat": [
+          69.8787,
+          24.2726
+        ],
+        "start_lon_lat": [
+          69.8831,
+          24.2755
+        ],
+        "end_lon_lat": [
+          69.8752,
+          24.2748
+        ]
+      },
+      {
+        "site": "kutch_east_c049",
+        "mode": "DARK_FILL_RR1",
+        "len_km": 2.58,
+        "SI": 1.133,
+        "anom_db": -2.46,
+        "prom_db": 1.79,
+        "prom_z": 1.55,
+        "sh_frac": 0.89,
+        "persist_12d": null,
+        "mad12_db": null,
+        "hh_db": -15.39,
+        "depol_db": -2.38,
+        "rho": 0.118,
+        "dseas_db": -0.56,
+        "mid_lon_lat": [
+          69.8658,
+          24.2842
+        ],
+        "start_lon_lat": [
+          69.8771,
+          24.2858
+        ],
+        "end_lon_lat": [
+          69.8548,
+          24.2832
+        ]
+      },
+      {
+        "site": "kutch_east_c049",
+        "mode": "DARK_FILL_RR1",
+        "len_km": 1.56,
+        "SI": 1.227,
+        "anom_db": -3.52,
+        "prom_db": 2.91,
+        "prom_z": 2.29,
+        "sh_frac": 0.7,
+        "persist_12d": null,
+        "mad12_db": null,
+        "hh_db": -17.61,
+        "depol_db": -0.66,
+        "rho": 0.119,
+        "dseas_db": -0.77,
+        "mid_lon_lat": [
+          69.9153,
+          24.3139
+        ],
+        "start_lon_lat": [
+          69.922,
+          24.3134
+        ],
+        "end_lon_lat": [
+          69.911,
+          24.3188
+        ]
+      },
+      {
+        "site": "kutch_east_c049",
+        "mode": "DARK_FILL_RR1",
+        "len_km": 1.66,
+        "SI": 1.165,
+        "anom_db": -2.02,
+        "prom_db": 1.99,
+        "prom_z": 1.92,
+        "sh_frac": 1.0,
+        "persist_12d": null,
+        "mad12_db": null,
+        "hh_db": -15.51,
+        "depol_db": -2.5,
+        "rho": 0.126,
+        "dseas_db": -0.88,
+        "mid_lon_lat": [
+          69.9328,
+          24.2813
+        ],
+        "start_lon_lat": [
+          69.9399,
+          24.2798
+        ],
+        "end_lon_lat": [
+          69.9261,
+          24.2821
+        ]
+      }
+    ],
+    "thar_jaisalmer_ne_gpr": [
+      {
+        "site": "thar_jaisalmer_ne_gpr",
+        "mode": "DARK_FILL_RR1",
+        "len_km": 1.2,
+        "SI": 1.23,
+        "anom_db": -2.15,
+        "prom_db": 1.79,
+        "prom_z": 1.38,
+        "sh_frac": 0.79,
+        "persist_12d": 1.0,
+        "mad12_db": 0.61,
+        "hh_db": -13.07,
+        "depol_db": -2.65,
+        "rho": 0.146,
+        "dseas_db": 0.27,
+        "mid_lon_lat": [
+          71.0459,
+          27.0438
+        ],
+        "start_lon_lat": [
+          71.0472,
+          27.0483
+        ],
+        "end_lon_lat": [
+          71.042,
+          27.0407
+        ]
+      }
+    ],
+    "thar_chandan_lathi": [],
+    "thar_pugal_ranjitpura": [],
+    "thar_khajuwala_anupgarh": []
+  }
+}

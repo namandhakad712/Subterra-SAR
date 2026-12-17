@@ -1,0 +1,12 @@
+{
+  "artifact": "catalog/round14_sband_corridor_comparison.csv",
+  "round": 14,
+  "experiment_id": "experiments/1990379929065226241",
+  "candidate_id": 463,
+  "epsg": "EPSG:4326",
+  "seed": 42,
+  "synthetic": false,
+  "sha256": "a263b3ad907ffddacac18ea38ebdf318f81f6a51290569acea9eb60698124c89",
+  "policy": "Corridor-by-corridor benchmark table: Starter (#1) vs Candidate 463 (cloud & local)",
+  "utc": "2026-12-15T08:30:35Z"
+}

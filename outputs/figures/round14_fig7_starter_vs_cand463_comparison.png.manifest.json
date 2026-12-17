@@ -1,0 +1,11 @@
+{
+  "artifact": "outputs/figures/round14_fig7_starter_vs_cand463_comparison.png",
+  "round": 14,
+  "experiment_id": "experiments/1990379929065226241",
+  "candidate_id": 463,
+  "mode": "live (official ISRO Bhoonidhi NISAR S-band DHNA GCOV, 3.22 GHz)",
+  "seed": 42,
+  "synthetic": false,
+  "sha256": "5f0f1869b3c8f06d3e46d064d7b06db22f4087b402ed4e780661c4b0db277c07",
+  "utc": "2026-12-15T08:30:35Z"
+}

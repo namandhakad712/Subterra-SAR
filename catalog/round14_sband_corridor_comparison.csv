@@ -1,0 +1,6 @@
+corridor_id,corridor_label,starter_reaches,starter_verified_km,starter_t2_repro,starter_curv_score,cand463_cloud_reaches,cand463_cloud_km,cand463_local_km,cand463_t2_repro,cand463_t2_contrast_db,cand463_curv_score
+thar_jaisalmer_ne_gpr,Jaisalmer-NE (GPR Anchor),1/5,1.25,0.6223,0.212,3/3,3.65,3.65,0.7033,2.492,0.675
+thar_chandan_lathi,Chandan–Lathi,2/2,1.66,0.7081,0.4917,6/12,7.22,7.12,0.7062,2.016,0.6326
+thar_pugal_ranjitpura,Pugal–Ranjitpura,0/0,0.0,0.1238,0.0,4/4,4.09,4.07,0.6409,0.789,0.703
+thar_khajuwala_anupgarh,Khajuwala–Anupgarh,0/0,0.0,0.715,0.0,1/2,1.02,1.02,0.7285,1.859,0.2962
+thar_rawatsar_pallu,Rawatsar–Pallu,0/0,0.0,0.6978,0.0,4/5,7.56,7.56,0.6297,0.992,0.7814
