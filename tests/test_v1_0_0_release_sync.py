@@ -1,4 +1,4 @@
-"""Release v1.0.0 (SubTerra-SAR-Bench) metadata, doc/site sync, handoff, and hygiene regression tests."""
+"""Release v1.0.0 (SubTerra-SAR-Bench) metadata, doc/site/gallery sync, citation, and hygiene regression tests."""
 from __future__ import annotations
 
 import hashlib
@@ -21,6 +21,16 @@ def test_v1_release_directory_and_files_present():
     for name in ("dataset_meta.yaml", "DATASET_CARD.md", "RELEASE_NOTES_v1.0.0.md"):
         p = rel / name
         assert p.exists() and p.stat().st_size > 500, name
+    # Also verify machine-readable CITATION.cff at repository root
+    cff_path = ROOT / "CITATION.cff"
+    assert cff_path.exists() and cff_path.stat().st_size > 400
+    cff = yaml.safe_load(cff_path.read_text(encoding="utf-8"))
+    assert cff["cff-version"] == "1.2.0"
+    assert cff["version"] == "1.0.0"
+    assert "Subterra-SAR" in cff["repository-code"]
+    # Verify all 18 Round 16 Gate 4 chips are archived on disk
+    r16_chips = sorted((ROOT / "outputs" / "chips" / "round16_r01_r18").glob("R*_gate4_6panel.png"))
+    assert len(r16_chips) == 18, f"Expected 18 Round 16 Gate 4 chips, got {len(r16_chips)}"
 
 
 def test_v1_dataset_meta_yaml_schema_and_sha256_integrity():
@@ -87,6 +97,9 @@ def test_v1_all_docs_and_site_headline_numbers_synchronized():
         assert "310 passed" in txt, p
         assert "349.20" in txt, p
         assert "219" in txt, p
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for token in ("CITATION.cff", "@software{subterra_sar_2026_v1", "gallery.html", "75", "10.1126/science.218.4576.1004"):
+        assert token in readme, f"README missing citation/gallery token: {token}"
 
 
 def test_v1_site_html_zero_stale_banners_and_key_links():
@@ -99,6 +112,12 @@ def test_v1_site_html_zero_stale_banners_and_key_links():
         "catalog/round17_western_thar_dualband_candidates.csv",
         "release/v1.0.0/DATASET_CARD.md",
         "HANDOFF_ROUND18_NEW_SESSION.md",
+        "gallery.html",
+        "gsap.min.js",
+        "ScrollTrigger.min.js",
+        "assets/data.js",
+        "assets/app.js",
+        "assets/styles.css",
     ):
         assert required in html, required
     for stale in (
@@ -109,6 +128,24 @@ def test_v1_site_html_zero_stale_banners_and_key_links():
         "24h multi-modal CD launching",
     ):
         assert stale not in html, stale
+
+    # Verify dedicated gallery page & all 75 WebP thumbnail + full lightbox assets exist
+    gallery_html = (ROOT / "site" / "gallery.html").read_text(encoding="utf-8")
+    for token in ("assets/data.js", "assets/app.js", "assets/styles.css", "gsap.min.js", "75"):
+        assert token in gallery_html, token
+    data_raw = (ROOT / "site" / "assets" / "data.js").read_text(encoding="utf-8")
+    json_str = data_raw.split("window.SUBTERRA_DATA = ", 1)[1].rstrip(";\n ")
+    data = json.loads(json_str)
+    assert len(data["gallery"]) == 75
+    assert len(data["verified_catalog"]) == 6
+    assert len(data["round16_audit"]) == 18
+    assert len(data["round17_r01_r09"]) == 9
+    assert len(data["round17_gate4"]) == 8
+    for item in data["gallery"]:
+        t_path = ROOT / "site" / item["thumb"]
+        f_path = ROOT / "site" / item["full"]
+        assert t_path.exists() and t_path.stat().st_size > 1000, f"Missing/empty thumb: {item['thumb']}"
+        assert f_path.exists() and f_path.stat().st_size > 2000, f"Missing/empty full webp: {item['full']}"
 
 
 def test_v1_agent_memory_reconciled_to_round17_v1():
@@ -139,13 +176,18 @@ def test_v1_repo_wide_zero_secrets_and_zero_private_emails():
     private_email_re = re.compile(r"[A-Za-z0-9._%+-]+@(?:gmail|yahoo|outlook|hotmail|protonmail|icloud)\.com", re.I)
     tracked = subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).splitlines()
     extra = [
+        "CITATION.cff",
+        "site/gallery.html",
+        "site/assets/styles.css",
+        "site/assets/app.js",
+        "site/assets/data.js",
         "release/v1.0.0/dataset_meta.yaml",
         "release/v1.0.0/DATASET_CARD.md",
         "release/v1.0.0/RELEASE_NOTES_v1.0.0.md",
         "HANDOFF_ROUND18_NEW_SESSION.md",
     ]
     checked = set(tracked) | set(extra)
-    skip_ext = {".png", ".svg", ".pdf", ".sqlite", ".npz", ".tif", ".tiff", ".h5", ".jpg", ".jpeg"}
+    skip_ext = {".png", ".svg", ".pdf", ".sqlite", ".npz", ".tif", ".tiff", ".h5", ".jpg", ".jpeg", ".webp"}
     for rel in sorted(checked):
         p = ROOT / rel
         if not p.exists() or p.suffix.lower() in skip_ext:

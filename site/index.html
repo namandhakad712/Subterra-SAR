@@ -1,790 +1,469 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SubTerra-SAR v1.0.0 — Dual-Band L/S &amp; Quad-Pol NISAR Subsurface Paleochannel Benchmark</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #0b1120;
-  --bg-elev: #11192c;
-  --bg-card: #141e33;
-  --bg-soft: #1a2640;
-  --ink: #eef2ff;
-  --ink-dim: #94a3b8;
-  --line: #23314d;
-  --accent: #38bdf8;
-  --accent-strong: #0ea5e9;
-  --accent-soft: rgba(56,189,248,.12);
-  --ok: #34d399;
-  --ok-soft: rgba(52,211,153,.12);
-  --warn: #fbbf24;
-  --warn-soft: rgba(251,191,36,.12);
-  --danger: #f87171;
-  --danger-soft: rgba(248,113,113,.13);
-  --radius: 12px;
-  --shadow: 0 10px 30px rgba(0,0,0,.28);
-}
-[data-theme="light"] {
-  --bg: #f8fafc;
-  --bg-elev: #ffffff;
-  --bg-card: #ffffff;
-  --bg-soft: #f1f5f9;
-  --ink: #0f172a;
-  --ink-dim: #475569;
-  --line: #e2e8f0;
-  --accent: #0284c7;
-  --accent-strong: #0369a1;
-  --accent-soft: rgba(2,132,199,.10);
-  --ok: #059669;
-  --ok-soft: rgba(5,150,105,.10);
-  --warn: #d97706;
-  --warn-soft: rgba(217,119,6,.10);
-  --danger: #dc2626;
-  --danger-soft: rgba(220,38,38,.10);
-  --shadow: 0 6px 20px rgba(15,23,42,.06);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: var(--bg);
-  color: var(--ink);
-  line-height: 1.62;
-  -webkit-font-smoothing: antialiased;
-}
-code, pre, .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
-code {
-  font-size: 0.86em;
-  background: var(--bg-soft);
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  padding: 1px 6px;
-}
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-/* Sticky Top Nav */
-.topnav {
-  position: sticky; top: 0; z-index: 40;
-  backdrop-filter: blur(12px);
-  background: color-mix(in srgb, var(--bg) 86%, transparent);
-  border-bottom: 1px solid var(--line);
-}
-.nav-inner {
-  max-width: 1180px; margin: 0 auto; padding: 12px 24px;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-}
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
-.brand-tag {
-  font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px;
-  background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-}
-.nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.88rem; font-weight: 500; }
-.nav-links a { color: var(--ink-dim); }
-.nav-links a:hover { color: var(--ink); text-decoration: none; }
-.theme-btn {
-  cursor: pointer; border: 1px solid var(--line); background: var(--bg-card); color: var(--ink);
-  border-radius: 8px; padding: 6px 11px; font-size: 0.82rem; font-weight: 600;
-}
-.theme-btn:hover { border-color: var(--accent); }
-
-/* Layout */
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-section { padding: 48px 0; border-bottom: 1px solid var(--line); }
-section:last-of-type { border-bottom: none; }
-.sec-kicker {
-  font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
-  color: var(--accent); margin-bottom: 6px;
-}
-h2 { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 10px; }
-.sec-lead { color: var(--ink-dim); max-width: 78ch; margin: 0 0 26px; font-size: 0.98rem; }
-
-/* Hero */
-.hero {
-  padding: 58px 0 46px;
-  background: radial-gradient(900px 420px at 15% 0%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 65%);
-  border-bottom: 1px solid var(--line);
-}
-.hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.pill {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 0.75rem; font-weight: 600; padding: 3px 10px; border-radius: 999px;
-  border: 1px solid var(--line); background: var(--bg-card); color: var(--ink-dim);
-}
-.pill-accent { background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
-.pill-ok { background: var(--ok-soft); color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
-.pill-danger { background: var(--danger-soft); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 35%, transparent); }
-.pill-warn { background: var(--warn-soft); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
-.pill-muted { background: var(--bg-soft); color: var(--ink-dim); }
-
-.hero h1 {
-  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
-  font-weight: 800; line-height: 1.16; letter-spacing: -0.03em;
-  margin: 0 0 16px; max-width: 26ch;
-}
-.hero-sub {
-  font-size: 1.04rem; color: var(--ink-dim); max-width: 74ch; margin: 0 0 24px;
-}
-.cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
-.btn {
-  display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px;
-  border-radius: 9px; font-size: 0.88rem; font-weight: 600; border: 1px solid var(--line);
-  background: var(--bg-card); color: var(--ink); transition: border-color .15s, transform .15s;
-}
-.btn:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-1px); }
-.btn-primary { background: var(--accent-strong); border-color: var(--accent-strong); color: #ffffff; }
-.btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
-
-/* KPI Grid */
-.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
-.kpi {
-  background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 16px 18px; box-shadow: var(--shadow);
-}
-.kpi-val { font-size: 1.52rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
-.kpi-lbl { font-size: 0.78rem; font-weight: 600; color: var(--ink-dim); margin-top: 4px; }
-.kpi-sub { font-size: 0.73rem; color: var(--ink-dim); margin-top: 6px; border-top: 1px solid var(--line); padding-top: 6px; }
-
-/* Verdict Callout */
-.verdict-box {
-  background: var(--bg-card); border: 1px solid var(--line); border-left: 4px solid var(--accent);
-  border-radius: var(--radius); padding: 20px 22px; margin-top: 22px;
-}
-.verdict-box h3 { margin: 0 0 8px; font-size: 1.02rem; }
-.verdict-box p { margin: 0; color: var(--ink-dim); font-size: 0.94rem; }
-
-/* Timeline / Story */
-.story-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
-.chapter {
-  background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 20px; display: flex; flex-direction: column; gap: 8px;
-}
-.chapter-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.chapter-num { font-family: "JetBrains Mono", monospace; font-size: 0.74rem; font-weight: 700; color: var(--accent); }
-.chapter h3 { margin: 0; font-size: 1.02rem; font-weight: 700; }
-.chapter p { margin: 0; font-size: 0.9rem; color: var(--ink-dim); }
-
-/* Funnel Bars */
-.funnel {
-  margin-top: 24px; background: var(--bg-card); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 20px 22px;
-}
-.funnel h3 { margin: 0 0 14px; font-size: 1rem; }
-.f-row { display: grid; grid-template-columns: 270px 1fr 78px; align-items: center; gap: 14px; margin-bottom: 10px; font-size: 0.85rem; }
-.f-row:last-child { margin-bottom: 0; }
-.f-track { height: 12px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
-.f-fill { height: 100%; border-radius: 999px; }
-.f-count { font-family: "JetBrains Mono", monospace; font-weight: 700; text-align: right; }
-
-/* Tabs & Tables */
-.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.tab-btn {
-  cursor: pointer; border: 1px solid var(--line); background: var(--bg-card); color: var(--ink-dim);
-  border-radius: 8px; padding: 8px 14px; font-size: 0.84rem; font-weight: 600;
-}
-.tab-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
-.tab-panel { display: none; }
-.tab-panel.active { display: block; }
-.table-wrap {
-  overflow-x: auto; background: var(--bg-card); border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
-th { background: var(--bg-soft); color: var(--ink-dim); font-weight: 700; font-size: 0.77rem; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
-tr:last-child td { border-bottom: none; }
-td.num { font-family: "JetBrains Mono", monospace; text-align: right; white-space: nowrap; }
-
-/* Plates & Gallery */
-.plate-hero {
-  background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 16px; margin-bottom: 18px;
-}
-.plate-hero img, .plate-card img {
-  width: 100%; height: auto; border-radius: 8px; display: block; cursor: zoom-in;
-  border: 1px solid var(--line);
-}
-.plate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; }
-.plate-card {
-  background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px;
-}
-figcaption { font-size: 0.84rem; color: var(--ink-dim); margin-top: 10px; }
-figcaption strong { color: var(--ink); }
-
-/* Gate 4 Chips Strip */
-.chip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
-.chip-card {
-  background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px;
-  overflow: hidden; cursor: zoom-in; transition: border-color .15s;
-}
-.chip-card:hover { border-color: var(--accent); }
-.chip-card img { width: 100%; height: 160px; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
-.chip-meta { padding: 10px 12px; }
-.chip-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
-.chip-cls { font-size: 0.8rem; font-weight: 700; color: var(--ink); }
-.chip-stats { font-size: 0.74rem; color: var(--ink-dim); margin-top: 3px; font-family: "JetBrains Mono", monospace; }
-
-/* Release & Artifact Cards */
-.art-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-.art-card {
-  background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 16px 18px; display: flex; flex-direction: column; gap: 6px;
-}
-.art-card h3 { margin: 0; font-size: 0.96rem; }
-.art-card p { margin: 0; font-size: 0.84rem; color: var(--ink-dim); }
-.art-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; font-size: 0.82rem; font-weight: 600; }
-
-pre.bib {
-  background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 16px; overflow-x: auto; font-size: 0.8rem; color: var(--ink); margin: 12px 0 0;
-}
-
-/* Lightbox Modal */
-.lightbox {
-  display: none; position: fixed; inset: 0; z-index: 100;
-  background: rgba(5,10,20,.92); padding: 24px; align-items: center; justify-content: center; flex-direction: column; gap: 12px;
-}
-.lightbox.open { display: flex; }
-.lightbox img { max-width: 95vw; max-height: 84vh; border-radius: 8px; border: 1px solid #334155; }
-.lightbox-cap { color: #e2e8f0; font-size: 0.9rem; max-width: 90ch; text-align: center; }
-.lightbox-close {
-  position: fixed; top: 18px; right: 24px; background: #1e293b; color: #fff;
-  border: 1px solid #475569; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 700;
-}
-
-footer { padding: 30px 0 44px; color: var(--ink-dim); font-size: 0.84rem; }
-@media (max-width: 720px) {
-  .nav-links { display: none; }
-  .f-row { grid-template-columns: 1fr; gap: 4px; }
-  .f-count { text-align: left; }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SubTerra-SAR (v1.0.0) — Dual-Band L/S &amp; Quad-Pol NISAR Paleochannel Discovery &amp; Falsification</title>
+  <meta name="description" content="SubTerra-SAR v1.0.0 (SubTerra-SAR-Bench): Physics-first dual-frequency (L-band 24 cm, S-band 9.4 cm) and full quad-pol QPDH NISAR subsurface paleochannel discovery, five-gate physical falsification, and cryptographic audit provenance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
-
-<nav class="topnav">
-  <div class="nav-inner">
-    <div class="brand">
-      <span>SubTerra-SAR</span>
-      <span class="brand-tag">v1.0.0 &middot; SubTerra-SAR-Bench</span>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">L−S</span>
+        <span>SubTerra-SAR</span>
+        <span class="brand-sub">v1.0.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#physics">Physics</a>
+        <a href="#census">Census</a>
+        <a href="#funnel">Falsification</a>
+        <a href="#evidence">Evidence Explorer</a>
+        <a href="#plates">Plates</a>
+        <a href="gallery.html" class="nav-gallery-pill">Visual Gallery (75)</a>
+        <a href="#cite">Cite</a>
+        <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf" target="_blank" rel="noopener">Preprint PDF</a>
+        <a href="https://github.com/namandhakad712/Subterra-SAR" target="_blank" rel="noopener">GitHub</a>
+        <button id="themeToggle" class="theme-btn" type="button">☀ Light</button>
+      </nav>
     </div>
-    <div class="nav-links">
-      <a href="#story">Scientific Story</a>
-      <a href="#explorer">Benchmark Data</a>
-      <a href="#plates">Publication Plates</a>
-      <a href="#release">v1.0.0 Release</a>
-      <a href="#handoff">Round 18</a>
-    </div>
-    <button class="theme-btn" id="themeToggle" type="button" onclick="toggleTheme()">Light Mode</button>
-  </div>
-</nav>
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </header>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="hero-meta">
-      <span class="pill pill-accent">Release v1.0.0 &middot; 2026-12-19</span>
-      <span class="pill pill-ok">pytest: 310 passed / 4 local-OSM skipped</span>
-      <span class="pill">Verified Catalog: 6 Round-9 Features (depth = null)</span>
-      <span class="pill pill-danger">Thar Buried Discoveries: 0 / 18 (R14) &middot; 0 / 18 (R17)</span>
-    </div>
-    <h1>Dual-Frequency (L/S-Band) &amp; Full Quad-Pol NISAR Subsurface Paleochannel Auditing</h1>
-    <p class="hero-sub">
-      A falsification-first, cryptographically provenanced radar paleohydrology framework and benchmark suite
-      combining live NASA Earthdata (<code>NISAR_L2_GCOV_V1</code>, 24&nbsp;cm L-band + full 3&times;3 <code>QPDH</code>)
-      and ISRO Bhoonidhi (<code>NISAR_SSAR_GCOV</code>, 9.4&nbsp;cm S-band) covariance imagery across the Eastern Sahara,
-      Great Rann of Kutch, and Thar Desert.
-    </p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf">Read 8-Page Preprint (PDF)</a>
-      <a class="btn" href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/AUDIT_CERTIFICATE.md">Audit Certificate</a>
-      <a class="btn" href="https://github.com/namandhakad712/Subterra-SAR/blob/main/release/v1.0.0/DATASET_CARD.md">SubTerra-SAR-Bench Card</a>
-      <a class="btn" href="https://github.com/namandhakad712/Subterra-SAR/blob/main/HANDOFF_ROUND18_NEW_SESSION.md">Round 18 Bootstrap</a>
-      <a class="btn" href="https://github.com/namandhakad712/Subterra-SAR">GitHub Repository</a>
-    </div>
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <canvas class="hero-canvas" id="radarCanvas" aria-hidden="true"></canvas>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="eyebrow-row gsap-hero">
+          <span class="chip-badge teal"><span class="dot"></span>Release v1.0.0 · SubTerra-SAR-Bench</span>
+          <span class="chip-badge copper">NISAR L-Band 24 cm + S-Band 9.4 cm + Full QPDH</span>
+          <span class="chip-badge cobalt">310 passed / 4 local-OSM skipped</span>
+          <span class="chip-badge">CC-BY-4.0 Dataset · MIT Code</span>
+        </div>
 
-    <div class="kpi-grid">
-      <div class="kpi">
-        <div class="kpi-val" style="color:var(--ok)">6 Features</div>
-        <div class="kpi-lbl">Frozen Round-9 Live Catalog</div>
-        <div class="kpi-sub">4/4 Wadi Howar + 2 Kutch L-only; all <code>depth_estimate_m = null</code></div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-val" style="color:var(--danger)">0 / 18</div>
-        <div class="kpi-lbl">Round 14 Thar S-Band Survivors</div>
-        <div class="kpi-sub">100% falsified by 5-gate physical audit (farms, playas, powerlines, expressway)</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-val" style="color:var(--danger)">0 / 9</div>
-        <div class="kpi-lbl">Live R01&ndash;R09 In [3.5, 9.5] dB</div>
-        <div class="kpi-sub">|L&minus;S| = 1.01&ndash;2.22 dB; QPDH dihedral &alpha; = 74.8&deg;&ndash;81.4&deg; (R06/R07/R09)</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-val" style="color:var(--accent)">1,728 km&sup2;</div>
-        <div class="kpi-lbl">Western Thar Pure-Physics Scan</div>
-        <div class="kpi-sub">349.20 km&sup2; dry sand (NDVI &le; 0.14); 0/18 broad, 0/8 Gate 4; max span 0.12&ndash;0.45 km</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-val">26 L / 219 S</div>
-        <div class="kpi-lbl">Western Thar Dual-Band Census</div>
-        <div class="kpi-sub">Rub&rsquo; al Khali: 183 L / 0 S &middot; Wadi Howar: 66 L / 0 S (HTTP 404)</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-val" style="color:var(--ok)">310 / 310</div>
-        <div class="kpi-lbl">Offline Regression Suite</div>
-        <div class="kpi-sub">310 passed, 4 local-OSM skipped; SHA-256 sidecar provenance</div>
-      </div>
-    </div>
+        <h1 class="gsap-hero">Physics-First <em>Dual-Band SAR</em> Subsurface Paleochannel Discovery &amp; Adversarial Falsification</h1>
 
-    <div class="verdict-box">
-      <h3>Honest Scientific Verdict (v1.0.0 Frozen Round 17 Checkpoint)</h3>
-      <p>
-        SubTerra-SAR proves both sides of spaceborne radar paleohydrology on live NISAR data: our frozen pipeline
-        recovers <strong>4/4</strong> documented lower Wadi Howar buried segments (<code>p = 9.99&times;10<sup>&minus;4</sup></code>),
-        yet rigorous five-gate auditing and pure-physics dual-band <code>L&minus;S</code> + full <code>QPDH</code> scanning
-        demonstrate <strong>zero verified buried paleochannels in the Thar Desert to date</strong>. In the eastern/central
-        Thar, seasonal irrigation and infrastructure mislead single-band S-band ML detectors; in the hyper-arid Western Thar
-        Sand Sea (<code>WT1&ndash;WT3</code>), active <strong>10&ndash;30&nbsp;m</strong> mega-draa dunes exceed L-band dry-sand
-        imaging depth (~0.8&ndash;1.6&nbsp;m), capping coherent <code>|L&minus;S| &ge; 3.5&nbsp;dB</code> patches at
-        <strong>0.12&ndash;0.45&nbsp;km</strong>. Zero depths are fabricated; every failure mode is codified as an executable regression test.
-      </p>
-    </div>
-  </div>
-</header>
-
-<section id="story">
-  <div class="wrap">
-    <div class="sec-kicker">Complete Scientific Arc &middot; Rounds 6&ndash;17</div>
-    <h2>How Adversarial Falsification Prevented False Subsurface Discoveries</h2>
-    <p class="sec-lead">
-      Rather than stopping at an inflated ML benchmark score, SubTerra-SAR subjected every candidate, model, and sensor
-      modality to independent physical falsification&mdash;producing four binding methodological guardrails now enforced in code.
-    </p>
-
-    <div class="story-grid">
-      <article class="chapter">
-        <div class="chapter-top"><span class="chapter-num">CHAPTER 01 &middot; ROUNDS 6&ndash;13</span><span class="pill pill-ok">4/4 Control</span></div>
-        <h3>Live NISAR Calibration &amp; Positive Control</h3>
-        <p>
-          Memory-bounded HTTP byte-range HDF5 streaming recovered <strong>4/4</strong> lower Wadi Howar segments
-          (<code>2.67&ndash;6.80&nbsp;km</code>, <code>SI = 1.17&ndash;1.66</code>, <code>p = 9.99e-4</code>) and two
-          Kutch northern margin features (<code>C049</code>, <code>C596</code>). Same-date Kutch S-band pairing measured
-          <code>|L&minus;S| &approx; 1.0&nbsp;dB</code>, reclassifying Kutch as an L-only surface geomorphic tier with
-          <code>depth_estimate_m = null</code>. Round 12 validated a 1&nbsp;km normal-profile prominence gate (4/4 control, 8/8 step-edge rejection).
+        <p class="hero-lead gsap-hero">
+          A cryptographically provenanced Earth-observation monograph and benchmark auditing live authenticated NASA Earthdata (<code>NISAR_L2_GCOV_V1</code>) and ISRO Bhoonidhi (<code>NISAR_SSAR_GCOV</code>) campaigns across the Eastern Sahara, Great Rann of Kutch, Rub&rsquo; al Khali, and Western Thar Sand Sea.
         </p>
-      </article>
 
-      <article class="chapter">
-        <div class="chapter-top"><span class="chapter-num">CHAPTER 02 &middot; ROUND 14</span><span class="pill pill-warn">ML Trap Exposed</span></div>
-        <h3>Single-Band S-Band ML Benchmark (986 Candidates)</h3>
-        <p>
-          A 24-hour evolutionary search on ISRO Bhoonidhi S-band (3.22&nbsp;GHz, <code>DHNA</code>) trained on Kutch
-          <code>C049</code>/<code>C596</code> raised composite score from <code>0.4153</code> to <code>0.6223</code> (+49.82%)
-          and flagged <strong>18 unseen-T2 Thar reaches</strong> (<code>R01&ndash;R18</code>, 23.42&nbsp;km local / 23.55&nbsp;km cloud).
-          Crucially, Round 14 quarantined them separately pending independent Gates 1&ndash;4 and L-band verification.
-        </p>
-      </article>
+        <div class="verdict-banner gsap-hero" id="verdict">
+          <div class="verdict-label">Frozen v1.0.0 Scientific Verdict · Zero-Hype Empirical Record (2026-12-19)</div>
+          <p>
+            SubTerra-SAR recovers <strong>4/4</strong> documented radar-river segments of the lower <strong>Wadi Howar</strong> positive control in the Eastern Sahara (<code>L = 2.67–6.80 km</code>, <code>SI = 1.17–1.66</code>, <code>p = 9.99e-4</code>) and <strong>2</strong> L-only surface geomorphic detections on the northern Great Rann of Kutch margin (<code>C049</code>, <code>C596</code>; live same-date <code>|L − S| ≈ 1.0 dB</code>). Full five-gate physical auditing eliminated <strong>18/18 (0/18 survivors)</strong> of the Round-14 Thar S-band ML reaches (<code>R01</code>–<code>R18</code>), independently confirmed by live same-second <code>L − S</code> and <code>QPDH</code> observations on <code>R01</code>–<code>R09</code> (<strong>0/9</strong> in <code>[3.5, 9.5] dB</code>; <code>|L − S| = 1.010–2.223 dB</code>; dihedral double-bounce <code>α = 74.79°–81.36°</code> on <code>R06/R07/R09</code>). A zero-ML, zero-DEM-input (<code>R15M3</code>) dual-band <code>L − S</code> + <code>QPDH</code> scan over <strong>1,728 km²</strong> of the Western Thar Sand Sea (<strong>349.20 km²</strong> unmasked dry sand, <code>NDVI_max_3yr &lt;= 0.14</code>) yielded an <strong>honest zero</strong> (<strong>0</strong> narrow-scale, <strong>0/18</strong> broad-scale, <strong>0/8</strong> Gate 4 visual survivors; max <code>|L − S| &gt;= 3.5 dB</code> connected-component span <strong>0.12–0.45 km</strong> vs. <code>2.0 km</code> gate). The live catalog remains untouched at <strong>6 Round-9 features</strong> (all <code>depth_estimate_m: null</code>).
+          </p>
+        </div>
 
-      <article class="chapter">
-        <div class="chapter-top"><span class="chapter-num">CHAPTER 03 &middot; ROUND 15</span><span class="pill pill-danger">Rule R15M3</span></div>
-        <h3>Kutch Domain Shift &amp; Modality-Leakage Halt</h3>
-        <p>
-          Float64 Cohen&rsquo;s <em>d</em> diagnostics exposed dry-pass <code>HH</code> collapse in Kutch West
-          (<code>&minus;1.993 &rarr; &minus;0.480</code>) while GLO-30 <code>TPI<sub>500m</sub></code> dominated
-          (<code>&minus;1.268 / &minus;2.083</code>). When Gen-2 (<code>7260013705553772545</code>) fed DEM elevation
-          into detector inputs while scoring 35% of fitness on Gate 2 DEM, Round 16 halted it at <strong>857 candidates</strong>
-          and codified the strict DEM modality firewall (<code>R15M3</code>).
-        </p>
-      </article>
+        <div class="cta-row gsap-hero">
+          <a class="btn btn-primary" href="gallery.html">Explore 75-Proof Visual Gallery &rarr;</a>
+          <a class="btn btn-copper" href="https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf" target="_blank" rel="noopener">Read 8-Page Preprint (PDF)</a>
+          <a class="btn" href="#evidence">Inspect Live Audit Tables</a>
+          <a class="btn" href="#cite">Cite v1.0.0</a>
+        </div>
 
-      <article class="chapter">
-        <div class="chapter-top"><span class="chapter-num">CHAPTER 04 &middot; ROUND 16</span><span class="pill pill-danger">0 / 18 Survived</span></div>
-        <h3>Five-Gate Physical Falsification of R01&ndash;R18</h3>
-        <p>
-          Auditing all 18 Round-14 reaches on live Overpass OSM, strict GLO-30, 1&nbsp;km flanking GST, 2024&ndash;2026
-          three-year max Sentinel-2 NDVI (<code>0.186&ndash;0.768</code>), and 18/18 six-panel visual chips (zero abstentions)
-          falsified <strong>18/18 reaches</strong>: 8 plowed farm parcels (6 on powerlines/rail), 4 exposed white interdune clay
-          playas (<code>R10&ndash;R13</code>), 4 village/expressway composites (including 2.88&nbsp;km <code>R16</code>), 1 sand mound, and 1 visible piedmont wash.
-        </p>
-      </article>
-
-      <article class="chapter">
-        <div class="chapter-top"><span class="chapter-num">CHAPTER 05 &middot; ROUND 17 (v1.0.0)</span><span class="pill pill-accent">Pure Physics</span></div>
-        <h3>Live Dual-Band L&minus;S &amp; Full QPDH Western Thar Audit</h3>
-        <p>
-          With live NASA EDL JWT + Bhoonidhi credentials, Round 17 ran a <strong>zero-ML, zero-DEM-input</strong> scan
-          across 1,938&nbsp;km&sup2; (8 live granules). Live <code>L&minus;S</code> + <code>QPDH</code> confirmed <strong>0/9</strong>
-          of <code>R01&ndash;R09</code> in <code>[3.5, 9.5]&nbsp;dB</code> (dihedral <code>&alpha; = 74.8&deg;&ndash;81.4&deg;</code> on
-          <code>R06/R07/R09</code>). Across 1,728&nbsp;km&sup2; of Western Thar (349.20&nbsp;km&sup2; dry sand), narrow/broad mining and
-          8/8 Gate 4 visual reviews yielded an <strong>honest zero</strong> (max connected span 0.12&ndash;0.45&nbsp;km).
-        </p>
-      </article>
-    </div>
-
-    <div class="funnel">
-      <h3>Round 16&ndash;17 Multi-Sensor Physical Falsification Funnel (Thar S-Band Reaches R01&ndash;R18)</h3>
-      <div class="f-row">
-        <div>Round 14 S-Band Unseen-T2 (Cand 463)</div>
-        <div class="f-track"><div class="f-fill" style="width:100%;background:#3b82f6"></div></div>
-        <div class="f-count">18 / 18</div>
-      </div>
-      <div class="f-row">
-        <div>+ Gate 1: Live Overpass OSM (&lt;15%, 100 m)</div>
-        <div class="f-track"><div class="f-fill" style="width:66.7%;background:#10b981"></div></div>
-        <div class="f-count">12 / 18</div>
-      </div>
-      <div class="f-row">
-        <div>+ Gate 2: Copernicus GLO-30 Strict</div>
-        <div class="f-track"><div class="f-fill" style="width:55.6%;background:#f59e0b"></div></div>
-        <div class="f-count">10 / 18</div>
-      </div>
-      <div class="f-row">
-        <div>+ Gate 2.5: 1 km Flanking GST &amp; Periodicity</div>
-        <div class="f-track"><div class="f-fill" style="width:22.2%;background:#ef4444"></div></div>
-        <div class="f-count">4 / 18</div>
-      </div>
-      <div class="f-row">
-        <div>+ Gate 3: 3-Yr Max Sentinel-2 NDVI &lt; 0.18</div>
-        <div class="f-track"><div class="f-fill" style="width:1%;background:#ef4444"></div></div>
-        <div class="f-count" style="color:var(--danger)">0 / 18</div>
-      </div>
-      <div class="f-row">
-        <div>+ Gate 4: 18/18 Six-Panel Visual Audit</div>
-        <div class="f-track"><div class="f-fill" style="width:1%;background:#ef4444"></div></div>
-        <div class="f-count" style="color:var(--danger)">0 / 18</div>
-      </div>
-      <div class="f-row">
-        <div>+ Round 17 Live Same-Second L&minus;S (R01&ndash;R09)</div>
-        <div class="f-track"><div class="f-fill" style="width:1%;background:#ef4444"></div></div>
-        <div class="f-count" style="color:var(--danger)">0 / 9</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="explorer">
-  <div class="wrap">
-    <div class="sec-kicker">SubTerra-SAR-Bench v1.0.0 &middot; Verbatim Evidence Tables</div>
-    <h2>Interactive Benchmark &amp; Audit Explorer</h2>
-    <p class="sec-lead">
-      Every cell below is programmatically generated from SHA-256 verified repository CSVs and GeoJSON records.
-    </p>
-
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" type="button" onclick="showTab('tab-census', this)">1. Multi-Archive Census</button>
-      <button class="tab-btn" type="button" onclick="showTab('tab-r01', this)">2. Live R01&ndash;R09 L&minus;S &amp; QPDH</button>
-      <button class="tab-btn" type="button" onclick="showTab('tab-wt', this)">3. Western Thar WT1&ndash;WT3</button>
-      <button class="tab-btn" type="button" onclick="showTab('tab-cat', this)">4. Verified Catalog (6)</button>
-      <button class="tab-btn" type="button" onclick="showTab('tab-rules', this)">5. Binding Failure Rules</button>
-    </div>
-
-    <div id="tab-census" class="tab-panel active">
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Target Desert</th><th>Bounding Box [W, S, E, N]</th><th>NASA L-Band (<code>NISAR_L2_GCOV_V1</code>)</th><th>Bhoonidhi S-Band (<code>NISAR_SSAR_GCOV</code>)</th><th>Dual-Band L&minus;S?</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Western Thar Sand Sea</strong></td><td><code>[69.50, 26.60, 70.45, 27.85]</code></td><td><strong>26</strong> (20 DHDH, 6 QPDH)</td><td><strong>219</strong> online (129 DHNA, 90 CRNA)</td><td><span class="pill pill-ok">Available</span></td></tr>
-            <tr><td><strong>Rub&rsquo; al Khali</strong> (Arabia)</td><td><code>[50.00, 18.00, 56.00, 23.00]</code></td><td><strong>183</strong> (163 DHDH, 20 SHSH)</td><td><strong>0</strong> (<code>HTTP 404 NO_RESULTS_FOUND</code>)</td><td><span class="pill pill-danger">No S-Band (R17M2)</span></td></tr>
-            <tr><td><strong>Sahara Wadi Howar</strong></td><td><code>[26.00, 16.50, 29.50, 18.00]</code></td><td><strong>66</strong> (39 DHDH, 21 NASV, 6 SHSH)</td><td><strong>0</strong> (<code>HTTP 404 NO_RESULTS_FOUND</code>)</td><td><span class="pill pill-danger">No S-Band (R17M2)</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div id="tab-r01" class="tab-panel">
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Reach</th><th>Corridor</th><th>Median |L&minus;S| (dB)</th><th>In-Band [3.5, 9.5] Frac.</th><th>L_HH / S_HH (dB)</th><th>QPDH H / &alpha; (&deg;)</th><th>Scattering Regime</th></tr></thead>
-          <tbody><tr><td><code>R01</code></td><td>thar_jaisalmer_ne_gpr</td><td class="num">1.154</td><td class="num">0.0000</td><td class="num">-19.50 / -15.22</td><td class="num">0.815 / <strong>34.82&deg;</strong></td><td><span class="pill pill-muted">Surface/Vol</span></td></tr><tr><td><code>R02</code></td><td>thar_jaisalmer_ne_gpr</td><td class="num">1.010</td><td class="num">0.0000</td><td class="num">-19.40 / -15.12</td><td class="num">0.807 / <strong>36.00&deg;</strong></td><td><span class="pill pill-muted">Surface/Vol</span></td></tr><tr><td><code>R03</code></td><td>thar_jaisalmer_ne_gpr</td><td class="num">1.649</td><td class="num">0.0149</td><td class="num">-19.05 / -14.81</td><td class="num">0.832 / <strong>36.16&deg;</strong></td><td><span class="pill pill-muted">Surface/Vol</span></td></tr><tr><td><code>R04</code></td><td>thar_chandan_lathi</td><td class="num">1.278</td><td class="num">0.0000</td><td class="num">-18.99 / -16.10</td><td class="num">0.686 / <strong>28.46&deg;</strong></td><td><span class="pill pill-muted">Surface/Vol</span></td></tr><tr><td><code>R05</code></td><td>thar_chandan_lathi</td><td class="num">2.014</td><td class="num">0.0000</td><td class="num">-19.78 / -16.29</td><td class="num">0.776 / <strong>36.01&deg;</strong></td><td><span class="pill pill-muted">Surface/Vol</span></td></tr><tr><td><code>R06</code></td><td>thar_chandan_lathi</td><td class="num">2.223</td><td class="num">0.0000</td><td class="num">-19.75 / -14.89</td><td class="num">0.550 / <strong>74.79&deg;</strong></td><td><span class="pill pill-danger">Dihedral &gt;74&deg;</span></td></tr><tr><td><code>R07</code></td><td>thar_chandan_lathi</td><td class="num">1.884</td><td class="num">0.0000</td><td class="num">-19.27 / -15.71</td><td class="num">0.344 / <strong>81.36&deg;</strong></td><td><span class="pill pill-danger">Dihedral &gt;74&deg;</span></td></tr><tr><td><code>R08</code></td><td>thar_chandan_lathi</td><td class="num">1.259</td><td class="num">0.0250</td><td class="num">-18.61 / -15.45</td><td class="num">0.799 / <strong>41.00&deg;</strong></td><td><span class="pill pill-muted">Surface/Vol</span></td></tr><tr><td><code>R09</code></td><td>thar_chandan_lathi</td><td class="num">1.720</td><td class="num">0.0000</td><td class="num">-19.27 / -16.07</td><td class="num">0.501 / <strong>76.47&deg;</strong></td><td><span class="pill pill-danger">Dihedral &gt;74&deg;</span></td></tr></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div id="tab-wt" class="tab-panel">
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Zone (576 km&sup2; each)</th><th>Hyper-Arid Dry Sand</th><th>DESC / ASC In-Band %</th><th>DESC / ASC |&Delta;| p99 (dB)</th><th>Cross-Orbit r</th><th>|&Delta;| vs Slope r</th><th>Max |&Delta;|&ge;3.5 dB Span (km)</th><th>Narrow / Broad / Gate 4</th></tr></thead>
-          <tbody>
-            <tr><td><code>WT1_shahgarh_core</code></td><td class="num">300.48 km&sup2; (52.17%)</td><td class="num">2.47% / 3.87%</td><td class="num">4.44 / 4.82</td><td class="num">+0.2761</td><td class="num">&minus;0.0165</td><td class="num">0.24 / 0.28</td><td>0 / 0 of 18 / <strong>0 of 8</strong></td></tr>
-            <tr><td><code>WT2_shahgarh_ghotaru</code></td><td class="num">16.84 km&sup2; (2.92%)</td><td class="num">1.47% / 1.90%</td><td class="num">4.45 / 4.54</td><td class="num">+0.2719</td><td class="num">+0.0073</td><td class="num">0.21 / 0.35</td><td>0 / 0 / &mdash;</td></tr>
-            <tr><td><code>WT3_sam_dhanana</code></td><td class="num">31.88 km&sup2; (5.54%)</td><td class="num">2.75% / 3.19%</td><td class="num">5.25 / 5.69</td><td class="num">+0.2083</td><td class="num">+0.0012</td><td class="num">0.45 / 0.12</td><td>0 / 0 / &mdash;</td></tr>
-            <tr><td><strong>Total / Range</strong></td><td class="num"><strong>349.20 km&sup2; (20.21%)</strong></td><td class="num">&mdash;</td><td class="num"><strong>Max 5.69</strong></td><td class="num">+0.21 to +0.28</td><td class="num">|r| &le; 0.017</td><td class="num"><strong>0.12&ndash;0.45 km</strong></td><td><strong>0 / 0 of 18 / 0 of 8</strong></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div id="tab-cat" class="tab-panel">
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Candidate ID (Frozen Round-9 Catalog)</th><th>Length (km)</th><th>Sinuosity</th><th>Mean &Delta;&sigma; (dB)</th><th>Mean D_vol</th><th>Depth (m)</th><th>Provenance Tier</th></tr></thead>
-          <tbody><tr><td><code>kutch_northern_margin-LIVE-C049</code></td><td class="num">2.502</td><td class="num">1.187</td><td class="num">7.18</td><td class="num">0.558</td><td><code>null</code></td><td>L-Only Surface Geomorphic (|L&minus;S| &approx; 1.0 dB)</td></tr><tr><td><code>kutch_northern_margin-LIVE-C596</code></td><td class="num">2.702</td><td class="num">1.489</td><td class="num">6.29</td><td class="num">0.527</td><td><code>null</code></td><td>L-Only Surface Geomorphic (|L&minus;S| &approx; 1.0 dB)</td></tr><tr><td><code>sahara_selima_wadihowar-LIVE-C1220</code></td><td class="num">6.801</td><td class="num">1.251</td><td class="num">6.39</td><td class="num">0.494</td><td><code>null</code></td><td>Positive Control (4/4 Wadi Howar; 0 Bhoonidhi S-band)</td></tr><tr><td><code>sahara_selima_wadihowar-LIVE-C1430</code></td><td class="num">3.198</td><td class="num">1.413</td><td class="num">6.78</td><td class="num">0.459</td><td><code>null</code></td><td>Positive Control (4/4 Wadi Howar; 0 Bhoonidhi S-band)</td></tr><tr><td><code>sahara_selima_wadihowar-LIVE-C1808</code></td><td class="num">2.668</td><td class="num">1.171</td><td class="num">6.77</td><td class="num">0.438</td><td><code>null</code></td><td>Positive Control (4/4 Wadi Howar; 0 Bhoonidhi S-band)</td></tr><tr><td><code>sahara_selima_wadihowar-LIVE-C2325</code></td><td class="num">3.626</td><td class="num">1.662</td><td class="num">6.93</td><td class="num">0.443</td><td><code>null</code></td><td>Positive Control (4/4 Wadi Howar; 0 Bhoonidhi S-band)</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div id="tab-rules" class="tab-panel">
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Rule ID</th><th>Round</th><th>Status</th><th>Binding Scientific &amp; Engineering Requirement</th></tr></thead>
-          <tbody>
-            <tr><td><code>R15M3</code></td><td>15&ndash;16</td><td><span class="pill pill-danger">Open / Enforced</span></td><td><strong>Modality Firewall:</strong> Never pass DEM elevation, slope, or TPI into radar detectors whenever Gate 2 evaluates on Copernicus GLO-30 (Gen-2 <code>7260013705553772545</code> retired at 857 candidates).</td></tr>
-            <tr><td><code>R16M1</code></td><td>16</td><td><span class="pill pill-danger">Open / Enforced</span></td><td><strong>Multi-Season Optical Pre-Masking &amp; 1 km Gate 2.5:</strong> Require 2024&ndash;2026 Sentinel-2 L2A PB05 <code>NDVI_max_3yr &le; 0.14</code> (strict) + live OSM 150 m exclusion + 1 km flanking GST periodicity.</td></tr>
-            <tr><td><code>R17M1</code></td><td>17</td><td><span class="pill pill-ok">Resolved / Enforced</span></td><td><strong>Dry-Sand Background Centering:</strong> Anchor dual-band <code>L&minus;S</code> radiometric offset strictly on unmasked dry sand (<code>NDVI_max_3yr &le; 0.14</code>), removing &minus;1.11 to &minus;1.82 dB cropland bias.</td></tr>
-            <tr><td><code>R17M2</code></td><td>17</td><td><span class="pill pill-warn">Open Constraint</span></td><td><strong>Multi-Archive S-Band Boundary:</strong> ISRO Bhoonidhi returns 0 online S-band granules (HTTP 404) over Rub&rsquo; al Khali and Wadi Howar; verify coverage before scheduling non-India dual-band runs.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="plates">
-  <div class="wrap">
-    <div class="sec-kicker">300-DPI Visual Evidence &middot; Click Any Plate to Zoom</div>
-    <h2>Publication Plates &amp; Gate 4 Visual Inspection Chips</h2>
-    <p class="sec-lead">
-      Every manuscript figure carries paired PNG/SVG exports and SHA-256 sidecar manifests. All 8 Round 17 six-panel
-      Western Thar chips were visually audited with zero abstentions.
-    </p>
-
-    <figure class="plate-hero">
-      <img src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/round17_fig1_western_thar_dualband_ls_qpdh_plate.png"
-           alt="Round 17 pure-physics dual-band L-S and full quad-pol QPDH plate over Western Thar Sand Sea and R01-R09"
-           onclick="openLightbox(this.src, 'Figure 3 (Round 17): Live dual-band L-S & full 3x3 QPDH audit over Western Thar (WT1_shahgarh_core) and R01-R09.')">
-      <figcaption>
-        <strong>Round 17 Hero Plate (Manuscript Fig. 3):</strong> Live same-second dual-band <code>L&minus;S</code>
-        (descending <code>QPDH&minus;CRNA</code> and ascending <code>DHDH&minus;DHNA</code>), multi-archive census,
-        scale-independent max component spans (0.12&ndash;0.45&nbsp;km vs. 2.0&nbsp;km gate), and full <code>3&times;3</code>
-        Pauli <code>T<sub>3</sub></code> Cloude&ndash;Pottier <code>H/&alpha;</code> across <code>WT1_shahgarh_core</code> and <code>R01&ndash;R09</code>.
-      </figcaption>
-    </figure>
-
-    <div class="plate-grid">
-      <figure class="plate-card">
-        <img loading="lazy" src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/round16_fig1_r01_r18_physical_falsification_plate.png"
-             alt="Round 16 five-gate physical falsification plate for R01-R18"
-             onclick="openLightbox(this.src, 'Figure 2 (Round 16): Five-gate physical falsification funnel (18 -> 0) and 10 m Sentinel-2 RGB surface confounders.')">
-        <figcaption>
-          <strong>Round 16 Falsification Plate (Manuscript Fig. 2):</strong> Five-gate survival funnel (18 &rarr; 0) and
-          representative 10&nbsp;m dry RGB chips exposing plowed fields + power line (<code>R05</code>), bright clay playa
-          (<code>R12</code>), sand mound (<code>R14</code>), and Amritsar&ndash;Jamnagar Expressway composite (<code>R16</code>).
-        </figcaption>
-      </figure>
-
-      <figure class="plate-card">
-        <img loading="lazy" src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/round15_fig1_kutch_domain_shift_polsar_dem.png"
-             alt="Round 15 Kutch East vs West Cohen d channel separability"
-             onclick="openLightbox(this.src, 'Figure 1 (Round 15): Kutch East (C049) vs West (C596) Cohen d separability across S-band, PolSAR alpha, and GLO-30.')">
-        <figcaption>
-          <strong>Round 15 Domain-Shift Plate (Manuscript Fig. 1):</strong> Kutch East (<code>C049</code>) vs. West
-          (<code>C596</code>) float64 Cohen&rsquo;s <em>d</em> separability explaining dry-pass <code>HH</code> collapse
-          and why GLO-30 <code>TPI<sub>500m</sub></code> caused modality leakage before rule <code>R15M3</code>.
-        </figcaption>
-      </figure>
-    </div>
-
-    <details style="margin-top:22px;">
-      <summary style="cursor:pointer;font-weight:700;color:var(--accent);font-size:0.95rem;">
-        Inspect All 8 Round 17 Western Thar Gate 4 Six-Panel Visual Audit Chips (0/8 Survivors &middot; Live L-Band + &Delta;&sigma; Panels Populated)
-      </summary>
-      <div class="chip-grid">
-    <div class="chip-card" onclick="openLightbox('https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/chips/round17_western_thar/WT1_LS_DESC_164_01_6panel.png', 'WT1_LS_DESC_164_01 — DUNE CREST RIDGE')">
-      <img loading="lazy" src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/chips/round17_western_thar/WT1_LS_DESC_164_01_6panel.png" alt="WT1_LS_DESC_164_01 six-panel Gate 4 visual inspection chip">
-      <div class="chip-meta">
-        <div class="chip-head"><code>WT1_LS_DESC_164_01</code><span class="pill pill-danger">REJECT</span></div>
-        <div class="chip-cls">DUNE CREST RIDGE</div>
-        <div class="chip-stats">|&Delta;&sigma;| 2.16 dB &middot; Prom +0.36 dB &middot; Slope 5.07&deg; &middot; H=0.83</div>
-      </div>
-    </div>
-    <div class="chip-card" onclick="openLightbox('https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/chips/round17_western_thar/WT1_LS_DESC_164_02_6panel.png', 'WT1_LS_DESC_164_02 — LANDCOVER STEP EDGE')">
-      <img loading="lazy" src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/chips/round17_western_thar/WT1_LS_DESC_164_02_6panel.png" alt="WT1_LS_DESC_164_02 six-panel Gate 4 visual inspection chip">
-      <div class="chip-meta">
-        <div class="chip-head"><code>WT1_LS_DESC_164_02</code><span class="pill pill-danger">REJECT</span></div>
-        <div class="chip-cls">LANDCOVER STEP EDGE</div>
-        <div class="chip-stats">|&Delta;&sigma;| 2.15 dB &middot; Prom +0.02 dB &middot; Slope 2.73&deg; &middot; H=0.89</div>
-      </div>
-    </div>
-    <div class="chip-card" onclick="openLightbox('https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/chips/round17_western_thar/WT1_LS_ASC_041_01_6panel.png', 'WT1_LS_ASC_041_01 — BARCHAN DUNE FLANK LOOP')">
-      <img loading="lazy" src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/chips/round17_western_thar/WT1_LS_ASC_041_01_6panel.png" alt="WT1_LS_ASC_041_01 six-panel Gate 4 visual inspection chip">
-      <div class="chip-meta">
-        <div class="chip-head"><code>WT1_LS_ASC_041_01</code><span class="pill pill-danger">REJECT</span></div>
-        <div class="chip-cls">BARCHAN DUNE FLANK LOOP</div>
-        <div class="chip-stats">|&Delta;&sigma;| 2.23 dB &middot; Prom +0.59 dB &middot; Slope 4.34&deg; &middot; H=0.96</div>
-      </div>
-    </div>
-    <div class="chip-card" onclick="openLightbox('https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/chips/round17_western_thar/WT1_LS_ASC_041_02_6panel.png', 'WT1_LS_ASC_041_02 — BLOWOUT DUNE HOLLOW RIM')">
-      <img loading="lazy" src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/chips/round17_western_thar/WT1_LS_ASC_041_02_6panel.png" alt="WT1_LS_ASC_041_02 six-panel Gate 4 visual inspection chip">
-      <div class="chip-meta">
-        <div class="chip-head"><code>WT1_LS_ASC_041_02</code><span class="pill pill-danger">REJECT</span></div>
-        <div class="chip-cls">BLOWOUT DUNE HOLLOW RIM</div>
-        <div class="chip-stats">|&Delta;&sigma;| 2.22 dB &middot; Prom +0.55 dB &middot; Slope 4.70&deg; &middot; H=0.95</div>
-      </div>
-    </div>
-    <div class="chip-card" onclick="openLightbox('https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/chips/round17_western_thar/WT1_LS_JOINT_XO_01_6panel.png', 'WT1_LS_JOINT_XO_01 — SAND TONGUE NOSE BOUNDARY')">
-      <img loading="lazy" src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/chips/round17_western_thar/WT1_LS_JOINT_XO_01_6panel.png" alt="WT1_LS_JOINT_XO_01 six-panel Gate 4 visual inspection chip">
-      <div class="chip-meta">
-        <div class="chip-head"><code>WT1_LS_JOINT_XO_01</code><span class="pill pill-danger">REJECT</span></div>
-        <div class="chip-cls">SAND TONGUE NOSE BOUNDARY</div>
-        <div class="chip-stats">|&Delta;&sigma;| 1.92 dB &middot; Prom +0.40 dB &middot; Slope 3.55&deg; &middot; H=0.84</div>
-      </div>
-    </div>
-    <div class="chip-card" onclick="openLightbox('https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/chips/round17_western_thar/WT1_LS_JOINT_XO_02_6panel.png', 'WT1_LS_JOINT_XO_02 — LANDCOVER STEP EDGE')">
-      <img loading="lazy" src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/chips/round17_western_thar/WT1_LS_JOINT_XO_02_6panel.png" alt="WT1_LS_JOINT_XO_02 six-panel Gate 4 visual inspection chip">
-      <div class="chip-meta">
-        <div class="chip-head"><code>WT1_LS_JOINT_XO_02</code><span class="pill pill-danger">REJECT</span></div>
-        <div class="chip-cls">LANDCOVER STEP EDGE</div>
-        <div class="chip-stats">|&Delta;&sigma;| 1.76 dB &middot; Prom -0.24 dB &middot; Slope 2.53&deg; &middot; H=0.92</div>
-      </div>
-    </div>
-    <div class="chip-card" onclick="openLightbox('https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/chips/round17_western_thar/WT1_LHH_DESC_164_01_6panel.png', 'WT1_LHH_DESC_164_01 — SAND TONGUE NOSE BOUNDARY')">
-      <img loading="lazy" src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/chips/round17_western_thar/WT1_LHH_DESC_164_01_6panel.png" alt="WT1_LHH_DESC_164_01 six-panel Gate 4 visual inspection chip">
-      <div class="chip-meta">
-        <div class="chip-head"><code>WT1_LHH_DESC_164_01</code><span class="pill pill-danger">REJECT</span></div>
-        <div class="chip-cls">SAND TONGUE NOSE BOUNDARY</div>
-        <div class="chip-stats">|&Delta;&sigma;| 1.15 dB &middot; Prom +0.89 dB &middot; Slope 3.44&deg; &middot; H=0.84</div>
-      </div>
-    </div>
-    <div class="chip-card" onclick="openLightbox('https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/chips/round17_western_thar/WT1_LHH_DESC_164_02_6panel.png', 'WT1_LHH_DESC_164_02 — LANDCOVER STEP EDGE')">
-      <img loading="lazy" src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/chips/round17_western_thar/WT1_LHH_DESC_164_02_6panel.png" alt="WT1_LHH_DESC_164_02 six-panel Gate 4 visual inspection chip">
-      <div class="chip-meta">
-        <div class="chip-head"><code>WT1_LHH_DESC_164_02</code><span class="pill pill-danger">REJECT</span></div>
-        <div class="chip-cls">LANDCOVER STEP EDGE</div>
-        <div class="chip-stats">|&Delta;&sigma;| 1.38 dB &middot; Prom +0.28 dB &middot; Slope 3.41&deg; &middot; H=0.91</div>
-      </div>
-    </div></div>
-    </details>
-  </div>
-</section>
-
-<section id="release">
-  <div class="wrap">
-    <div class="sec-kicker">Reproducible Release Package &middot; EarthArXiv / Hugging Face / SCP Plaza Ready</div>
-    <h2>Release <code>v1.0.0</code> Artifacts &amp; Citation</h2>
-    <p class="sec-lead">
-      All catalogs, plates, manuscripts, and metadata files carry SHA-256 checksums verified by the 310-test offline suite.
-    </p>
-
-    <div class="art-grid">
-      <div class="art-card">
-        <h3>Manuscript &amp; LaTeX Source</h3>
-        <p>8-page two-column preprint cleanly rewritten top-to-bottom with 4 tables, 3 plates, and 12 CrossRef-verified citations.</p>
-        <div class="art-links">
-          <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf">paper/main.pdf</a>
-          <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.tex">main.tex</a>
-          <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/references.bib">references.bib</a>
+        <div class="kpi-grid gsap-hero">
+          <div class="kpi-card">
+            <div class="kpi-tag">Live Verified Catalog</div>
+            <div class="kpi-value teal" data-count="6" data-suffix=" features">6 features</div>
+            <div class="kpi-sub">4/4 Wadi Howar + 2 Kutch L-only · all <code>depth = null</code></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-tag">Thar R01–R18 5-Gate Audit</div>
+            <div class="kpi-value crimson">0 / 18</div>
+            <div class="kpi-sub">100% falsified via OSM, GLO-30, 3-yr NDVI &amp; 18/18 chips</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-tag">Live Same-Second L−S</div>
+            <div class="kpi-value crimson">0 / 9</div>
+            <div class="kpi-sub"><code>|L−S| = 1.010–2.223 dB</code> · QPDH <code>α = 74.8°–81.4°</code></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-tag">Western Thar Dry Sand</div>
+            <div class="kpi-value copper" data-count="349.20" data-decimals="2" data-suffix=" km²">349.20 km²</div>
+            <div class="kpi-sub">Unmasked inside 1,728 km² · honest zero (max 0.12–0.45 km)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-tag">Bhoonidhi S-Band Census</div>
+            <div class="kpi-value" data-count="219" data-suffix=" / 0 / 0">219 / 0 / 0</div>
+            <div class="kpi-sub">Thar 219 S vs. 0 Rub&rsquo; al Khali &amp; 0 Sahara (<code>R17M2</code>)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-tag">Offline Proof Suite</div>
+            <div class="kpi-value teal" data-count="310" data-suffix=" passed">310 passed</div>
+            <div class="kpi-sub">4 local-OSM skipped · 75 WebP-optimized proofs archived</div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="art-card">
-        <h3>SubTerra-SAR-Bench v1.0.0</h3>
-        <p>Ready-to-publish benchmark metadata (CC-BY-4.0 dataset / MIT code), SHA-256 inventory, and 4-partition dataset card.</p>
-        <div class="art-links">
-          <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/release/v1.0.0/dataset_meta.yaml">dataset_meta.yaml</a>
-          <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/release/v1.0.0/DATASET_CARD.md">DATASET_CARD.md</a>
-          <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/release/v1.0.0/RELEASE_NOTES_v1.0.0.md">RELEASE_NOTES_v1.0.0.md</a>
+    <!-- CHAPTER 1: ELECTROMAGNETIC PHYSICS & BINDING RULES -->
+    <section class="section" id="physics">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-num">Chapter 01 · Electromagnetic Formulation &amp; Binding Invariants</div>
+            <h2>Why Dual-Frequency Physics &amp; Quad-Pol Scattering Replace Single-Band ML</h2>
+            <p class="section-desc">
+              Four institutional failure-memory rules (<code>R15M3</code>, <code>R16M1</code>, <code>R17M1</code>, <code>R17M2</code>) govern every scan in SubTerra-SAR v1.0.0, closing modality leakage, seasonal agricultural aliasing, and cross-band calibration drift.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-3 gsap-reveal-group">
+          <article class="panel-card gsap-reveal">
+            <span class="chip-badge teal" style="align-self:flex-start;">Dielectric Attenuation Physics</span>
+            <h3>L-Band (24 cm) vs. S-Band (9.4 cm)</h3>
+            <div class="eq-box">δ_p = λ₀ / (2π ε″)  [ε′ = 2.55, ε″ = 0.012]</div>
+            <p>
+              Idealized dry-sand skin depth is <strong>3.18 m</strong> at L-band (two-way imaging ~0.8–1.6 m) versus <strong>1.24 m</strong> at S-band (~0.3–0.6 m). Active 10–30 m mega-draa dunes in Western Thar exceed L-band penetration depth by an order of magnitude, explaining the honest zero across WT1–WT3.
+            </p>
+          </article>
+
+          <article class="panel-card gsap-reveal">
+            <span class="chip-badge copper" style="align-self:flex-start;">Rule R17M1 · Span Calibration</span>
+            <h3>Dry-Sand Centered Δσ<sub>sub</sub></h3>
+            <div class="eq-box">Δσ_sub = 10 log₁₀(Span_L) − 10 log₁₀(Span_S) − b_dry</div>
+            <p>
+              Both bands are centered strictly on unmasked hyper-arid dry sand (<code>NDVI_max_3yr &lt;= 0.14</code> outside 150 m live OSM) rather than whole-scene means. Penetration band-pass requires <code>3.5 &lt;= |Δσ_sub| &lt;= 9.5 dB</code> and <code>L_HH &lt;= −8.0 dB</code>; burial depth is withheld (<code>null</code>) whenever pixels fall outside band.
+            </p>
+          </article>
+
+          <article class="panel-card gsap-reveal">
+            <span class="chip-badge cobalt" style="align-self:flex-start;">Cloude–Pottier [T₃] Decomposition</span>
+            <h3>Full 3×3 Pauli Quad-Pol (QPDH)</h3>
+            <div class="eq-box">H = −Σ pᵢ log₃(pᵢ),  ᾱ = Σ pᵢ αᵢ</div>
+            <p>
+              Exact <code>3×3</code> coherency decomposition separates rough-bed Bragg surface scattering (<code>α &lt; 42°</code>) and volume scattering (<code>42°–55°</code>) from man-made dihedral double-bounce (<code>α &gt; 60°</code>), decisively exposing Chandan–Lathi reaches <code>R06/R07/R09</code> at <code>α = 74.79°–81.36°</code>.
+            </p>
+          </article>
+
+          <article class="panel-card gsap-reveal">
+            <span class="chip-badge crimson" style="align-self:flex-start;">Rule R15M3 · Modality Firewall</span>
+            <h3>Zero-DEM-Input Detector Invariant</h3>
+            <div class="eq-box">Inputs(detector) ∩ {DEM, slope, TPI} = ∅</div>
+            <p>
+              Following the Round 15 leakage audit that retired Gen-2 (<code>7260013705553772545</code> at 857 candidates), Copernicus GLO-30 elevation, slope, and TPI are strictly excluded from detector inputs so Gate 2 remains an independent topographic falsification check.
+            </p>
+          </article>
+
+          <article class="panel-card gsap-reveal">
+            <span class="chip-badge crimson" style="align-self:flex-start;">Rule R16M1 · Multi-Season Optical Mask</span>
+            <h3>3-Year Sentinel-2 L2A PB05 Pre-Mask</h3>
+            <div class="eq-box">NDVI_max(2024–2026) &lt;= 0.14  (strict)</div>
+            <p>
+              Single dry-season optical frames miss winter-irrigated Thar cropland. Computing the 3-year maximum NDVI (applying the Sentinel-2 PB05 <code>−0.1</code> BOA radiometric offset) alongside a 150 m live Overpass OSM exclusion mask eliminates 100% of seasonal agricultural parcels before radar detection.
+            </p>
+          </article>
+
+          <article class="panel-card gsap-reveal">
+            <span class="chip-badge teal" style="align-self:flex-start;">Rule R17M2 · Multi-Archive Discipline</span>
+            <h3>Live Archive Coverage Verification</h3>
+            <div class="eq-box">Thar: 26 L / 219 S · Arabia: 183 L / 0 S · Sahara: 66 L / 0 S</div>
+            <p>
+              ISRO Bhoonidhi currently serves <strong>219</strong> online S-band granules over Western Thar but returns <strong>0</strong> (<code>HTTP 404</code>) over Rub&rsquo; al Khali and Sahara Wadi Howar. Round 18 thin-sand (<code>&lt; 2 m</code>) campaigns therefore target L-band <code>QPDH</code> + repeat-pass InSAR coherence over Sahara/Arabia.
+            </p>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="art-card">
-        <h3>Round 17 &amp; 16 Audit Data</h3>
-        <p>Live dual-band <code>R01&ndash;R09</code> table, 18 Western Thar broad-scale candidates, full <code>R01&ndash;R18</code> 5-gate audit, and frozen catalog.</p>
-        <div class="art-links">
-          <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/round17_r01_r09_live_dualband_audit.csv">R01&ndash;R09 CSV</a>
-          <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/round17_western_thar_dualband_candidates.csv">Western Thar CSV</a>
-          <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/round16_r01_r18_full_audit.csv">R16 Audit CSV</a>
-          <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/verified_anomalies.geojson">Verified GeoJSON</a>
+    <!-- CHAPTER 2: MULTI-ARCHIVE CENSUS & POSITIVE CONTROLS -->
+    <section class="section section-alt" id="census">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-num">Chapter 02 · Live Multi-Archive Census &amp; Benchmarks</div>
+            <h2>Verified Controls Across Three Hyper-Arid Desert Systems</h2>
+            <p class="section-desc">
+              Every regional count and catalog coordinate is grounded directly in authenticated NASA CMR (<code>NISAR_L2_GCOV_V1</code>) and ISRO Bhoonidhi (<code>NISAR_SSAR_GCOV</code>) queries recorded in <code>state/round17_dualband_record.json</code> and <code>catalog/verified_anomalies.geojson</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-2 gsap-reveal-group">
+          <article class="panel-card gsap-reveal">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <span class="pill pass">Positive Control · 4/4 Recovered</span>
+              <span class="mono" style="font-size:12px;color:var(--ink-soft);">66 L-Band · 0 S-Band</span>
+            </div>
+            <h3>Eastern Sahara — Selima / Lower Wadi Howar</h3>
+            <p>
+              Recovers <strong>4/4</strong> documented buried radar-river segments (<code>C1220</code>: 6.801 km, <code>C1430</code>: 3.198 km, <code>C1808</code>: 2.668 km, <code>C2325</code>: 3.626 km; <code>SI = 1.17–1.66</code>; <code>p = 9.99e-4</code>). Because Bhoonidhi holds 0 S-band granules over Sudan/Egypt (<code>39 DHDH, 21 NASV, 6 SHSH</code> L-band only), <code>depth_estimate_m</code> stays <code>null</code>.
+            </p>
+            <div class="census-row">
+              <div style="display:flex;justify-content:space-between;font-size:12px;" class="mono"><span>NASA L-Band: 66</span><span>Bhoonidhi S-Band: 0</span></div>
+              <div class="bar-track"><div class="bar-fill teal" style="width:36%;"></div></div>
+            </div>
+          </article>
+
+          <article class="panel-card gsap-reveal">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <span class="pill warn">L-Only Surface Geomorphic · 2 Features</span>
+              <span class="mono" style="font-size:12px;color:var(--ink-soft);">Live |L−S| ≈ 1.0 dB</span>
+            </div>
+            <h3>Great Rann of Kutch — Allah Bund Northern Margin</h3>
+            <p>
+              Round-9 live L-band scan detected <code>C049</code> (2.502 km, <code>SI = 1.187</code>) and <code>C596</code> (2.702 km, <code>SI = 1.489</code>). Subsequent same-date Round-10 dual-band verification measured <code>|L − S| = 1.054 dB</code> (4.8% in-band) and <code>1.028 dB</code> (3.6% in-band), reclassifying both honestly as L-only surface geomorphic features with <code>depth_estimate_m: null</code>.
+            </p>
+            <div class="census-row">
+              <div style="display:flex;justify-content:space-between;font-size:12px;" class="mono"><span>Same-date L+S verified</span><span>In-band [3.5,9.5] dB: 3.6–4.8%</span></div>
+              <div class="bar-track"><div class="bar-fill copper" style="width:12%;"></div></div>
+            </div>
+          </article>
+
+          <article class="panel-card gsap-reveal">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <span class="pill warn">Honest Zero · Deep Active Dunes (10–30 m)</span>
+              <span class="mono" style="font-size:12px;color:var(--ink-soft);">26 L-Band (6 QPDH) · 219 S-Band</span>
+            </div>
+            <h3>Western Thar Sand Sea — Shahgarh / Tanot / Miajlar (WT1–WT3)</h3>
+            <p>
+              Only study region with live simultaneous dual-band coverage (<strong>26</strong> NASA L-band: <code>20 DHDH, 6 QPDH</code>; <strong>219</strong> Bhoonidhi S-band: <code>129 DHNA, 90 CRNA</code>). Pure-physics scan across <strong>1,728 km²</strong> (<strong>349.20 km²</strong> dry sand) returned <strong>0</strong> narrow-scale, <strong>0/18</strong> broad-scale, and <strong>0/8</strong> Gate 4 survivors; scale-independent max <code>|Δσ_sub| &gt;= 3.5 dB</code> component spans are <strong>0.12–0.45 km</strong>.
+            </p>
+            <div class="census-row">
+              <div style="display:flex;justify-content:space-between;font-size:12px;" class="mono"><span>NASA L-Band: 26 (6 QPDH)</span><span>Bhoonidhi S-Band: 219</span></div>
+              <div class="bar-track"><div class="bar-fill copper" style="width:100%;"></div></div>
+            </div>
+          </article>
+
+          <article class="panel-card gsap-reveal">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <span class="pill info">Round 18 Priority · Thin Sand (&lt; 2 m)</span>
+              <span class="mono" style="font-size:12px;color:var(--ink-soft);">183 L-Band · 0 S-Band</span>
+            </div>
+            <h3>Rub&rsquo; al Khali Margins — Oman / UAE / Saudi Arabia</h3>
+            <p>
+              Holds <strong>183</strong> NASA L-band granules (<code>163 DHDH, 20 SHSH</code>) and <strong>0</strong> online Bhoonidhi S-band granules (<code>HTTP 404</code>). Targeted in Round 18 alongside Selima Sand Sheet and Kufrah Basin using L-band <code>QPDH</code> + repeat-pass InSAR coherence over thin (&lt; 2 m) sand sheets.
+            </p>
+            <div class="census-row">
+              <div style="display:flex;justify-content:space-between;font-size:12px;" class="mono"><span>NASA L-Band: 183</span><span>Bhoonidhi S-Band: 0</span></div>
+              <div class="bar-track"><div class="bar-fill teal" style="width:84%;"></div></div>
+            </div>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="art-card">
-        <h3>Audit Certificate &amp; Memory</h3>
-        <p>Full cryptographic provenance ledger, 4-tier persistent memory store (<code>generation = 4</code>), and 310-test pytest report.</p>
-        <div class="art-links">
-          <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/AUDIT_CERTIFICATE.md">AUDIT_CERTIFICATE.md</a>
-          <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/AGENT_MEMORY.md">AGENT_MEMORY.md</a>
-          <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/outputs/pytest_report.txt">pytest_report.txt</a>
-          <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/state/run_manifest.json">run_manifest.json</a>
+    <!-- CHAPTER 3: FIVE-GATE FALSIFICATION FUNNEL -->
+    <section class="section" id="funnel">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-num">Chapter 03 · Adversarial Falsification Waterfall (Rounds 14–17)</div>
+            <h2>How 18 S-Band ML Reaches Collapsed to 0 / 18 Under Physical Auditing</h2>
+            <p class="section-desc">
+              Round 14 Candidate 463 achieved a +49.8% evolutionary score lift on single-band S-band imagery (18 unseen-T2 reaches, 23.42 km local / 23.55 km cloud). Independent multi-sensor physical falsification in Rounds 16–17 proved 100% were surface confounders.
+            </p>
+          </div>
+          <a class="btn" href="gallery.html?cat=r16_chips">Inspect All 18 Six-Panel Chips &rarr;</a>
         </div>
+
+        <div class="funnel-stack">
+          <div class="funnel-step">
+            <div>
+              <div class="funnel-stage-title">0. Round 14 S-Band ML Baseline (Cand. 463)</div>
+              <div class="funnel-stage-sub">Unseen 12-day repeat T2 reaches across 5 Thar corridors (23.42 km local / 23.55 km cloud)</div>
+            </div>
+            <div class="funnel-bar-wrap">
+              <div class="funnel-bar" data-pct="100" style="width:100%;background:linear-gradient(90deg,var(--cobalt),#38bdf8);">100%</div>
+            </div>
+            <div class="funnel-count">18 / 18</div>
+          </div>
+
+          <div class="funnel-step">
+            <div>
+              <div class="funnel-stage-title">Gate 1 · Live Overpass OSM (100 m, &lt; 15%)</div>
+              <div class="funnel-stage-sub">Eliminates R01, R02, R05, R07, R09 (<code>power=line</code> at 0–6.1 m) &amp; R08 (<code>railway=rail</code>, 36.7 m)</div>
+            </div>
+            <div class="funnel-bar-wrap">
+              <div class="funnel-bar" data-pct="66.7" style="width:66.7%;background:linear-gradient(90deg,var(--teal),#34d399);">66.7%</div>
+            </div>
+            <div class="funnel-count">12 / 18</div>
+          </div>
+
+          <div class="funnel-step">
+            <div>
+              <div class="funnel-stage-title">Gate 2 · Copernicus GLO-30 Strict Topographic</div>
+              <div class="funnel-stage-sub">Eliminates topographic highs R14 (<code>TPI = +3.08 m</code> dune mound) &amp; R06 (<code>+2.34 m</code>)</div>
+            </div>
+            <div class="funnel-bar-wrap">
+              <div class="funnel-bar" data-pct="55.6" style="width:55.6%;background:linear-gradient(90deg,var(--copper),#f59e0b);">55.6%</div>
+            </div>
+            <div class="funnel-count">10 / 18</div>
+          </div>
+
+          <div class="funnel-step">
+            <div>
+              <div class="funnel-stage-title">Gate 2.5 · 1 km Flanking GST &amp; Interdune Periodicity</div>
+              <div class="funnel-stage-sub">Eliminates all 4/4 deep Pugal interdune playas (R10–R13, <code>TPI = −4.29 to −5.14 m</code>) + R15, R17</div>
+            </div>
+            <div class="funnel-bar-wrap">
+              <div class="funnel-bar" data-pct="22.2" style="width:22.2%;background:linear-gradient(90deg,#f97316,var(--crimson));">22.2%</div>
+            </div>
+            <div class="funnel-count">4 / 18</div>
+          </div>
+
+          <div class="funnel-step">
+            <div>
+              <div class="funnel-stage-title">Gate 3 · Sentinel-2 3-Yr Max NDVI (2024–2026, &lt; 0.18)</div>
+              <div class="funnel-stage-sub">Every single reach greens seasonally (<code>NDVI_max_3yr = 0.186–0.768</code>) — zero hyper-arid sand</div>
+            </div>
+            <div class="funnel-bar-wrap">
+              <div class="funnel-bar" data-pct="2" style="width:2%;background:var(--crimson);color:transparent;">0%</div>
+            </div>
+            <div class="funnel-count" style="color:var(--crimson);">0 / 18</div>
+          </div>
+
+          <div class="funnel-step">
+            <div>
+              <div class="funnel-stage-title">Gate 4 + Round 17 Live Same-Second L−S &amp; QPDH</div>
+              <div class="funnel-stage-sub">18/18 chips optically exposed; live R01–R09: <strong>0/9</strong> in <code>[3.5, 9.5] dB</code>, dihedral <code>α = 74.8°–81.4°</code> on R06/07/09</div>
+            </div>
+            <div class="funnel-bar-wrap">
+              <div class="funnel-bar" data-pct="2" style="width:2%;background:var(--crimson);color:transparent;">0%</div>
+            </div>
+            <div class="funnel-count" style="color:var(--crimson);">0 / 9</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: INTERACTIVE GROUND-TRUTH EVIDENCE EXPLORER -->
+    <section class="section section-alt" id="evidence">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-num">Chapter 04 · Verbatim Ground-Truth Audit Explorer</div>
+            <h2>Interactive Inspection of Every Audited Feature &amp; Candidate</h2>
+            <p class="section-desc">
+              Populated programmatically from the repository&rsquo;s verified GeoJSON, CSV, and JSONL ledgers. Click any column header to sort, filter in real time, or click <strong>6-Panel Chip</strong> to inspect the full-resolution optical/DEM/SAR proof in the zoomable Lightbox.
+            </p>
+          </div>
+        </div>
+
+        <div class="explorer-controls">
+          <div class="tab-bar" role="tablist" aria-label="Evidence datasets">
+            <button class="tab-btn active" data-tab="catalog" type="button">Verified Catalog (6)</button>
+            <button class="tab-btn" data-tab="r16" type="button">Round 16 Audit R01–R18 (18)</button>
+            <button class="tab-btn" data-tab="r17_9" type="button">Round 17 Live L−S &amp; QPDH (9)</button>
+            <button class="tab-btn" data-tab="r17_wt" type="button">Western Thar WT1 Candidates (18)</button>
+            <button class="tab-btn" data-tab="r17_g4" type="button">Round 17 Gate 4 Chips (8)</button>
+          </div>
+          <input id="evidenceSearch" class="search-input" type="search" placeholder="Filter by ID, corridor, confounder, dB..." aria-label="Filter evidence table" />
+        </div>
+
+        <div class="table-shell">
+          <div class="table-scroll">
+            <table class="data-table" id="evidenceTable"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: FEATURED PLATES & ROUND 17 GATE 4 STRIP -->
+    <section class="section" id="plates">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-num">Chapter 05 · Visual Proof Archive (WebP-Optimized)</div>
+            <h2>Featured Publication Plates &amp; Gate 4 Verification Chips</h2>
+            <p class="section-desc">
+              Every plate below is served from same-origin WebP thumbnails (<strong>79.4&times;</strong> lighter than the raw 275.1 MB 300-DPI PNG archive) with interactive 4&times; zoom/pan Lightbox inspection and one-click links to the archival 300-DPI PNGs.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="gallery.html">Open Full 75-Proof Gallery &rarr;</a>
+        </div>
+
+        <div class="gallery-grid gsap-reveal-group" id="featuredPlatesGrid"></div>
+
+        <div style="margin-top:3rem;">
+          <div class="section-head" style="margin-bottom:1.3rem;">
+            <div>
+              <div class="section-num">Zero-Abstention Visual Verification · 0 / 8 Survivors</div>
+              <h2 style="font-size:clamp(1.35rem,2.4vw,1.85rem);">Round 17 Western Thar (WT1) Six-Panel Gate 4 Chips</h2>
+            </div>
+            <a class="btn" href="gallery.html?cat=r17_chips">View in Gallery &rarr;</a>
+          </div>
+          <div class="gallery-grid cols-4 gsap-reveal-group" id="r17ChipsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARTIFACT HUB & CITATION -->
+    <section class="section section-alt" id="cite">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-num">Chapter 06 · Reproducibility, Artifacts &amp; Academic Citation</div>
+            <h2>Frozen v1.0.0 Artifact Hub &amp; Citation Formats</h2>
+            <p class="section-desc">
+              All 18 release artifacts carry verified SHA-256 checksums enforced by <code>tests/test_v1_0_0_release_sync.py</code> (310 passed, 4 local-OSM skipped). GitHub also parses <code>CITATION.cff</code> natively in the repository sidebar.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-2" style="margin-bottom:1.8rem;">
+          <div class="panel-card">
+            <span class="chip-badge teal" style="align-self:flex-start;">Primary Release Deliverables</span>
+            <h3>Manuscript, Benchmark Card &amp; Audit Ledgers</h3>
+            <ul style="margin:0.3rem 0 0;padding-left:1.2rem;color:var(--ink-muted);font-size:13.8px;line-height:1.85;">
+              <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf" target="_blank" rel="noopener"><strong>8-Page Rewritten Preprint</strong> (<code>paper/main.pdf</code>)</a></li>
+              <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/AUDIT_CERTIFICATE.md" target="_blank" rel="noopener"><strong>Cryptographic Audit Certificate</strong> (<code>catalog/AUDIT_CERTIFICATE.md</code>)</a></li>
+              <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/release/v1.0.0/DATASET_CARD.md" target="_blank" rel="noopener"><strong>SubTerra-SAR-Bench Dataset Card</strong> (<code>release/v1.0.0/DATASET_CARD.md</code>)</a></li>
+              <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/HANDOFF_ROUND18_NEW_SESSION.md" target="_blank" rel="noopener"><strong>Round 18 Thin-Sand Session Bootstrap</strong> (<code>HANDOFF_ROUND18_NEW_SESSION.md</code>)</a></li>
+              <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/CITATION.cff" target="_blank" rel="noopener"><strong>Machine-Readable Citation Metadata</strong> (<code>CITATION.cff</code>)</a></li>
+            </ul>
+          </div>
+
+          <div class="panel-card">
+            <span class="chip-badge copper" style="align-self:flex-start;">Machine-Readable Tables &amp; Hero Plate</span>
+            <h3>Ground-Truth CSVs, GeoJSON &amp; 300-DPI Plates</h3>
+            <ul style="margin:0.3rem 0 0;padding-left:1.2rem;color:var(--ink-muted);font-size:13.8px;line-height:1.85;">
+              <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/verified_anomalies.geojson" target="_blank" rel="noopener"><strong>Frozen Live Catalog</strong> (<code>catalog/verified_anomalies.geojson</code> · 6 features)</a></li>
+              <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/round16_r01_r18_full_audit.csv" target="_blank" rel="noopener"><strong>Round 16 Five-Gate Ledger</strong> (<code>catalog/round16_r01_r18_full_audit.csv</code>)</a></li>
+              <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/round17_r01_r09_live_dualband_audit.csv" target="_blank" rel="noopener"><strong>Round 17 Live L−S &amp; QPDH Audit</strong> (<code>catalog/round17_r01_r09_live_dualband_audit.csv</code>)</a></li>
+              <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/round17_western_thar_dualband_candidates.csv" target="_blank" rel="noopener"><strong>Western Thar WT1 Candidates</strong> (<code>catalog/round17_western_thar_dualband_candidates.csv</code>)</a></li>
+              <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/outputs/figures/round17_fig1_western_thar_dualband_ls_qpdh_plate.png" target="_blank" rel="noopener"><strong>Round 17 Hero Plate 300-DPI PNG</strong> (<code>outputs/figures/round17_fig1_western_thar_dualband_ls_qpdh_plate.png</code>)</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cite-box">
+          <div class="cite-head">
+            <div class="tab-bar">
+              <button class="tab-btn active" data-cite="bibtex" type="button">BibTeX (Software &amp; Benchmark)</button>
+              <button class="tab-btn" data-cite="preprint" type="button">BibTeX (Preprint)</button>
+              <button class="tab-btn" data-cite="apa" type="button">APA / Nature</button>
+              <button class="tab-btn" data-cite="ieee" type="button">IEEE</button>
+            </div>
+            <button id="copyCiteBtn" class="btn btn-primary" type="button" style="padding:0.45rem 0.95rem;font-size:12.5px;">Copy Citation</button>
+          </div>
+          <pre class="cite-pre" id="citationCode"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>SubTerra-SAR v1.0.0</strong> (<code>SubTerra-SAR-Bench</code>) · Dual-Frequency &amp; Quad-Pol NISAR Paleochannel Verification Monograph.
+      </div>
+      <div class="mono" style="font-size:12px;">
+        Code: MIT · Data &amp; Plates: CC-BY-4.0 · <a href="gallery.html">75-Proof Gallery</a> · <a href="https://github.com/namandhakad712/Subterra-SAR" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
+  </footer>
 
-    <div style="margin-top:22px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-        <strong style="font-size:0.9rem;">BibTeX Citation (<code>v1.0.0</code>)</strong>
-        <button class="theme-btn" type="button" onclick="copyBib()">Copy BibTeX</button>
-      </div>
-      <pre class="bib" id="bibBlock">@misc{subterrasar2026v1,
-  author       = {Project SubTerra-SAR Research Team},
-  title        = {SubTerra-SAR v1.0.0: Dual-Frequency (L/S-Band) and Full Quad-Pol NISAR Subsurface Paleochannel Discovery, Five-Gate Adversarial Falsification, and Modality-Firewall Auditing},
-  year         = {2026},
-  month        = dec,
-  version      = {v1.0.0},
-  url          = {https://github.com/namandhakad712/Subterra-SAR}
-}</pre>
-    </div>
-  </div>
-</section>
-
-<section id="handoff">
-  <div class="wrap">
-    <div class="sec-kicker">Next Physically Grounded Campaign</div>
-    <h2>Round 18 New-Session Bootstrap</h2>
-    <p class="sec-lead">
-      Because ISRO Bhoonidhi currently holds zero S-band granules outside India and Western Thar active dunes (10&ndash;30&nbsp;m)
-      exceed L-band imaging depth, Round 18 targets <strong>thin-sand (&lt;2&nbsp;m), ultra-dry (NDVI &le; 0.10)</strong>
-      Eastern Saharan (Selima / Wadi Howar / Kufrah) and Western Rub&rsquo; al Khali margins using live NASA L-band
-      <code>QPDH</code> Cloude&ndash;Pottier <code>H/&alpha;</code>, cross-orbit persistence, and 12-day L-band InSAR coherence.
-    </p>
-    <a class="btn btn-primary" href="https://github.com/namandhakad712/Subterra-SAR/blob/main/HANDOFF_ROUND18_NEW_SESSION.md">Open HANDOFF_ROUND18_NEW_SESSION.md</a>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
-    <div><strong>SubTerra-SAR v1.0.0</strong> &middot; MIT Code / CC-BY-4.0 Dataset &middot; Zero Fabricated Depths &middot; 310 Passed / 4 Skipped</div>
-    <div><a href="https://github.com/namandhakad712/Subterra-SAR">GitHub</a> &middot; <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf">Preprint PDF</a> &middot; <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/AUDIT_CERTIFICATE.md">Audit Certificate</a></div>
-  </div>
-</footer>
-
-<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
-  <button class="lightbox-close" type="button" onclick="closeLightbox()">Close &times;</button>
-  <img id="lbImg" src="" alt="Expanded figure">
-  <div class="lightbox-cap" id="lbCap"></div>
-</div>
-
-<script>
-function toggleTheme() {
-  const root = document.documentElement;
-  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  root.setAttribute("data-theme", next);
-  document.getElementById("themeToggle").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
-}
-function showTab(id, btn) {
-  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  btn.classList.add("active");
-}
-function openLightbox(src, cap) {
-  document.getElementById("lbImg").src = src;
-  document.getElementById("lbCap").textContent = cap || "";
-  document.getElementById("lightbox").classList.add("open");
-}
-function closeLightbox(e) {
-  if (!e || e.target.id === "lightbox" || e.target.classList.contains("lightbox-close")) {
-    document.getElementById("lightbox").classList.remove("open");
-  }
-}
-function copyBib() {
-  const txt = document.getElementById("bibBlock").textContent;
-  navigator.clipboard.writeText(txt).catch(() => {});
-}
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
-</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="assets/data.js" defer></script>
+  <script src="assets/app.js" defer></script>
 </body>
 </html>

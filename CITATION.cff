@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+title: "SubTerra-SAR (SubTerra-SAR-Bench): Dual-Frequency L/S-Band and Quad-Pol NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark"
+message: "If you use SubTerra-SAR code, audit ledgers, visual proof chips, or the SubTerra-SAR-Bench dataset in your research, please cite both the software/benchmark release and technical preprint below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-19"
+license: MIT
+repository-code: "https://github.com/namandhakad712/Subterra-SAR"
+url: "https://namandhakad712.github.io/Subterra-SAR/"
+authors:
+  - family-names: Dhakad
+    given-names: Naman
+  - name: "SubTerra-SAR Research Collective"
+keywords:
+  - NISAR
+  - Synthetic Aperture Radar
+  - L-band SAR
+  - S-band SAR
+  - Quad-Pol SAR
+  - Cloude-Pottier Decomposition
+  - Desert Paleohydrology
+  - Adversarial Falsification
+  - Thar Desert
+  - Wadi Howar
+  - Earth Science Benchmark
+preferred-citation:
+  type: article
+  title: "Physics-First Adversarial Falsification in Dual-Frequency (L/S-Band) and Quad-Polarimetric NISAR Subsurface Paleochannel Discovery"
+  authors:
+    - family-names: Dhakad
+      given-names: Naman
+    - name: "SubTerra-SAR Research Collective"
+  year: 2026
+  journal: "SubTerra-SAR v1.0.0 Technical Preprint (paper/main.pdf)"
+  url: "https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf"

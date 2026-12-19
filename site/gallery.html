@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual Proof Gallery (75 Plates &amp; Chips) — SubTerra-SAR v1.0.0</title>
+  <meta name="description" content="Complete WebP-optimized scientific proof gallery for SubTerra-SAR v1.0.0: all 75 verified publication plates, live NISAR L/S-band sweeps, Round 16 R01–R18 and Round 17 WT1 Gate 4 six-panel chips." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container-wide nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">L−S</span>
+        <span>SubTerra-SAR</span>
+        <span class="brand-sub">v1.0.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Gallery navigation">
+        <a href="index.html">&larr; Monograph Overview</a>
+        <a href="gallery.html" class="nav-gallery-pill active">Visual Gallery (75)</a>
+        <a href="index.html#evidence">Audit Tables</a>
+        <a href="index.html#cite">Cite</a>
+        <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf" target="_blank" rel="noopener">Preprint PDF</a>
+        <a href="https://github.com/namandhakad712/Subterra-SAR" target="_blank" rel="noopener">GitHub</a>
+        <button id="themeToggle" class="theme-btn" type="button">☀ Light</button>
+      </nav>
+    </div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding:clamp(2.4rem,4.5vw,3.8rem) 0 clamp(2rem,3.5vw,2.8rem);">
+      <canvas class="hero-canvas" id="radarCanvas" aria-hidden="true"></canvas>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container-wide hero-content">
+        <div class="eyebrow-row gsap-hero">
+          <span class="chip-badge teal"><span class="dot"></span>Complete Visual Evidence Archive · 75 Unique Proofs</span>
+          <span class="chip-badge copper">275.1 MB Raw PNG &rarr; 3.47 MB WebP Thumbs (79.4&times; Lighter)</span>
+          <span class="chip-badge cobalt">4&times; Zoom &amp; Pan Lightbox · Verbatim CSV/JSON Provenance</span>
+        </div>
+        <h1 class="gsap-hero" style="max-width:28ch;font-size:clamp(2rem,4vw,3.2rem);">
+          Complete Scientific <em>Visual Proof</em> &amp; Falsification Gallery
+        </h1>
+        <p class="hero-lead gsap-hero" style="margin-bottom:0;">
+          Every publication plate, live NISAR L/S-band sweep, Round 9 positive/negative control, Round 10 dual-band chip, Round 14 archived S-band ML plate (explicitly labeled falsified in R16–17), all <strong>18</strong> Round 16 <code>R01</code>–<code>R18</code> six-panel Gate 4 chips, and all <strong>8</strong> Round 17 Western Thar <code>WT1</code> chips—each bound directly to verbatim repository audit records with zero synthetic or hallucinated claims.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:2rem;">
+      <div class="container-wide">
+        <div class="gallery-toolbar">
+          <div class="filter-pills" id="categoryPills" role="group" aria-label="Filter proofs by category"></div>
+
+          <div class="toolbar-row">
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
+              <input id="gallerySearch" class="search-input" type="search" placeholder="Search R16, C1220, WT1, POWERLINE, PLAYA, QPDH..." aria-label="Search gallery proofs" />
+              <select id="verdictFilter" class="search-input" style="min-width:190px;cursor:pointer;" aria-label="Filter by verdict">
+                <option value="all">All Verdicts</option>
+                <option value="verified">Verified / Positive &amp; Negative Controls</option>
+                <option value="falsified">Falsified / Rejected / Superseded</option>
+                <option value="zero">Honest Zero / L-Only Surface</option>
+                <option value="diag">Diagnostic &amp; Calibration</option>
+              </select>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+              <span id="galleryCount" class="mono" style="font-size:12px;color:var(--ink-muted);">Loading 75 proofs...</span>
+              <div class="tab-bar" aria-label="Grid density">
+                <button class="tab-btn" data-cols="2" type="button" style="padding:5px 10px;font-size:12px;">2-Col</button>
+                <button class="tab-btn active" data-cols="3" type="button" style="padding:5px 10px;font-size:12px;">3-Col</button>
+                <button class="tab-btn" data-cols="4" type="button" style="padding:5px 10px;font-size:12px;">4-Col</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="fullGalleryGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-wide footer-grid">
+      <div>
+        <strong>SubTerra-SAR v1.0.0 Visual Proof Gallery</strong> · Click any plate or chip to open interactive 4&times; zoom/pan inspection and download archival 300-DPI PNGs.
+      </div>
+      <div class="mono" style="font-size:12px;">
+        <a href="index.html">Monograph Home</a> · <a href="index.html#cite">Cite v1.0.0</a> · <a href="https://github.com/namandhakad712/Subterra-SAR" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="assets/data.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
