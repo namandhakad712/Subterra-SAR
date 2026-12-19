@@ -1,11 +1,12 @@
 # SUBTERRA-SAR AUDIT CERTIFICATE
 
+- Release: `v1.0.0` (`SubTerra-SAR-Bench`)
 - Run ID: `subterra-73827f09`
 - Started (UTC): 2026-11-30T13:59:45Z
-- Finished (UTC): 2026-12-19T04:55:00Z
+- Finished (UTC): 2026-12-19T17:35:00Z
 - Software manifest SHA-256: `a82f9ca5233675b8519b205ebe4845ab771c46cb847911cdfbc3cf464e2aa7ca`
 - Random seed: 42
-- Tests: **300 passed / 300 collected** (`python -m pytest -v`, round 17 dual-band L-S & QPDH audit; 4 local-OSM tests skipped when gitignored extract is absent)
+- Tests: **310 passed / 310 collected** (`python -m pytest -v`, release v1.0.0 / round 17 dual-band L-S & QPDH audit; 4 local-OSM tests skipped when gitignored extract is absent)
 
 ## 1. Live-data ingestion telemetry (NASA CMR / ASF DAAC)
 
@@ -230,7 +231,7 @@ Round-10 limitations (recorded, not hidden):
 ## 5. Active scope constraints and next-round directions (reconciled Round 17)
 
 - **Multi-archive S-band coverage boundary (`R17M2`):** Live authenticated NASA Earthdata (`NISAR_L2_GCOV_V1`, Bearer JWT fingerprint `91acea3bc627`) and ISRO Bhoonidhi (`NISAR_SSAR_GCOV`) are both verified operational in Round 17 (superseding all Round-6 credential/OAuth/S-band/VLM blockers). However, Bhoonidhi holds **219 online S-band granules** over the Western Thar Sand Sea but **0 online S-band granules** (`HTTP 404 NO_RESULTS_FOUND`) over Rub' al Khali and Sahara Wadi Howar; simultaneous dual-band $L - S$ depth inversion is therefore currently restricted to the Indian/Thar footprint.
-- **Physical sand-thickness ceiling in Western Thar:** Active 10–30 m longitudinal mega-draa and barchan dunes in `WT1`–`WT3` exceed L-band dry-sand imaging depth (~0.8–1.6 m, idealized skin depth 3.18 m), yielding an honest zero (`0/18` broad-scale, `0/8` Gate 4, max `|L - S| >= 3.5 dB` connected-component span `0.24–0.45 km` vs. `2.0 km` gate).
+- **Physical sand-thickness ceiling in Western Thar:** Active 10–30 m longitudinal mega-draa and barchan dunes in `WT1`–`WT3` exceed L-band dry-sand imaging depth (~0.8–1.6 m, idealized skin depth 3.18 m), yielding an honest zero (`0/18` broad-scale, `0/8` Gate 4, max `|L - S| >= 3.5 dB` connected-component span `0.12–0.45 km` vs. `2.0 km` gate).
 - **Modality firewall & multi-season optical rule (`R15M3`, `R16M1`):** DEM channels remain strictly banned from radar detector inputs whenever Gate 2 evaluates on Copernicus GLO-30; all dry-sand masks require 3-year multi-season Sentinel-2 L2A PB05 `NDVI_max_3yr <= 0.14` plus live Overpass/local OSM exclusion.
 - **Local Geofabrik OSM extract:** Large `.osm.pbf` extracts remain gitignored; the 4 local-OSM unit tests skip cleanly when absent while live Overpass vectors populate Gate 1 in flight.
 - **Recommended next campaign:** Target thin-sand (`< 2 m`) hyper-arid Saharan/Arabian sand sheets with live NASA L-band full quad-pol (`QPDH`) Cloude–Pottier `H/alpha`, cross-orbit persistence, and 12-day L-band InSAR coherence, alongside GPR-anchored thin-sand Thar windows.
@@ -361,5 +362,5 @@ Round-10 limitations (recorded, not hidden):
   - `WT3_sam_dhanana` (`31.88 km^2`, `5.54%` hyper-arid): DESC `2.75%`, ASC `3.19%`, cross-orbit `r = +0.2083`, slope `r = +0.0012`, max component span **`0.45 km`** (DESC) / **`0.12 km`** (ASC).
   - Narrow-scale (`20–100 m`) Frangi mined: **0** candidates `>= 1.5 km`. Broad-scale (`100–700 m`, 4 channels) evaluated: **18** candidates (all `WT1`, `catalog/round17_western_thar_dualband_candidates.csv`), **0 / 18** pre-Gate-4 survivors (`|L - S| = 0.766–2.234 dB`, `prom_1km = -0.481 to +1.317 dB`, `H = 0.809–0.970`, `alpha = 34.55–55.81 deg`).
   - Gate 4 100% six-panel visual inspection (`state/round17_gate4_visual_review.jsonl`, 8/8 inspected with live L-band & `Delta_sigma_sub` panels, zero abstentions): **0 / 8** survivors (`3` `LANDCOVER_STEP_EDGE`, `2` `SAND_TONGUE_NOSE_BOUNDARY`, `1` `DUNE_CREST_RIDGE`, `1` `BARCHAN_DUNE_FLANK_LOOP`, `1` `BLOWOUT_DUNE_HOLLOW_RIM`).
-- **Verified Catalog & Manuscript Reconciliation:** `catalog/verified_anomalies.geojson` untouched at **6 features** (`depth_estimate_m: null`); `paper/main.tex` cleanly rewritten top-to-bottom (`paper/main.pdf`, 8 pages, 3 figures, 4 tables, canonical `namandhakad712/Subterra-SAR` URL); offline suite reconciled to **300 passed / 4 local-OSM skipped**.
+- **Verified Catalog & Manuscript Reconciliation:** `catalog/verified_anomalies.geojson` untouched at **6 features** (`depth_estimate_m: null`); `paper/main.tex` cleanly rewritten top-to-bottom (`paper/main.pdf`, 8 pages, 3 figures, 4 tables, canonical `namandhakad712/Subterra-SAR` URL); offline suite reconciled to **310 passed / 4 local-OSM skipped**.
 <!-- ROUND17:END -->

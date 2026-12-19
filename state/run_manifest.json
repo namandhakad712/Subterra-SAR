@@ -6,7 +6,7 @@
     "No VLM API key configured \u2014 Gate 4 ran its deterministic surrogate (swath-seam + agricultural-grid spectral tests) and logged the substitution on every record",
     "ISRO Bhoonidhi S-band access not configured \u2014 Sentinel-1 C-band fallback path is implemented but untested against live STAC"
   ],
-  "finished_utc": "2026-12-19T04:55:00Z",
+  "finished_utc": "2026-12-19T17:35:00Z",
   "invariants": {
     "ADVERSARIAL_FALSIFICATION": "PASS \u2014 every candidate passed through Gates 1-4 with a per-candidate rejection audit (JSONL) before truth tests",
     "DETERMINISTIC_REPRODUCIBILITY": "PASS \u2014 sidecar manifests (UTC, seeds, SHA-256, EPSG, software hash) written for every artifact",
@@ -5723,7 +5723,31 @@
       "NISAR_S2_PR_GCOV_036_041_A_015_3700_DHNA_A_20261120T004520_20261120T004557_P00500_M_F_I_001"
     ],
     "verified_catalog_count": 6,
-    "tests_passed": 300,
+    "tests_passed": 310,
     "tests_skipped_local_osm": 4
+  },
+  "release_version": "1.0.0",
+  "release_v1_0_0": {
+    "tag": "v1.0.0",
+    "benchmark_name": "SubTerra-SAR-Bench",
+    "created_utc": "2026-12-19T17:35:00Z",
+    "verified_catalog_count": 6,
+    "round14_r01_r18_survivors": 0,
+    "round17_r01_r09_in_band_survivors": 0,
+    "round17_western_thar_broad_survivors": 0,
+    "round17_western_thar_gate4_survivors": 0,
+    "western_thar_total_km2": 1728,
+    "western_thar_hyperarid_dry_sand_km2": 349.2,
+    "western_thar_max_component_span_range_km": [
+      0.12,
+      0.45
+    ],
+    "tests_passed": 310,
+    "tests_skipped_local_osm": 4,
+    "paper_pages": 8,
+    "licenses": {
+      "code": "MIT",
+      "dataset": "CC-BY-4.0"
+    }
   }
 }

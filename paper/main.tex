@@ -15,7 +15,7 @@
 
 \title{\textbf{SubTerra-SAR: Dual-Frequency (L/S-Band) and Full Quad-Pol NISAR Subsurface Paleochannel Discovery, Five-Gate Adversarial Falsification, and Modality-Firewall Auditing}}
 
-\author{Project SubTerra-SAR Research Team\thanks{Code, provenance manifests, audit certificate, and reproducible test suite (\texttt{300 passed / 4 local-OSM skipped}, deterministic seed~42): \url{https://github.com/namandhakad712/Subterra-SAR}.}}
+\author{Project SubTerra-SAR Research Team\thanks{Release \texttt{v1.0.0} (\texttt{SubTerra-SAR-Bench}); code, provenance manifests, audit certificate, and reproducible offline test suite (\texttt{310 passed / 4 local-OSM skipped}, deterministic seed~42): \url{https://github.com/namandhakad712/Subterra-SAR}.}}
 
 \date{2026-12-19}
 
@@ -57,7 +57,8 @@ To determine where simultaneous dual-band NISAR $L - S$ physics is currently obs
 \centering
 \caption{Live multi-archive NISAR dual-band census (Round~17, 2026-12-19) across three hyper-arid sand seas. NASA L-band (\texttt{NISAR\_L2\_GCOV\_V1}) and ISRO Bhoonidhi S-band (\texttt{NISAR\_SSAR\_GCOV}) online granule counts.}
 \label{tab:census}
-\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 Target Region & Lon/Lat Bounding Box & NASA L-Band (Modes) & Bhoonidhi S-Band (Online Modes) & Dual-Band $L - S$? \\
@@ -66,7 +67,8 @@ Western Thar Sand Sea & $[69.50, 26.60, 70.45, 27.85]$ & 26 (20 DHDH, 6 QPDH) & 
 Rub' al Khali & $[50.0, 18.0, 56.0, 23.0]$ & 183 (163 DHDH, 20 SHSH) & 0 (HTTP 404 \texttt{NO\_RESULTS\_FOUND}) & No \\
 Sahara Wadi Howar & $[26.0, 16.5, 29.5, 18.0]$ & 66 (39 DHDH, 21 NASV, 6 SHSH) & 0 (HTTP 404 \texttt{NO\_RESULTS\_FOUND}) & No \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}
 
 In Round~17, eight live NISAR granules were streamed and co-registered across 1,938\,km$^2$ (\texttt{WT1}--\texttt{WT3}, Jaisalmer-NE, and Chandan--Lathi): descending same-second QPDH/CRNA pair \texttt{164\_D\_075} (2026-11-28T14:05:22Z) plus 24-day L-band repeat (2026-11-04T14:05:21Z); ascending same-second DHDH/DHNA pair \texttt{041\_A\_015} (2026-11-20T00:45:21Z) plus 12-day L-band repeat (2026-11-08T00:45:20Z); and ascending DHDH \texttt{113\_A\_015} (2026-12-07T00:37:02Z) plus descending QPDH \texttt{063\_D\_075} (2026-12-15T13:57:04Z) for live dual-band and quad-pol auditing of Round~14--16 reaches \texttt{R01}--\texttt{R09}. Auxiliary layers were co-registered onto the exact 20\,m UTM grids: live Overpass OpenStreetMap infrastructure vectors, Copernicus DEM GLO-30 (30\,m COG, strictly evaluator-only), and 2024--2026 multi-season Sentinel-2 L2A stacks (PB05 $-0.1$ BOA offset calibration).
@@ -88,7 +90,7 @@ Under the frozen Round-9 physical band-pass, candidate subsurface pixels must sa
 To guarantee zero ML overfitting and strict compliance with the modality firewall (\texttt{R15M3}), Round~17 uses zero learned parameters and zero DEM detector inputs. Mining operates exclusively inside the pre-masked hyper-arid dry-sand domain ($\mathrm{NDVI}_{\max,3\mathrm{yr}} \le 0.14$, outside 150\,m live OSM buffers, $\sigma^0_{L,HH} \le -8.0$\,dB) at two spatial regimes:
 \begin{itemize}
   \item \textbf{Narrow-scale Frangi ($\sigma \in \{1,2,3,4,5\}$\,px, 20--100\,m widths):} applied separately to descending (\texttt{164\_D\_075}) and ascending (\texttt{041\_A\_015}) $\Delta\sigma_{\mathrm{sub}}$ fields.
-  \item \textbf{Broad multi-scale Frangi ($\sigma \in \{2,4,6,8,10,12\}$\,px, 100--700\,m widths):} applied across four independent channels---\texttt{LS\_DESC\_164}, \texttt{LS\_ASC\_041}, cross-orbit joint \texttt{LS\_JOINT\_XO}, and direct \texttt{LHH\_DESC\_164}---testing both dark (RR-1) and bright (RR-2) polarities.
+  \item \textbf{Broad multi-scale Frangi ($\sigma{\in}\{2,4,6,8,10,12\}$\,px; 100--700\,m widths):} applied across four independent channels---\texttt{LS\_DESC\_164}, \texttt{LS\_ASC\_041}, cross-orbit joint \texttt{LS\_JOINT\_XO}, and direct \texttt{LHH\_DESC\_164}---testing both dark (RR-1) and bright (RR-2) polarities.
   \item \textbf{Scale-independent connected-component audit:} directly computes 8-connected components on raw thresholded $|\Delta\sigma_{\mathrm{sub}}| \ge 3.5$\,dB (single orbit), joint $\ge 3.0$\,dB, and same-sign both-orbit $\ge 2.5$\,dB masks, verifying maximum bounding-box diagonal independent of Frangi filter scale.
 \end{itemize}
 
@@ -231,7 +233,7 @@ Four operational principles emerge from Rounds~6--17 and are enforced as automat
   \item \textbf{Modality Firewall (\texttt{R15M3}):} Evaluator modalities (DEM topography, OSM, optical NDVI) must never enter radar detector inputs.
   \item \textbf{Multi-Season Optical Pre-Masking (\texttt{R16M1}):} Single-date dry-season NDVI hides seasonal agriculture; three-year multi-season $\mathrm{NDVI}_{\max,3\mathrm{yr}} \le 0.14$ is required to isolate genuinely hyper-arid sand sheets.
   \item \textbf{Dry-Sand Differential Centering:} $\Delta\sigma_{\mathrm{sub}}$ offsets must be anchored on unmasked dry sand rather than whole-scene medians skewed by adjacent cropland.
-  \item \textbf{Zero-Abstention Visual Auditing and Cryptographic Provenance:} Every artifact carries a SHA-256 sidecar manifest (UTC timestamp, seed~42, EPSG, granule IDs), and the verified catalog (\texttt{catalog/verified\_anomalies.geojson}) remains frozen at 6 Round-9 features with zero fabricated depths. The complete offline test suite executes \texttt{300 passed / 4 local-OSM skipped} (\texttt{outputs/pytest\_report.txt}).
+  \item \textbf{Zero-Abstention Visual Auditing and Cryptographic Provenance:} Every artifact carries a SHA-256 sidecar manifest (UTC timestamp, seed~42, EPSG, granule IDs), and the verified catalog (\texttt{catalog/verified\_anomalies.geojson}) remains frozen at 6 Round-9 features with zero fabricated depths. Release \texttt{v1.0.0} packages the full benchmark metadata (\texttt{release/v1.0.0/}) and passes \texttt{310 passed / 4 local-OSM skipped} offline tests (\texttt{outputs/pytest\_report.txt}).
 \end{enumerate}
 
 \subsection{Outlook for Authentic Subsurface Discovery}

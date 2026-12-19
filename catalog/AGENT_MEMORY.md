@@ -1,12 +1,25 @@
-# SUBTERRA-SAR AGENT MEMORY — CROSS-ROUND HANDOFF
-> **Purpose:** durable mission memory so the next agent session can resume
-> without loss. This file + the repository ARE the memory (conversation
-> context does not persist). Last updated: 2026-11-30 UTC evening (round 8:
-> polarity/swath/ramp/bridging surgical fixes; **5 LIVE VERIFIED CATALOG
-> ENTRIES ON KUTCH**; 8 same-pass fusion candidates MC-passed; Sahara
-> positive-control target live; 122/122 tests).
+# SUBTERRA-SAR AGENT MEMORY — CROSS-ROUND HANDOFF (`v1.0.0`)
 
-## 0. ROUND 15 / GEN-2 (2026-12-17) — COPERNICUS GLO-30 GATE 2 AUDIT & MULTI-MODAL 24H CD LAUNCH
+> **Purpose:** Durable mission memory so any new research session resumes with zero context loss.
+> **Release State:** **`v1.0.0` (`SubTerra-SAR-Bench`)** — Frozen Round 17 checkpoint (`2026-12-19`).
+> **Repository:** `https://github.com/namandhakad712/Subterra-SAR`
+> **Test Suite:** **310 passed / 310 collected** (`python -m pytest -v`, plus 4 skipped local-OSM extract tests = 314 total; `outputs/pytest_report.txt`).
+> **Verified Live Catalog:** `catalog/verified_anomalies.geojson` strictly untouched at **6 Round-9 features** (`C049`, `C596`, `C1220`, `C1430`, `C1808`, `C2325`), all `depth_estimate_m: null`.
+
+## Current State — Release `v1.0.0` / Round 17 (2026-12-19)
+
+| Component | Verified `v1.0.0` Outcome |
+| --- | --- |
+| **Verified Live Catalog** | **6 Round-9 features** untouched (`sahara_selima_wadihowar-LIVE-C1220/C1430/C1808/C2325` = 4/4 lower Wadi Howar positive control at `p = 9.99e-4`; `kutch_northern_margin-LIVE-C049/C596` = L-only surface geomorphic tier with live same-date `|L - S| ≈ 1.0 dB`). All `depth_estimate_m: null`. |
+| **Multi-Archive Dual-Band Census (`R17M2`)** | Western Thar Sand Sea (`[69.50, 26.60, 70.45, 27.85]`): **26 NASA L-band** (`20 DHDH`, `6 QPDH`) + **219 online Bhoonidhi S-band** (`129 DHNA`, `90 CRNA`) -> dual-band available. Rub' al Khali (`[50.0, 18.0, 56.0, 23.0]`): **183 L-band / 0 S-band** (`HTTP 404`). Sahara Wadi Howar (`[26.0, 16.5, 29.5, 18.0]`): **66 L-band / 0 S-band** (`HTTP 404`). |
+| **Thar `R01`–`R18` Physical Falsification (Rounds 16–17)** | **0 / 18** Round-14 S-band reaches survived five-gate physical auditing (`18 -> 12 OSM -> 10 GLO-30 -> 4 1km-GST -> 0 S2-3yr-NDVI -> 0 Gate-4 visual`). Live same-second `L − S` + `QPDH` audit of `R01`–`R09` independently confirmed **0 / 9** in `[3.5, 9.5] dB` (`|L - S| = 1.010–2.223 dB`) and exposed dihedral double-bounce (`α = 74.8°–81.4°`) on Chandan–Lathi `R06/R07/R09`. |
+| **Western Thar Pure-Physics Dual-Band & QPDH Scan (`WT1`–`WT3`)** | **Zero ML, zero DEM detector input (`R15M3`)** across **1,728 km²** (**349.20 km²** strictly hyper-arid `NDVI_max_3yr <= 0.14` outside 150 m live OSM): **0** narrow-scale candidates, **0 / 18** broad-scale gate survivors, **0 / 8** Gate 4 six-panel visual survivors (`state/round17_gate4_visual_review.jsonl`), and max scale-independent `|L - S| >= 3.5 dB` connected-component span **0.12–0.45 km** (vs. `2.0 km` gate). Active 10–30 m mega-draa dunes exceed L-band dry-sand imaging depth (~0.8–1.6 m). |
+| **Binding Failure Rules** | `R15M3` (strict DEM-to-Gate-2 modality firewall; Gen-2 `7260013705553772545` retired at 857 candidates), `R16M1` (3-yr multi-season Sentinel-2 `NDVI_max_3yr <= 0.14` pre-masking + 1 km flanking Gate 2.5), `R17M1` (dry-sand background median centering of `Δσ_sub`, eliminating `-1.11` to `-1.82 dB` cropland bias), `R17M2` (verify live Bhoonidhi S-band coverage before planning dual-band runs outside India). |
+| **Release Package & Next Session** | `paper/main.pdf` (8 pages, visually verified), `release/v1.0.0/` (`SubTerra-SAR-Bench` metadata, dataset card, release notes), and `HANDOFF_ROUND18_NEW_SESSION.md` (thin-sand `< 2 m` Sahara/Arabia L-band `QPDH` + InSAR coherence campaign). |
+
+---
+
+## Historical Archive — Round 15 / Gen-2 (Superseded by R15M3) (2026-12-17) — COPERNICUS GLO-30 GATE 2 AUDIT & MULTI-MODAL 24H CD LAUNCH
 
 | Item | Result |
 |---|---|
@@ -15,7 +28,7 @@
 | **3. Zero-NaN Gen-2 Multi-Modal Dataset & Anti-Gaming CD Launch** | Built 10-channel NISAR S-band `[C2]` + GLO-30 dataset (`0` NaNs across all 11 float arrays; fixed 1-px complex NaN propagation `R15M1`; excluded swath-empty `orb041` dune orbit `R15M2`). Leak-proof, chance-corrected, worst-fold-anchored, multi-threshold (`0.40/0.50/0.60`) Gate 1+2 objective scores **`0.000000`** on trivial constant predictions and **`0.211419`** on the HistGBDT starter (`M_kutch_balanced = 0.2987`, `M_t2_continuous = 0.4017`, `M_curv_gate2 = 0.0333`, `P_hardneg = 0.9131`). Draft 24-hour CD experiment **`7260013705553772545`** is in background pre-flight verification & launch. |
 | **4. Invariants & Open Caveats** | Round-9 `catalog/verified_anomalies.geojson` untouched at **6 features**; `depth_estimate_m: null` (NASA Earthdata L-band HTTP 401); Gate 1 (OSM), Gate 3 (NDVI/SWIR), and Gate 4 (VLM/GPR) remain required before catalog promotion. Handoff: `HANDOFF_ROUND15_GEN2.md`. |
 
-## 0. ROUND 14 (2026-12-15) — NISAR S-BAND EVOLUTIONARY DISCOVERY (986 CANDIDATES, 18 UNSEEN-T2 THAR REACHES)
+## Historical Archive — Round 14 (Falsified 0/18 in Round 16–17) (2026-12-15) — NISAR S-BAND EVOLUTIONARY DISCOVERY (986 CANDIDATES, 18 UNSEEN-T2 THAR REACHES)
 
 | Item | Result |
 |---|---|
@@ -25,7 +38,7 @@
 | **4. Production Code, Catalog & 4-Tier Memory** | Exported `src/subterra_sar/discovery/sband_evolutionary.py` (37 features + pure-NumPy fallback), archived `experiments/round14_sband_cd/` (incl. `analysis_report.html`), published 18 reaches separately in `catalog/round14_sband_verified_reaches.{geojson,csv}` (`SBAND_UNSEEN_T2_TRANSECT_VERIFIED_PENDING_GATE4`, `depth_estimate_m: null`) while keeping Round-9 `catalog/verified_anomalies.geojson` untouched at **6 features**, added 8 SHA-256-manifested figures (`round14_fig1..8`), and updated all 4 tiers of `state/memory/` (`generation: 2`, `R14M1`–`R14M3`). |
 | **5. Honest Caveats (`R14M1`–`R14M3`)** | **R14M1:** Kutch Fold 1 (West) dropped `0.4579 -> 0.4013` (`PR-AUC 0.1327`, `roc_vs_fp 0.9332`). **R14M2:** Physical gates (`HH <= -10.7 dB`, `|rho| <= 0.158`) and `>3.2% -> 2.60%` truncation align with verifier bounds; 523 post-463 candidates plateaued. **R14M3:** NASA Earthdata L-band HTTP 401 (`depth_estimate_m: null`); independent DEM/optical/OSM/GPR Gate 1–4 checks on `R01`–`R18` pending. |
 
-## 0. ROUND 8 (2026-11-30 evening) — WHAT HAPPENED (read this first)
+## Historical Archive — Round 8 (2026-11-30 evening) — WHAT HAPPENED (read this first)
 
 User's surgical fix directive (visual audit: ~50 km sinuous channel visible
 in Thar L-HH panel (a) + Kutch panel (a) but Agents 3/4 reported 0):

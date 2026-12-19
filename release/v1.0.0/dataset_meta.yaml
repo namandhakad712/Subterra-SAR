@@ -1,0 +1,132 @@
+name: SubTerra-SAR-Bench
+version: 1.0.0
+release_tag: v1.0.0
+released_utc: '2026-12-19T17:35:00Z'
+domain: Earth Science
+subdomains:
+- Radar Remote Sensing
+- Desert Paleohydrology
+- Polarimetric SAR (L/S-Band & Quad-Pol QPDH)
+- Adversarial Scientific Falsification
+licenses:
+  dataset: CC-BY-4.0
+  code: MIT
+repository: https://github.com/namandhakad712/Subterra-SAR
+distribution_targets:
+- GitHub Release v1.0.0
+- Hugging Face Datasets
+- SCP Plaza
+- EarthArXiv / arXiv
+sensors:
+- 'NISAR L-Band 24 cm (NISAR_L2_GCOV_V1: DHDH, QPDH)'
+- 'NISAR S-Band 9.4 cm (NISAR_SSAR_GCOV: DHNA, CRNA)'
+- Copernicus DEM GLO-30 (30 m COG, evaluator-only)
+- Sentinel-2 L2A (2024-2026 multi-season PB05 -0.1 BOA offset)
+- OpenStreetMap (live Overpass infrastructure vectors)
+headline_metrics:
+  verified_live_catalog_features: 6
+  verified_catalog_depth_estimate_m: null
+  wadi_howar_positive_control_recall: 4/4 (p=9.99e-4)
+  kutch_ls_differential_db: ~1.0 dB (L-only surface geomorphic)
+  round14_r01_r18_five_gate_survivors: 0
+  round17_r01_r09_in_band_survivors: 0
+  round17_r06_r07_r09_qpdh_alpha_deg_range:
+  - 74.79
+  - 81.36
+  western_thar_total_km2: 1728
+  western_thar_hyperarid_dry_sand_km2: 349.2
+  western_thar_broad_scale_survivors: 0
+  western_thar_gate4_visual_survivors: 0
+  western_thar_max_component_span_km_range:
+  - 0.12
+  - 0.45
+  multi_archive_census:
+    western_thar_sand_sea:
+      nasa_lband: 26
+      bhoonidhi_sband: 219
+    rub_al_khali:
+      nasa_lband: 183
+      bhoonidhi_sband: 0
+    sahara_wadi_howar:
+      nasa_lband: 66
+      bhoonidhi_sband: 0
+  offline_tests_passed: 310
+  offline_tests_skipped_local_osm: 4
+binding_failure_rules:
+- R15M3
+- R16M1
+- R17M1
+- R17M2
+files:
+- path: paper/main.pdf
+  bytes: 9282493
+  sha256: 55a74950f5ea4975a2034c508da15b1d97dec93a39888ffdde380570831d539d
+  description: Rewritten 8-page publication-ready preprint PDF
+- path: paper/main.tex
+  bytes: 36034
+  sha256: d1cf60a164ffa9409f419f7c9f9a226bf032591671f16ed4e7287783d12a0147
+  description: LaTeX manuscript source
+- path: paper/references.bib
+  bytes: 4883
+  sha256: 539f41b5d714f30711eb0a35affbdeffd914fb5eba60792756cf6a01cd8d3d66
+  description: CrossRef-verified BibTeX bibliography
+- path: catalog/verified_anomalies.geojson
+  bytes: 86191
+  sha256: 29e237a30675390e3dfb6fcc61fc85a24098b869536a281ae15ba24f0fd1f4f9
+  description: Frozen Round-9 verified live catalog (6 features, depth=null)
+- path: catalog/round16_r01_r18_full_audit.csv
+  bytes: 7102
+  sha256: aee7aa9e2f363fb26338fd174012bcda6b20585afb0695f87c18f10de31411c9
+  description: Full 5-gate physical falsification ledger for R01-R18 (0/18 survivors)
+- path: catalog/round17_r01_r09_live_dualband_audit.csv
+  bytes: 1384
+  sha256: 1484b10c21edb08ad6a9268720f095d45a2b0568a02ed09de5c9adc57c472b9b
+  description: Live same-second L-S & full QPDH audit of R01-R09 (0/9 in-band)
+- path: catalog/round17_western_thar_dualband_candidates.csv
+  bytes: 7618
+  sha256: 3071a5e8d1ec2aeea744feab43f3a6e075164946daccda2ebeb94ffe098dc89b
+  description: Western Thar WT1 broad-scale pure-physics candidates (0/18 survivors)
+- path: catalog/AUDIT_CERTIFICATE.md
+  bytes: 41328
+  sha256: ceb37b17804e9d438465e25cae5fafd3fdcf953e05989e16a5b8f6432b6fce40
+  description: Reconciled multi-round cryptographic audit certificate
+- path: catalog/AGENT_MEMORY.md
+  bytes: 18834
+  sha256: be29f05962fa46700a5f7c2c8146a31673d48d0e35543bb61996adeef96e7575
+  description: Cross-round durable mission memory synced to v1.0.0
+- path: state/round17_dualband_record.json
+  bytes: 13035
+  sha256: d126d1178aa3b1240e4ba26f1e416221ec0433b68d5bd64fb70c0355783d4f35
+  description: Structured Round 17 census, zone stats, and connected-component diagnostics
+- path: state/round17_gate4_visual_review.jsonl
+  bytes: 6887
+  sha256: 77bcdb8ac3ca8aa69bc2a00b377d8cf8aba9992932f08cf50563d39e622862bc
+  description: Zero-abstention 8/8 Round 17 six-panel visual audit ledger
+- path: state/gate4_visual_review.jsonl
+  bytes: 12190
+  sha256: a88ffa1b2f09a09f68f2cc16048f71e2726b875534c7457635b39f36112b75b4
+  description: Zero-abstention 18/18 Round 16 six-panel visual audit ledger
+- path: outputs/figures/round17_fig1_western_thar_dualband_ls_qpdh_plate.png
+  bytes: 5598398
+  sha256: 842afbc32e8734706067050873862fde39566f085b13bb37f43aa3968142cfc4
+  description: Round 17 hero publication plate (300 DPI PNG)
+- path: outputs/figures/round16_fig1_r01_r18_physical_falsification_plate.png
+  bytes: 2640657
+  sha256: 7efe8f57ef26e0d4ce8c5588fe52ec65170057744f7577f911502d70d7c3232b
+  description: Round 16 five-gate falsification plate (300 DPI PNG)
+- path: outputs/figures/round15_fig1_kutch_domain_shift_polsar_dem.png
+  bytes: 142468
+  sha256: c79057ee92393f78d19dd72372990f2bba3e4a8ec7844be6ffd238d96958644f
+  description: Round 15 Kutch domain-shift Cohen d plate (300 DPI PNG)
+- path: HANDOFF_ROUND18_NEW_SESSION.md
+  bytes: 8476
+  sha256: 6c10b1875fb1e70e567ce15159a5a5ff9180f6dc24b6e00d277b557ffa0499d2
+  description: Clean Round 18 new-session bootstrap for thin-sand Sahara/Arabia campaign
+- path: release/v1.0.0/DATASET_CARD.md
+  bytes: 7196
+  sha256: 0b3c2f3cbad2f41206d5df199bcbda34f55fa91168f355abe67787672d8e1c2a
+  description: SubTerra-SAR-Bench v1.0.0 dataset card
+- path: release/v1.0.0/RELEASE_NOTES_v1.0.0.md
+  bytes: 3301
+  sha256: 79009bebfce3aa38c08d70731bae712f7b1aeb0a8a78128a69f09faceb775552
+  description: v1.0.0 GitHub & preprint release notes

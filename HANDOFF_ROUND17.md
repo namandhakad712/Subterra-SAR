@@ -3,7 +3,7 @@
 - **Date (UTC):** `2026-12-19`
 - **Repository:** `https://github.com/namandhakad712/Subterra-SAR`
 - **Methodology:** Pure-physics, **ZERO ML**, **ZERO DEM detector input (`R15M3`)** dual-band `L − S` + full `3×3` quad-pol (`QPDH`) Cloude–Pottier `H / α` scan across `1,938 km²` of live NASA ASF (`NISAR_L2_GCOV_V1`) + ISRO Bhoonidhi (`NISAR_SSAR_GCOV`) imagery.
-- **Test Suite:** **300 passed / 300 collected** (`python -m pytest -v`, plus 4 skipped local-OSM extract tests = 304 total; `outputs/pytest_report.txt`).
+- **Test Suite:** **310 passed / 310 collected** (`python -m pytest -v`, plus 4 skipped local-OSM extract tests = 314 total; `outputs/pytest_report.txt`).
 - **Verified Live Catalog:** `catalog/verified_anomalies.geojson` untouched at **6 Round-9 features** (`kutch_northern_margin-LIVE-C049`, `C596`, `sahara_selima_wadihowar-LIVE-C1220`, `C1430`, `C1808`, `C2325`), all `depth_estimate_m: null`.
 
 ## 1. Multi-Archive Dual-Band Census (`R17M2`)
@@ -33,7 +33,7 @@
 
 - **Rewritten Manuscript:** `paper/main.tex`, `paper/references.bib`, `paper/main.pdf` (8 pages, zero stale Round-1 boilerplate or Nubra–Shyok text, canonical `namandhakad712/Subterra-SAR` URL, Figures 1–3, Tables 1–4).
 - **Publication Plate:** `outputs/figures/round17_fig1_western_thar_dualband_ls_qpdh_plate.png` (+ `.svg` + `.manifest.json`).
-- **Audit & Tests:** `catalog/AUDIT_CERTIFICATE.md` (clean Section 5 + `ROUND17` block), `tests/test_round17_dualband_physics.py` (13 new tests -> **300 passed, 4 skipped**), `state/memory/` updated (`generation = 4`, rules `R17M1`–`R17M2`).
+- **Audit & Tests:** `catalog/AUDIT_CERTIFICATE.md` (clean Section 5 + `ROUND17` block), `tests/test_round17_dualband_physics.py` (13 new tests -> **310 passed, 4 skipped**), `state/memory/` updated (`generation = 4`, rules `R17M1`–`R17M2`).
 
 ## 5. Next Physically Grounded Direction (Round 18)
 
