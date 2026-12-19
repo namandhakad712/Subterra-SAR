@@ -207,5 +207,13 @@
       "trivial_constant_score": 0.0,
       "draft_experiment_id": "7260013705553772545"
     }
+  },
+  "round16_physical_audit": {
+    "r01_r18_survivors": 0,
+    "r01_r18_falsified": 18,
+    "dem_input_modality_firewall": "BANNED_WHEN_GATE2_EVALUATES_ON_DEM (R15M3)",
+    "required_ndvi_protocol": "3-year multi-season max NDVI (2024-2026 PB04/05 offset -0.1) < 0.18 (strict <= 0.14)",
+    "cmr_nisar_lband_thar_granules_indexed": 50,
+    "asf_lband_auth_status": "HTTP_401_AUTH_REJECTED"
   }
 }

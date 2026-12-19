@@ -1,0 +1,18 @@
+{
+  "artifact": "round16_fig1_r01_r18_physical_falsification_plate.png",
+  "svg_artifact": "round16_fig1_r01_r18_physical_falsification_plate.svg",
+  "created_utc": "2026-12-19T09:51:12Z",
+  "sha256": "7efe8f57ef26e0d4ce8c5588fe52ec65170057744f7577f911502d70d7c3232b",
+  "svg_sha256": "15b7be4c468cb09ec457e3885ecdee593f78c4c3b0eed3ae93c8c9af577f8cc6",
+  "synthetic": false,
+  "seed": 42,
+  "round": 16,
+  "git_parent": "530cf83fd81a2a84f395560ab98060c612ea4dec",
+  "sources": [
+    "catalog/round16_r01_r18_full_audit.csv",
+    "state/gate4_visual_review.jsonl",
+    "Element84 Sentinel-2 L2A COGs (2024-2026)",
+    "Copernicus GLO-30 DEM",
+    "Live OpenStreetMap Overpass API"
+  ]
+}

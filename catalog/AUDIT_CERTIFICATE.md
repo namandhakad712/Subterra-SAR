@@ -2,10 +2,10 @@
 
 - Run ID: `subterra-73827f09`
 - Started (UTC): 2026-11-30T13:59:45Z
-- Finished (UTC): 2026-12-02T11:39:19Z
+- Finished (UTC): 2026-12-19T09:51:12Z
 - Software manifest SHA-256: `a82f9ca5233675b8519b205ebe4845ab771c46cb847911cdfbc3cf464e2aa7ca`
 - Random seed: 42
-- Tests: **283 passed / 283 run** (`python -m pytest -v`, round 15 / gen-2; 4 local-OSM tests skipped when gitignored extract is absent)
+- Tests: **286 passed / 286 collected** (`python -m pytest -v`, round 16 physical falsification audit; 4 local-OSM tests skipped when gitignored extract is absent)
 
 ## 1. Live-data ingestion telemetry (NASA CMR / ASF DAAC)
 
@@ -326,3 +326,19 @@ Round-10 limitations (recorded, not hidden):
 - Tiered invariants preserved: Round-9 `catalog/verified_anomalies.geojson` untouched at **6 features**; `depth_estimate_m = null` (NASA Earthdata L-band HTTP 401); Gate 1/3/4 remain required prior to catalog promotion.
 
 <!-- ROUND15:END -->
+
+<!-- ROUND16:BEGIN -->
+## Round 16 — Full Physical Falsification of R01–R18 (0/18 Survivors) & Modality Firewall (`R15M3`)
+
+- **Audit UTC:** `2026-12-19T09:51:12Z`
+- **Gen-2 ML Search Retired (`R15M3`):** Halted `7260013705553772545` at `857` candidates due to direct DEM-to-Gate-2 modality leakage (`dem_elev_m`/`dem_slope_deg` input vs. 35% GLO-30 Gate 2 fitness). Future evolutionary runs must keep DEM strictly outside detector inputs.
+- **Full 5-Gate Physical Funnel (`catalog/round16_r01_r18_full_audit.csv`, SHA-256 verified):**
+  - Round 14 S-band unseen-T2 detections: **18 / 18** (`23.42 km` local / `23.55 km` cloud)
+  - + Gate 1 (live Overpass OSM, 100 m buffer, `< 15%`): **12 / 18** (`R01, R02, R05, R07, R09` on `power=line` 0–6.1 m; `R08` on `railway=rail` 36.7 m)
+  - + Gate 2 (Copernicus GLO-30 strict `slope <= 3.5°`, `TPI_500m <= +2.0 m`): **10 / 18** (`R14 +3.08 m`, `R06 +2.34 m` rejected)
+  - + Gate 2.5 (1 km flanking GLO-30 GST & interdune periodicity): **4 / 18** (flags all 4/4 Pugal troughs `R10`–`R13`, `-4.29 to -5.14 m`, plus `R01, R15, R17`)
+  - + Gate 3 (2024–2026 Sentinel-2 L2A 3-year max NDVI `< 0.18` / `<= 0.14`, 8 cloud-free scenes/corridor): **0 / 18** (`NDVI_max_3yr = 0.186–0.768`)
+  - + Gate 4 (18/18 six-panel multimodal visual inspections in `state/gate4_visual_review.jsonl`, zero abstentions): **0 / 18** (`8` agricultural parcels, `4` exposed white interdune clay/gypsum playas, `4` village-edge interdune farmland or expressway/village composites including `R16` crossing Amritsar–Jamnagar Expressway, `1` `+3.08 m` sand mound in crops `R14`, `1` optically visible sandy piedmont wash `R03`).
+- **NASA CMR L-Band (`NISAR_L2_GCOV_V1`) Status:** **50 live granules** indexed across all 5 Thar corridors (`7, 7, 13, 15, 8`), streaming blocked by `HTTP 401` (`SUBTERRA_EDL_TOKEN` length 21, non-JWT). Panels 5–6 in all 18 chips explicitly marked `UNAVAILABLE`.
+- **Verified Catalog Invariant:** Round-9 `catalog/verified_anomalies.geojson` untouched at **6 features**, `depth_estimate_m: null` across all features.
+<!-- ROUND16:END -->

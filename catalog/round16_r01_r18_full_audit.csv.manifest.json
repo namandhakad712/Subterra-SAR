@@ -1,0 +1,388 @@
+{
+  "artifact": "round16_r01_r18_full_audit.csv",
+  "created_utc": "2026-12-19T09:51:12Z",
+  "sha256": "aee7aa9e2f363fb26338fd174012bcda6b20585afb0695f87c18f10de31411c9",
+  "n_rows": 18,
+  "n_survivors_gates_1_to_4": 0,
+  "n_promoted_to_verified_catalog": 0,
+  "synthetic": false,
+  "seed": 42,
+  "round": 16,
+  "sources": {
+    "gate1_osm": {
+      "thar_jaisalmer_ne_gpr": {
+        "mirror": "https://overpass.kumi.systems/api/interpreter",
+        "n_elements": 30,
+        "n_linear_ways": 27,
+        "n_landuse_polys": 3
+      },
+      "thar_chandan_lathi": {
+        "mirror": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+        "n_elements": 37,
+        "n_linear_ways": 32,
+        "n_landuse_polys": 5
+      },
+      "thar_pugal_ranjitpura": {
+        "mirror": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+        "n_elements": 1,
+        "n_linear_ways": 1,
+        "n_landuse_polys": 0
+      },
+      "thar_khajuwala_anupgarh": {
+        "mirror": "https://overpass.private.coffee/api/interpreter",
+        "n_elements": 231,
+        "n_linear_ways": 209,
+        "n_landuse_polys": 22
+      },
+      "thar_rawatsar_pallu": {
+        "mirror": "https://overpass.kumi.systems/api/interpreter",
+        "n_elements": 42,
+        "n_linear_ways": 36,
+        "n_landuse_polys": 6
+      }
+    },
+    "gate25_glo30_gst": {
+      "thar_jaisalmer_ne_gpr": {
+        "tiles": [
+          "Copernicus_DSM_COG_10_N26_00_E070_00_DEM.tif",
+          "Copernicus_DSM_COG_10_N26_00_E071_00_DEM.tif",
+          "Copernicus_DSM_COG_10_N27_00_E070_00_DEM.tif",
+          "Copernicus_DSM_COG_10_N27_00_E071_00_DEM.tif"
+        ],
+        "expanded_shape": [
+          912,
+          912
+        ],
+        "valid_dune_frac": 0.4313,
+        "regional_crest_azimuth_deg": 54.76,
+        "fld_wavelength_m": 3620.3867196751235,
+        "fft_wavelength_m": 4343.6,
+        "used_wavelength_m": 3620.4,
+        "n_crest_lines": 17
+      },
+      "thar_chandan_lathi": {
+        "tiles": [
+          "Copernicus_DSM_COG_10_N26_00_E071_00_DEM.tif",
+          "Copernicus_DSM_COG_10_N27_00_E071_00_DEM.tif"
+        ],
+        "expanded_shape": [
+          912,
+          912
+        ],
+        "valid_dune_frac": 0.2552,
+        "regional_crest_azimuth_deg": 53.4,
+        "fld_wavelength_m": 3620.3867196751235,
+        "fft_wavelength_m": 4343.6,
+        "used_wavelength_m": 3620.4,
+        "n_crest_lines": 25
+      },
+      "thar_pugal_ranjitpura": {
+        "tiles": [
+          "Copernicus_DSM_COG_10_N28_00_E071_00_DEM.tif",
+          "Copernicus_DSM_COG_10_N28_00_E072_00_DEM.tif"
+        ],
+        "expanded_shape": [
+          912,
+          912
+        ],
+        "valid_dune_frac": 0.2051,
+        "regional_crest_azimuth_deg": 44.54,
+        "fld_wavelength_m": 3620.3867196751235,
+        "fft_wavelength_m": 3272.8,
+        "used_wavelength_m": 3620.4,
+        "n_crest_lines": 52
+      },
+      "thar_khajuwala_anupgarh": {
+        "tiles": [
+          "Copernicus_DSM_COG_10_N28_00_E072_00_DEM.tif"
+        ],
+        "expanded_shape": [
+          912,
+          912
+        ],
+        "valid_dune_frac": 0.3009,
+        "regional_crest_azimuth_deg": 97.81,
+        "fld_wavelength_m": 3620.3867196751235,
+        "fft_wavelength_m": 2840.9,
+        "used_wavelength_m": 3620.4,
+        "n_crest_lines": 47
+      },
+      "thar_rawatsar_pallu": {
+        "tiles": [
+          "Copernicus_DSM_COG_10_N29_00_E074_00_DEM.tif"
+        ],
+        "expanded_shape": [
+          912,
+          912
+        ],
+        "valid_dune_frac": 0.2193,
+        "regional_crest_azimuth_deg": 73.48,
+        "fld_wavelength_m": 3620.3867196751235,
+        "fft_wavelength_m": 3049.2,
+        "used_wavelength_m": 3620.4,
+        "n_crest_lines": 49
+      }
+    },
+    "gate3_s2_l2a": {
+      "thar_jaisalmer_ne_gpr": {
+        "dry_scene_id": "S2B_42RYQ_20240603_0_L2A",
+        "dry_scene_date": "2024-06-03",
+        "n_seasonal_ndvi_scenes": 8,
+        "seasonal_scenes": [
+          {
+            "id": "S2B_42RYQ_20240315_0_L2A",
+            "date": "2024-03-15"
+          },
+          {
+            "id": "S2B_42RYQ_20240603_0_L2A",
+            "date": "2024-06-03"
+          },
+          {
+            "id": "S2A_42RYQ_20241105_0_L2A",
+            "date": "2024-11-05"
+          },
+          {
+            "id": "S2C_42RYR_20250223_0_L2A",
+            "date": "2025-02-23"
+          },
+          {
+            "id": "S2C_42RYR_20250524_0_L2A",
+            "date": "2025-05-24"
+          },
+          {
+            "id": "S2B_42RYR_20251026_0_L2A",
+            "date": "2025-10-26"
+          },
+          {
+            "id": "S2C_42RYQ_20260310_0_L2A",
+            "date": "2026-03-10"
+          },
+          {
+            "id": "S2C_42RYR_20260529_0_L2A",
+            "date": "2026-05-29"
+          }
+        ]
+      },
+      "thar_chandan_lathi": {
+        "dry_scene_id": "S2B_42RYQ_20240603_0_L2A",
+        "dry_scene_date": "2024-06-03",
+        "n_seasonal_ndvi_scenes": 8,
+        "seasonal_scenes": [
+          {
+            "id": "S2B_42RYQ_20240315_0_L2A",
+            "date": "2024-03-15"
+          },
+          {
+            "id": "S2B_42RYQ_20240603_0_L2A",
+            "date": "2024-06-03"
+          },
+          {
+            "id": "S2A_42RYQ_20241105_0_L2A",
+            "date": "2024-11-05"
+          },
+          {
+            "id": "S2C_42RYR_20250223_0_L2A",
+            "date": "2025-02-23"
+          },
+          {
+            "id": "S2A_42RYQ_20250416_0_L2A",
+            "date": "2025-04-16"
+          },
+          {
+            "id": "S2A_42RYR_20250923_0_L2A",
+            "date": "2025-09-23"
+          },
+          {
+            "id": "S2C_42RYR_20260119_0_L2A",
+            "date": "2026-01-19"
+          },
+          {
+            "id": "S2C_42RYR_20260529_0_L2A",
+            "date": "2026-05-29"
+          }
+        ]
+      },
+      "thar_pugal_ranjitpura": {
+        "dry_scene_id": "S2B_42RYS_20240504_0_L2A",
+        "dry_scene_date": "2024-05-04",
+        "n_seasonal_ndvi_scenes": 8,
+        "seasonal_scenes": [
+          {
+            "id": "S2B_42RYS_20240214_0_L2A",
+            "date": "2024-02-14",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          },
+          {
+            "id": "S2B_42RYS_20240504_0_L2A",
+            "date": "2024-05-04",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          },
+          {
+            "id": "S2A_42RYS_20241026_0_L2A",
+            "date": "2024-10-26",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          },
+          {
+            "id": "S2C_42RYS_20250124_0_L2A",
+            "date": "2025-01-24",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          },
+          {
+            "id": "S2C_42RYS_20250524_0_L2A",
+            "date": "2025-05-24",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          },
+          {
+            "id": "S2A_42RYS_20251102_0_L2A",
+            "date": "2025-11-02",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          },
+          {
+            "id": "S2B_42RYS_20260305_0_L2A",
+            "date": "2026-03-05",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          },
+          {
+            "id": "S2C_42RYS_20260519_0_L2A",
+            "date": "2026-05-19",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          }
+        ]
+      },
+      "thar_khajuwala_anupgarh": {
+        "dry_scene_id": "S2C_43RBM_20260429_0_L2A",
+        "dry_scene_date": "2026-04-29",
+        "n_seasonal_ndvi_scenes": 8,
+        "seasonal_scenes": [
+          {
+            "id": "S2B_43RBM_20240315_0_L2A",
+            "date": "2024-03-15",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          },
+          {
+            "id": "S2B_43RBM_20240514_0_L2A",
+            "date": "2024-05-14",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          },
+          {
+            "id": "S2B_43RBM_20241001_0_L2A",
+            "date": "2024-10-01",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          },
+          {
+            "id": "S2C_43RBM_20250213_0_L2A",
+            "date": "2025-02-13",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          },
+          {
+            "id": "S2C_43RBM_20250424_0_L2A",
+            "date": "2025-04-24",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          },
+          {
+            "id": "S2B_43RBM_20250926_0_L2A",
+            "date": "2025-09-26",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          },
+          {
+            "id": "S2B_43RBM_20260305_0_L2A",
+            "date": "2026-03-05",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          },
+          {
+            "id": "S2C_43RBM_20260429_0_L2A",
+            "date": "2026-04-29",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          }
+        ]
+      },
+      "thar_rawatsar_pallu": {
+        "dry_scene_id": "S2C_43RDN_20260506_0_L2A",
+        "dry_scene_date": "2026-05-06",
+        "n_seasonal_ndvi_scenes": 8,
+        "seasonal_scenes": [
+          {
+            "id": "S2B_43RDN_20240211_0_L2A",
+            "date": "2024-02-11",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          },
+          {
+            "id": "S2A_43RDN_20240615_0_L2A",
+            "date": "2024-06-15",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          },
+          {
+            "id": "S2A_43RDN_20241102_0_L2A",
+            "date": "2024-11-02",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          },
+          {
+            "id": "S2B_43RDN_20250205_0_L2A",
+            "date": "2025-02-05",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          },
+          {
+            "id": "S2C_43RDN_20250521_0_L2A",
+            "date": "2025-05-21",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          },
+          {
+            "id": "S2C_43RDN_20251018_0_L2A",
+            "date": "2025-10-18",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          },
+          {
+            "id": "S2C_43RDN_20260225_0_L2A",
+            "date": "2026-02-25",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          },
+          {
+            "id": "S2C_43RDN_20260506_0_L2A",
+            "date": "2026-05-06",
+            "cloud_pct": 0.0,
+            "valid_pct": 100.0
+          }
+        ]
+      }
+    },
+    "cmr_nisar_lband_counts": {
+      "thar_jaisalmer_ne_gpr": 7,
+      "thar_chandan_lathi": 7,
+      "thar_pugal_ranjitpura": 13,
+      "thar_khajuwala_anupgarh": 15,
+      "thar_rawatsar_pallu": 8
+    },
+    "asf_lband_auth": {
+      "status": "HTTP_401_AUTH_REJECTED",
+      "http_code": 401,
+      "token_len": 21,
+      "token_is_jwt_shape": false,
+      "sample_granule": "NISAR_L2_PR_GCOV_038_063_D_075_2005_QPDH_A_20261215T135704_20261215T135738_P05036_N_F_J_001",
+      "sample_h5_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_038_063_D_075_2005_QPDH_A_20261215T135704_20261215T135738_P05036_N_F_J_001/NISAR_L2_PR_GCOV_038_063_D_075_2005_QPDH_A_20261215T135704_20261215T135738_P05036_N_F_J_001.h5",
+      "detail": "env_token_len=21, jwt_shape=False, final_host=urs.earthdata.nasa.gov"
+    }
+  }
+}

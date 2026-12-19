@@ -73,6 +73,19 @@
   </div>
 </header>
 
+<section class="card" id="round16" style="border-left:4px solid #ff6b6b;">
+  <h2>Round 16 &mdash; Full Multi-Sensor Physical Falsification of R01&ndash;R18 (0/18 Survivors) &amp; Modality Firewall (<code>R15M3</code>)</h2>
+  <p><strong>Honest Scientific Verdict (2026-12-19):</strong> Following a strict physical audit, Generation-2 ML search <code>7260013705553772545</code> was halted at 857 candidates and retired under failure rule <code>R15M3</code> (banning DEM input channels whenever Gate 2 evaluates on DEM). All 18 Round-14 Thar S-band reaches (<code>R01</code>&ndash;<code>R18</code>, 23.42&nbsp;km) were then audited end-to-end across live OpenStreetMap (Gate&nbsp;1), Copernicus GLO-30 topography and 1&nbsp;km flanking dune-crest alignment (Gates&nbsp;2 &amp; 2.5), 2024&ndash;2026 multi-season Sentinel-2 L2A 3-year max NDVI &amp; 10&nbsp;m dry RGB (Gate&nbsp;3), and 18/18 six-panel multimodal visual inspections with zero abstentions (Gate&nbsp;4).</p>
+  <p><strong>Falsification Funnel:</strong> <code>18</code> (S-band T2) &rarr; <code>12</code> (Gate&nbsp;1 live OSM) &rarr; <code>10</code> (Gate&nbsp;2 GLO-30 strict) &rarr; <code>4</code> (Gate&nbsp;2.5 1&nbsp;km interdune) &rarr; <code>0</code> (Gate&nbsp;3 3-year max NDVI &lt; 0.18) &rarr; <strong><code>0 / 18</code> survivors</strong>. Ground-truth visual audit confirms 8/18 sit on rectangular agricultural parcels (6 overlapping OSM power lines or railway), 4/18 (Pugal <code>R10</code>&ndash;<code>R13</code>, TPI &minus;4.29 to &minus;5.14&nbsp;m) are optically exposed white/gray interdune clay/gypsum playas, 4/18 (Rawatsar <code>R15</code>&ndash;<code>R18</code>) are village-edge interdune farmland troughs or expressway/village composites (<code>R16</code> crosses the Amritsar&ndash;Jamnagar Expressway), 1/18 (<code>R14</code>) is a +3.08&nbsp;m sand-dune mound in irrigated crops, and 1/18 (<code>R03</code>) is an optically visible sandy piedmont wash (<code>NDVI_max_3yr = 0.30</code>). Round-9 <code>catalog/verified_anomalies.geojson</code> remains untouched at <strong>6 features</strong> (<code>depth_estimate_m: null</code>). Zero-auth NASA CMR indexed <strong>50 live <code>NISAR_L2_GCOV_V1</code> L-band granules</strong> over the five Thar corridors, ready for Round&nbsp;17 dual-band <code>L &minus; S</code> verification once a full NASA Earthdata Bearer JWT replaces the 21-character token (<code>HTTP 401</code>).</p>
+  <figure>
+    <img src="https://raw.githubusercontent.com/namandhakad712/Subterra-SAR/main/outputs/figures/round16_fig1_r01_r18_physical_falsification_plate.png"
+         alt="Round 16 five-gate physical falsification summary plate for all 18 Round 14 Thar S-band reaches (0/18 survivors)" style="width:100%;border-radius:8px;border:1px solid var(--line);">
+    <figcaption>Round 16 &mdash; Five-gate physical falsification funnel (18 &rarr; 12 &rarr; 10 &rarr; 4 &rarr; 0 &rarr; 0), TPI<sub>500m</sub> vs. 2024&ndash;2026 Sentinel-2 3-year max NDVI by Gate&nbsp;4 visual class, and four representative 10&nbsp;m dry Sentinel-2 RGB ground-truth chips (<code>R05</code> farms + power line, <code>R12</code> exposed interdune playa, <code>R14</code> +3.08&nbsp;m sand mound in crops, <code>R16</code> expressway + village + farms).</figcaption>
+  </figure>
+  <p>Artifacts: <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/round16_r01_r18_full_audit.csv">round16_r01_r18_full_audit.csv</a> &middot; <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/state/gate4_visual_review.jsonl">gate4_visual_review.jsonl</a> &middot; <a href="https://github.com/namandhakad712/Subterra-SAR/tree/main/outputs/chips/round16_r01_r18">18 six-panel Gate 4 chips</a> &middot; <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/HANDOFF_ROUND16.md">HANDOFF_ROUND16.md</a></p>
+</section>
+
+
 <div class="wrap">
 
 <section id="round10">

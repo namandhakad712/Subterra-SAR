@@ -141,3 +141,12 @@ Zero fabrication / 100% provenance; adversarial falsification before any
 catalog entry (gates + MC + REAL temporal persistence); honest
 no-detection/UNVERIFIED records; sidecar manifests with
 UTC+SHA-256+seed+EPSG+software hash on every artifact.
+
+## Round 16 — Full Physical Falsification Audit (`R01`–`R18`: 0/18 Survivors) & Modality Firewall (`R15M3`)
+
+- **Date (UTC):** 2026-12-19T09:51:12Z
+- **Gen-2 ML Search Retired (`R15M3`):** Halted experiment `7260013705553772545` at 857 candidates because `dem_elev_m`/`dem_slope_deg` were fed into `predict_cube` while 35% of fitness scored on GLO-30 slope/TPI. Binding rule: **SAR-only inputs whenever Gate 2 evaluates on DEM.**
+- **Full 5-Gate Audit (`catalog/round16_r01_r18_full_audit.csv`, `state/gate4_visual_review.jsonl`):** Funnel `18 -> 12 (Gate 1 OSM) -> 10 (Gate 2 GLO-30) -> 4 (Gate 2.5 1 km flanking interdune) -> 0 (Gate 3 2024–2026 3-year max NDVI < 0.18) -> 0 (Gate 4 18/18 multimodal 10 m RGB visual inspection, zero abstentions)`.
+- **Key Failure Mechanisms (`R16M1`):** 8/18 agricultural parcels (6 overlapping OSM power lines or railway), 4/18 optically exposed white/gray interdune clay/gypsum playas in Pugal–Ranjitpura (`R10`–`R13`), 4/18 village-edge interdune farmland troughs or expressway/village composites in Rawatsar–Pallu (`R15`–`R18`), 1/18 `+3.08 m` sand mound in irrigated crops (`R14`), 1/18 optically visible sandy piedmont wash (`R03`, `NDVI_max_3yr=0.30`).
+- **L-Band Readiness:** 50 live `NISAR_L2_GCOV_V1` granules indexed via zero-auth NASA CMR across all 5 Thar corridors; streaming requires a full Earthdata Bearer JWT (`HTTP 401`, current token `len=21`).
+- **Frozen Verified Catalog:** Round-9 `catalog/verified_anomalies.geojson` untouched at 6 features (`depth_estimate_m: null`).

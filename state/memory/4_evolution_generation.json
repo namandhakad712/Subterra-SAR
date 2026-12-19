@@ -82,5 +82,12 @@
     "glo30_gate2_audit_of_r14": "17/18 loose (22.40 km), 16/18 strict (21.53 km), R14 falsified (+3.08 m TPI)",
     "starter_score": 0.211419,
     "trivial_constant_score": 0.0
+  },
+  "round16_status": {
+    "ml_evolution_paused": true,
+    "retired_gen2_experiment": "7260013705553772545",
+    "retirement_rule": "R15M3",
+    "round14_r01_r18_physical_survivors": 0,
+    "next_unlocked_round": "Round 17: Authenticated NASA NISAR_L2_GCOV_V1 dual-band L-S over hyper-arid dune-blanketed Wadi Howar & Western Thar (Sam-Tanot-Shahgarh) with SAR-only detector input firewall."
   }
 }

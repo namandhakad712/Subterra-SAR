@@ -1,0 +1,79 @@
+{
+  "round": 16,
+  "created_utc": "2026-12-19T09:51:12Z",
+  "objective": "Full 5-gate physical falsification audit (Gates 1, 2, 2.5, 3, 4) of all 18 Round 14 Thar S-band reaches (R01-R18), halt of leaky Gen-2 ML search (R15M3), and NASA CMR NISAR L-band granule audit.",
+  "gen2_experiment_halted": {
+    "experiment_id": "7260013705553772545",
+    "state": "COMPLETED_STOPPED_BY_AGENT",
+    "candidates_evaluated": 857,
+    "retirement_reason": "R15M3: Direct DEM-to-Gate-2 modality leakage (dem_elev_m and dem_slope_deg fed as input channels to predict_cube while 35% of fitness scored on GLO-30 slope/TPI)."
+  },
+  "r01_r18_funnel": {
+    "round14_sband_unseen_t2": 18,
+    "gate1_live_osm_pass": 12,
+    "gate2_glo30_strict_pass": 16,
+    "gate1_and_gate2_pass": 10,
+    "gate1_2_25_pass": 4,
+    "gate3_ndvi_max_3yr_lt_018_pass": 0,
+    "gate3_ndvi_max_3yr_le_014_pass": 0,
+    "gate4_visual_keep": 0,
+    "gate4_visual_inspected": 18,
+    "gate4_visual_abstentions": 0,
+    "final_survivors": 0,
+    "promoted_to_verified_catalog": 0
+  },
+  "visual_class_breakdown": {
+    "AGRICULTURAL_PARCEL_AND_POWERLINE": 5,
+    "EXPOSED_SURFACE_INTERDUNE_PLAYA": 4,
+    "OPTICALLY_VISIBLE_PIEDMONT_WASH_AND_FARM_EDGE": 1,
+    "AGRICULTURAL_PARCEL_WITH_FARM_TANK": 1,
+    "AGRICULTURAL_PARCEL_ON_TOPOGRAPHIC_HIGH": 1,
+    "RAILWAY_CORRIDOR_AND_AGRICULTURAL_PARCEL": 1,
+    "SAND_DUNE_MOUND_IN_IRRIGATED_CROPLAND": 1,
+    "INTERDUNE_AGRICULTURAL_DEPRESSION": 1,
+    "EXPRESSWAY_VILLAGE_PERIPHERY_AND_FARM_MARGINS": 1,
+    "VILLAGE_EDGE_INTERDUNE_FARMLAND": 1,
+    "VILLAGE_EDGE_INTERDUNE_FARMLAND_AND_ROAD": 1
+  },
+  "cmr_nisar_lband_granules_by_corridor": {
+    "thar_jaisalmer_ne_gpr": 7,
+    "thar_chandan_lathi": 7,
+    "thar_pugal_ranjitpura": 13,
+    "thar_khajuwala_anupgarh": 15,
+    "thar_rawatsar_pallu": 8
+  },
+  "cmr_nisar_lband_total_granules": 50,
+  "cmr_sample_granules": {
+    "thar_jaisalmer_ne_gpr": [
+      "NISAR_L2_PR_GCOV_038_063_D_075_2005_QPDH_A_20261215T135704_20261215T135738_P05036_N_F_J_001",
+      "NISAR_L2_PR_GCOV_037_113_A_015_4005_DHDH_A_20261207T003702_20261207T003737_P05036_N_F_J_001"
+    ],
+    "thar_chandan_lathi": [
+      "NISAR_L2_PR_GCOV_038_063_D_075_2005_QPDH_A_20261215T135704_20261215T135738_P05036_N_F_J_001",
+      "NISAR_L2_PR_GCOV_037_113_A_015_4005_DHDH_A_20261207T003702_20261207T003737_P05036_N_F_J_001"
+    ],
+    "thar_pugal_ranjitpura": [
+      "NISAR_L2_PR_GCOV_038_063_D_074_2005_QPDH_A_20261215T135630_20261215T135705_P05036_N_F_J_001",
+      "NISAR_L2_PR_GCOV_038_012_A_016_4005_DHDH_A_20261212T002917_20261212T002952_P05036_N_F_J_001"
+    ],
+    "thar_khajuwala_anupgarh": [
+      "NISAR_L2_PR_GCOV_038_063_D_074_2005_QPDH_A_20261215T135630_20261215T135705_P05036_N_F_J_001",
+      "NISAR_L2_PR_GCOV_038_012_A_016_4005_DHDH_A_20261212T002917_20261212T002952_P05036_N_F_J_001"
+    ],
+    "thar_rawatsar_pallu": [
+      "NISAR_L2_PR_GCOV_037_135_D_074_2005_QPDH_A_20261208T134810_20261208T134845_P05036_N_F_J_001",
+      "NISAR_L2_PR_GCOV_037_084_A_016_4005_DHDH_A_20261205T002057_20261205T002132_P05036_N_F_J_001"
+    ]
+  },
+  "asf_lband_auth_check": {
+    "status": "HTTP_401_AUTH_REJECTED",
+    "http_code": 401,
+    "token_len": 21,
+    "token_is_jwt_shape": false,
+    "sample_granule": "NISAR_L2_PR_GCOV_038_063_D_075_2005_QPDH_A_20261215T135704_20261215T135738_P05036_N_F_J_001",
+    "sample_h5_url": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_038_063_D_075_2005_QPDH_A_20261215T135704_20261215T135738_P05036_N_F_J_001/NISAR_L2_PR_GCOV_038_063_D_075_2005_QPDH_A_20261215T135704_20261215T135738_P05036_N_F_J_001.h5",
+    "detail": "env_token_len=21, jwt_shape=False, final_host=urs.earthdata.nasa.gov"
+  },
+  "verified_catalog_unchanged_count": 6,
+  "verified_catalog_depth_estimate_all_null": true
+}
