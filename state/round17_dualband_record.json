@@ -1,0 +1,507 @@
+{
+  "round": 17,
+  "date_utc": "2026-12-19",
+  "methodology": "Pure-physics pre-masked dual-band L-S & full 3x3 quad-pol Cloude-Pottier H/alpha scan; ZERO ML; ZERO DEM input to detector (R15M3).",
+  "multi_archive_census": {
+    "western_thar_sand_sea": {
+      "bbox": [
+        69.5,
+        26.6,
+        70.45,
+        27.85
+      ],
+      "nasa_lband_total": 26,
+      "nasa_lband_modes": {
+        "DHDH": 20,
+        "QPDH": 6
+      },
+      "bhoonidhi_sband_online": 219,
+      "bhoonidhi_sband_modes": {
+        "DHNA": 129,
+        "CRNA": 90
+      },
+      "simultaneous_dualband_available": true
+    },
+    "rub_al_khali": {
+      "bbox": [
+        50.0,
+        18.0,
+        56.0,
+        23.0
+      ],
+      "nasa_lband_total": 183,
+      "nasa_lband_modes": {
+        "DHDH": 163,
+        "SHSH": 20
+      },
+      "bhoonidhi_sband_online": 0,
+      "bhoonidhi_status": "HTTP_404_NO_RESULTS_FOUND",
+      "simultaneous_dualband_available": false
+    },
+    "sahara_wadi_howar": {
+      "bbox": [
+        26.0,
+        16.5,
+        29.5,
+        18.0
+      ],
+      "nasa_lband_total": 66,
+      "nasa_lband_modes": {
+        "DHDH": 39,
+        "NASV": 21,
+        "SHSH": 6
+      },
+      "bhoonidhi_sband_online": 0,
+      "bhoonidhi_status": "HTTP_404_NO_RESULTS_FOUND",
+      "simultaneous_dualband_available": false
+    }
+  },
+  "r16_r01_r09_live_dualband_audit": [
+    {
+      "reach_id": "R01",
+      "corridor": "thar_jaisalmer_ne_gpr",
+      "same_pass_date": "2026-12-07 (113_A_015 DHDH/DHNA)",
+      "median_abs_ls_db": 1.154,
+      "in_band_3p5_9p5_frac": 0.0,
+      "depth_interp": "DIFFERENTIAL_OUTSIDE_PENETRATION_BAND",
+      "l_hh_med_db": -19.5,
+      "s_hh_med_db": -15.22,
+      "qpdh_H_med": 0.815,
+      "qpdh_alpha_deg_med": 34.82,
+      "qpdh_hh_vv_db_med": -0.4
+    },
+    {
+      "reach_id": "R02",
+      "corridor": "thar_jaisalmer_ne_gpr",
+      "same_pass_date": "2026-12-07 (113_A_015 DHDH/DHNA)",
+      "median_abs_ls_db": 1.01,
+      "in_band_3p5_9p5_frac": 0.0,
+      "depth_interp": "DIFFERENTIAL_OUTSIDE_PENETRATION_BAND",
+      "l_hh_med_db": -19.4,
+      "s_hh_med_db": -15.12,
+      "qpdh_H_med": 0.807,
+      "qpdh_alpha_deg_med": 36.0,
+      "qpdh_hh_vv_db_med": -0.34
+    },
+    {
+      "reach_id": "R03",
+      "corridor": "thar_jaisalmer_ne_gpr",
+      "same_pass_date": "2026-12-07 (113_A_015 DHDH/DHNA)",
+      "median_abs_ls_db": 1.649,
+      "in_band_3p5_9p5_frac": 0.0149,
+      "depth_interp": "DIFFERENTIAL_OUTSIDE_PENETRATION_BAND",
+      "l_hh_med_db": -19.05,
+      "s_hh_med_db": -14.81,
+      "qpdh_H_med": 0.832,
+      "qpdh_alpha_deg_med": 36.16,
+      "qpdh_hh_vv_db_med": -0.66
+    },
+    {
+      "reach_id": "R04",
+      "corridor": "thar_chandan_lathi",
+      "same_pass_date": "2026-12-07 (113_A_015 DHDH/DHNA)",
+      "median_abs_ls_db": 1.278,
+      "in_band_3p5_9p5_frac": 0.0,
+      "depth_interp": "DIFFERENTIAL_OUTSIDE_PENETRATION_BAND",
+      "l_hh_med_db": -18.99,
+      "s_hh_med_db": -16.1,
+      "qpdh_H_med": 0.686,
+      "qpdh_alpha_deg_med": 28.46,
+      "qpdh_hh_vv_db_med": -0.3
+    },
+    {
+      "reach_id": "R05",
+      "corridor": "thar_chandan_lathi",
+      "same_pass_date": "2026-12-07 (113_A_015 DHDH/DHNA)",
+      "median_abs_ls_db": 2.014,
+      "in_band_3p5_9p5_frac": 0.0,
+      "depth_interp": "DIFFERENTIAL_OUTSIDE_PENETRATION_BAND",
+      "l_hh_med_db": -19.78,
+      "s_hh_med_db": -16.29,
+      "qpdh_H_med": 0.776,
+      "qpdh_alpha_deg_med": 36.01,
+      "qpdh_hh_vv_db_med": -1.14
+    },
+    {
+      "reach_id": "R06",
+      "corridor": "thar_chandan_lathi",
+      "same_pass_date": "2026-12-07 (113_A_015 DHDH/DHNA)",
+      "median_abs_ls_db": 2.223,
+      "in_band_3p5_9p5_frac": 0.0,
+      "depth_interp": "DIFFERENTIAL_OUTSIDE_PENETRATION_BAND",
+      "l_hh_med_db": -19.75,
+      "s_hh_med_db": -14.89,
+      "qpdh_H_med": 0.55,
+      "qpdh_alpha_deg_med": 74.79,
+      "qpdh_hh_vv_db_med": -0.51
+    },
+    {
+      "reach_id": "R07",
+      "corridor": "thar_chandan_lathi",
+      "same_pass_date": "2026-12-07 (113_A_015 DHDH/DHNA)",
+      "median_abs_ls_db": 1.884,
+      "in_band_3p5_9p5_frac": 0.0,
+      "depth_interp": "DIFFERENTIAL_OUTSIDE_PENETRATION_BAND",
+      "l_hh_med_db": -19.27,
+      "s_hh_med_db": -15.71,
+      "qpdh_H_med": 0.344,
+      "qpdh_alpha_deg_med": 81.36,
+      "qpdh_hh_vv_db_med": -0.74
+    },
+    {
+      "reach_id": "R08",
+      "corridor": "thar_chandan_lathi",
+      "same_pass_date": "2026-12-07 (113_A_015 DHDH/DHNA)",
+      "median_abs_ls_db": 1.259,
+      "in_band_3p5_9p5_frac": 0.025,
+      "depth_interp": "DIFFERENTIAL_OUTSIDE_PENETRATION_BAND",
+      "l_hh_med_db": -18.61,
+      "s_hh_med_db": -15.45,
+      "qpdh_H_med": 0.799,
+      "qpdh_alpha_deg_med": 41.0,
+      "qpdh_hh_vv_db_med": -0.21
+    },
+    {
+      "reach_id": "R09",
+      "corridor": "thar_chandan_lathi",
+      "same_pass_date": "2026-12-07 (113_A_015 DHDH/DHNA)",
+      "median_abs_ls_db": 1.72,
+      "in_band_3p5_9p5_frac": 0.0,
+      "depth_interp": "DIFFERENTIAL_OUTSIDE_PENETRATION_BAND",
+      "l_hh_med_db": -19.27,
+      "s_hh_med_db": -16.07,
+      "qpdh_H_med": 0.501,
+      "qpdh_alpha_deg_med": 76.47,
+      "qpdh_hh_vv_db_med": -0.97
+    }
+  ],
+  "western_thar_zone_summaries": {
+    "WT1_shahgarh_core": {
+      "hyperarid_km2": 300.48,
+      "hyperarid_frac": 0.5217,
+      "osm_ways": 18,
+      "desc_offset_db": -1.111,
+      "asc_offset_db": -4.309,
+      "desc_stats": {
+        "valid_km2": 300.48,
+        "delta_p05_med_p95": [
+          -1.66,
+          0.0,
+          2.7
+        ],
+        "abs_delta_p90_p99": [
+          2.13,
+          4.44
+        ],
+        "in_band_3p5_9p5_frac": 0.0247,
+        "in_band_km2": 7.43
+      },
+      "asc_stats": {
+        "valid_km2": 300.48,
+        "delta_p05_med_p95": [
+          -2.27,
+          0.0,
+          3.2
+        ],
+        "abs_delta_p90_p99": [
+          2.71,
+          4.82
+        ],
+        "in_band_3p5_9p5_frac": 0.0387,
+        "in_band_km2": 11.64
+      },
+      "cross_orbit_delta_r": 0.2761,
+      "abs_delta_vs_slope_r": -0.0165,
+      "mining_stats": {
+        "DESC_164_QPDH_CRNA": {
+          "in_band_px": 18582,
+          "in_band_frac": 0.0129,
+          "mined_strict": 0,
+          "mined_ge_1p5km": 0
+        },
+        "ASC_041_DHDH_DHNA": {
+          "in_band_px": 29091,
+          "in_band_frac": 0.0202,
+          "mined_strict": 0,
+          "mined_ge_1p5km": 0
+        }
+      }
+    },
+    "WT2_shahgarh_ghotaru": {
+      "hyperarid_km2": 16.84,
+      "hyperarid_frac": 0.0292,
+      "osm_ways": 67,
+      "desc_offset_db": -0.428,
+      "asc_offset_db": -3.355,
+      "desc_stats": {
+        "valid_km2": 16.84,
+        "delta_p05_med_p95": [
+          -1.87,
+          0.0,
+          2.4
+        ],
+        "abs_delta_p90_p99": [
+          2.09,
+          4.45
+        ],
+        "in_band_3p5_9p5_frac": 0.0147,
+        "in_band_km2": 0.25
+      },
+      "asc_stats": {
+        "valid_km2": 16.84,
+        "delta_p05_med_p95": [
+          -1.96,
+          0.0,
+          2.46
+        ],
+        "abs_delta_p90_p99": [
+          2.18,
+          4.54
+        ],
+        "in_band_3p5_9p5_frac": 0.019,
+        "in_band_km2": 0.32
+      },
+      "cross_orbit_delta_r": 0.2719,
+      "abs_delta_vs_slope_r": 0.0073,
+      "mining_stats": {
+        "DESC_164_QPDH_CRNA": {
+          "in_band_px": 619,
+          "in_band_frac": 0.00043,
+          "mined_strict": 0,
+          "mined_ge_1p5km": 0
+        },
+        "ASC_041_DHDH_DHNA": {
+          "in_band_px": 800,
+          "in_band_frac": 0.00056,
+          "mined_strict": 0,
+          "mined_ge_1p5km": 0
+        }
+      }
+    },
+    "WT3_sam_dhanana": {
+      "hyperarid_km2": 31.88,
+      "hyperarid_frac": 0.0554,
+      "osm_ways": 47,
+      "desc_offset_db": -2.663,
+      "asc_offset_db": -3.153,
+      "desc_stats": {
+        "valid_km2": 31.73,
+        "delta_p05_med_p95": [
+          -2.01,
+          0.0,
+          2.8
+        ],
+        "abs_delta_p90_p99": [
+          2.35,
+          5.25
+        ],
+        "in_band_3p5_9p5_frac": 0.0275,
+        "in_band_km2": 0.87
+      },
+      "asc_stats": {
+        "valid_km2": 16.35,
+        "delta_p05_med_p95": [
+          -1.82,
+          0.0,
+          2.97
+        ],
+        "abs_delta_p90_p99": [
+          2.31,
+          5.69
+        ],
+        "in_band_3p5_9p5_frac": 0.0319,
+        "in_band_km2": 0.52
+      },
+      "cross_orbit_delta_r": 0.2083,
+      "abs_delta_vs_slope_r": 0.0012,
+      "mining_stats": {
+        "DESC_164_QPDH_CRNA": {
+          "in_band_px": 2179,
+          "in_band_frac": 0.00151,
+          "mined_strict": 0,
+          "mined_ge_1p5km": 0
+        },
+        "ASC_041_DHDH_DHNA": {
+          "in_band_px": 1303,
+          "in_band_frac": 0.0009,
+          "mined_strict": 0,
+          "mined_ge_1p5km": 0
+        }
+      }
+    }
+  },
+  "connected_component_diagnostics": {
+    "WT1_shahgarh_core": {
+      "desc_abs_ge_3p5": {
+        "n_comp": 13557,
+        "max_area_km2": 0.0084,
+        "max_bbox_km": 0.24,
+        "top5_bbox_km": [
+          0.24,
+          0.2,
+          0.2,
+          0.2,
+          0.18
+        ]
+      },
+      "asc_abs_ge_3p5": {
+        "n_comp": 15806,
+        "max_area_km2": 0.0168,
+        "max_bbox_km": 0.28,
+        "top5_bbox_km": [
+          0.28,
+          0.27,
+          0.26,
+          0.23,
+          0.22
+        ]
+      },
+      "joint_abs_ge_3p0": {
+        "n_comp": 13326,
+        "max_area_km2": 0.0076,
+        "max_bbox_km": 0.26,
+        "top5_bbox_km": [
+          0.26,
+          0.22,
+          0.22,
+          0.21,
+          0.21
+        ]
+      },
+      "both_orbits_same_sign_ge_2p5": {
+        "n_comp": 10226,
+        "max_area_km2": 0.0092,
+        "max_bbox_km": 0.24,
+        "top5_bbox_km": [
+          0.24,
+          0.22,
+          0.21,
+          0.2,
+          0.2
+        ]
+      }
+    },
+    "WT2_shahgarh_ghotaru": {
+      "desc_abs_ge_3p5": {
+        "n_comp": 490,
+        "max_area_km2": 0.0056,
+        "max_bbox_km": 0.21,
+        "top5_bbox_km": [
+          0.21,
+          0.13,
+          0.1,
+          0.1,
+          0.09
+        ]
+      },
+      "asc_abs_ge_3p5": {
+        "n_comp": 504,
+        "max_area_km2": 0.0252,
+        "max_bbox_km": 0.35,
+        "top5_bbox_km": [
+          0.35,
+          0.18,
+          0.13,
+          0.11,
+          0.09
+        ]
+      },
+      "joint_abs_ge_3p0": {
+        "n_comp": 265,
+        "max_area_km2": 0.0124,
+        "max_bbox_km": 0.29,
+        "top5_bbox_km": [
+          0.29,
+          0.18,
+          0.12,
+          0.1,
+          0.09
+        ]
+      },
+      "both_orbits_same_sign_ge_2p5": {
+        "n_comp": 165,
+        "max_area_km2": 0.0228,
+        "max_bbox_km": 0.34,
+        "top5_bbox_km": [
+          0.34,
+          0.21,
+          0.19,
+          0.17,
+          0.16
+        ]
+      }
+    },
+    "WT3_sam_dhanana": {
+      "desc_abs_ge_3p5": {
+        "n_comp": 1256,
+        "max_area_km2": 0.0388,
+        "max_bbox_km": 0.45,
+        "top5_bbox_km": [
+          0.45,
+          0.38,
+          0.3,
+          0.23,
+          0.23
+        ]
+      },
+      "asc_abs_ge_3p5": {
+        "n_comp": 764,
+        "max_area_km2": 0.0036,
+        "max_bbox_km": 0.12,
+        "top5_bbox_km": [
+          0.12,
+          0.12,
+          0.12,
+          0.12,
+          0.11
+        ]
+      },
+      "joint_abs_ge_3p0": {
+        "n_comp": 513,
+        "max_area_km2": 0.004,
+        "max_bbox_km": 0.13,
+        "top5_bbox_km": [
+          0.13,
+          0.11,
+          0.11,
+          0.1,
+          0.09
+        ]
+      },
+      "both_orbits_same_sign_ge_2p5": {
+        "n_comp": 261,
+        "max_area_km2": 0.0052,
+        "max_bbox_km": 0.16,
+        "top5_bbox_km": [
+          0.16,
+          0.13,
+          0.11,
+          0.09,
+          0.09
+        ]
+      }
+    }
+  },
+  "summary_counts": {
+    "total_scanned_km2": 1938,
+    "western_thar_zones_km2": 1728,
+    "western_thar_hyperarid_unmasked_km2": 349.2,
+    "r01_r09_in_band_survivors": 0,
+    "narrow_scale_mined_ge_1p5km": 0,
+    "broad_scale_candidates_evaluated": 18,
+    "pre_gate4_survivors": 0,
+    "gate4_chips_inspected": 8,
+    "gate4_survivors": 0,
+    "catalog_verified_anomalies_count": 6
+  },
+  "granules_streamed": [
+    "NISAR_L2_PR_GCOV_036_164_D_075_2005_QPDH_A_20261128T140522_20261128T140557_P05036_N_F_J_001",
+    "NISAR_L2_PR_GCOV_034_164_D_075_2005_QPDH_A_20261104T140521_20261104T140556_P05036_N_F_J_001",
+    "NISAR_L2_PR_GCOV_036_041_A_015_4005_DHDH_A_20261120T004521_20261120T004556_P05036_N_F_J_001",
+    "NISAR_L2_PR_GCOV_035_041_A_015_4005_DHDH_A_20261108T004520_20261108T004555_P05036_N_F_J_001",
+    "NISAR_L2_PR_GCOV_037_113_A_015_4005_DHDH_A_20261207T003702_20261207T003737_P05036_N_F_J_001",
+    "NISAR_L2_PR_GCOV_038_063_D_075_2005_QPDH_A_20261215T135704_20261215T135738_P05036_N_F_J_001",
+    "NISAR_S2_PR_GCOV_036_164_D_075_2500_CRNA_A_20261128T140522_20261128T140559_P00500_M_F_I_001",
+    "NISAR_S2_PR_GCOV_036_041_A_015_3700_DHNA_A_20261120T004520_20261120T004557_P00500_M_F_I_001"
+  ]
+}

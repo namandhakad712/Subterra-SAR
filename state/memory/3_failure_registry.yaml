@@ -580,6 +580,29 @@ mistakes:
   regression_gate: tests/test_round16_physical_audit.py verifies 0/18 Round 14 reaches promoted, 18/18 Gate
     4 chips audited with zero abstentions, and catalog/verified_anomalies.geojson frozen at 6 Round-9 features.
   status: open
+- id: R17M1
+  round: 17
+  title: Whole-scene Delta_sigma_sub median centering is biased -1.11 to -1.82 dB by irrigated cropland
+  detail: In Western Thar tiles (WT1 48% vegetated/cropped, WT2/WT3 94-97% vegetated/cropped), taking the whole-scene
+    median of 10log10(Span_L) - 10log10(Span_S) shifts dry sand away from 0 dB by -1.11 to -1.82 dB, inflating
+    spurious negative differentials.
+  lesson: Always anchor the dual-band L-S radiometric offset strictly on the unmasked hyper-arid dry-sand background
+    (NDVI_max_3yr <= 0.14 outside 150 m OSM corridors) so dry sand centers at 0.00 dB.
+  regression_gate: tests/test_round17_dualband_physics.py asserts dry-sand median Delta_sigma_sub == 0.0 dB
+    and |r(|Delta|, slope)| < 0.05 across WT1-WT3.
+  status: resolved
+- id: R17M2
+  round: 17
+  title: ISRO Bhoonidhi holds zero online NISAR S-band granules over Rub' al Khali and Sahara Wadi Howar
+  detail: Round 16 handoff proposed simultaneous dual-band L-S scans over Rub' al Khali and Wadi Howar, but
+    live authenticated Bhoonidhi census returned HTTP 404 NO_RESULTS_FOUND (0 online granules) in both non-Indian
+    deserts versus 219 online S-band granules over Western Thar.
+  lesson: Run a live multi-archive census before planning simultaneous L-S campaigns outside India; use L-band
+    QPDH Cloude-Pottier H/alpha, cross-orbit persistence, and L-band InSAR coherence in thin-sand (<2 m) Sahara/Arabia
+    targets.
+  regression_gate: tests/test_round17_dualband_physics.py verifies the Round 17 multi-archive census counts
+    in state/round17_dualband_record.json.
+  status: open
 invariants_non_negotiable:
 - 'ZERO_HALLUCINATION / 100% provenance: every artifact carries a SHA-256 sidecar manifest (UTC, seeds, EPSG,
   software hash); synthetic artifacts prefixed SYNTHETIC-.'

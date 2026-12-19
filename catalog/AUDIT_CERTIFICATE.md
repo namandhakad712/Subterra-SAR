@@ -2,10 +2,10 @@
 
 - Run ID: `subterra-73827f09`
 - Started (UTC): 2026-11-30T13:59:45Z
-- Finished (UTC): 2026-12-19T09:51:12Z
+- Finished (UTC): 2026-12-19T04:55:00Z
 - Software manifest SHA-256: `a82f9ca5233675b8519b205ebe4845ab771c46cb847911cdfbc3cf464e2aa7ca`
 - Random seed: 42
-- Tests: **286 passed / 286 collected** (`python -m pytest -v`, round 16 physical falsification audit; 4 local-OSM tests skipped when gitignored extract is absent)
+- Tests: **300 passed / 300 collected** (`python -m pytest -v`, round 17 dual-band L-S & QPDH audit; 4 local-OSM tests skipped when gitignored extract is absent)
 
 ## 1. Live-data ingestion telemetry (NASA CMR / ASF DAAC)
 
@@ -227,13 +227,13 @@ Round-10 limitations (recorded, not hidden):
 - MEMORY_BOUNDED_STREAMING: PASS — byte-range streaming EXECUTED on real NISAR granules (<= 0.5 deg subtiles, 10 m -> 20 m block mean; no full-granule downloads)
 - ZERO_HALLUCINATION_100pct_PROVENANCE: PASS — live catalog contains zero fabricated features; every synthetic artifact is prefixed SYNTHETIC- and quarantined under outputs/validation/
 
-## 5. Blockers and required actions for the next round
+## 5. Active scope constraints and next-round directions (reconciled Round 17)
 
-- thar_jaisalmer_core: NISAR S-band grids ABSENT from every matched granule (census state/ssar_census.json; 11/11 Thar granules) — live chain ran the L-only dual-pol surrogate; burial-depth inversion withheld (delta_sigma_sub unobservable)
-- Overpass API (OSM) reachability is variable from the execution sandbox — Gate 1 OSM overlap check runs with real vectors when a mirror answers, otherwise the geometry-only straightness test applies and the substitution is logged per candidate
-- Sentinel-2 NDVI (Gate 3) requires CDSE OAuth — check skipped and recorded; Open-Meteo precipitation (real) and Copernicus DEM GLO-30 slope (real) are fetched live
-- No VLM API key configured — Gate 4 ran its deterministic surrogate (swath-seam + agricultural-grid spectral tests) and logged the substitution on every record
-- ISRO Bhoonidhi S-band access not configured — Sentinel-1 C-band fallback path is implemented but untested against live STAC
+- **Multi-archive S-band coverage boundary (`R17M2`):** Live authenticated NASA Earthdata (`NISAR_L2_GCOV_V1`, Bearer JWT fingerprint `91acea3bc627`) and ISRO Bhoonidhi (`NISAR_SSAR_GCOV`) are both verified operational in Round 17 (superseding all Round-6 credential/OAuth/S-band/VLM blockers). However, Bhoonidhi holds **219 online S-band granules** over the Western Thar Sand Sea but **0 online S-band granules** (`HTTP 404 NO_RESULTS_FOUND`) over Rub' al Khali and Sahara Wadi Howar; simultaneous dual-band $L - S$ depth inversion is therefore currently restricted to the Indian/Thar footprint.
+- **Physical sand-thickness ceiling in Western Thar:** Active 10–30 m longitudinal mega-draa and barchan dunes in `WT1`–`WT3` exceed L-band dry-sand imaging depth (~0.8–1.6 m, idealized skin depth 3.18 m), yielding an honest zero (`0/18` broad-scale, `0/8` Gate 4, max `|L - S| >= 3.5 dB` connected-component span `0.24–0.45 km` vs. `2.0 km` gate).
+- **Modality firewall & multi-season optical rule (`R15M3`, `R16M1`):** DEM channels remain strictly banned from radar detector inputs whenever Gate 2 evaluates on Copernicus GLO-30; all dry-sand masks require 3-year multi-season Sentinel-2 L2A PB05 `NDVI_max_3yr <= 0.14` plus live Overpass/local OSM exclusion.
+- **Local Geofabrik OSM extract:** Large `.osm.pbf` extracts remain gitignored; the 4 local-OSM unit tests skip cleanly when absent while live Overpass vectors populate Gate 1 in flight.
+- **Recommended next campaign:** Target thin-sand (`< 2 m`) hyper-arid Saharan/Arabian sand sheets with live NASA L-band full quad-pol (`QPDH`) Cloude–Pottier `H/alpha`, cross-orbit persistence, and 12-day L-band InSAR coherence, alongside GPR-anchored thin-sand Thar windows.
 
 <!-- ROUND11:BEGIN -->
 
@@ -342,3 +342,24 @@ Round-10 limitations (recorded, not hidden):
 - **NASA CMR L-Band (`NISAR_L2_GCOV_V1`) Status:** **50 live granules** indexed across all 5 Thar corridors (`7, 7, 13, 15, 8`), streaming blocked by `HTTP 401` (`SUBTERRA_EDL_TOKEN` length 21, non-JWT). Panels 5–6 in all 18 chips explicitly marked `UNAVAILABLE`.
 - **Verified Catalog Invariant:** Round-9 `catalog/verified_anomalies.geojson` untouched at **6 features**, `depth_estimate_m: null` across all features.
 <!-- ROUND16:END -->
+
+<!-- ROUND17:BEGIN -->
+## Round 17 — Live Dual-Band L−S & Full Quad-Pol (QPDH) Pure-Physics Audit of Western Thar (0/18 Survivors, Honest Zero)
+
+- **Audit UTC:** `2026-12-19T04:55:00Z`
+- **Methodology:** Pure-physics, **ZERO ML**, **ZERO DEM detector input (`R15M3`)**; pre-masked hyper-arid dry sand (`NDVI_max_3yr <= 0.14` & outside `150 m` live OSM & `L_HH <= -8.0 dB`); dry-sand median-centered Span-based `Delta_sigma_sub = 10 log10(Span_L) - 10 log10(Span_S)` (`R17M1`) + exact `3x3` Pauli `T_3` Cloude–Pottier `H/alpha`.
+- **Multi-Archive Live Census (`stage1_dualband_census.json`):**
+  - Western Thar Sand Sea (`[69.50, 26.60, 70.45, 27.85]`): **26 NASA L-band** (`20 DHDH`, `6 QPDH`) + **219 online Bhoonidhi S-band** (`129 DHNA`, `90 CRNA`) -> simultaneous dual-band **AVAILABLE**.
+  - Rub' al Khali (`[50.0, 18.0, 56.0, 23.0]`): **183 NASA L-band** (`163 DHDH`, `20 SHSH`) + **0 Bhoonidhi S-band** (`HTTP 404`) -> **UNAVAILABLE** (`R17M2`).
+  - Sahara Wadi Howar (`[26.0, 16.5, 29.5, 18.0]`): **66 NASA L-band** (`39 DHDH`, `21 NASV`, `6 SHSH`) + **0 Bhoonidhi S-band** (`HTTP 404`) -> **UNAVAILABLE** (`R17M2`).
+- **Live Same-Second Dual-Band & QPDH Verification of Round-14 Reaches `R01`–`R09` (`catalog/round17_r01_r09_live_dualband_audit.csv`, SHA-256 verified):**
+  - **0 / 9** reaches enter the `[3.5, 9.5] dB` dry-sand penetration band (`|L - S| = 1.010–2.223 dB`, `in_band_3p5_9p5_frac = 0.000–0.025`).
+  - Full `3x3` `QPDH` Cloude–Pottier decomposition exposes strong dihedral double-bounce on Chandan–Lathi `R06` (`alpha = 74.79 deg`, `H = 0.550`), `R07` (`alpha = 81.36 deg`, `H = 0.344`), and `R09` (`alpha = 76.47 deg`, `H = 0.501`).
+- **Western Thar Sand Sea Pure-Physics Dual-Band Scan (`1,728 km^2` total; `349.20 km^2` hyper-arid unmasked across `WT1`, `WT2`, `WT3`):**
+  - `WT1_shahgarh_core` (`300.48 km^2`, `52.17%` hyper-arid): DESC in-band `2.47%` (`7.43 km^2`), ASC `3.87%` (`11.64 km^2`), cross-orbit `r = +0.2761`, slope `r = -0.0165`, max raw `|Delta| >= 3.5 dB` connected-component span **`0.24 km`** (DESC) / **`0.28 km`** (ASC).
+  - `WT2_shahgarh_ghotaru` (`16.84 km^2`, `2.92%` hyper-arid): DESC `1.47%`, ASC `1.90%`, cross-orbit `r = +0.2719`, slope `r = +0.0073`, max component span **`0.21 km`** (DESC) / **`0.35 km`** (ASC).
+  - `WT3_sam_dhanana` (`31.88 km^2`, `5.54%` hyper-arid): DESC `2.75%`, ASC `3.19%`, cross-orbit `r = +0.2083`, slope `r = +0.0012`, max component span **`0.45 km`** (DESC) / **`0.12 km`** (ASC).
+  - Narrow-scale (`20–100 m`) Frangi mined: **0** candidates `>= 1.5 km`. Broad-scale (`100–700 m`, 4 channels) evaluated: **18** candidates (all `WT1`, `catalog/round17_western_thar_dualband_candidates.csv`), **0 / 18** pre-Gate-4 survivors (`|L - S| = 0.766–2.234 dB`, `prom_1km = -0.481 to +1.317 dB`, `H = 0.809–0.970`, `alpha = 34.55–55.81 deg`).
+  - Gate 4 100% six-panel visual inspection (`state/round17_gate4_visual_review.jsonl`, 8/8 inspected with live L-band & `Delta_sigma_sub` panels, zero abstentions): **0 / 8** survivors (`3` `LANDCOVER_STEP_EDGE`, `2` `SAND_TONGUE_NOSE_BOUNDARY`, `1` `DUNE_CREST_RIDGE`, `1` `BARCHAN_DUNE_FLANK_LOOP`, `1` `BLOWOUT_DUNE_HOLLOW_RIM`).
+- **Verified Catalog & Manuscript Reconciliation:** `catalog/verified_anomalies.geojson` untouched at **6 features** (`depth_estimate_m: null`); `paper/main.tex` cleanly rewritten top-to-bottom (`paper/main.pdf`, 8 pages, 3 figures, 4 tables, canonical `namandhakad712/Subterra-SAR` URL); offline suite reconciled to **300 passed / 4 local-OSM skipped**.
+<!-- ROUND17:END -->

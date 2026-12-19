@@ -6,7 +6,7 @@
     "No VLM API key configured \u2014 Gate 4 ran its deterministic surrogate (swath-seam + agricultural-grid spectral tests) and logged the substitution on every record",
     "ISRO Bhoonidhi S-band access not configured \u2014 Sentinel-1 C-band fallback path is implemented but untested against live STAC"
   ],
-  "finished_utc": "2026-12-19T09:51:12Z",
+  "finished_utc": "2026-12-19T04:55:00Z",
   "invariants": {
     "ADVERSARIAL_FALSIFICATION": "PASS \u2014 every candidate passed through Gates 1-4 with a per-candidate rejection audit (JSONL) before truth tests",
     "DETERMINISTIC_REPRODUCIBILITY": "PASS \u2014 sidecar manifests (UTC, seeds, SHA-256, EPSG, software hash) written for every artifact",
@@ -5641,5 +5641,89 @@
     },
     "verified_catalog_unchanged_count": 6,
     "verified_catalog_depth_estimate_all_null": true
+  },
+  "round17_dualband": {
+    "round": 17,
+    "created_utc": "2026-12-19T04:55:00Z",
+    "methodology": "Pure-physics pre-masked dual-band L-S & full 3x3 quad-pol Cloude-Pottier H/alpha scan; ZERO ML; ZERO DEM input to detector (R15M3).",
+    "multi_archive_census": {
+      "western_thar_sand_sea": {
+        "bbox": [
+          69.5,
+          26.6,
+          70.45,
+          27.85
+        ],
+        "nasa_lband_total": 26,
+        "nasa_lband_modes": {
+          "DHDH": 20,
+          "QPDH": 6
+        },
+        "bhoonidhi_sband_online": 219,
+        "bhoonidhi_sband_modes": {
+          "DHNA": 129,
+          "CRNA": 90
+        },
+        "simultaneous_dualband_available": true
+      },
+      "rub_al_khali": {
+        "bbox": [
+          50.0,
+          18.0,
+          56.0,
+          23.0
+        ],
+        "nasa_lband_total": 183,
+        "nasa_lband_modes": {
+          "DHDH": 163,
+          "SHSH": 20
+        },
+        "bhoonidhi_sband_online": 0,
+        "bhoonidhi_status": "HTTP_404_NO_RESULTS_FOUND",
+        "simultaneous_dualband_available": false
+      },
+      "sahara_wadi_howar": {
+        "bbox": [
+          26.0,
+          16.5,
+          29.5,
+          18.0
+        ],
+        "nasa_lband_total": 66,
+        "nasa_lband_modes": {
+          "DHDH": 39,
+          "NASV": 21,
+          "SHSH": 6
+        },
+        "bhoonidhi_sband_online": 0,
+        "bhoonidhi_status": "HTTP_404_NO_RESULTS_FOUND",
+        "simultaneous_dualband_available": false
+      }
+    },
+    "summary_counts": {
+      "total_scanned_km2": 1938,
+      "western_thar_zones_km2": 1728,
+      "western_thar_hyperarid_unmasked_km2": 349.2,
+      "r01_r09_in_band_survivors": 0,
+      "narrow_scale_mined_ge_1p5km": 0,
+      "broad_scale_candidates_evaluated": 18,
+      "pre_gate4_survivors": 0,
+      "gate4_chips_inspected": 8,
+      "gate4_survivors": 0,
+      "catalog_verified_anomalies_count": 6
+    },
+    "granules_streamed": [
+      "NISAR_L2_PR_GCOV_036_164_D_075_2005_QPDH_A_20261128T140522_20261128T140557_P05036_N_F_J_001",
+      "NISAR_L2_PR_GCOV_034_164_D_075_2005_QPDH_A_20261104T140521_20261104T140556_P05036_N_F_J_001",
+      "NISAR_L2_PR_GCOV_036_041_A_015_4005_DHDH_A_20261120T004521_20261120T004556_P05036_N_F_J_001",
+      "NISAR_L2_PR_GCOV_035_041_A_015_4005_DHDH_A_20261108T004520_20261108T004555_P05036_N_F_J_001",
+      "NISAR_L2_PR_GCOV_037_113_A_015_4005_DHDH_A_20261207T003702_20261207T003737_P05036_N_F_J_001",
+      "NISAR_L2_PR_GCOV_038_063_D_075_2005_QPDH_A_20261215T135704_20261215T135738_P05036_N_F_J_001",
+      "NISAR_S2_PR_GCOV_036_164_D_075_2500_CRNA_A_20261128T140522_20261128T140559_P00500_M_F_I_001",
+      "NISAR_S2_PR_GCOV_036_041_A_015_3700_DHNA_A_20261120T004520_20261120T004557_P00500_M_F_I_001"
+    ],
+    "verified_catalog_count": 6,
+    "tests_passed": 300,
+    "tests_skipped_local_osm": 4
   }
 }

@@ -1,0 +1,13 @@
+{
+  "artifact": "catalog/round17_western_thar_dualband_candidates.csv",
+  "created_utc": "2026-12-19T04:55:00Z",
+  "round": 17,
+  "synthetic": false,
+  "seed": 42,
+  "n_rows": 18,
+  "n_pre_gate4_survivors": 0,
+  "n_gate4_inspected": 8,
+  "n_gate4_survivors": 0,
+  "n_promoted_to_verified_catalog": 0,
+  "sha256": "3071a5e8d1ec2aeea744feab43f3a6e075164946daccda2ebeb94ffe098dc89b"
+}

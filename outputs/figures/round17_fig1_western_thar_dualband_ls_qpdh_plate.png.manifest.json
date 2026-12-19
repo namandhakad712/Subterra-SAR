@@ -1,0 +1,27 @@
+{
+  "round": 17,
+  "figure": "round17_fig1_western_thar_dualband_ls_qpdh_plate.png",
+  "generated_utc": "2026-12-19T04:40:00Z",
+  "sha256_png": "842afbc32e8734706067050873862fde39566f085b13bb37f43aa3968142cfc4",
+  "sha256_svg": "c562dfcf2ef674a577135d6c76ee6dd32405d9cc7b34ae154710f1265b11236d",
+  "data_provenance": {
+    "r01_r09_same_second_pair": "113_A_015 2026-12-07 DHDH (NASA ASF) + DHNA (ISRO Bhoonidhi) & 063_D_075 2026-12-15 QPDH",
+    "wt1_wt3_descending_pair": "164_D_075 2026-11-28 QPDH (NASA ASF) + CRNA (ISRO Bhoonidhi), 24-day repeat 2026-11-04 QPDH",
+    "wt1_wt3_ascending_pair": "041_A_015 2026-11-20 DHDH (NASA ASF) + DHNA (ISRO Bhoonidhi), 12-day repeat 2026-11-08 DHDH",
+    "optical_mask": "Sentinel-2 L2A PB05 2024-2026 7-8 season NDVI_max_3yr <= 0.14",
+    "osm_mask": "Live Overpass OSM 150 m exclusion buffer",
+    "dem_evaluator_only": "Copernicus GLO-30 20 m resampled (R15M3 strictly evaluator-only)"
+  },
+  "honest_zero_verdict": {
+    "r01_r09_in_band_3p5_9p5_db": 0,
+    "western_thar_narrow_scale_mined": 0,
+    "western_thar_broad_scale_evaluated": 18,
+    "western_thar_pre_gate4_survivors": 0,
+    "western_thar_gate4_visually_inspected": 8,
+    "western_thar_final_survivors": 0,
+    "verified_anomalies_geojson_count": 6
+  },
+  "sha256": "842afbc32e8734706067050873862fde39566f085b13bb37f43aa3968142cfc4",
+  "svg_sha256": "c562dfcf2ef674a577135d6c76ee6dd32405d9cc7b34ae154710f1265b11236d",
+  "synthetic": false
+}

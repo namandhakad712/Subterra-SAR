@@ -19,7 +19,7 @@
     "required_recall": ">= 4/4 segments",
     "target": "sahara_selima_wadihowar -- lower Wadi Howar (documented mouth 30.741E/18.199N; Gala Abu Ahmed 30.949E/18.057N; Wikipedia/Wikidata + McCauley et al. 1986 + Pachur & Kroepelin 1987)"
   },
-  "generation": 3,
+  "generation": 4,
   "parent_rounds": [
     "round6",
     "round7",
@@ -30,14 +30,16 @@
     "round12",
     "round13",
     "round14",
-    "round15_gen2"
+    "round15_gen2",
+    "round16_physical_audit",
+    "round17_dualband_physics"
   ],
   "provenance": {
     "catalog_sha256": "a3f39ab2f2e2f477524048fe070eee8ffbba65db8d4f6396fefc831bfdf50e28",
-    "run_manifest_sha256": "fb37c3429c731687c9286c9f963ceb7cdc2e61bb19a0c4dbd87fac2e3408e049"
+    "run_manifest_sha256": "3136e56b3a42c5dc0d15d73d980e41268ffae93776956053e8681708985d4626"
   },
   "schema": "subterra-sar/evolution-v1",
-  "updated_utc": "2026-12-15T08:30:35Z",
+  "updated_utc": "2026-12-19T04:55:00Z",
   "round14_sband_cd_evolution": {
     "experiment_id": "experiments/1990379929065226241",
     "candidates_total": 986,
@@ -89,5 +91,20 @@
     "retirement_rule": "R15M3",
     "round14_r01_r18_physical_survivors": 0,
     "next_unlocked_round": "Round 17: Authenticated NASA NISAR_L2_GCOV_V1 dual-band L-S over hyper-arid dune-blanketed Wadi Howar & Western Thar (Sam-Tanot-Shahgarh) with SAR-only detector input firewall."
+  },
+  "round17_dualband_physics": {
+    "utc": "2026-12-19T04:55:00Z",
+    "mode": "PURE_PHYSICS_ZERO_ML_ZERO_DEM_INPUT_R15M3",
+    "total_scanned_km2": 1938,
+    "western_thar_zones_km2": 1728,
+    "western_thar_hyperarid_unmasked_km2": 349.2,
+    "r01_r09_in_band_survivors": 0,
+    "western_thar_narrow_mined": 0,
+    "western_thar_broad_candidates": 18,
+    "western_thar_gate_survivors": 0,
+    "western_thar_gate4_inspected": 8,
+    "western_thar_gate4_survivors": 0,
+    "verified_catalog_features": 6,
+    "next_direction": "Thin-sand (<2 m) hyper-arid Sahara/Arabia L-band QPDH H/alpha + multi-orbit persistence + L-band InSAR coherence; GPR-anchored thin-sand Thar windows."
   }
 }

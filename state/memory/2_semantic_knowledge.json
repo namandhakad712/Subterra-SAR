@@ -1,6 +1,6 @@
 {
   "schema": "subterra-sar/semantic-v1",
-  "updated_utc": "2026-12-17T10:13:59Z",
+  "updated_utc": "2026-12-19T04:55:00Z",
   "note": "Tier 2 -- empirically calibrated geophysical priors discovered in flight (rounds 6-9). Every value carries its source so no prior is silently reused.",
   "dry_sand_medium": {
     "epsilon_prime": 2.55,
@@ -215,5 +215,56 @@
     "required_ndvi_protocol": "3-year multi-season max NDVI (2024-2026 PB04/05 offset -0.1) < 0.18 (strict <= 0.14)",
     "cmr_nisar_lband_thar_granules_indexed": 50,
     "asf_lband_auth_status": "HTTP_401_AUTH_REJECTED"
+  },
+  "round17_dualband_western_thar": {
+    "multi_archive_census": {
+      "western_thar_sand_sea": {
+        "nasa_lband": 26,
+        "nasa_qpdh": 6,
+        "bhoonidhi_sband_online": 219,
+        "simultaneous_dualband": true
+      },
+      "rub_al_khali": {
+        "nasa_lband": 183,
+        "bhoonidhi_sband_online": 0,
+        "simultaneous_dualband": false
+      },
+      "sahara_wadi_howar": {
+        "nasa_lband": 66,
+        "bhoonidhi_sband_online": 0,
+        "simultaneous_dualband": false
+      }
+    },
+    "r01_r09_live_dualband_audit": {
+      "in_band_survivors": 0,
+      "median_abs_ls_db_range": [
+        1.01,
+        2.223
+      ],
+      "qpdh_dihedral_double_bounce_reaches": {
+        "R06": 74.79,
+        "R07": 81.36,
+        "R09": 76.47
+      }
+    },
+    "western_thar_scan": {
+      "total_km2": 1728,
+      "hyperarid_unmasked_km2": 349.2,
+      "dry_sand_centering_rule": "Center Delta_sigma_sub median strictly on unmasked dry sand (NDVI_max_3yr <= 0.14 & ~OSM 150m); cropland biases global median by -1.11 to -1.82 dB.",
+      "narrow_scale_mined": 0,
+      "broad_scale_candidates": 18,
+      "pre_gate4_survivors": 0,
+      "gate4_inspected": 8,
+      "gate4_survivors": 0,
+      "max_connected_component_span_km": {
+        "WT1_desc": 0.24,
+        "WT1_asc": 0.28,
+        "WT2_desc": 0.21,
+        "WT2_asc": 0.35,
+        "WT3_desc": 0.45,
+        "WT3_asc": 0.12
+      },
+      "physical_interpretation": "Active 10-30 m Western Thar mega-draa sand dunes exceed L-band dry-sand imaging depth (~0.8-1.6 m, skin depth 3.18 m); positive L-S (+2 to +4 dB) maps onto vegetated NNE-SSW scrub corridors."
+    }
   }
 }

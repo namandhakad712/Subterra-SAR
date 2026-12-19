@@ -1,0 +1,10 @@
+{
+  "artifact": "catalog/round17_r01_r09_live_dualband_audit.csv",
+  "created_utc": "2026-12-19T04:55:00Z",
+  "round": 17,
+  "synthetic": false,
+  "seed": 42,
+  "n_rows": 9,
+  "n_in_band_3p5_9p5": 0,
+  "sha256": "1484b10c21edb08ad6a9268720f095d45a2b0568a02ed09de5c9adc57c472b9b"
+}
