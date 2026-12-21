@@ -1,7 +1,7 @@
 {
   "artifact": "outputs/figures/round19_fig3_selima_benchmark_and_extension.png",
-  "sha256": "f86cfa226364becaf929c80f528343cfcb4406974e30b62043542d9461eac379",
-  "size_bytes": 5045847,
-  "created_utc": "2026-12-21T14:18:03Z",
-  "producer": "make_r19_figures.py"
+  "sha256": "12a142517a32d50192f275071e3926fb5fe197a19dbbfc6563d9dec556b99f6f",
+  "size_bytes": 5282578,
+  "created_utc": "2026-12-21T15:44:08Z",
+  "producer": "make_r19_figures.py (Round 19b)"
 }

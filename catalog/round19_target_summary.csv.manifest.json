@@ -1,8 +1,8 @@
 {
-  "artifact": "catalog/round19_target_summary.csv",
-  "sha256": "ffe5694ea2c46023eebdfa3df7f5a11bf4b05e536489a8e0f30aa06a59aaa915",
-  "size_bytes": 6898,
-  "created_utc": "2026-12-21T14:01:38Z",
-  "producer": "run_r19_compile_and_watershed.py",
-  "n_tiles": 7
+  "file": "catalog/round19_target_summary.csv",
+  "sha256": "d0d4f7f0712bfccc1f3edaff666d79240fd2bc9279bad18066cb9ee629615bb7",
+  "size_bytes": 7417,
+  "generated_utc": "2026-12-21T15:33:05Z",
+  "round": "Round-19b",
+  "note": "Round-19b: added exact GUNW valid fractions and S5 NESZ regression statistics"
 }

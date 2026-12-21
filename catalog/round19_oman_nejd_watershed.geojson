@@ -59,7 +59,10 @@
         "glo30_d8_overlap_300m": 0.0,
         "glo30_d8_nearest_stream_m": 6400.5,
         "glo30_corridor_max_acc_km2": 1.38,
-        "depth_estimate_m": null
+        "depth_estimate_m": null,
+        "nisar_2026_c_joint_skel_med_db": -4.744,
+        "r_palsar2015_nisar2026": 0.959,
+        "r_palsarmed_nisar2026_nonzero_only": 0.9714
       },
       "geometry": {
         "type": "LineString",
@@ -228,7 +231,10 @@
         "glo30_d8_overlap_300m": 0.0,
         "glo30_d8_nearest_stream_m": 9769.8,
         "glo30_corridor_max_acc_km2": 0.67,
-        "depth_estimate_m": null
+        "depth_estimate_m": null,
+        "nisar_2026_c_joint_skel_med_db": -4.685,
+        "r_palsar2015_nisar2026": 0.9334,
+        "r_palsarmed_nisar2026_nonzero_only": 0.9413
       },
       "geometry": {
         "type": "LineString",
@@ -433,7 +439,10 @@
         "glo30_d8_overlap_300m": 0.0,
         "glo30_d8_nearest_stream_m": 4802.7,
         "glo30_corridor_max_acc_km2": 0.95,
-        "depth_estimate_m": null
+        "depth_estimate_m": null,
+        "nisar_2026_c_joint_skel_med_db": -3.906,
+        "r_palsar2015_nisar2026": 0.9416,
+        "r_palsarmed_nisar2026_nonzero_only": 0.9539
       },
       "geometry": {
         "type": "LineString",
@@ -594,7 +603,10 @@
         "glo30_d8_overlap_300m": 0.0,
         "glo30_d8_nearest_stream_m": 7443.0,
         "glo30_corridor_max_acc_km2": 1.27,
-        "depth_estimate_m": null
+        "depth_estimate_m": null,
+        "nisar_2026_c_joint_skel_med_db": -4.762,
+        "r_palsar2015_nisar2026": 0.9406,
+        "r_palsarmed_nisar2026_nonzero_only": 0.9467
       },
       "geometry": {
         "type": "LineString",
@@ -763,7 +775,10 @@
         "glo30_d8_overlap_300m": 0.0,
         "glo30_d8_nearest_stream_m": 8236.5,
         "glo30_corridor_max_acc_km2": 0.59,
-        "depth_estimate_m": null
+        "depth_estimate_m": null,
+        "nisar_2026_c_joint_skel_med_db": -4.232,
+        "r_palsar2015_nisar2026": 0.9226,
+        "r_palsarmed_nisar2026_nonzero_only": 0.951
       },
       "geometry": {
         "type": "LineString",
@@ -956,7 +971,10 @@
         "glo30_d8_overlap_300m": 0.0,
         "glo30_d8_nearest_stream_m": 8881.4,
         "glo30_corridor_max_acc_km2": 1.55,
-        "depth_estimate_m": null
+        "depth_estimate_m": null,
+        "nisar_2026_c_joint_skel_med_db": -4.225,
+        "r_palsar2015_nisar2026": 0.948,
+        "r_palsarmed_nisar2026_nonzero_only": 0.9583
       },
       "geometry": {
         "type": "LineString",
@@ -1205,7 +1223,10 @@
         "glo30_d8_overlap_300m": 0.0,
         "glo30_d8_nearest_stream_m": 11857.8,
         "glo30_corridor_max_acc_km2": 0.32,
-        "depth_estimate_m": null
+        "depth_estimate_m": null,
+        "nisar_2026_c_joint_skel_med_db": -4.173,
+        "r_palsar2015_nisar2026": 0.9423,
+        "r_palsarmed_nisar2026_nonzero_only": 0.9488
       },
       "geometry": {
         "type": "LineString",
@@ -1338,7 +1359,10 @@
         "glo30_d8_overlap_300m": 0.0,
         "glo30_d8_nearest_stream_m": 7489.7,
         "glo30_corridor_max_acc_km2": 1.12,
-        "depth_estimate_m": null
+        "depth_estimate_m": null,
+        "nisar_2026_c_joint_skel_med_db": -4.025,
+        "r_palsar2015_nisar2026": 0.9488,
+        "r_palsarmed_nisar2026_nonzero_only": 0.9638
       },
       "geometry": {
         "type": "LineString",
@@ -1503,8 +1527,8 @@
         "centroid_lat": 18.66263,
         "nisar_2026_c_joint_db": -6.07,
         "nisar_2026_prom_1km_db": 4.98,
-        "palsar2_med_c_10km_db": -6.345,
-        "palsar2_med_prom_1km_db": 6.135,
+        "palsar2_med_c_10km_db": -7.278,
+        "palsar2_med_prom_1km_db": 5.543,
         "r_palsarmed_nisar2026": 0.9726,
         "coh_mean": 0.446,
         "ndvi_max_3yr": 0.1046,
@@ -1519,7 +1543,10 @@
         "glo30_d8_overlap_300m": 0.0,
         "glo30_d8_nearest_stream_m": 13698.5,
         "glo30_corridor_max_acc_km2": 0.56,
-        "depth_estimate_m": null
+        "depth_estimate_m": null,
+        "nisar_2026_c_joint_skel_med_db": -6.515,
+        "r_palsar2015_nisar2026": 0.9638,
+        "r_palsarmed_nisar2026_nonzero_only": 0.9754
       },
       "geometry": {
         "type": "LineString",

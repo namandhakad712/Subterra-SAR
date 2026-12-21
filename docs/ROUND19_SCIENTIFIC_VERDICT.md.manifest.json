@@ -1,7 +1,24 @@
 {
   "artifact": "docs/ROUND19_SCIENTIFIC_VERDICT.md",
-  "sha256": "e1c62e969bf70390696e01e895bc3bf097e2879b113c64e15e5327813c3b6956",
-  "size_bytes": 31425,
-  "created_utc": "2026-12-21T14:21:34Z",
-  "producer": "round19_verdict_builder"
+  "round": "19b",
+  "sha256": "e87a57a014f14c19d5a320b0cccc815f6d2b3e8423d43166a992cfa44a7ddd08",
+  "size_bytes": 39360,
+  "software": {
+    "earthaccess": "not-installed",
+    "fsspec": "2026.9.0",
+    "geopandas": "not-installed",
+    "h5py": "3.16.0",
+    "matplotlib": "3.11.2",
+    "networkx": "3.7",
+    "numpy": "2.3.5",
+    "pyproj": "3.8.0",
+    "rasterio": "1.5.2",
+    "scikit-image": "0.26.0",
+    "scipy": "1.18.1",
+    "shapely": "2.2.0",
+    "subterra-sar": "not-installed"
+  },
+  "software_manifest_sha256": "9b296203b5dcdb4050358786bcdffd0e2539384c36d9769bbfe25e32da03cce3",
+  "task": "Round 19b Reconciled Scientific Verdict (Zero Internal Cite Tags, Verified References, Cyclone & NESZ Forensic Findings)",
+  "utc": "2026-12-21T15:56:12Z"
 }

@@ -1,6 +1,7 @@
-"""Round 19 verification test suite: multi-mission PALSAR-2/NISAR cross-validation,
-novelty audit, Oman Nejd 5-tile watershed mosaic, Selima expansion & S5 benchmark,
-100% Gate 4 visual inspection, SHA-256 provenance manifests, and zero-secret hygiene.
+"""Round 19b verification test suite: 11-year multi-mission PALSAR-2/NISAR cross-validation,
+cross-CSV & GeoJSON exact numerical equality, S5 NESZ noise-floor compression regression,
+GUNW valid fraction logging, novelty audit, Oman Nejd 5-tile watershed mosaic, 100% Gate 4
+visual inspection, zero internal cite-tag leakage, SHA-256 provenance manifests, and zero-secret hygiene.
 """
 import hashlib
 import json
@@ -14,19 +15,28 @@ import pytest
 REPO = Path(__file__).resolve().parent.parent
 
 ROUND19_MANIFEST_ARTIFACTS = [
-    "catalog/round19_alos_nisar_multidecade_validation.csv",
+    "catalog/round19_alos_nisar_11yr_validation.csv",
     "catalog/round19_novelty_audit.csv",
     "catalog/round19_oman_nejd_watershed.geojson",
     "catalog/round19_target_summary.csv",
     "catalog/round19_candidates_audit.csv",
     "state/round19_gate4_visual_review.jsonl",
     "docs/ROUND19_SCIENTIFIC_VERDICT.md",
-    "outputs/figures/round19_fig1_alos_vs_nisar_20yr_stability.png",
-    "outputs/figures/round19_fig1_alos_vs_nisar_20yr_stability.svg",
+    "outputs/figures/round19_fig1_alos_vs_nisar_11yr_stability.png",
+    "outputs/figures/round19_fig1_alos_vs_nisar_11yr_stability.svg",
     "outputs/figures/round19_fig2_oman_nejd_buried_watershed_mosaic.png",
     "outputs/figures/round19_fig2_oman_nejd_buried_watershed_mosaic.svg",
     "outputs/figures/round19_fig3_selima_benchmark_and_extension.png",
     "outputs/figures/round19_fig3_selima_benchmark_and_extension.svg",
+]
+
+LEGACY_REMOVED_ARTIFACTS = [
+    "catalog/round19_alos_nisar_multidecade_validation.csv",
+    "catalog/round19_alos_nisar_multidecade_validation.csv.manifest.json",
+    "outputs/figures/round19_fig1_alos_vs_nisar_20yr_stability.png",
+    "outputs/figures/round19_fig1_alos_vs_nisar_20yr_stability.svg",
+    "outputs/figures/round19_fig1_alos_vs_nisar_20yr_stability.png.manifest.json",
+    "outputs/figures/round19_fig1_alos_vs_nisar_20yr_stability.svg.manifest.json",
 ]
 
 
@@ -48,17 +58,68 @@ def test_round19_artifacts_and_manifests_verified(rel_path: str):
     assert meta["sha256"] == _sha256(p), f"SHA-256 mismatch for {rel_path}"
 
 
+def test_round19_legacy_20yr_multidecade_files_removed():
+    for rel in LEGACY_REMOVED_ARTIFACTS:
+        assert not (REPO / rel).exists(), f"Legacy misnamed artifact still present: {rel}"
+
+
 def test_round19_cross_mission_validation_all_10_reaches():
-    df = pd.read_csv(REPO / "catalog/round19_alos_nisar_multidecade_validation.csv")
+    df = pd.read_csv(REPO / "catalog/round19_alos_nisar_11yr_validation.csv")
     assert len(df) == 10
     assert (df["round_origin"] == "R18").sum() == 9
     assert (df["round_origin"] == "R19").sum() == 1
     assert (pd.to_numeric(df["baseline_years"], errors="raise") == 11.0).all()
     assert (df["same_dark_polarity"] == True).all()  # noqa: E712
     assert (df["r_palsarmed_nisar2026"] >= 0.90).all()
+    assert (df["r_palsarmed_nisar2026_nonzero_only"] >= 0.90).all()
     assert (df["r_palsar2015_nisar2026"] >= 0.90).all()
     assert (df["cross_sensor_verdict"] == "CONFIRMED_11YR_STABLE_PALSAR2_NISAR").all()
     assert math.isclose(df["length_km"].sum(), 31.898, abs_tol=0.01)
+
+
+def test_round19_exact_cross_csv_and_geojson_equality():
+    """Verify exact numerical reconciliation across all 4 Round-19 catalogs + Round-18 audit."""
+    df_11 = pd.read_csv(REPO / "catalog/round19_alos_nisar_11yr_validation.csv")
+    df_c19 = pd.read_csv(REPO / "catalog/round19_candidates_audit.csv")
+    df_c18 = pd.read_csv(REPO / "catalog/round18_candidates_audit.csv")
+    df_nov = pd.read_csv(REPO / "catalog/round19_novelty_audit.csv")
+    gj = json.loads((REPO / "catalog/round19_oman_nejd_watershed.geojson").read_text(encoding="utf-8"))
+    gj_map = {
+        f["properties"]["candidate_id"]: f["properties"]
+        for f in gj["features"]
+        if f["properties"].get("feature_type") == "VERIFIED_BURIED_PALEOCHANNEL"
+    }
+    r18_map = {
+        r["candidate_id"]: r
+        for _, r in df_c18[df_c18["gate4_verdict"] == "VERIFIED_BURIED_PALEOCHANNEL"].iterrows()
+    }
+
+    for _, r in df_11.iterrows():
+        cid = r["candidate_id"]
+        rn = df_nov[df_nov["candidate_id"] == cid].iloc[0]
+        assert math.isclose(r["nisar_2026_c_joint_db"], rn["nisar_2026_c_joint_db"], abs_tol=1e-6), f"11yr/nov nisar mismatch on {cid}"
+        assert math.isclose(r["r_palsarmed_nisar2026"], rn["r_palsarmed_nisar2026"], abs_tol=1e-6), f"11yr/nov r mismatch on {cid}"
+        if cid in r18_map:
+            r18 = r18_map[cid]
+            assert math.isclose(r["nisar_2026_c_joint_db"], -abs(float(r18["joint_abs_dB"])), abs_tol=1e-6), f"11yr/r18 nisar mismatch on {cid}"
+            assert math.isclose(r["nisar_2026_prom_1km_db"], float(r18["prom_1km_dB"]), abs_tol=1e-6), f"11yr/r18 prom mismatch on {cid}"
+        if cid in gj_map:
+            gp = gj_map[cid]
+            assert math.isclose(r["nisar_2026_c_joint_db"], gp["nisar_2026_c_joint_db"], abs_tol=1e-6)
+            assert math.isclose(r["nisar_2026_prom_1km_db"], gp["nisar_2026_prom_1km_db"], abs_tol=1e-6)
+            assert math.isclose(r["palsar2_med_c_10km_db"], gp["palsar2_med_c_10km_db"], abs_tol=1e-6)
+            assert math.isclose(r["palsar2_med_prom_1km_db"], gp["palsar2_med_prom_1km_db"], abs_tol=1e-6)
+            assert math.isclose(r["r_palsarmed_nisar2026"], gp["r_palsarmed_nisar2026"], abs_tol=1e-6)
+
+    # Exact A3E-C1275 match across candidates_audit and 11yr_validation
+    r_c19 = df_c19[df_c19["candidate_id"] == "A3E_Shisr_East-MS-DARK-C1275"].iloc[0]
+    r_11 = df_11[df_11["candidate_id"] == "A3E_Shisr_East-MS-DARK-C1275"].iloc[0]
+    assert math.isclose(-abs(float(r_c19["joint_abs_dB"])), float(r_11["nisar_2026_c_joint_db"]), abs_tol=1e-6)
+    assert math.isclose(float(r_c19["prom_1km_dB"]), float(r_11["nisar_2026_prom_1km_db"]), abs_tol=1e-6)
+    assert math.isclose(float(r_c19["palsar2_med_c10km_db"]), float(r_11["palsar2_med_c_10km_db"]), abs_tol=1e-6)
+    assert math.isclose(float(r_c19["palsar2_med_prom_1km_db"]), float(r_11["palsar2_med_prom_1km_db"]), abs_tol=1e-6)
+    assert math.isclose(float(r_c19["r_palsarmed_nisar2026"]), float(r_11["r_palsarmed_nisar2026"]), abs_tol=1e-6)
+    assert math.isclose(float(r_c19["r_palsar2015_nisar2026"]), float(r_11["r_palsar2015_nisar2026"]), abs_tol=1e-6)
 
 
 def test_round19_novelty_audit_zero_overclaiming():
@@ -77,6 +138,9 @@ def test_round19_novelty_audit_zero_overclaiming():
     assert (oman["novelty_classification"] == "NEWLY_MAPPED_NISAR_EXTENSION").all()
     assert (oman["glo30_d8_overlap_300m"] == 0.0).all()
     assert (oman["glo30_d8_nearest_stream_m"] > 1000.0).all()
+    joined_refs = " ".join(df["prior_literature_references"].astype(str))
+    for bad in ("Ghouili", "Yang", "Ben-Romdhane"):
+        assert bad not in joined_refs, f"Removed reference still in novelty CSV: {bad}"
 
 
 def test_round19_oman_watershed_geojson_invariants():
@@ -98,7 +162,7 @@ def test_round19_oman_watershed_geojson_invariants():
     assert "evaluator" in gj["metadata"]["r15m3_dem_policy"].lower()
 
 
-def test_round19_target_summary_and_candidates_audit():
+def test_round19_target_summary_s5_nesz_and_gunw_coverage():
     df_t = pd.read_csv(REPO / "catalog/round19_target_summary.csv")
     df_c = pd.read_csv(REPO / "catalog/round19_candidates_audit.csv")
     assert len(df_t) == 7
@@ -111,9 +175,34 @@ def test_round19_target_summary_and_candidates_audit():
     assert df_c["depth_estimate_m"].isna().all()
     assert (df_c["gate4_verdict"] == "VERIFIED_BURIED_PALEOCHANNEL").sum() == 1
     assert (df_c["gate4_verdict"] == "NOT_SENT_TO_GATE4_FAILED_PRE_G4").sum() == 37
+
+    # GUNW valid fraction logged for all 7 tiles
+    for col in ("gunw_valid_fraction_desc", "gunw_valid_fraction_asc", "gunw_valid_fraction_any"):
+        assert col in df_t.columns, f"Missing {col}"
+        vals = pd.to_numeric(df_t[col], errors="raise")
+        assert ((vals >= 0.0) & (vals <= 1.0)).all()
+    dual_tiles = df_t[df_t["target_id"] != "S5_SelimaNorth_Paillou2017"]
+    assert (dual_tiles["gunw_valid_fraction_desc"] >= 0.95).all()
+    assert (dual_tiles["gunw_valid_fraction_asc"] >= 0.95).all()
+
+    # S5 NESZ thermal noise-floor compression regression slope < 0.75 recorded
     s5 = df_t[df_t["target_id"] == "S5_SelimaNorth_Paillou2017"].iloc[0]
     assert float(s5["palsar2_tile_r_med_nisar"]) >= 0.80
     assert int(s5["g4_verified"]) == 0
+    assert int(s5["s5_nisar_vs_palsar2_n_px"]) == 321917
+    assert 0.0 < float(s5["s5_nisar_vs_palsar2_ols_slope"]) < 0.75
+    assert 0.0 < float(s5["s5_nisar_vs_palsar2_deming_slope"]) < 0.75
+
+
+def test_round19_verdict_markdown_zero_cite_tags_and_clean_refs():
+    txt = (REPO / "docs/ROUND19_SCIENTIFIC_VERDICT.md").read_text(encoding="utf-8")
+    assert not re.search(r"\[cite:\s*ks_|cite:\s*ks_|\bks_[0-9a-f]{6,}", txt), "Leaked internal cite tag in verdict MD!"
+    for bad in ("Ghouili", "Yang, X.", "Ben-Romdhane"):
+        assert bad not in txt, f"Discredited or uncited reference found in verdict MD: {bad}"
+    assert "A3E-C2243" in txt
+    assert "7,199.46" in txt
+    assert "Mekunu" in txt
+    assert "NESZ" in txt
 
 
 def test_round19_gate4_visual_review_100pct_and_chips():
@@ -136,7 +225,7 @@ def test_round19_gate4_visual_review_100pct_and_chips():
 def test_round19_zero_secret_hygiene():
     secret_re = re.compile(r"(eyJ0eXAiOiJKV1Qi|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})")
     text_files = [
-        "catalog/round19_alos_nisar_multidecade_validation.csv",
+        "catalog/round19_alos_nisar_11yr_validation.csv",
         "catalog/round19_novelty_audit.csv",
         "catalog/round19_oman_nejd_watershed.geojson",
         "catalog/round19_target_summary.csv",

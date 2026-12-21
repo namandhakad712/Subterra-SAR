@@ -1,7 +1,7 @@
 {
   "artifact": "outputs/figures/round19_fig2_oman_nejd_buried_watershed_mosaic.svg",
-  "sha256": "c91061f8a6c9fad7507c3a12b32eec303e22ce3b5f344f75bf8337a05448a406",
-  "size_bytes": 4743058,
-  "created_utc": "2026-12-21T14:17:53Z",
-  "producer": "make_r19_figures.py"
+  "sha256": "a8bde9861b415661feba333116c2079b60de82c650652b69b5454570407eb57d",
+  "size_bytes": 6354935,
+  "created_utc": "2026-12-21T15:43:56Z",
+  "producer": "make_r19_figures.py (Round 19b)"
 }

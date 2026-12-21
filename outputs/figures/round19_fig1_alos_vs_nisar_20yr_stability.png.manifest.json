@@ -1,7 +1,0 @@
-{
-  "artifact": "outputs/figures/round19_fig1_alos_vs_nisar_20yr_stability.png",
-  "sha256": "cbe30313f0ddef2c1432afd5a0805dc2bc4f1a67d1891729d206c3d8f49f2a20",
-  "size_bytes": 904126,
-  "created_utc": "2026-12-21T14:17:43Z",
-  "producer": "make_r19_figures.py"
-}

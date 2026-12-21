@@ -1,8 +1,26 @@
 {
-  "artifact": "catalog/round19_candidates_audit.csv",
-  "sha256": "9c2a4d752e06e42e0e9def2f958f87bb7a1ece106a65a6ac40045d2cdff2542c",
-  "size_bytes": 20810,
-  "created_utc": "2026-12-21T14:01:38Z",
-  "producer": "run_r19_compile_and_watershed.py",
-  "n_candidates": 45
+  "artifact": "round19_candidates_audit.csv",
+  "n_candidates": 45,
+  "n_verified": 1,
+  "near_miss_disclosure": "A3E_Shisr_East-MS-DARK-C2243 (L=3.810 km, SI=1.2652, |C_joint|=5.34 dB, prom_1km=2.85 dB, NDVI=0.1209, OSM=0.0) excluded strictly because mc_p=0.004995 fails p < 0.001.",
+  "round": "19b",
+  "sha256": "22630249d36664e59d974f53e01a980058ca703f95c00e412bbcaae4d099d283",
+  "software": {
+    "earthaccess": "not-installed",
+    "fsspec": "2026.9.0",
+    "geopandas": "not-installed",
+    "h5py": "3.16.0",
+    "matplotlib": "3.11.2",
+    "networkx": "3.7",
+    "numpy": "2.3.5",
+    "pyproj": "3.8.0",
+    "rasterio": "1.5.2",
+    "scikit-image": "0.26.0",
+    "scipy": "1.18.1",
+    "shapely": "2.2.0",
+    "subterra-sar": "not-installed"
+  },
+  "software_manifest_sha256": "9b296203b5dcdb4050358786bcdffd0e2539384c36d9769bbfe25e32da03cce3",
+  "task": "7-Tile Round-19 Expansion Candidate Audit \u2014 Reconciled A3E-C1275 PALSAR-2 Metrics",
+  "utc": "2026-12-21T15:39:14Z"
 }
