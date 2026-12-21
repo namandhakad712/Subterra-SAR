@@ -1,0 +1,10 @@
+{
+  "artifact": "catalog/round19_novelty_audit.csv",
+  "sha256": "202ac2d48bace9bfe1a130b3c09158f4554c7d8ada9156f8e863c19a33592dd0",
+  "size_bytes": 12810,
+  "created_utc": "2026-12-21T14:04:33Z",
+  "producer": "run_r19_compile_and_watershed.py",
+  "n_reaches_audited": 10,
+  "n_newly_mapped_extension": 9,
+  "n_independent_confirmation": 1
+}

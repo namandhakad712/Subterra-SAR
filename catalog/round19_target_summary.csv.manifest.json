@@ -1,0 +1,8 @@
+{
+  "artifact": "catalog/round19_target_summary.csv",
+  "sha256": "ffe5694ea2c46023eebdfa3df7f5a11bf4b05e536489a8e0f30aa06a59aaa915",
+  "size_bytes": 6898,
+  "created_utc": "2026-12-21T14:01:38Z",
+  "producer": "run_r19_compile_and_watershed.py",
+  "n_tiles": 7
+}

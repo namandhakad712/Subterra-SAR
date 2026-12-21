@@ -1,0 +1,11 @@
+{
+  "artifact": "state/round19_gate4_visual_review.jsonl",
+  "sha256": "829372b634e02d220088986ad8a8326516cfaa9fcccfe8b3e34b27aa6c32fc37",
+  "size_bytes": 11262,
+  "created_utc": "2026-12-21T14:01:37Z",
+  "producer": "run_r19_compile_and_watershed.py",
+  "n_reviewed": 8,
+  "n_verified": 1,
+  "n_rejected": 7,
+  "n_abstained": 0
+}

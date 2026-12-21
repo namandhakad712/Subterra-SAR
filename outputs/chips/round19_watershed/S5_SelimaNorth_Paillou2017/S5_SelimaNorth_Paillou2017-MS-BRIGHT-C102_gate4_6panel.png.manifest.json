@@ -1,0 +1,24 @@
+{
+  "artifact": "S5_SelimaNorth_Paillou2017-MS-BRIGHT-C102_gate4_6panel.png",
+  "candidate_id": "S5_SelimaNorth_Paillou2017-MS-BRIGHT-C102",
+  "rgb_cov": 1.0,
+  "sha256": "293414d055ba718002688c84e22f8e5891a17eb14ae64fa42e7294ffd02bb1d6",
+  "software": {
+    "earthaccess": "not-installed",
+    "fsspec": "2026.9.0",
+    "geopandas": "not-installed",
+    "h5py": "3.16.0",
+    "matplotlib": "3.11.2",
+    "networkx": "3.7",
+    "numpy": "2.3.5",
+    "pyproj": "3.8.0",
+    "rasterio": "1.5.2",
+    "scikit-image": "0.26.0",
+    "scipy": "1.18.1",
+    "shapely": "2.2.0",
+    "subterra-sar": "not-installed"
+  },
+  "software_manifest_sha256": "9b296203b5dcdb4050358786bcdffd0e2539384c36d9769bbfe25e32da03cce3",
+  "target_id": "S5_SelimaNorth_Paillou2017",
+  "utc": "2026-12-21T13:46:24Z"
+}

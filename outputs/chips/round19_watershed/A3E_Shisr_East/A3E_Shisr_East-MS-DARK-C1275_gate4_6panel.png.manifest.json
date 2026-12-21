@@ -1,0 +1,23 @@
+{
+  "artifact": "A3E_Shisr_East-MS-DARK-C1275_gate4_6panel.png",
+  "candidate_id": "A3E_Shisr_East-MS-DARK-C1275",
+  "sha256": "c542be5cf1db9eaaa2e6916c864dc0d2aff75265c6679210161c471bb67b9943",
+  "software": {
+    "earthaccess": "not-installed",
+    "fsspec": "2026.9.0",
+    "geopandas": "not-installed",
+    "h5py": "3.16.0",
+    "matplotlib": "3.11.2",
+    "networkx": "3.7",
+    "numpy": "2.3.5",
+    "pyproj": "3.8.0",
+    "rasterio": "1.5.2",
+    "scikit-image": "0.26.0",
+    "scipy": "1.18.1",
+    "shapely": "2.2.0",
+    "subterra-sar": "not-installed"
+  },
+  "software_manifest_sha256": "9b296203b5dcdb4050358786bcdffd0e2539384c36d9769bbfe25e32da03cce3",
+  "target_id": "A3E_Shisr_East",
+  "utc": "2026-12-21T12:33:55Z"
+}

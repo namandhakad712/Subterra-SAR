@@ -1,0 +1,7 @@
+{
+  "artifact": "outputs/figures/round19_fig2_oman_nejd_buried_watershed_mosaic.png",
+  "sha256": "60020bdc890b539c96f873cd2662de0a84a9a87e2e7c7fcb36e92d358548d9d0",
+  "size_bytes": 4101177,
+  "created_utc": "2026-12-21T14:17:53Z",
+  "producer": "make_r19_figures.py"
+}

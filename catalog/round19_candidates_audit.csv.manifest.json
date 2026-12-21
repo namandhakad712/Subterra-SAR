@@ -1,0 +1,8 @@
+{
+  "artifact": "catalog/round19_candidates_audit.csv",
+  "sha256": "9c2a4d752e06e42e0e9def2f958f87bb7a1ece106a65a6ac40045d2cdff2542c",
+  "size_bytes": 20810,
+  "created_utc": "2026-12-21T14:01:38Z",
+  "producer": "run_r19_compile_and_watershed.py",
+  "n_candidates": 45
+}

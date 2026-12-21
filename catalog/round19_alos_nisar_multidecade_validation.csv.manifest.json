@@ -1,0 +1,8 @@
+{
+  "artifact": "catalog/round19_alos_nisar_multidecade_validation.csv",
+  "sha256": "f473a0baee853272a46e7915935cc98d0e25dc0779cfae9d9cf7c85c4092aca2",
+  "size_bytes": 5643,
+  "n_rows": 10,
+  "created_utc": "2026-12-21T14:14:38Z",
+  "producer": "round19_alos_nisar_harmonize"
+}
