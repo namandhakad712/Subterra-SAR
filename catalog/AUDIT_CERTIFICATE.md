@@ -1,12 +1,12 @@
 # SUBTERRA-SAR AUDIT CERTIFICATE
 
-- Release: `v1.0.0` (`SubTerra-SAR-Bench`)
+- Release: `v2.0.0` (`SubTerra-SAR-Bench`, superseding `v1.0.0` with Round 18 thin-sand discovery)
 - Run ID: `subterra-73827f09`
 - Started (UTC): 2026-11-30T13:59:45Z
-- Finished (UTC): 2026-12-19T17:35:00Z
+- Finished (UTC): 2026-12-21T08:40:49Z
 - Software manifest SHA-256: `a82f9ca5233675b8519b205ebe4845ab771c46cb847911cdfbc3cf464e2aa7ca`
 - Random seed: 42
-- Tests: **310 passed / 310 collected** (`python -m pytest -v`, release v1.0.0 / round 17 dual-band L-S & QPDH audit; 4 local-OSM tests skipped when gitignored extract is absent)
+- Tests: **326 passed / 326 collected** (plus 4 local-OSM skipped; 330 total collected) (`python -m pytest -v`, release v2.0.0 / round 18 thin-sand multi-orbit L-band discovery & Geofabrik OSM PBF audit; 4 local-OSM tests skipped when gitignored extract is absent)
 
 ## 1. Live-data ingestion telemetry (NASA CMR / ASF DAAC)
 
@@ -364,3 +364,19 @@ Round-10 limitations (recorded, not hidden):
   - Gate 4 100% six-panel visual inspection (`state/round17_gate4_visual_review.jsonl`, 8/8 inspected with live L-band & `Delta_sigma_sub` panels, zero abstentions): **0 / 8** survivors (`3` `LANDCOVER_STEP_EDGE`, `2` `SAND_TONGUE_NOSE_BOUNDARY`, `1` `DUNE_CREST_RIDGE`, `1` `BARCHAN_DUNE_FLANK_LOOP`, `1` `BLOWOUT_DUNE_HOLLOW_RIM`).
 - **Verified Catalog & Manuscript Reconciliation:** `catalog/verified_anomalies.geojson` untouched at **6 features** (`depth_estimate_m: null`); `paper/main.tex` cleanly rewritten top-to-bottom (`paper/main.pdf`, 8 pages, 3 figures, 4 tables, canonical `namandhakad712/Subterra-SAR` URL); offline suite reconciled to **310 passed / 4 local-OSM skipped**.
 <!-- ROUND17:END -->
+
+<!-- ROUND18:BEGIN -->
+## Round 18 — Authentic Thin-Sand Subsurface Paleochannel Discovery (`N = 9`, `28.634 km`) & Wadi Howar Erratum (`R18M2`)
+
+- **Audit UTC:** `2026-12-21T08:40:49Z`
+- **Methodology:** Pure-physics, **ZERO ML**, **ZERO DEM detector input (`R15M3`)**; multi-scale `80 m` cross-orbit (`DESC + ASC`) L-band `NISAR_L2_GCOV_V1` (`36` granules) + live 12-day `NISAR_L2_GUNW_V1` coherence (`18` granules), `10 km` NaN-safe nearest-valid background median, `1,500 m` dual-orbit swath-edge erosion (`R18M1`), calibrated 3-year max Sentinel-2 PB05 bare-sand mask (`NDVI_max_3yr <= 0.145`, `34` seasonal mosaics), independent Copernicus GLO-30 DEM Gate 2 / Gate 2.5 (`9` stacks), and programmatic Gate 1 local Geofabrik OSM PBF checks (`OK_LOCAL_GEOFABRIK_PBF`, `9/9` windows `R11M4` bbox-verified).
+- **Spatial Domain (`catalog/round18_target_summary.csv`, SHA-256 verified):** **9 hyper-arid windows** across Eastern Sahara (`PC0`, `S1`–`S4`) and Rub' al Khali margins (`A1`–`A4`) totaling **22,028.32 km²** (**21,065.93 km²** bare sand = **95.63%**; **17,628.53 km²** valid dual-orbit multiscale domain).
+- **NASA CMR Census (`state/round18_thin_sand/round18_cmr_census.json`):** Confirmed **0 `QPDH`** granules across Sahara/Arabia and **145/145 single-pol `NASV`** granules over Kufrah; symmetric `DHDH` (`HH/HV`) dual-orbit repeat pairs + 12-day `GUNW_V1` coherence used across all 9 windows.
+- **Strictly Verified Optically Invisible Buried Paleochannels (`catalog/round18_verified_paleochannels.geojson`, SHA-256 verified):** **9 reaches totaling `28.634 km`** (`depth_estimate_m: null` under `R17M2`):
+  - **Eastern Sahara — Central Selima Sand Sheet (`S2_Selima_CentralSheet`):** **1 reach (`3.264 km`)** — `S2_Selima_CentralSheet-MS-DARK-C863` (`29.3973°E, 20.6517°N`, `D = -3.90 dB`, `A = -4.76 dB`, `r = +0.635`, `Prom_1km = 3.46 dB`, `Temp = 1.00`, `Coh = 0.447`, `NDVI = 0.1390`, `Slope = 0.43°`, `TPI = -1.39 m`, `Gate 2.5 = PASS_DELTA_ABOVE_SOFT_BAND`, `OSM 150m/100m = 0.00%` [`0` ways in window], `MC p = 0.000999`).
+  - **Rub' al Khali Margin — Shisr–Dhofar Nejd Apron, Oman (`A3_Shisr_Dhofar_Apron`):** **8 reaches (`25.370 km`)** — `C010` (`2.897 km`), `C178` (`3.617 km`), `C967` (`2.406 km`), `C1029` (`2.897 km`), `C1245` (`3.377 km`), `C1525` (`4.696 km`), `C1566` (`2.210 km`), `C1637` (`3.270 km`); `D = -5.06 to -4.21 dB`, `A = -4.30 to -3.43 dB`, `Prom_1km = 2.63–4.51 dB`, `Temp = 1.00`, `Coh = 0.474–0.598`, `NDVI = 0.1058–0.1126`, `Slope = 0.21°–0.58°`, `TPI = -0.94 to -0.28 m`, `OSM 150m/100m = 0.00%` (`nearest = 266.0–13,180.4 m`), `MC p = 0.000999`. Exact Gate 2.5 breakdown across all 9 verified reaches: `1 PASS_DELTA_ABOVE_SOFT_BAND`, `5 ABSTAIN_LOW_VALID_COVERAGE` (dune-free flat Nejd plain), `3 SOFT_FLAG_UNRESOLVED_KEEP_FOR_REVIEW` (cleared by Gate 4 visual inspection).
+- **Active-Dune Negative Controls (`A1_WadiDawasir_Mundafan`, `A4_SabkhatMatti_40MHz`):** **0 / 0 false positives** (`Coh = 0.102–0.158`, cross-orbit `r = -0.0592 to +0.1155`).
+- **Gate 4 Zero-Abstention Visual Audit (`state/round18_gate4_visual_review.jsonl`):** **33 / 33** six-panel chips visually inspected (`0` abstentions): `7/7` frozen-20m `PC0` ASC chips rejected as swath-edge median-filter bleed halos (`R18M1`); `26/26` multiscale chips resolved into `9` verified buried paleochannels + `17` surface/dune/scarp/Nile/prominence rejections.
+- **Formal Erratum on `v1.0.0` Lower Wadi Howar Control (`R18M2`):** Multi-sensor + Geofabrik Sudan OSM PBF audit proved legacy Round-9 features `C1220` (`73.10%` 150 m OSM overlap at `0.0 m`, Nile River), `C1430` (`69.40%`, `0.0 m`, farmland), `C1808` (`2.67%`, `141.0 m`, residential), and `C2325` (`11.36%`, `27.0 m`, farmland; `NDVI = 0.22–0.44`, `Coh = 0.127–0.238`) sit on the modern Nile floodplain. All 4 features are re-tagged `corroboration_tier = FALSIFIED_MODERN_NILE_FLOODPLAIN_ROUND18` in `catalog/verified_anomalies.geojson` while keeping archival Round-9 provenance intact.
+- **Production Code & Memory:** `src/subterra_sar/discovery/multiscale_lband.py`, `outputs/figures/round18_fig{1,2,3}_*.{png,svg}`, `outputs/chips/round18_thin_sand/` (34 PNGs), and 4-tier `state/memory/` updated (`generation = 5`, `R18M1`, `R18M2`).
+<!-- ROUND18:END -->

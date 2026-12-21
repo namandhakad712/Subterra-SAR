@@ -17,9 +17,10 @@
     "decision_rule": "any candidate-parameter mutation MUST clear the Wadi Howar positive control at p < 0.001 on all 4 segments before it is frozen",
     "last_outcome": "PASS_WADI_HOWAR (round 9, 2026-12-01)",
     "required_recall": ">= 4/4 segments",
-    "target": "sahara_selima_wadihowar -- lower Wadi Howar (documented mouth 30.741E/18.199N; Gala Abu Ahmed 30.949E/18.057N; Wikipedia/Wikidata + McCauley et al. 1986 + Pachur & Kroepelin 1987)"
+    "target": "sahara_selima_wadihowar -- lower Wadi Howar (documented mouth 30.741E/18.199N; Gala Abu Ahmed 30.949E/18.057N; Wikipedia/Wikidata + McCauley et al. 1986 + Pachur & Kroepelin 1987)",
+    "round18_erratum": "R18M2: Legacy Round-9 lower Wadi Howar features C1220/C1430/C1808/C2325 falsified as modern Nile River/floodplain (OSM 150m overlap 73.10%/69.40%/2.67%/11.36%, NDVI 0.22-0.44, Coh 0.127-0.238). Historical Round-9 PASS record preserved for audit lineage; v2.0.0 authentic buried paleochannel benchmark anchored on catalog/round18_verified_paleochannels.geojson (N=9, 28.634 km)."
   },
-  "generation": 4,
+  "generation": 5,
   "parent_rounds": [
     "round6",
     "round7",
@@ -32,14 +33,16 @@
     "round14",
     "round15_gen2",
     "round16_physical_audit",
-    "round17_dualband_physics"
+    "round17_dualband_physics",
+    "round18_thin_sand_discovery"
   ],
   "provenance": {
-    "catalog_sha256": "a3f39ab2f2e2f477524048fe070eee8ffbba65db8d4f6396fefc831bfdf50e28",
-    "run_manifest_sha256": "3136e56b3a42c5dc0d15d73d980e41268ffae93776956053e8681708985d4626"
+    "catalog_sha256": "96238c8e146cc27e1d0f4bbb7841305518b96512f17becc0c1c1e007fa27210f",
+    "run_manifest_sha256": "3136e56b3a42c5dc0d15d73d980e41268ffae93776956053e8681708985d4626",
+    "round18_catalog_sha256": "574dcd49d8919de9b43c5798103a45d7e87b6c14c63f6ad8342b020760086a63"
   },
   "schema": "subterra-sar/evolution-v1",
-  "updated_utc": "2026-12-19T04:55:00Z",
+  "updated_utc": "2026-12-21T08:32:04Z",
   "round14_sband_cd_evolution": {
     "experiment_id": "experiments/1990379929065226241",
     "candidates_total": 986,
@@ -106,5 +109,32 @@
     "western_thar_gate4_survivors": 0,
     "verified_catalog_features": 6,
     "next_direction": "Thin-sand (<2 m) hyper-arid Sahara/Arabia L-band QPDH H/alpha + multi-orbit persistence + L-band InSAR coherence; GPR-anchored thin-sand Thar windows."
+  },
+  "round18_thin_sand_discovery": {
+    "utc": "2026-12-21T08:32:04Z",
+    "mode": "PURE_PHYSICS_ZERO_ML_ZERO_DEM_INPUT_R15M3",
+    "windows_scanned": 9,
+    "total_area_km2": 22028.32,
+    "bare_sand_km2": 21065.93,
+    "bare_sand_pct": 95.63,
+    "valid_multiscale_km2": 17628.53,
+    "osm_gate1_status": "OK_LOCAL_GEOFABRIK_PBF_9_OF_9_R11M4",
+    "gate4_chips_reviewed": 33,
+    "gate4_abstentions": 0,
+    "verified_buried_paleochannels": 9,
+    "verified_total_length_km": 28.634,
+    "verified_by_region": {
+      "S2_Selima_CentralSheet": {
+        "n": 1,
+        "length_km": 3.264
+      },
+      "A3_Shisr_Dhofar_Apron": {
+        "n": 8,
+        "length_km": 25.37
+      }
+    },
+    "active_dune_negative_controls_fp": 0,
+    "wadi_howar_v1_erratum_rule": "R18M2",
+    "round18_catalog_sha256": "359169309c775e5483b7b109af0b506c37e51269ca0a22ade1326ebaef972c5f"
   }
 }

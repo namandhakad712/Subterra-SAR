@@ -6,7 +6,7 @@
     "No VLM API key configured \u2014 Gate 4 ran its deterministic surrogate (swath-seam + agricultural-grid spectral tests) and logged the substitution on every record",
     "ISRO Bhoonidhi S-band access not configured \u2014 Sentinel-1 C-band fallback path is implemented but untested against live STAC"
   ],
-  "finished_utc": "2026-12-19T17:35:00Z",
+  "finished_utc": "2026-12-21T08:40:49Z",
   "invariants": {
     "ADVERSARIAL_FALSIFICATION": "PASS \u2014 every candidate passed through Gates 1-4 with a per-candidate rejection audit (JSONL) before truth tests",
     "DETERMINISTIC_REPRODUCIBILITY": "PASS \u2014 sidecar manifests (UTC, seeds, SHA-256, EPSG, software hash) written for every artifact",
@@ -5726,7 +5726,7 @@
     "tests_passed": 310,
     "tests_skipped_local_osm": 4
   },
-  "release_version": "1.0.0",
+  "release_version": "2.0.0",
   "release_v1_0_0": {
     "tag": "v1.0.0",
     "benchmark_name": "SubTerra-SAR-Bench",
@@ -5745,6 +5745,73 @@
     "tests_passed": 310,
     "tests_skipped_local_osm": 4,
     "paper_pages": 8,
+    "licenses": {
+      "code": "MIT",
+      "dataset": "CC-BY-4.0"
+    }
+  },
+  "round18_thin_sand": {
+    "utc": "2026-12-21T08:40:49Z",
+    "mode": "PURE_PHYSICS_ZERO_ML_ZERO_DEM_INPUT_R15M3",
+    "windows_scanned": 9,
+    "total_area_km2": 22028.32,
+    "bare_sand_km2": 21065.93,
+    "bare_sand_pct": 95.63,
+    "valid_multiscale_km2": 17628.53,
+    "granules": {
+      "NISAR_L2_GCOV_V1": 36,
+      "NISAR_L2_GUNW_V1": 18,
+      "Sentinel2_L2A_PB05_mosaics": 34,
+      "GLO30_DEM_stacks": 9
+    },
+    "cmr_qpdh_sahara_arabia": 0,
+    "cmr_kufrah_nasv_only": 145,
+    "osm_gate1_status": "OK_LOCAL_GEOFABRIK_PBF",
+    "osm_bbox_verified_windows": 9,
+    "gate4_chips_reviewed": 33,
+    "gate4_abstentions": 0,
+    "verified_buried_paleochannels": 9,
+    "verified_total_length_km": 28.634,
+    "verified_osm_150m_overlap_max_pct": 0.0,
+    "verified_osm_100m_overlap_max_pct": 0.0,
+    "verified_gate25_breakdown": {
+      "PASS_DELTA_ABOVE_SOFT_BAND": 1,
+      "ABSTAIN_LOW_VALID_COVERAGE": 5,
+      "SOFT_FLAG_UNRESOLVED_KEEP_FOR_REVIEW": 3
+    },
+    "active_dune_negative_controls_fp": 0,
+    "wadi_howar_v1_erratum_rule": "R18M2",
+    "artifacts": [
+      "catalog/round18_verified_paleochannels.geojson",
+      "catalog/round18_target_summary.csv",
+      "catalog/round18_candidates_audit.csv",
+      "state/round18_gate4_visual_review.jsonl",
+      "state/round18_osm_gate1_pbf_results.json",
+      "docs/ROUND18_SCIENTIFIC_VERDICT.md",
+      "src/subterra_sar/discovery/multiscale_lband.py",
+      "outputs/figures/round18_fig1_thin_sand_physics_regime.png",
+      "outputs/figures/round18_fig2_verified_paleochannel_showcase.png",
+      "outputs/figures/round18_fig3_falsification_phase_diagram.png",
+      "outputs/chips/round18_thin_sand/"
+    ]
+  },
+  "release_v2_0_0": {
+    "tag": "v2.0.0",
+    "benchmark_name": "SubTerra-SAR-Bench",
+    "created_utc": "2026-12-21T08:40:49Z",
+    "round18_verified_buried_count": 9,
+    "round18_verified_total_length_km": 28.634,
+    "round18_windows_scanned": 9,
+    "round18_total_area_km2": 22028.32,
+    "round18_bare_sand_km2": 21065.93,
+    "round18_bare_sand_pct": 95.63,
+    "round18_osm_gate1_status": "OK_LOCAL_GEOFABRIK_PBF",
+    "round18_gate4_reviewed": 33,
+    "legacy_round9_catalog_features": 6,
+    "legacy_wadi_howar_erratum_rule": "R18M2",
+    "gallery_proofs_total": 112,
+    "tests_passed": 326,
+    "tests_skipped_local_osm": 4,
     "licenses": {
       "code": "MIT",
       "dataset": "CC-BY-4.0"

@@ -1,0 +1,36 @@
+{
+  "target_id": "A1_WadiDawasir_Mundafan",
+  "region": "Rub' al Khali (P2)",
+  "role": "DISCOVERY_P2",
+  "bbox": [
+    47.3,
+    18.55,
+    47.75,
+    19.0
+  ],
+  "epsg": 32638,
+  "pixel_m": 80.0,
+  "bg_window_km": 10.0,
+  "swath_erosion_m": 1500.0,
+  "valid_phys_km2": 2116.85,
+  "diag_dark": {
+    "raw_components": 0,
+    "n_bridges": 0,
+    "rejections": {}
+  },
+  "diag_bright": {
+    "raw_components": 33,
+    "n_bridges": 2,
+    "rejections": {
+      "SPUR_LT_1.8KM": 30,
+      "LENGTH_LT_2KM": 1,
+      "SINUOSITY_LT_1.15": 1
+    }
+  },
+  "n_candidates_extracted": 0,
+  "n_pre_g4_strict_1k": 0,
+  "n_pre_g4_wide_2k": 0,
+  "chips_rendered": 0,
+  "candidates": [],
+  "elapsed_s": 22.1
+}

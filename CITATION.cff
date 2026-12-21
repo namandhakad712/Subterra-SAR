@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-title: "SubTerra-SAR (SubTerra-SAR-Bench): Dual-Frequency L/S-Band and Quad-Pol NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark"
-message: "If you use SubTerra-SAR code, audit ledgers, visual proof chips, or the SubTerra-SAR-Bench dataset in your research, please cite both the software/benchmark release and technical preprint below."
+title: "SubTerra-SAR (SubTerra-SAR-Bench): Pure-Physics Multi-Orbit L-Band & Dual-Frequency NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark"
+message: "If you use SubTerra-SAR code, verified paleochannel catalogs, audit ledgers, visual proof chips, or the SubTerra-SAR-Bench dataset in your research, please cite both the software/benchmark release and technical preprint below."
 type: software
-version: "1.0.0"
-date-released: "2026-12-19"
+version: "2.0.0"
+date-released: "2026-12-21"
 license: MIT
 repository-code: "https://github.com/namandhakad712/Subterra-SAR"
 url: "https://namandhakad712.github.io/Subterra-SAR/"
@@ -16,20 +16,23 @@ keywords:
   - Synthetic Aperture Radar
   - L-band SAR
   - S-band SAR
+  - Interferometric Coherence
   - Quad-Pol SAR
   - Cloude-Pottier Decomposition
   - Desert Paleohydrology
-  - Adversarial Falsification
+  - Selima Sand Sheet
+  - Rub al Khali
+  - Shisr Dhofar
   - Thar Desert
-  - Wadi Howar
+  - Adversarial Falsification
   - Earth Science Benchmark
 preferred-citation:
   type: article
-  title: "Physics-First Adversarial Falsification in Dual-Frequency (L/S-Band) and Quad-Polarimetric NISAR Subsurface Paleochannel Discovery"
+  title: "Physics-First Multi-Orbit L-Band and Dual-Frequency NISAR Subsurface Paleochannel Discovery, Thin-Sand Verification, and Adversarial Falsification"
   authors:
     - family-names: Dhakad
       given-names: Naman
     - name: "SubTerra-SAR Research Collective"
   year: 2026
-  journal: "SubTerra-SAR v1.0.0 Technical Preprint (paper/main.pdf)"
+  journal: "SubTerra-SAR v2.0.0 Technical Preprint (paper/main.pdf)"
   url: "https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf"

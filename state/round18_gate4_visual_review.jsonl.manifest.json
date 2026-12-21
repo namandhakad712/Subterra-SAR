@@ -1,0 +1,12 @@
+{
+  "artifact": "round18_gate4_visual_review.jsonl",
+  "bytes": 20276,
+  "sha256": "665fec6606447d0db222319c77001001e69744447c42eca45452cea483893d42",
+  "generated_utc": "2026-12-21T08:32:04Z",
+  "round": 18,
+  "seed": 42,
+  "synthetic": false,
+  "n_inspected": 33,
+  "n_abstained": 0,
+  "n_verified": 9
+}

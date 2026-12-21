@@ -1,0 +1,3596 @@
+{
+  "target_id": "A3_Shisr_Dhofar_Apron",
+  "region": "Rub' al Khali (P2)",
+  "role": "DISCOVERY_P2",
+  "bbox": [
+    53.65,
+    18.45,
+    54.1,
+    18.9
+  ],
+  "epsg": 32639,
+  "pixel_m": 80.0,
+  "bg_window_km": 10.0,
+  "swath_erosion_m": 1500.0,
+  "valid_phys_km2": 2114.86,
+  "diag_dark": {
+    "raw_components": 239,
+    "n_bridges": 61,
+    "rejections": {
+      "SPUR_LT_1.8KM": 197,
+      "SINUOSITY_LT_1.15": 6,
+      "LENGTH_LT_2KM": 17,
+      "CONTRAST_LT_3.5DB": 2,
+      "SINUOSITY_GT_MAX": 1
+    }
+  },
+  "diag_bright": {
+    "raw_components": 227,
+    "n_bridges": 51,
+    "rejections": {
+      "SPUR_LT_1.8KM": 200,
+      "LENGTH_LT_2KM": 11,
+      "SINUOSITY_LT_1.15": 2,
+      "CONTRAST_LT_3.5DB": 1
+    }
+  },
+  "n_candidates_extracted": 21,
+  "n_pre_g4_strict_1k": 10,
+  "n_pre_g4_wide_2k": 14,
+  "chips_rendered": 14,
+  "candidates": [
+    {
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C010",
+      "polarity": "DARK",
+      "lon": 54.04546,
+      "lat": 18.8817,
+      "polyline_lonlat": [
+        [
+          54.039323,
+          18.878194
+        ],
+        [
+          54.039336,
+          18.878916
+        ],
+        [
+          54.039349,
+          18.879638
+        ],
+        [
+          54.04012,
+          18.880347
+        ],
+        [
+          54.040892,
+          18.881057
+        ],
+        [
+          54.041663,
+          18.881767
+        ],
+        [
+          54.041677,
+          18.882489
+        ],
+        [
+          54.042448,
+          18.883198
+        ],
+        [
+          54.042461,
+          18.88392
+        ],
+        [
+          54.043233,
+          18.88463
+        ],
+        [
+          54.044004,
+          18.885339
+        ],
+        [
+          54.044776,
+          18.886049
+        ],
+        [
+          54.045534,
+          18.886036
+        ],
+        [
+          54.046293,
+          18.886024
+        ],
+        [
+          54.047038,
+          18.88529
+        ],
+        [
+          54.047797,
+          18.885277
+        ],
+        [
+          54.048542,
+          18.884543
+        ],
+        [
+          54.049288,
+          18.883808
+        ],
+        [
+          54.049274,
+          18.883086
+        ],
+        [
+          54.049261,
+          18.882364
+        ],
+        [
+          54.049248,
+          18.881642
+        ],
+        [
+          54.049235,
+          18.88092
+        ],
+        [
+          54.049222,
+          18.880198
+        ],
+        [
+          54.049209,
+          18.879476
+        ],
+        [
+          54.048438,
+          18.878767
+        ],
+        [
+          54.048424,
+          18.878045
+        ],
+        [
+          54.04917,
+          18.87731
+        ],
+        [
+          54.049915,
+          18.876576
+        ],
+        [
+          54.050661,
+          18.875841
+        ],
+        [
+          54.051406,
+          18.875107
+        ],
+        [
+          54.052164,
+          18.875095
+        ]
+      ],
+      "length_km": 2.897,
+      "sinuosity": 2.0736,
+      "width_m": 190.8,
+      "aspect": 16.39,
+      "rms_perp_dev_m": 332.1,
+      "joint_abs_dB": 4.53,
+      "desc_signed_dB": -4.8,
+      "asc_signed_dB": -4.3,
+      "d_vol": 0.4278,
+      "prom_1km_dB": 2.63,
+      "prom_2km_dB": 2.75,
+      "prom_1k_ok": true,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.851,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.62,
+      "coh_asc_med": 0.534,
+      "coh_mean": 0.577,
+      "coh_bg_desc": 0.681,
+      "coh_bg_asc": 0.562,
+      "ndvi_max_3yr": 0.1058,
+      "ndvi_p90_3yr": 0.1095,
+      "mean_slope_deg": 0.43,
+      "mean_tpi_500m": -0.64,
+      "g2_strict_ok": true,
+      "g25_ok": true,
+      "g25_status": "SOFT_FLAG_UNRESOLVED_KEEP_FOR_REVIEW",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 7.13,
+      "mc_ok": true,
+      "pre_g4_strict_1k": true,
+      "pre_g4_wide_2k": true,
+      "chip_path": "/home/sandbox/workspace/round18_thin_sand/chips_multiscale/A3_Shisr_Dhofar_Apron/A3_Shisr_Dhofar_Apron-MS-DARK-C010_gate4_6panel.png"
+    },
+    {
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C178",
+      "polarity": "DARK",
+      "lon": 54.00894,
+      "lat": 18.83391,
+      "polyline_lonlat": [
+        [
+          54.006823,
+          18.842611
+        ],
+        [
+          54.006051,
+          18.841901
+        ],
+        [
+          54.006039,
+          18.841179
+        ],
+        [
+          54.006026,
+          18.840457
+        ],
+        [
+          54.006013,
+          18.839735
+        ],
+        [
+          54.005242,
+          18.839025
+        ],
+        [
+          54.005229,
+          18.838303
+        ],
+        [
+          54.004458,
+          18.837593
+        ],
+        [
+          54.004445,
+          18.836871
+        ],
+        [
+          54.003674,
+          18.836162
+        ],
+        [
+          54.003661,
+          18.83544
+        ],
+        [
+          54.003648,
+          18.834718
+        ],
+        [
+          54.003635,
+          18.833995
+        ],
+        [
+          54.003622,
+          18.833273
+        ],
+        [
+          54.003609,
+          18.832551
+        ],
+        [
+          54.003597,
+          18.831829
+        ],
+        [
+          54.003584,
+          18.831107
+        ],
+        [
+          54.004329,
+          18.830373
+        ],
+        [
+          54.005075,
+          18.829639
+        ],
+        [
+          54.00582,
+          18.828905
+        ],
+        [
+          54.006578,
+          18.828892
+        ],
+        [
+          54.007337,
+          18.82888
+        ],
+        [
+          54.008095,
+          18.828868
+        ],
+        [
+          54.008853,
+          18.828856
+        ],
+        [
+          54.009624,
+          18.829565
+        ],
+        [
+          54.010382,
+          18.829553
+        ],
+        [
+          54.011141,
+          18.829541
+        ],
+        [
+          54.011899,
+          18.829529
+        ],
+        [
+          54.01267,
+          18.830238
+        ],
+        [
+          54.013441,
+          18.830948
+        ],
+        [
+          54.013454,
+          18.83167
+        ],
+        [
+          54.014225,
+          18.83238
+        ],
+        [
+          54.014997,
+          18.83309
+        ],
+        [
+          54.015768,
+          18.833799
+        ],
+        [
+          54.016526,
+          18.833787
+        ],
+        [
+          54.017271,
+          18.833053
+        ],
+        [
+          54.01803,
+          18.833041
+        ],
+        [
+          54.018775,
+          18.832306
+        ],
+        [
+          54.019533,
+          18.832294
+        ],
+        [
+          54.020292,
+          18.832282
+        ]
+      ],
+      "length_km": 3.617,
+      "sinuosity": 1.9827,
+      "width_m": 182.2,
+      "aspect": 21.29,
+      "rms_perp_dev_m": 402.6,
+      "joint_abs_dB": 4.6,
+      "desc_signed_dB": -5.06,
+      "asc_signed_dB": -4.2,
+      "d_vol": 0.5068,
+      "prom_1km_dB": 4.51,
+      "prom_2km_dB": 4.24,
+      "prom_1k_ok": true,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.739,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.54,
+      "coh_asc_med": 0.409,
+      "coh_mean": 0.474,
+      "coh_bg_desc": 0.681,
+      "coh_bg_asc": 0.562,
+      "ndvi_max_3yr": 0.1096,
+      "ndvi_p90_3yr": 0.1155,
+      "mean_slope_deg": 0.58,
+      "mean_tpi_500m": -0.28,
+      "g2_strict_ok": true,
+      "g25_ok": true,
+      "g25_status": "ABSTAIN_LOW_VALID_COVERAGE",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 7.19,
+      "mc_ok": true,
+      "pre_g4_strict_1k": true,
+      "pre_g4_wide_2k": true,
+      "chip_path": "/home/sandbox/workspace/round18_thin_sand/chips_multiscale/A3_Shisr_Dhofar_Apron/A3_Shisr_Dhofar_Apron-MS-DARK-C178_gate4_6panel.png"
+    },
+    {
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C215",
+      "polarity": "DARK",
+      "lon": 54.03303,
+      "lat": 18.82341,
+      "polyline_lonlat": [
+        [
+          54.033182,
+          18.832072
+        ],
+        [
+          54.033169,
+          18.83135
+        ],
+        [
+          54.032398,
+          18.83064
+        ],
+        [
+          54.032385,
+          18.829918
+        ],
+        [
+          54.031614,
+          18.829209
+        ],
+        [
+          54.031601,
+          18.828487
+        ],
+        [
+          54.032346,
+          18.827752
+        ],
+        [
+          54.032333,
+          18.82703
+        ],
+        [
+          54.03232,
+          18.826308
+        ],
+        [
+          54.032307,
+          18.825586
+        ],
+        [
+          54.033053,
+          18.824852
+        ],
+        [
+          54.033798,
+          18.824118
+        ],
+        [
+          54.033785,
+          18.823396
+        ],
+        [
+          54.03453,
+          18.822661
+        ],
+        [
+          54.033759,
+          18.821952
+        ],
+        [
+          54.033001,
+          18.821964
+        ],
+        [
+          54.032243,
+          18.821976
+        ],
+        [
+          54.031484,
+          18.821989
+        ],
+        [
+          54.030726,
+          18.822001
+        ],
+        [
+          54.029955,
+          18.821291
+        ],
+        [
+          54.029184,
+          18.820582
+        ],
+        [
+          54.028413,
+          18.819872
+        ],
+        [
+          54.027641,
+          18.819162
+        ],
+        [
+          54.027628,
+          18.81844
+        ],
+        [
+          54.028374,
+          18.817706
+        ],
+        [
+          54.029119,
+          18.816972
+        ],
+        [
+          54.029877,
+          18.816959
+        ]
+      ],
+      "length_km": 2.511,
+      "sinuosity": 1.4681,
+      "width_m": 178.2,
+      "aspect": 13.68,
+      "rms_perp_dev_m": 156.5,
+      "joint_abs_dB": 4.04,
+      "desc_signed_dB": -4.3,
+      "asc_signed_dB": -3.83,
+      "d_vol": 0.4094,
+      "prom_1km_dB": 1.54,
+      "prom_2km_dB": 3.28,
+      "prom_1k_ok": false,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.761,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.639,
+      "coh_asc_med": 0.577,
+      "coh_mean": 0.608,
+      "coh_bg_desc": 0.681,
+      "coh_bg_asc": 0.562,
+      "ndvi_max_3yr": 0.099,
+      "ndvi_p90_3yr": 0.1021,
+      "mean_slope_deg": 0.42,
+      "mean_tpi_500m": -1.53,
+      "g2_strict_ok": true,
+      "g25_ok": true,
+      "g25_status": "ABSTAIN_LOW_VALID_COVERAGE",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 5.25,
+      "mc_ok": true,
+      "pre_g4_strict_1k": false,
+      "pre_g4_wide_2k": true,
+      "chip_path": "/home/sandbox/workspace/round18_thin_sand/chips_multiscale/A3_Shisr_Dhofar_Apron/A3_Shisr_Dhofar_Apron-MS-DARK-C215_gate4_6panel.png"
+    },
+    {
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C323",
+      "polarity": "DARK",
+      "lon": 54.05086,
+      "lat": 18.80289,
+      "polyline_lonlat": [
+        [
+          54.042559,
+          18.805197
+        ],
+        [
+          54.043304,
+          18.804463
+        ],
+        [
+          54.044049,
+          18.803728
+        ],
+        [
+          54.044807,
+          18.803716
+        ],
+        [
+          54.045565,
+          18.803704
+        ],
+        [
+          54.046323,
+          18.803691
+        ],
+        [
+          54.047081,
+          18.803679
+        ],
+        [
+          54.04784,
+          18.803666
+        ],
+        [
+          54.048598,
+          18.803654
+        ],
+        [
+          54.049343,
+          18.80292
+        ],
+        [
+          54.050088,
+          18.802185
+        ],
+        [
+          54.050833,
+          18.801451
+        ],
+        [
+          54.051591,
+          18.801438
+        ],
+        [
+          54.052362,
+          18.802148
+        ],
+        [
+          54.05312,
+          18.802136
+        ],
+        [
+          54.053879,
+          18.802123
+        ],
+        [
+          54.05465,
+          18.802833
+        ],
+        [
+          54.055421,
+          18.803542
+        ],
+        [
+          54.056179,
+          18.80353
+        ],
+        [
+          54.056924,
+          18.802796
+        ],
+        [
+          54.057682,
+          18.802783
+        ],
+        [
+          54.05844,
+          18.802771
+        ],
+        [
+          54.059185,
+          18.802036
+        ]
+      ],
+      "length_km": 2.091,
+      "sinuosity": 1.1691,
+      "width_m": 177.2,
+      "aspect": 11.39,
+      "rms_perp_dev_m": 80.3,
+      "joint_abs_dB": 4.23,
+      "desc_signed_dB": -4.53,
+      "asc_signed_dB": -3.89,
+      "d_vol": 0.4063,
+      "prom_1km_dB": 0.44,
+      "prom_2km_dB": 4.5,
+      "prom_1k_ok": false,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.909,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.633,
+      "coh_asc_med": 0.577,
+      "coh_mean": 0.605,
+      "coh_bg_desc": 0.681,
+      "coh_bg_asc": 0.562,
+      "ndvi_max_3yr": 0.1044,
+      "ndvi_p90_3yr": 0.1081,
+      "mean_slope_deg": 0.47,
+      "mean_tpi_500m": -0.66,
+      "g2_strict_ok": true,
+      "g25_ok": true,
+      "g25_status": "ABSTAIN_LOW_VALID_COVERAGE",
+      "g3_ok": true,
+      "mc_p": 0.002997002997002997,
+      "mc_z": 5.32,
+      "mc_ok": false,
+      "pre_g4_strict_1k": false,
+      "pre_g4_wide_2k": false,
+      "chip_path": null
+    },
+    {
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C909",
+      "polarity": "DARK",
+      "lon": 54.02856,
+      "lat": 18.61548,
+      "polyline_lonlat": [
+        [
+          54.021796,
+          18.618476
+        ],
+        [
+          54.022566,
+          18.619186
+        ],
+        [
+          54.023323,
+          18.619174
+        ],
+        [
+          54.02408,
+          18.619162
+        ],
+        [
+          54.024838,
+          18.61915
+        ],
+        [
+          54.025595,
+          18.619137
+        ],
+        [
+          54.02634,
+          18.618403
+        ],
+        [
+          54.026327,
+          18.617681
+        ],
+        [
+          54.027071,
+          18.616947
+        ],
+        [
+          54.027816,
+          18.616213
+        ],
+        [
+          54.028573,
+          18.616201
+        ],
+        [
+          54.029318,
+          18.615466
+        ],
+        [
+          54.030062,
+          18.614732
+        ],
+        [
+          54.030049,
+          18.61401
+        ],
+        [
+          54.030794,
+          18.613276
+        ],
+        [
+          54.031538,
+          18.612542
+        ],
+        [
+          54.032296,
+          18.612529
+        ],
+        [
+          54.03304,
+          18.611795
+        ],
+        [
+          54.033798,
+          18.611783
+        ],
+        [
+          54.034555,
+          18.611771
+        ],
+        [
+          54.035312,
+          18.611759
+        ],
+        [
+          54.036069,
+          18.611746
+        ],
+        [
+          54.036827,
+          18.611734
+        ]
+      ],
+      "length_km": 2.058,
+      "sinuosity": 1.1731,
+      "width_m": 168.6,
+      "aspect": 16.97,
+      "rms_perp_dev_m": 77.1,
+      "joint_abs_dB": 4.05,
+      "desc_signed_dB": -4.28,
+      "asc_signed_dB": -3.84,
+      "d_vol": 0.4219,
+      "prom_1km_dB": 4.1,
+      "prom_2km_dB": 1.75,
+      "prom_1k_ok": true,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.879,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.654,
+      "coh_asc_med": 0.555,
+      "coh_mean": 0.604,
+      "coh_bg_desc": 0.681,
+      "coh_bg_asc": 0.562,
+      "ndvi_max_3yr": 0.1113,
+      "ndvi_p90_3yr": 0.1138,
+      "mean_slope_deg": 0.24,
+      "mean_tpi_500m": -0.94,
+      "g2_strict_ok": true,
+      "g25_ok": true,
+      "g25_status": "SOFT_FLAG_CLEARED_BY_CREST_CROSSING",
+      "g3_ok": true,
+      "mc_p": 0.003996003996003996,
+      "mc_z": 4.97,
+      "mc_ok": false,
+      "pre_g4_strict_1k": false,
+      "pre_g4_wide_2k": false,
+      "chip_path": null
+    },
+    {
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C967",
+      "polarity": "DARK",
+      "lon": 53.96482,
+      "lat": 18.60927,
+      "polyline_lonlat": [
+        [
+          53.97469,
+          18.61056
+        ],
+        [
+          53.974677,
+          18.609838
+        ],
+        [
+          53.974665,
+          18.609116
+        ],
+        [
+          53.973895,
+          18.608406
+        ],
+        [
+          53.973137,
+          18.608418
+        ],
+        [
+          53.972368,
+          18.607708
+        ],
+        [
+          53.97161,
+          18.60772
+        ],
+        [
+          53.970853,
+          18.607732
+        ],
+        [
+          53.970096,
+          18.607744
+        ],
+        [
+          53.969338,
+          18.607756
+        ],
+        [
+          53.968581,
+          18.607768
+        ],
+        [
+          53.967824,
+          18.60778
+        ],
+        [
+          53.967079,
+          18.608514
+        ],
+        [
+          53.966322,
+          18.608526
+        ],
+        [
+          53.965564,
+          18.608537
+        ],
+        [
+          53.964807,
+          18.608549
+        ],
+        [
+          53.96405,
+          18.608561
+        ],
+        [
+          53.963292,
+          18.608573
+        ],
+        [
+          53.962535,
+          18.608585
+        ],
+        [
+          53.961778,
+          18.608597
+        ],
+        [
+          53.96102,
+          18.608609
+        ],
+        [
+          53.960276,
+          18.609343
+        ],
+        [
+          53.959518,
+          18.609355
+        ],
+        [
+          53.958761,
+          18.609367
+        ],
+        [
+          53.958016,
+          18.610101
+        ],
+        [
+          53.957259,
+          18.610113
+        ],
+        [
+          53.956501,
+          18.610125
+        ],
+        [
+          53.955744,
+          18.610137
+        ],
+        [
+          53.954987,
+          18.610148
+        ]
+      ],
+      "length_km": 2.406,
+      "sinuosity": 1.1557,
+      "width_m": 160.0,
+      "aspect": 21.03,
+      "rms_perp_dev_m": 84.6,
+      "joint_abs_dB": 4.02,
+      "desc_signed_dB": -4.35,
+      "asc_signed_dB": -3.74,
+      "d_vol": 0.4471,
+      "prom_1km_dB": 3.3,
+      "prom_2km_dB": 3.78,
+      "prom_1k_ok": true,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.714,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.657,
+      "coh_asc_med": 0.539,
+      "coh_mean": 0.598,
+      "coh_bg_desc": 0.681,
+      "coh_bg_asc": 0.562,
+      "ndvi_max_3yr": 0.1063,
+      "ndvi_p90_3yr": 0.112,
+      "mean_slope_deg": 0.21,
+      "mean_tpi_500m": -0.94,
+      "g2_strict_ok": true,
+      "g25_ok": true,
+      "g25_status": "SOFT_FLAG_UNRESOLVED_KEEP_FOR_REVIEW",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 5.66,
+      "mc_ok": true,
+      "pre_g4_strict_1k": true,
+      "pre_g4_wide_2k": true,
+      "chip_path": "/home/sandbox/workspace/round18_thin_sand/chips_multiscale/A3_Shisr_Dhofar_Apron/A3_Shisr_Dhofar_Apron-MS-DARK-C967_gate4_6panel.png"
+    },
+    {
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1029",
+      "polarity": "DARK",
+      "lon": 53.93653,
+      "lat": 18.59382,
+      "polyline_lonlat": [
+        [
+          53.926804,
+          18.601199
+        ],
+        [
+          53.927549,
+          18.600465
+        ],
+        [
+          53.927537,
+          18.599743
+        ],
+        [
+          53.927525,
+          18.599021
+        ],
+        [
+          53.92827,
+          18.598287
+        ],
+        [
+          53.928257,
+          18.597565
+        ],
+        [
+          53.929002,
+          18.596831
+        ],
+        [
+          53.929747,
+          18.596097
+        ],
+        [
+          53.930504,
+          18.596086
+        ],
+        [
+          53.931249,
+          18.595352
+        ],
+        [
+          53.931994,
+          18.594618
+        ],
+        [
+          53.932739,
+          18.593884
+        ],
+        [
+          53.933484,
+          18.59315
+        ],
+        [
+          53.934241,
+          18.593138
+        ],
+        [
+          53.934999,
+          18.593126
+        ],
+        [
+          53.935744,
+          18.592393
+        ],
+        [
+          53.936501,
+          18.592381
+        ],
+        [
+          53.937246,
+          18.591647
+        ],
+        [
+          53.937991,
+          18.590913
+        ],
+        [
+          53.938748,
+          18.590901
+        ],
+        [
+          53.939505,
+          18.590889
+        ],
+        [
+          53.940275,
+          18.5916
+        ],
+        [
+          53.941032,
+          18.591588
+        ],
+        [
+          53.941777,
+          18.590854
+        ],
+        [
+          53.942534,
+          18.590842
+        ],
+        [
+          53.943291,
+          18.59083
+        ],
+        [
+          53.944061,
+          18.59154
+        ],
+        [
+          53.944818,
+          18.591529
+        ],
+        [
+          53.945588,
+          18.592239
+        ],
+        [
+          53.9456,
+          18.592961
+        ],
+        [
+          53.945613,
+          18.593683
+        ]
+      ],
+      "length_km": 2.897,
+      "sinuosity": 1.3449,
+      "width_m": 174.3,
+      "aspect": 19.87,
+      "rms_perp_dev_m": 172.9,
+      "joint_abs_dB": 4.43,
+      "desc_signed_dB": -4.94,
+      "asc_signed_dB": -4.0,
+      "d_vol": 0.4846,
+      "prom_1km_dB": 2.74,
+      "prom_2km_dB": 4.52,
+      "prom_1k_ok": true,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.784,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.605,
+      "coh_asc_med": 0.467,
+      "coh_mean": 0.536,
+      "coh_bg_desc": 0.681,
+      "coh_bg_asc": 0.562,
+      "ndvi_max_3yr": 0.1115,
+      "ndvi_p90_3yr": 0.1147,
+      "mean_slope_deg": 0.27,
+      "mean_tpi_500m": -0.76,
+      "g2_strict_ok": true,
+      "g25_ok": true,
+      "g25_status": "SOFT_FLAG_UNRESOLVED_KEEP_FOR_REVIEW",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 6.71,
+      "mc_ok": true,
+      "pre_g4_strict_1k": true,
+      "pre_g4_wide_2k": true,
+      "chip_path": "/home/sandbox/workspace/round18_thin_sand/chips_multiscale/A3_Shisr_Dhofar_Apron/A3_Shisr_Dhofar_Apron-MS-DARK-C1029_gate4_6panel.png"
+    },
+    {
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1245",
+      "polarity": "DARK",
+      "lon": 54.04731,
+      "lat": 18.56245,
+      "polyline_lonlat": [
+        [
+          54.042192,
+          18.572647
+        ],
+        [
+          54.042179,
+          18.571925
+        ],
+        [
+          54.041409,
+          18.571215
+        ],
+        [
+          54.040639,
+          18.570505
+        ],
+        [
+          54.040627,
+          18.569783
+        ],
+        [
+          54.040614,
+          18.569061
+        ],
+        [
+          54.040601,
+          18.568339
+        ],
+        [
+          54.040588,
+          18.567617
+        ],
+        [
+          54.040575,
+          18.566895
+        ],
+        [
+          54.04132,
+          18.566161
+        ],
+        [
+          54.041307,
+          18.565439
+        ],
+        [
+          54.041294,
+          18.564717
+        ],
+        [
+          54.042038,
+          18.563983
+        ],
+        [
+          54.042025,
+          18.563261
+        ],
+        [
+          54.04277,
+          18.562527
+        ],
+        [
+          54.043514,
+          18.561792
+        ],
+        [
+          54.044271,
+          18.56178
+        ],
+        [
+          54.045015,
+          18.561046
+        ],
+        [
+          54.045759,
+          18.560312
+        ],
+        [
+          54.046517,
+          18.560299
+        ],
+        [
+          54.047261,
+          18.559565
+        ],
+        [
+          54.048018,
+          18.559553
+        ],
+        [
+          54.048775,
+          18.559541
+        ],
+        [
+          54.049532,
+          18.559528
+        ],
+        [
+          54.050302,
+          18.560238
+        ],
+        [
+          54.051059,
+          18.560226
+        ],
+        [
+          54.051803,
+          18.559492
+        ],
+        [
+          54.052547,
+          18.558757
+        ],
+        [
+          54.053291,
+          18.558023
+        ],
+        [
+          54.054048,
+          18.558011
+        ],
+        [
+          54.054805,
+          18.557999
+        ],
+        [
+          54.055562,
+          18.557986
+        ],
+        [
+          54.056307,
+          18.557252
+        ],
+        [
+          54.057064,
+          18.55724
+        ],
+        [
+          54.057821,
+          18.557227
+        ],
+        [
+          54.058591,
+          18.557937
+        ],
+        [
+          54.059348,
+          18.557925
+        ]
+      ],
+      "length_km": 3.377,
+      "sinuosity": 1.385,
+      "width_m": 173.9,
+      "aspect": 23.14,
+      "rms_perp_dev_m": 233.5,
+      "joint_abs_dB": 4.02,
+      "desc_signed_dB": -4.21,
+      "asc_signed_dB": -3.76,
+      "d_vol": 0.4361,
+      "prom_1km_dB": 3.79,
+      "prom_2km_dB": 2.79,
+      "prom_1k_ok": true,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.917,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.603,
+      "coh_asc_med": 0.524,
+      "coh_mean": 0.563,
+      "coh_bg_desc": 0.681,
+      "coh_bg_asc": 0.562,
+      "ndvi_max_3yr": 0.1125,
+      "ndvi_p90_3yr": 0.1161,
+      "mean_slope_deg": 0.32,
+      "mean_tpi_500m": -0.78,
+      "g2_strict_ok": true,
+      "g25_ok": true,
+      "g25_status": "ABSTAIN_LOW_VALID_COVERAGE",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 5.81,
+      "mc_ok": true,
+      "pre_g4_strict_1k": true,
+      "pre_g4_wide_2k": true,
+      "chip_path": "/home/sandbox/workspace/round18_thin_sand/chips_multiscale/A3_Shisr_Dhofar_Apron/A3_Shisr_Dhofar_Apron-MS-DARK-C1245_gate4_6panel.png"
+    },
+    {
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1525",
+      "polarity": "DARK",
+      "lon": 53.91472,
+      "lat": 18.51399,
+      "polyline_lonlat": [
+        [
+          53.895915,
+          18.521501
+        ],
+        [
+          53.89666,
+          18.520767
+        ],
+        [
+          53.896648,
+          18.520045
+        ],
+        [
+          53.897393,
+          18.519311
+        ],
+        [
+          53.898137,
+          18.518578
+        ],
+        [
+          53.898882,
+          18.517844
+        ],
+        [
+          53.899627,
+          18.51711
+        ],
+        [
+          53.900384,
+          18.517098
+        ],
+        [
+          53.901141,
+          18.517087
+        ],
+        [
+          53.901898,
+          18.517075
+        ],
+        [
+          53.902655,
+          18.517064
+        ],
+        [
+          53.903412,
+          18.517052
+        ],
+        [
+          53.904169,
+          18.51704
+        ],
+        [
+          53.904926,
+          18.517029
+        ],
+        [
+          53.905695,
+          18.517739
+        ],
+        [
+          53.906452,
+          18.517728
+        ],
+        [
+          53.907209,
+          18.517716
+        ],
+        [
+          53.907966,
+          18.517704
+        ],
+        [
+          53.90871,
+          18.51697
+        ],
+        [
+          53.909467,
+          18.516959
+        ],
+        [
+          53.910212,
+          18.516225
+        ],
+        [
+          53.910969,
+          18.516213
+        ],
+        [
+          53.911726,
+          18.516202
+        ],
+        [
+          53.912483,
+          18.51619
+        ],
+        [
+          53.913228,
+          18.515456
+        ],
+        [
+          53.913972,
+          18.514722
+        ],
+        [
+          53.914729,
+          18.514711
+        ],
+        [
+          53.915486,
+          18.514699
+        ],
+        [
+          53.916243,
+          18.514687
+        ],
+        [
+          53.916988,
+          18.513954
+        ],
+        [
+          53.917745,
+          18.513942
+        ],
+        [
+          53.918502,
+          18.51393
+        ],
+        [
+          53.919259,
+          18.513919
+        ],
+        [
+          53.920016,
+          18.513907
+        ],
+        [
+          53.92076,
+          18.513173
+        ],
+        [
+          53.921505,
+          18.512439
+        ],
+        [
+          53.92225,
+          18.511705
+        ],
+        [
+          53.923007,
+          18.511694
+        ],
+        [
+          53.923751,
+          18.51096
+        ],
+        [
+          53.924508,
+          18.510948
+        ],
+        [
+          53.925253,
+          18.510214
+        ],
+        [
+          53.92601,
+          18.510203
+        ],
+        [
+          53.926754,
+          18.509469
+        ],
+        [
+          53.927511,
+          18.509457
+        ],
+        [
+          53.928256,
+          18.508723
+        ],
+        [
+          53.928243,
+          18.508001
+        ],
+        [
+          53.927474,
+          18.507291
+        ],
+        [
+          53.927462,
+          18.506569
+        ],
+        [
+          53.92745,
+          18.505847
+        ],
+        [
+          53.928194,
+          18.505113
+        ],
+        [
+          53.928939,
+          18.504379
+        ]
+      ],
+      "length_km": 4.696,
+      "sinuosity": 1.1823,
+      "width_m": 162.1,
+      "aspect": 33.78,
+      "rms_perp_dev_m": 153.9,
+      "joint_abs_dB": 4.04,
+      "desc_signed_dB": -4.54,
+      "asc_signed_dB": -3.61,
+      "d_vol": 0.5007,
+      "prom_1km_dB": 2.79,
+      "prom_2km_dB": 2.99,
+      "prom_1k_ok": true,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.774,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.572,
+      "coh_asc_med": 0.422,
+      "coh_mean": 0.497,
+      "coh_bg_desc": 0.681,
+      "coh_bg_asc": 0.562,
+      "ndvi_max_3yr": 0.1075,
+      "ndvi_p90_3yr": 0.1102,
+      "mean_slope_deg": 0.29,
+      "mean_tpi_500m": -0.6,
+      "g2_strict_ok": true,
+      "g25_ok": true,
+      "g25_status": "ABSTAIN_LOW_VALID_COVERAGE",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 6.56,
+      "mc_ok": true,
+      "pre_g4_strict_1k": true,
+      "pre_g4_wide_2k": true,
+      "chip_path": "/home/sandbox/workspace/round18_thin_sand/chips_multiscale/A3_Shisr_Dhofar_Apron/A3_Shisr_Dhofar_Apron-MS-DARK-C1525_gate4_6panel.png"
+    },
+    {
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1560",
+      "polarity": "DARK",
+      "lon": 53.90477,
+      "lat": 18.50764,
+      "polyline_lonlat": [
+        [
+          53.898809,
+          18.513511
+        ],
+        [
+          53.899554,
+          18.512777
+        ],
+        [
+          53.899542,
+          18.512055
+        ],
+        [
+          53.900286,
+          18.511322
+        ],
+        [
+          53.901031,
+          18.510588
+        ],
+        [
+          53.901019,
+          18.509866
+        ],
+        [
+          53.901764,
+          18.509132
+        ],
+        [
+          53.901752,
+          18.50841
+        ],
+        [
+          53.902496,
+          18.507676
+        ],
+        [
+          53.903241,
+          18.506942
+        ],
+        [
+          53.90401,
+          18.507653
+        ],
+        [
+          53.904779,
+          18.508363
+        ],
+        [
+          53.905524,
+          18.50763
+        ],
+        [
+          53.906269,
+          18.506896
+        ],
+        [
+          53.907013,
+          18.506162
+        ],
+        [
+          53.90777,
+          18.50615
+        ],
+        [
+          53.908515,
+          18.505417
+        ],
+        [
+          53.90926,
+          18.504683
+        ],
+        [
+          53.909248,
+          18.503961
+        ],
+        [
+          53.909992,
+          18.503227
+        ],
+        [
+          53.90998,
+          18.502505
+        ],
+        [
+          53.910725,
+          18.501771
+        ],
+        [
+          53.910712,
+          18.501049
+        ]
+      ],
+      "length_km": 2.257,
+      "sinuosity": 1.2085,
+      "width_m": 165.8,
+      "aspect": 19.41,
+      "rms_perp_dev_m": 79.3,
+      "joint_abs_dB": 3.71,
+      "desc_signed_dB": -4.22,
+      "asc_signed_dB": -3.28,
+      "d_vol": 0.4941,
+      "prom_1km_dB": 1.6,
+      "prom_2km_dB": 2.96,
+      "prom_1k_ok": false,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.77,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.583,
+      "coh_asc_med": 0.396,
+      "coh_mean": 0.49,
+      "coh_bg_desc": 0.681,
+      "coh_bg_asc": 0.562,
+      "ndvi_max_3yr": 0.1068,
+      "ndvi_p90_3yr": 0.1076,
+      "mean_slope_deg": 0.25,
+      "mean_tpi_500m": -0.45,
+      "g2_strict_ok": true,
+      "g25_ok": true,
+      "g25_status": "ABSTAIN_LOW_VALID_COVERAGE",
+      "g3_ok": true,
+      "mc_p": 0.003996003996003996,
+      "mc_z": 4.77,
+      "mc_ok": false,
+      "pre_g4_strict_1k": false,
+      "pre_g4_wide_2k": false,
+      "chip_path": null
+    },
+    {
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1566",
+      "polarity": "DARK",
+      "lon": 53.97289,
+      "lat": 18.50658,
+      "polyline_lonlat": [
+        [
+          53.966088,
+          18.507411
+        ],
+        [
+          53.966857,
+          18.508121
+        ],
+        [
+          53.967626,
+          18.508832
+        ],
+        [
+          53.968396,
+          18.509542
+        ],
+        [
+          53.969165,
+          18.510252
+        ],
+        [
+          53.969935,
+          18.510962
+        ],
+        [
+          53.970691,
+          18.51095
+        ],
+        [
+          53.971448,
+          18.510938
+        ],
+        [
+          53.972193,
+          18.510204
+        ],
+        [
+          53.972937,
+          18.50947
+        ],
+        [
+          53.973682,
+          18.508736
+        ],
+        [
+          53.974426,
+          18.508002
+        ],
+        [
+          53.97517,
+          18.507268
+        ],
+        [
+          53.975158,
+          18.506546
+        ],
+        [
+          53.975145,
+          18.505824
+        ],
+        [
+          53.974376,
+          18.505114
+        ],
+        [
+          53.973607,
+          18.504404
+        ],
+        [
+          53.972837,
+          18.503694
+        ],
+        [
+          53.972068,
+          18.502984
+        ],
+        [
+          53.972056,
+          18.502262
+        ],
+        [
+          53.971286,
+          18.501551
+        ],
+        [
+          53.970517,
+          18.500841
+        ]
+      ],
+      "length_km": 2.21,
+      "sinuosity": 2.5542,
+      "width_m": 164.3,
+      "aspect": 13.88,
+      "rms_perp_dev_m": 261.4,
+      "joint_abs_dB": 4.02,
+      "desc_signed_dB": -4.55,
+      "asc_signed_dB": -3.58,
+      "d_vol": 0.4762,
+      "prom_1km_dB": 2.66,
+      "prom_2km_dB": 3.71,
+      "prom_1k_ok": true,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.826,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.579,
+      "coh_asc_med": 0.449,
+      "coh_mean": 0.514,
+      "coh_bg_desc": 0.681,
+      "coh_bg_asc": 0.562,
+      "ndvi_max_3yr": 0.1126,
+      "ndvi_p90_3yr": 0.1154,
+      "mean_slope_deg": 0.21,
+      "mean_tpi_500m": -0.49,
+      "g2_strict_ok": true,
+      "g25_ok": true,
+      "g25_status": "ABSTAIN_LOW_VALID_COVERAGE",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 5.86,
+      "mc_ok": true,
+      "pre_g4_strict_1k": true,
+      "pre_g4_wide_2k": true,
+      "chip_path": "/home/sandbox/workspace/round18_thin_sand/chips_multiscale/A3_Shisr_Dhofar_Apron/A3_Shisr_Dhofar_Apron-MS-DARK-C1566_gate4_6panel.png"
+    },
+    {
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1637",
+      "polarity": "DARK",
+      "lon": 53.91883,
+      "lat": 18.48864,
+      "polyline_lonlat": [
+        [
+          53.912934,
+          18.498126
+        ],
+        [
+          53.912922,
+          18.497403
+        ],
+        [
+          53.91291,
+          18.496681
+        ],
+        [
+          53.912898,
+          18.495959
+        ],
+        [
+          53.912885,
+          18.495237
+        ],
+        [
+          53.912873,
+          18.494515
+        ],
+        [
+          53.912861,
+          18.493793
+        ],
+        [
+          53.912849,
+          18.493071
+        ],
+        [
+          53.91208,
+          18.49236
+        ],
+        [
+          53.912824,
+          18.491627
+        ],
+        [
+          53.913569,
+          18.490893
+        ],
+        [
+          53.914314,
+          18.490159
+        ],
+        [
+          53.91507,
+          18.490147
+        ],
+        [
+          53.915815,
+          18.489414
+        ],
+        [
+          53.91656,
+          18.48868
+        ],
+        [
+          53.917316,
+          18.488668
+        ],
+        [
+          53.918073,
+          18.488656
+        ],
+        [
+          53.91883,
+          18.488645
+        ],
+        [
+          53.919575,
+          18.487911
+        ],
+        [
+          53.920319,
+          18.487177
+        ],
+        [
+          53.921064,
+          18.486443
+        ],
+        [
+          53.921808,
+          18.48571
+        ],
+        [
+          53.922553,
+          18.484976
+        ],
+        [
+          53.923297,
+          18.484242
+        ],
+        [
+          53.924042,
+          18.483508
+        ],
+        [
+          53.924787,
+          18.482774
+        ],
+        [
+          53.925543,
+          18.482763
+        ],
+        [
+          53.926288,
+          18.482029
+        ],
+        [
+          53.927032,
+          18.481295
+        ],
+        [
+          53.927777,
+          18.480561
+        ],
+        [
+          53.928521,
+          18.479827
+        ],
+        [
+          53.929266,
+          18.479094
+        ],
+        [
+          53.930023,
+          18.479082
+        ],
+        [
+          53.930779,
+          18.47907
+        ]
+      ],
+      "length_km": 3.27,
+      "sinuosity": 1.1551,
+      "width_m": 165.0,
+      "aspect": 22.88,
+      "rms_perp_dev_m": 125.1,
+      "joint_abs_dB": 3.84,
+      "desc_signed_dB": -4.32,
+      "asc_signed_dB": -3.43,
+      "d_vol": 0.5059,
+      "prom_1km_dB": 3.28,
+      "prom_2km_dB": 2.27,
+      "prom_1k_ok": true,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.519,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.552,
+      "coh_asc_med": 0.424,
+      "coh_mean": 0.488,
+      "coh_bg_desc": 0.681,
+      "coh_bg_asc": 0.562,
+      "ndvi_max_3yr": 0.1069,
+      "ndvi_p90_3yr": 0.1083,
+      "mean_slope_deg": 0.28,
+      "mean_tpi_500m": -0.8,
+      "g2_strict_ok": true,
+      "g25_ok": true,
+      "g25_status": "ABSTAIN_LOW_VALID_COVERAGE",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 5.73,
+      "mc_ok": true,
+      "pre_g4_strict_1k": true,
+      "pre_g4_wide_2k": true,
+      "chip_path": "/home/sandbox/workspace/round18_thin_sand/chips_multiscale/A3_Shisr_Dhofar_Apron/A3_Shisr_Dhofar_Apron-MS-DARK-C1637_gate4_6panel.png"
+    },
+    {
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1719",
+      "polarity": "DARK",
+      "lon": 53.91935,
+      "lat": 18.47491,
+      "polyline_lonlat": [
+        [
+          53.924652,
+          18.474831
+        ],
+        [
+          53.925421,
+          18.475542
+        ],
+        [
+          53.925433,
+          18.476264
+        ],
+        [
+          53.924688,
+          18.476998
+        ],
+        [
+          53.923932,
+          18.477009
+        ],
+        [
+          53.923187,
+          18.477743
+        ],
+        [
+          53.92243,
+          18.477755
+        ],
+        [
+          53.921686,
+          18.478488
+        ],
+        [
+          53.920929,
+          18.4785
+        ],
+        [
+          53.920172,
+          18.478512
+        ],
+        [
+          53.919403,
+          18.477801
+        ],
+        [
+          53.918634,
+          18.477091
+        ],
+        [
+          53.917865,
+          18.476381
+        ],
+        [
+          53.917096,
+          18.47567
+        ],
+        [
+          53.917084,
+          18.474948
+        ],
+        [
+          53.916315,
+          18.474238
+        ],
+        [
+          53.91706,
+          18.473504
+        ],
+        [
+          53.917047,
+          18.472782
+        ],
+        [
+          53.917792,
+          18.472048
+        ],
+        [
+          53.91778,
+          18.471326
+        ],
+        [
+          53.917768,
+          18.470604
+        ],
+        [
+          53.917755,
+          18.469882
+        ],
+        [
+          53.917743,
+          18.469159
+        ],
+        [
+          53.916974,
+          18.468449
+        ],
+        [
+          53.916962,
+          18.467727
+        ],
+        [
+          53.91695,
+          18.467005
+        ],
+        [
+          53.916937,
+          18.466283
+        ]
+      ],
+      "length_km": 2.478,
+      "sinuosity": 1.9827,
+      "width_m": 166.9,
+      "aspect": 18.1,
+      "rms_perp_dev_m": 227.0,
+      "joint_abs_dB": 3.9,
+      "desc_signed_dB": -4.33,
+      "asc_signed_dB": -3.53,
+      "d_vol": 0.5113,
+      "prom_1km_dB": 1.87,
+      "prom_2km_dB": 4.05,
+      "prom_1k_ok": false,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.897,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.546,
+      "coh_asc_med": 0.382,
+      "coh_mean": 0.464,
+      "coh_bg_desc": 0.681,
+      "coh_bg_asc": 0.562,
+      "ndvi_max_3yr": 0.109,
+      "ndvi_p90_3yr": 0.1126,
+      "mean_slope_deg": 0.31,
+      "mean_tpi_500m": -0.74,
+      "g2_strict_ok": true,
+      "g25_ok": true,
+      "g25_status": "ABSTAIN_LOW_VALID_COVERAGE",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 5.34,
+      "mc_ok": true,
+      "pre_g4_strict_1k": false,
+      "pre_g4_wide_2k": true,
+      "chip_path": "/home/sandbox/workspace/round18_thin_sand/chips_multiscale/A3_Shisr_Dhofar_Apron/A3_Shisr_Dhofar_Apron-MS-DARK-C1719_gate4_6panel.png"
+    },
+    {
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-BRIGHT-C200",
+      "polarity": "BRIGHT",
+      "lon": 54.07401,
+      "lat": 18.8249,
+      "polyline_lonlat": [
+        [
+          54.076495,
+          18.836417
+        ],
+        [
+          54.07724,
+          18.835683
+        ],
+        [
+          54.077985,
+          18.834948
+        ],
+        [
+          54.077972,
+          18.834226
+        ],
+        [
+          54.077959,
+          18.833504
+        ],
+        [
+          54.077945,
+          18.832782
+        ],
+        [
+          54.077174,
+          18.832073
+        ],
+        [
+          54.077161,
+          18.831351
+        ],
+        [
+          54.077148,
+          18.830629
+        ],
+        [
+          54.076376,
+          18.829919
+        ],
+        [
+          54.075605,
+          18.82921
+        ],
+        [
+          54.075592,
+          18.828488
+        ],
+        [
+          54.07482,
+          18.827778
+        ],
+        [
+          54.074049,
+          18.827069
+        ],
+        [
+          54.074036,
+          18.826347
+        ],
+        [
+          54.073265,
+          18.825637
+        ],
+        [
+          54.073251,
+          18.824915
+        ],
+        [
+          54.07248,
+          18.824206
+        ],
+        [
+          54.072467,
+          18.823484
+        ],
+        [
+          54.072454,
+          18.822762
+        ],
+        [
+          54.072441,
+          18.82204
+        ],
+        [
+          54.072428,
+          18.821318
+        ],
+        [
+          54.072414,
+          18.820596
+        ],
+        [
+          54.072401,
+          18.819874
+        ],
+        [
+          54.07163,
+          18.819165
+        ],
+        [
+          54.070859,
+          18.818455
+        ],
+        [
+          54.070087,
+          18.817746
+        ],
+        [
+          54.069316,
+          18.817036
+        ],
+        [
+          54.068558,
+          18.817049
+        ],
+        [
+          54.0678,
+          18.817061
+        ],
+        [
+          54.067042,
+          18.817074
+        ]
+      ],
+      "length_km": 2.831,
+      "sinuosity": 1.1976,
+      "width_m": 164.3,
+      "aspect": 18.15,
+      "rms_perp_dev_m": 90.8,
+      "joint_abs_dB": 3.64,
+      "desc_signed_dB": 4.05,
+      "asc_signed_dB": 3.31,
+      "d_vol": 0.2087,
+      "prom_1km_dB": 2.41,
+      "prom_2km_dB": 2.06,
+      "prom_1k_ok": false,
+      "prom_best_ok": false,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.711,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.926,
+      "coh_asc_med": 0.9,
+      "coh_mean": 0.913,
+      "coh_bg_desc": 0.681,
+      "coh_bg_asc": 0.562,
+      "ndvi_max_3yr": 0.1014,
+      "ndvi_p90_3yr": 0.107,
+      "mean_slope_deg": 1.01,
+      "mean_tpi_500m": 1.55,
+      "g2_strict_ok": true,
+      "g25_ok": true,
+      "g25_status": "ABSTAIN_LOW_VALID_COVERAGE",
+      "g3_ok": true,
+      "mc_p": 0.001998001998001998,
+      "mc_z": 4.53,
+      "mc_ok": false,
+      "pre_g4_strict_1k": false,
+      "pre_g4_wide_2k": false,
+      "chip_path": null
+    },
+    {
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-BRIGHT-C249",
+      "polarity": "BRIGHT",
+      "lon": 54.00786,
+      "lat": 18.81587,
+      "polyline_lonlat": [
+        [
+          54.011757,
+          18.821586
+        ],
+        [
+          54.010999,
+          18.821599
+        ],
+        [
+          54.010241,
+          18.821611
+        ],
+        [
+          54.00947,
+          18.820901
+        ],
+        [
+          54.008699,
+          18.820191
+        ],
+        [
+          54.007941,
+          18.820204
+        ],
+        [
+          54.007169,
+          18.819494
+        ],
+        [
+          54.007157,
+          18.818772
+        ],
+        [
+          54.007144,
+          18.81805
+        ],
+        [
+          54.006373,
+          18.81734
+        ],
+        [
+          54.00636,
+          18.816618
+        ],
+        [
+          54.006347,
+          18.815896
+        ],
+        [
+          54.006334,
+          18.815174
+        ],
+        [
+          54.006321,
+          18.814452
+        ],
+        [
+          54.006308,
+          18.81373
+        ],
+        [
+          54.006296,
+          18.813008
+        ],
+        [
+          54.006283,
+          18.812286
+        ],
+        [
+          54.007028,
+          18.811551
+        ],
+        [
+          54.007773,
+          18.810817
+        ],
+        [
+          54.008519,
+          18.810083
+        ],
+        [
+          54.009277,
+          18.810071
+        ],
+        [
+          54.010035,
+          18.810058
+        ],
+        [
+          54.010806,
+          18.810768
+        ],
+        [
+          54.010819,
+          18.81149
+        ],
+        [
+          54.010832,
+          18.812212
+        ],
+        [
+          54.010845,
+          18.812934
+        ]
+      ],
+      "length_km": 2.265,
+      "sinuosity": 2.3513,
+      "width_m": 164.6,
+      "aspect": 18.22,
+      "rms_perp_dev_m": 197.1,
+      "joint_abs_dB": 3.73,
+      "desc_signed_dB": 4.07,
+      "asc_signed_dB": 3.46,
+      "d_vol": 0.2215,
+      "prom_1km_dB": 2.79,
+      "prom_2km_dB": 1.8,
+      "prom_1k_ok": true,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.846,
+      "cross_orbit_sign": 0.966,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.913,
+      "coh_asc_med": 0.876,
+      "coh_mean": 0.895,
+      "coh_bg_desc": 0.681,
+      "coh_bg_asc": 0.562,
+      "ndvi_max_3yr": 0.1058,
+      "ndvi_p90_3yr": 0.1075,
+      "mean_slope_deg": 1.11,
+      "mean_tpi_500m": 1.42,
+      "g2_strict_ok": true,
+      "g25_ok": true,
+      "g25_status": "ABSTAIN_LOW_VALID_COVERAGE",
+      "g3_ok": true,
+      "mc_p": 0.006993006993006993,
+      "mc_z": 3.93,
+      "mc_ok": false,
+      "pre_g4_strict_1k": false,
+      "pre_g4_wide_2k": false,
+      "chip_path": null
+    },
+    {
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-BRIGHT-C324",
+      "polarity": "BRIGHT",
+      "lon": 54.07488,
+      "lat": 18.7895,
+      "polyline_lonlat": [
+        [
+          54.07653,
+          18.796696
+        ],
+        [
+          54.077275,
+          18.795961
+        ],
+        [
+          54.077262,
+          18.795239
+        ],
+        [
+          54.077249,
+          18.794517
+        ],
+        [
+          54.077235,
+          18.793795
+        ],
+        [
+          54.077222,
+          18.793073
+        ],
+        [
+          54.077209,
+          18.792351
+        ],
+        [
+          54.077196,
+          18.791629
+        ],
+        [
+          54.077183,
+          18.790907
+        ],
+        [
+          54.076412,
+          18.790198
+        ],
+        [
+          54.075654,
+          18.79021
+        ],
+        [
+          54.074883,
+          18.789501
+        ],
+        [
+          54.074111,
+          18.788791
+        ],
+        [
+          54.074098,
+          18.788069
+        ],
+        [
+          54.074085,
+          18.787347
+        ],
+        [
+          54.074072,
+          18.786625
+        ],
+        [
+          54.074059,
+          18.785903
+        ],
+        [
+          54.074046,
+          18.785181
+        ],
+        [
+          54.073275,
+          18.784472
+        ],
+        [
+          54.073262,
+          18.78375
+        ],
+        [
+          54.072491,
+          18.78304
+        ],
+        [
+          54.071719,
+          18.782331
+        ],
+        [
+          54.070961,
+          18.782343
+        ],
+        [
+          54.070203,
+          18.782356
+        ]
+      ],
+      "length_km": 2.072,
+      "sinuosity": 1.2024,
+      "width_m": 165.1,
+      "aspect": 15.97,
+      "rms_perp_dev_m": 78.4,
+      "joint_abs_dB": 4.36,
+      "desc_signed_dB": 4.4,
+      "asc_signed_dB": 4.35,
+      "d_vol": 0.1928,
+      "prom_1km_dB": 1.31,
+      "prom_2km_dB": 4.15,
+      "prom_1k_ok": false,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.665,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.935,
+      "coh_asc_med": 0.924,
+      "coh_mean": 0.929,
+      "coh_bg_desc": 0.681,
+      "coh_bg_asc": 0.562,
+      "ndvi_max_3yr": 0.1032,
+      "ndvi_p90_3yr": 0.1063,
+      "mean_slope_deg": 1.96,
+      "mean_tpi_500m": 3.75,
+      "g2_strict_ok": false,
+      "g25_ok": true,
+      "g25_status": "SOFT_FLAG_UNRESOLVED_KEEP_FOR_REVIEW",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 4.72,
+      "mc_ok": true,
+      "pre_g4_strict_1k": false,
+      "pre_g4_wide_2k": false,
+      "chip_path": null
+    },
+    {
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-BRIGHT-C540",
+      "polarity": "BRIGHT",
+      "lon": 54.0123,
+      "lat": 18.72408,
+      "polyline_lonlat": [
+        [
+          54.016961,
+          18.730501
+        ],
+        [
+          54.016203,
+          18.730513
+        ],
+        [
+          54.015445,
+          18.730525
+        ],
+        [
+          54.014674,
+          18.729815
+        ],
+        [
+          54.013904,
+          18.729106
+        ],
+        [
+          54.013133,
+          18.728396
+        ],
+        [
+          54.01312,
+          18.727674
+        ],
+        [
+          54.013108,
+          18.726952
+        ],
+        [
+          54.013095,
+          18.72623
+        ],
+        [
+          54.012324,
+          18.72552
+        ],
+        [
+          54.011554,
+          18.72481
+        ],
+        [
+          54.011541,
+          18.724088
+        ],
+        [
+          54.011528,
+          18.723366
+        ],
+        [
+          54.011515,
+          18.722644
+        ],
+        [
+          54.011502,
+          18.721922
+        ],
+        [
+          54.01149,
+          18.7212
+        ],
+        [
+          54.011477,
+          18.720478
+        ],
+        [
+          54.010706,
+          18.719768
+        ],
+        [
+          54.010693,
+          18.719046
+        ],
+        [
+          54.011438,
+          18.718312
+        ],
+        [
+          54.012183,
+          18.717578
+        ],
+        [
+          54.012941,
+          18.717565
+        ],
+        [
+          54.013699,
+          18.717553
+        ],
+        [
+          54.014444,
+          18.716819
+        ],
+        [
+          54.015202,
+          18.716807
+        ]
+      ],
+      "length_km": 2.218,
+      "sinuosity": 1.4513,
+      "width_m": 170.0,
+      "aspect": 11.83,
+      "rms_perp_dev_m": 155.7,
+      "joint_abs_dB": 4.31,
+      "desc_signed_dB": 4.73,
+      "asc_signed_dB": 3.94,
+      "d_vol": 0.2492,
+      "prom_1km_dB": 2.49,
+      "prom_2km_dB": 1.9,
+      "prom_1k_ok": false,
+      "prom_best_ok": false,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.732,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.87,
+      "coh_asc_med": 0.818,
+      "coh_mean": 0.844,
+      "coh_bg_desc": 0.681,
+      "coh_bg_asc": 0.562,
+      "ndvi_max_3yr": 0.104,
+      "ndvi_p90_3yr": 0.1112,
+      "mean_slope_deg": 0.67,
+      "mean_tpi_500m": 0.39,
+      "g2_strict_ok": true,
+      "g25_ok": true,
+      "g25_status": "PASS_DELTA_ABOVE_SOFT_BAND",
+      "g3_ok": true,
+      "mc_p": 0.001998001998001998,
+      "mc_z": 4.83,
+      "mc_ok": false,
+      "pre_g4_strict_1k": false,
+      "pre_g4_wide_2k": false,
+      "chip_path": null
+    },
+    {
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-BRIGHT-C744",
+      "polarity": "BRIGHT",
+      "lon": 53.90281,
+      "lat": 18.66008,
+      "polyline_lonlat": [
+        [
+          53.911214,
+          18.664281
+        ],
+        [
+          53.910456,
+          18.664292
+        ],
+        [
+          53.909699,
+          18.664304
+        ],
+        [
+          53.908929,
+          18.663594
+        ],
+        [
+          53.908171,
+          18.663606
+        ],
+        [
+          53.907401,
+          18.662895
+        ],
+        [
+          53.906644,
+          18.662907
+        ],
+        [
+          53.905886,
+          18.662919
+        ],
+        [
+          53.905128,
+          18.66293
+        ],
+        [
+          53.904371,
+          18.662942
+        ],
+        [
+          53.903601,
+          18.662232
+        ],
+        [
+          53.902843,
+          18.662243
+        ],
+        [
+          53.902074,
+          18.661533
+        ],
+        [
+          53.901304,
+          18.660823
+        ],
+        [
+          53.901291,
+          18.660101
+        ],
+        [
+          53.901279,
+          18.659378
+        ],
+        [
+          53.900509,
+          18.658668
+        ],
+        [
+          53.899752,
+          18.65868
+        ],
+        [
+          53.898982,
+          18.657969
+        ],
+        [
+          53.898969,
+          18.657247
+        ],
+        [
+          53.898957,
+          18.656525
+        ],
+        [
+          53.898945,
+          18.655803
+        ],
+        [
+          53.898933,
+          18.655081
+        ],
+        [
+          53.899678,
+          18.654347
+        ],
+        [
+          53.900423,
+          18.653613
+        ],
+        [
+          53.900411,
+          18.652891
+        ]
+      ],
+      "length_km": 2.298,
+      "sinuosity": 1.3512,
+      "width_m": 164.7,
+      "aspect": 15.28,
+      "rms_perp_dev_m": 162.0,
+      "joint_abs_dB": 4.63,
+      "desc_signed_dB": 4.89,
+      "asc_signed_dB": 4.43,
+      "d_vol": 0.2631,
+      "prom_1km_dB": 1.59,
+      "prom_2km_dB": 3.95,
+      "prom_1k_ok": false,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.764,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.928,
+      "coh_asc_med": 0.872,
+      "coh_mean": 0.9,
+      "coh_bg_desc": 0.681,
+      "coh_bg_asc": 0.562,
+      "ndvi_max_3yr": 0.1127,
+      "ndvi_p90_3yr": 0.1161,
+      "mean_slope_deg": 1.73,
+      "mean_tpi_500m": 1.88,
+      "g2_strict_ok": true,
+      "g25_ok": true,
+      "g25_status": "ABSTAIN_LOW_VALID_COVERAGE",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 5.39,
+      "mc_ok": true,
+      "pre_g4_strict_1k": false,
+      "pre_g4_wide_2k": true,
+      "chip_path": "/home/sandbox/workspace/round18_thin_sand/chips_multiscale/A3_Shisr_Dhofar_Apron/A3_Shisr_Dhofar_Apron-MS-BRIGHT-C744_gate4_6panel.png"
+    },
+    {
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-BRIGHT-C1170",
+      "polarity": "BRIGHT",
+      "lon": 53.84786,
+      "lat": 18.59158,
+      "polyline_lonlat": [
+        [
+          53.853354,
+          18.603049
+        ],
+        [
+          53.853342,
+          18.602327
+        ],
+        [
+          53.85333,
+          18.601605
+        ],
+        [
+          53.853318,
+          18.600883
+        ],
+        [
+          53.853306,
+          18.600161
+        ],
+        [
+          53.853294,
+          18.599439
+        ],
+        [
+          53.85404,
+          18.598705
+        ],
+        [
+          53.854028,
+          18.597983
+        ],
+        [
+          53.853258,
+          18.597272
+        ],
+        [
+          53.853246,
+          18.59655
+        ],
+        [
+          53.853234,
+          18.595828
+        ],
+        [
+          53.852465,
+          18.595117
+        ],
+        [
+          53.851707,
+          18.595129
+        ],
+        [
+          53.85095,
+          18.59514
+        ],
+        [
+          53.850193,
+          18.595152
+        ],
+        [
+          53.849435,
+          18.595163
+        ],
+        [
+          53.848678,
+          18.595175
+        ],
+        [
+          53.847909,
+          18.594464
+        ],
+        [
+          53.847139,
+          18.593753
+        ],
+        [
+          53.847885,
+          18.59302
+        ],
+        [
+          53.847873,
+          18.592297
+        ],
+        [
+          53.847861,
+          18.591575
+        ],
+        [
+          53.847091,
+          18.590865
+        ],
+        [
+          53.847079,
+          18.590142
+        ],
+        [
+          53.84631,
+          18.589432
+        ],
+        [
+          53.845541,
+          18.588721
+        ],
+        [
+          53.844771,
+          18.58801
+        ],
+        [
+          53.844759,
+          18.587288
+        ],
+        [
+          53.84399,
+          18.586577
+        ],
+        [
+          53.844735,
+          18.585844
+        ],
+        [
+          53.844723,
+          18.585122
+        ],
+        [
+          53.845469,
+          18.584388
+        ],
+        [
+          53.846214,
+          18.583655
+        ],
+        [
+          53.846971,
+          18.583643
+        ],
+        [
+          53.847729,
+          18.583632
+        ],
+        [
+          53.848486,
+          18.58362
+        ],
+        [
+          53.849231,
+          18.582887
+        ],
+        [
+          53.849988,
+          18.582875
+        ],
+        [
+          53.850746,
+          18.582864
+        ],
+        [
+          53.851503,
+          18.582852
+        ],
+        [
+          53.85226,
+          18.582841
+        ],
+        [
+          53.853005,
+          18.582107
+        ]
+      ],
+      "length_km": 3.81,
+      "sinuosity": 1.6423,
+      "width_m": 172.1,
+      "aspect": 20.44,
+      "rms_perp_dev_m": 261.2,
+      "joint_abs_dB": 3.96,
+      "desc_signed_dB": 4.21,
+      "asc_signed_dB": 3.75,
+      "d_vol": 0.2457,
+      "prom_1km_dB": 3.35,
+      "prom_2km_dB": 1.99,
+      "prom_1k_ok": true,
+      "prom_best_ok": true,
+      "temp_ov_joint": 0.9571,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.644,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.926,
+      "coh_asc_med": 0.873,
+      "coh_mean": 0.899,
+      "coh_bg_desc": 0.681,
+      "coh_bg_asc": 0.562,
+      "ndvi_max_3yr": 0.113,
+      "ndvi_p90_3yr": 0.1149,
+      "mean_slope_deg": 0.74,
+      "mean_tpi_500m": 0.86,
+      "g2_strict_ok": true,
+      "g25_ok": true,
+      "g25_status": "ABSTAIN_LOW_VALID_COVERAGE",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 4.89,
+      "mc_ok": true,
+      "pre_g4_strict_1k": true,
+      "pre_g4_wide_2k": true,
+      "chip_path": "/home/sandbox/workspace/round18_thin_sand/chips_multiscale/A3_Shisr_Dhofar_Apron/A3_Shisr_Dhofar_Apron-MS-BRIGHT-C1170_gate4_6panel.png"
+    },
+    {
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-BRIGHT-C1849",
+      "polarity": "BRIGHT",
+      "lon": 53.71721,
+      "lat": 18.47359,
+      "polyline_lonlat": [
+        [
+          53.72424,
+          18.487212
+        ],
+        [
+          53.724228,
+          18.48649
+        ],
+        [
+          53.72346,
+          18.485779
+        ],
+        [
+          53.723449,
+          18.485057
+        ],
+        [
+          53.723437,
+          18.484334
+        ],
+        [
+          53.722669,
+          18.483623
+        ],
+        [
+          53.722658,
+          18.482901
+        ],
+        [
+          53.722646,
+          18.482179
+        ],
+        [
+          53.722635,
+          18.481456
+        ],
+        [
+          53.721866,
+          18.480745
+        ],
+        [
+          53.721855,
+          18.480023
+        ],
+        [
+          53.721087,
+          18.479311
+        ],
+        [
+          53.721075,
+          18.478589
+        ],
+        [
+          53.720307,
+          18.477878
+        ],
+        [
+          53.720296,
+          18.477156
+        ],
+        [
+          53.719527,
+          18.476444
+        ],
+        [
+          53.719516,
+          18.475722
+        ],
+        [
+          53.718748,
+          18.475011
+        ],
+        [
+          53.717979,
+          18.474299
+        ],
+        [
+          53.717211,
+          18.473588
+        ],
+        [
+          53.7172,
+          18.472866
+        ],
+        [
+          53.717188,
+          18.472143
+        ],
+        [
+          53.717177,
+          18.471421
+        ],
+        [
+          53.717165,
+          18.470699
+        ],
+        [
+          53.716397,
+          18.469987
+        ],
+        [
+          53.716386,
+          18.469265
+        ],
+        [
+          53.716374,
+          18.468543
+        ],
+        [
+          53.716363,
+          18.467821
+        ],
+        [
+          53.716352,
+          18.467099
+        ],
+        [
+          53.715584,
+          18.466387
+        ],
+        [
+          53.715572,
+          18.465665
+        ],
+        [
+          53.715561,
+          18.464943
+        ],
+        [
+          53.714793,
+          18.464231
+        ],
+        [
+          53.714036,
+          18.464242
+        ],
+        [
+          53.713279,
+          18.464253
+        ],
+        [
+          53.712522,
+          18.464264
+        ],
+        [
+          53.711765,
+          18.464275
+        ],
+        [
+          53.711008,
+          18.464285
+        ],
+        [
+          53.710251,
+          18.464296
+        ],
+        [
+          53.709506,
+          18.465029
+        ],
+        [
+          53.709517,
+          18.465752
+        ]
+      ],
+      "length_km": 3.631,
+      "sinuosity": 1.2781,
+      "width_m": 167.5,
+      "aspect": 25.12,
+      "rms_perp_dev_m": 127.1,
+      "joint_abs_dB": 5.8,
+      "desc_signed_dB": 6.18,
+      "asc_signed_dB": 5.48,
+      "d_vol": 0.2357,
+      "prom_1km_dB": 2.24,
+      "prom_2km_dB": 3.2,
+      "prom_1k_ok": false,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.67,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.926,
+      "coh_asc_med": 0.904,
+      "coh_mean": 0.915,
+      "coh_bg_desc": 0.681,
+      "coh_bg_asc": 0.562,
+      "ndvi_max_3yr": 0.1075,
+      "ndvi_p90_3yr": 0.1197,
+      "mean_slope_deg": 1.63,
+      "mean_tpi_500m": -1.73,
+      "g2_strict_ok": true,
+      "g25_ok": true,
+      "g25_status": "PASS_DELTA_ABOVE_SOFT_BAND",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 7.63,
+      "mc_ok": true,
+      "pre_g4_strict_1k": false,
+      "pre_g4_wide_2k": true,
+      "chip_path": "/home/sandbox/workspace/round18_thin_sand/chips_multiscale/A3_Shisr_Dhofar_Apron/A3_Shisr_Dhofar_Apron-MS-BRIGHT-C1849_gate4_6panel.png"
+    },
+    {
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-BRIGHT-C1887",
+      "polarity": "BRIGHT",
+      "lon": 53.88596,
+      "lat": 18.46965,
+      "polyline_lonlat": [
+        [
+          53.885324,
+          18.476879
+        ],
+        [
+          53.884567,
+          18.476891
+        ],
+        [
+          53.883798,
+          18.47618
+        ],
+        [
+          53.883029,
+          18.47547
+        ],
+        [
+          53.883017,
+          18.474747
+        ],
+        [
+          53.882248,
+          18.474037
+        ],
+        [
+          53.882993,
+          18.473303
+        ],
+        [
+          53.882981,
+          18.472581
+        ],
+        [
+          53.883726,
+          18.471847
+        ],
+        [
+          53.883713,
+          18.471125
+        ],
+        [
+          53.883701,
+          18.470403
+        ],
+        [
+          53.884446,
+          18.469669
+        ],
+        [
+          53.885191,
+          18.468936
+        ],
+        [
+          53.885935,
+          18.468202
+        ],
+        [
+          53.88668,
+          18.467469
+        ],
+        [
+          53.887425,
+          18.466735
+        ],
+        [
+          53.888169,
+          18.466001
+        ],
+        [
+          53.888914,
+          18.465267
+        ],
+        [
+          53.888902,
+          18.464545
+        ],
+        [
+          53.88889,
+          18.463823
+        ],
+        [
+          53.889635,
+          18.46309
+        ],
+        [
+          53.890379,
+          18.462356
+        ],
+        [
+          53.891124,
+          18.461622
+        ]
+      ],
+      "length_km": 2.257,
+      "sinuosity": 1.2555,
+      "width_m": 160.0,
+      "aspect": 18.51,
+      "rms_perp_dev_m": 117.2,
+      "joint_abs_dB": 5.57,
+      "desc_signed_dB": 6.03,
+      "asc_signed_dB": 5.19,
+      "d_vol": 0.2935,
+      "prom_1km_dB": 3.42,
+      "prom_2km_dB": 3.97,
+      "prom_1k_ok": true,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.77,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.93,
+      "coh_asc_med": 0.859,
+      "coh_mean": 0.895,
+      "coh_bg_desc": 0.681,
+      "coh_bg_asc": 0.562,
+      "ndvi_max_3yr": 0.1157,
+      "ndvi_p90_3yr": 0.1223,
+      "mean_slope_deg": 2.03,
+      "mean_tpi_500m": 1.04,
+      "g2_strict_ok": true,
+      "g25_ok": true,
+      "g25_status": "SOFT_FLAG_UNRESOLVED_KEEP_FOR_REVIEW",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 6.38,
+      "mc_ok": true,
+      "pre_g4_strict_1k": true,
+      "pre_g4_wide_2k": true,
+      "chip_path": "/home/sandbox/workspace/round18_thin_sand/chips_multiscale/A3_Shisr_Dhofar_Apron/A3_Shisr_Dhofar_Apron-MS-BRIGHT-C1887_gate4_6panel.png"
+    }
+  ],
+  "elapsed_s": 90.1
+}

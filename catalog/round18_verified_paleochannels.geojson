@@ -1,0 +1,1818 @@
+{
+  "type": "FeatureCollection",
+  "name": "round18_verified_paleochannels",
+  "metadata": {
+    "release_version": "2.0.0",
+    "round": 18,
+    "generated_utc": "2026-12-21T08:30:47Z",
+    "n_features": 9,
+    "total_length_km": 28.634,
+    "detector_mode": "PURE_PHYSICS_ZERO_ML_ZERO_DEM_INPUT_R15M3",
+    "osm_gate1_source": "OK_LOCAL_GEOFABRIK_PBF (sudan/egypt/gcc-states 2026-12-20, R11M4 bbox verified)",
+    "depth_estimate_m_policy": "null (R17M2: no S-band outside India)"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            29.386574,
+            20.651083
+          ],
+          [
+            29.38733,
+            20.65035
+          ],
+          [
+            29.388097,
+            20.65034
+          ],
+          [
+            29.388853,
+            20.649607
+          ],
+          [
+            29.38962,
+            20.649596
+          ],
+          [
+            29.390388,
+            20.649585
+          ],
+          [
+            29.391166,
+            20.650297
+          ],
+          [
+            29.391178,
+            20.651019
+          ],
+          [
+            29.391189,
+            20.651742
+          ],
+          [
+            29.391968,
+            20.652453
+          ],
+          [
+            29.391979,
+            20.653175
+          ],
+          [
+            29.392757,
+            20.653887
+          ],
+          [
+            29.393525,
+            20.653876
+          ],
+          [
+            29.394303,
+            20.654588
+          ],
+          [
+            29.395071,
+            20.654577
+          ],
+          [
+            29.395838,
+            20.654567
+          ],
+          [
+            29.396605,
+            20.654556
+          ],
+          [
+            29.397384,
+            20.655268
+          ],
+          [
+            29.398151,
+            20.655257
+          ],
+          [
+            29.398919,
+            20.655246
+          ],
+          [
+            29.399675,
+            20.654513
+          ],
+          [
+            29.400431,
+            20.65378
+          ],
+          [
+            29.401198,
+            20.65377
+          ],
+          [
+            29.401965,
+            20.653759
+          ],
+          [
+            29.402721,
+            20.653026
+          ],
+          [
+            29.403477,
+            20.652293
+          ],
+          [
+            29.404245,
+            20.652282
+          ],
+          [
+            29.405001,
+            20.65155
+          ],
+          [
+            29.405756,
+            20.650817
+          ],
+          [
+            29.406524,
+            20.650806
+          ],
+          [
+            29.407291,
+            20.650795
+          ],
+          [
+            29.408058,
+            20.650784
+          ],
+          [
+            29.408826,
+            20.650774
+          ],
+          [
+            29.409593,
+            20.650763
+          ],
+          [
+            29.410372,
+            20.651475
+          ],
+          [
+            29.411139,
+            20.651464
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "S2_Selima_CentralSheet-MS-DARK-C863",
+        "target_id": "S2_Selima_CentralSheet",
+        "region": "Eastern Sahara (P1)",
+        "polarity": "DARK",
+        "centroid_lon": 29.39733,
+        "centroid_lat": 20.65166,
+        "length_km": 3.264,
+        "width_m": 191.7,
+        "sinuosity": 1.2743,
+        "joint_abs_dB": 4.29,
+        "desc_signed_dB": -3.9,
+        "asc_signed_dB": -4.76,
+        "cross_orbit_r": 0.635,
+        "prom_1km_dB": 3.46,
+        "prom_2km_dB": 2.96,
+        "temp_ov_joint": 1.0,
+        "temp_ov_desc": 1.0,
+        "temp_ov_asc": 1.0,
+        "coh_desc_med": 0.368,
+        "coh_asc_med": 0.527,
+        "coh_mean": 0.447,
+        "coh_bg_desc": 0.43,
+        "coh_bg_asc": 0.595,
+        "ndvi_max_3yr": 0.139,
+        "ndvi_p90_3yr": 0.1434,
+        "mean_slope_deg": 0.43,
+        "mean_tpi_500m": -1.39,
+        "mc_p": 0.000999000999000999,
+        "mc_z": 9.38,
+        "gate4_verdict": "VERIFIED_BURIED_PALEOCHANNEL",
+        "visual_notes": "Authentic optically invisible E-W meandering dark L-band paleochannel (D=-3.9 dB, A=-4.8 dB, r=+0.64, Prom_1km=3.46 dB, Coh=0.45 vs ~0.82 flanks) cutting orthogonally (~70 deg) beneath continuous NNE-SSW Saharan wind streaks on a dead-flat sand sheet (slp=0.43 deg, TPI=-1.39 m, NDVI=0.139).",
+        "desc_granules": [
+          "NISAR_L2_PR_GCOV_034_079_D_078_2005_DHDH_A_20261029T163651_20261029T163726_P05036_N_F_J_001",
+          "NISAR_L2_PR_GCOV_035_079_D_078_2005_DHDH_A_20261110T163652_20261110T163722_P05036_N_F_J_001"
+        ],
+        "asc_granules": [
+          "NISAR_L2_PR_GCOV_033_158_A_012_2005_DHDH_A_20261023T033007_20261023T033037_P05036_N_F_J_001",
+          "NISAR_L2_PR_GCOV_034_158_A_012_2005_DHDH_A_20261104T033008_20261104T033038_P05036_N_F_J_001"
+        ],
+        "gunw_desc": "NISAR_L2_PR_GUNW_037_079_D_078_038_2000_SH_20261204T163653_20261204T163723_20261216T163654_20261216T163728_P05036_N_F_J_001",
+        "gunw_asc": "NISAR_L2_PR_GUNW_036_158_A_012_037_2000_SH_20261128T033009_20261128T033039_20261210T033010_20261210T033039_P05036_N_F_J_001",
+        "chip_path": "outputs/chips/round18_thin_sand/S2_Selima_CentralSheet-MS-DARK-C863_gate4_6panel.png",
+        "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+        "osm_overlap_150m_pct": 0.0,
+        "osm_overlap_100m_pct": 0.0,
+        "osm_nearest_m": null,
+        "osm_nearest_type": "NONE_IN_WINDOW",
+        "g1_osm_pass_150m": true,
+        "g1_osm_pass_100m": true,
+        "depth_estimate_m": null,
+        "depth_note": "Withheld (null): zero online ISRO Bhoonidhi S-band granules outside India (R17M2); L-band-only cross-orbit discovery",
+        "verification_tier": "ROUND18_MULTISCALE_CROSS_ORBIT_LBAND_VERIFIED"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            54.039323,
+            18.878194
+          ],
+          [
+            54.039336,
+            18.878916
+          ],
+          [
+            54.039349,
+            18.879638
+          ],
+          [
+            54.04012,
+            18.880347
+          ],
+          [
+            54.040892,
+            18.881057
+          ],
+          [
+            54.041663,
+            18.881767
+          ],
+          [
+            54.041677,
+            18.882489
+          ],
+          [
+            54.042448,
+            18.883198
+          ],
+          [
+            54.042461,
+            18.88392
+          ],
+          [
+            54.043233,
+            18.88463
+          ],
+          [
+            54.044004,
+            18.885339
+          ],
+          [
+            54.044776,
+            18.886049
+          ],
+          [
+            54.045534,
+            18.886036
+          ],
+          [
+            54.046293,
+            18.886024
+          ],
+          [
+            54.047038,
+            18.88529
+          ],
+          [
+            54.047797,
+            18.885277
+          ],
+          [
+            54.048542,
+            18.884543
+          ],
+          [
+            54.049288,
+            18.883808
+          ],
+          [
+            54.049274,
+            18.883086
+          ],
+          [
+            54.049261,
+            18.882364
+          ],
+          [
+            54.049248,
+            18.881642
+          ],
+          [
+            54.049235,
+            18.88092
+          ],
+          [
+            54.049222,
+            18.880198
+          ],
+          [
+            54.049209,
+            18.879476
+          ],
+          [
+            54.048438,
+            18.878767
+          ],
+          [
+            54.048424,
+            18.878045
+          ],
+          [
+            54.04917,
+            18.87731
+          ],
+          [
+            54.049915,
+            18.876576
+          ],
+          [
+            54.050661,
+            18.875841
+          ],
+          [
+            54.051406,
+            18.875107
+          ],
+          [
+            54.052164,
+            18.875095
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C010",
+        "target_id": "A3_Shisr_Dhofar_Apron",
+        "region": "Rub' al Khali (P2)",
+        "polarity": "DARK",
+        "centroid_lon": 54.04546,
+        "centroid_lat": 18.8817,
+        "length_km": 2.897,
+        "width_m": 190.8,
+        "sinuosity": 2.0736,
+        "joint_abs_dB": 4.53,
+        "desc_signed_dB": -4.8,
+        "asc_signed_dB": -4.3,
+        "cross_orbit_r": 0.851,
+        "prom_1km_dB": 2.63,
+        "prom_2km_dB": 2.75,
+        "temp_ov_joint": 1.0,
+        "temp_ov_desc": 1.0,
+        "temp_ov_asc": 1.0,
+        "coh_desc_med": 0.62,
+        "coh_asc_med": 0.534,
+        "coh_mean": 0.577,
+        "coh_bg_desc": 0.681,
+        "coh_bg_asc": 0.562,
+        "ndvi_max_3yr": 0.1058,
+        "ndvi_p90_3yr": 0.1095,
+        "mean_slope_deg": 0.43,
+        "mean_tpi_500m": -0.64,
+        "mc_p": 0.000999000999000999,
+        "mc_z": 7.13,
+        "gate4_verdict": "VERIFIED_BURIED_PALEOCHANNEL",
+        "visual_notes": "Authentic optically invisible meandering dark L-band paleochannel (D=-4.8 dB, A=-4.3 dB, r=+0.85, Prom_1km=2.63 dB, Coh=0.58 vs ~0.85 flanks) beneath flat pale Nejd limestone-silt plain (slp=0.43 deg, TPI=-0.64 m, NDVI=0.106).",
+        "desc_granules": [
+          "NISAR_L2_PR_GCOV_034_078_D_079_2005_DHDH_M_20261029T145732_20261029T145806_P05036_N_F_J_001",
+          "NISAR_L2_PR_GCOV_036_078_D_079_2005_DHDH_M_20261122T145733_20261122T145807_P05036_N_F_J_001"
+        ],
+        "asc_granules": [
+          "NISAR_L2_PR_GCOV_033_157_A_011_2005_DHDH_M_20261023T014941_20261023T015015_P05036_N_F_J_001",
+          "NISAR_L2_PR_GCOV_034_157_A_011_2005_DHDH_M_20261104T014941_20261104T015016_P05036_N_F_J_001"
+        ],
+        "gunw_desc": "NISAR_L2_PR_GUNW_037_078_D_079_038_2000_SH_20261204T145734_20261204T145808_20261216T145734_20261216T145809_P05036_N_F_J_001",
+        "gunw_asc": "NISAR_L2_PR_GUNW_036_157_A_011_037_2000_SH_20261128T014942_20261128T015017_20261210T014943_20261210T015017_P05036_N_F_J_001",
+        "chip_path": "outputs/chips/round18_thin_sand/A3_Shisr_Dhofar_Apron-MS-DARK-C010_gate4_6panel.png",
+        "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+        "osm_overlap_150m_pct": 0.0,
+        "osm_overlap_100m_pct": 0.0,
+        "osm_nearest_m": 13180.4,
+        "osm_nearest_type": "waterway=river (Wadi Ayun)",
+        "g1_osm_pass_150m": true,
+        "g1_osm_pass_100m": true,
+        "depth_estimate_m": null,
+        "depth_note": "Withheld (null): zero online ISRO Bhoonidhi S-band granules outside India (R17M2); L-band-only cross-orbit discovery",
+        "verification_tier": "ROUND18_MULTISCALE_CROSS_ORBIT_LBAND_VERIFIED"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            54.006823,
+            18.842611
+          ],
+          [
+            54.006051,
+            18.841901
+          ],
+          [
+            54.006039,
+            18.841179
+          ],
+          [
+            54.006026,
+            18.840457
+          ],
+          [
+            54.006013,
+            18.839735
+          ],
+          [
+            54.005242,
+            18.839025
+          ],
+          [
+            54.005229,
+            18.838303
+          ],
+          [
+            54.004458,
+            18.837593
+          ],
+          [
+            54.004445,
+            18.836871
+          ],
+          [
+            54.003674,
+            18.836162
+          ],
+          [
+            54.003661,
+            18.83544
+          ],
+          [
+            54.003648,
+            18.834718
+          ],
+          [
+            54.003635,
+            18.833995
+          ],
+          [
+            54.003622,
+            18.833273
+          ],
+          [
+            54.003609,
+            18.832551
+          ],
+          [
+            54.003597,
+            18.831829
+          ],
+          [
+            54.003584,
+            18.831107
+          ],
+          [
+            54.004329,
+            18.830373
+          ],
+          [
+            54.005075,
+            18.829639
+          ],
+          [
+            54.00582,
+            18.828905
+          ],
+          [
+            54.006578,
+            18.828892
+          ],
+          [
+            54.007337,
+            18.82888
+          ],
+          [
+            54.008095,
+            18.828868
+          ],
+          [
+            54.008853,
+            18.828856
+          ],
+          [
+            54.009624,
+            18.829565
+          ],
+          [
+            54.010382,
+            18.829553
+          ],
+          [
+            54.011141,
+            18.829541
+          ],
+          [
+            54.011899,
+            18.829529
+          ],
+          [
+            54.01267,
+            18.830238
+          ],
+          [
+            54.013441,
+            18.830948
+          ],
+          [
+            54.013454,
+            18.83167
+          ],
+          [
+            54.014225,
+            18.83238
+          ],
+          [
+            54.014997,
+            18.83309
+          ],
+          [
+            54.015768,
+            18.833799
+          ],
+          [
+            54.016526,
+            18.833787
+          ],
+          [
+            54.017271,
+            18.833053
+          ],
+          [
+            54.01803,
+            18.833041
+          ],
+          [
+            54.018775,
+            18.832306
+          ],
+          [
+            54.019533,
+            18.832294
+          ],
+          [
+            54.020292,
+            18.832282
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C178",
+        "target_id": "A3_Shisr_Dhofar_Apron",
+        "region": "Rub' al Khali (P2)",
+        "polarity": "DARK",
+        "centroid_lon": 54.00894,
+        "centroid_lat": 18.83391,
+        "length_km": 3.617,
+        "width_m": 182.2,
+        "sinuosity": 1.9827,
+        "joint_abs_dB": 4.6,
+        "desc_signed_dB": -5.06,
+        "asc_signed_dB": -4.2,
+        "cross_orbit_r": 0.739,
+        "prom_1km_dB": 4.51,
+        "prom_2km_dB": 4.24,
+        "temp_ov_joint": 1.0,
+        "temp_ov_desc": 1.0,
+        "temp_ov_asc": 1.0,
+        "coh_desc_med": 0.54,
+        "coh_asc_med": 0.409,
+        "coh_mean": 0.474,
+        "coh_bg_desc": 0.681,
+        "coh_bg_asc": 0.562,
+        "ndvi_max_3yr": 0.1096,
+        "ndvi_p90_3yr": 0.1155,
+        "mean_slope_deg": 0.58,
+        "mean_tpi_500m": -0.28,
+        "mc_p": 0.000999000999000999,
+        "mc_z": 7.19,
+        "gate4_verdict": "VERIFIED_BURIED_PALEOCHANNEL",
+        "visual_notes": "Authentic optically invisible sinuous dark L-band paleochannel (D=-5.1 dB, A=-4.2 dB, r=+0.74, Prom_1km=4.51 dB, Coh=0.47 vs ~0.85 flanks) emerging from Rub' al Khali dune margin beneath dead-flat pale Nejd plain (slp=0.58 deg, TPI=-0.28 m, NDVI=0.110).",
+        "desc_granules": [
+          "NISAR_L2_PR_GCOV_034_078_D_079_2005_DHDH_M_20261029T145732_20261029T145806_P05036_N_F_J_001",
+          "NISAR_L2_PR_GCOV_036_078_D_079_2005_DHDH_M_20261122T145733_20261122T145807_P05036_N_F_J_001"
+        ],
+        "asc_granules": [
+          "NISAR_L2_PR_GCOV_033_157_A_011_2005_DHDH_M_20261023T014941_20261023T015015_P05036_N_F_J_001",
+          "NISAR_L2_PR_GCOV_034_157_A_011_2005_DHDH_M_20261104T014941_20261104T015016_P05036_N_F_J_001"
+        ],
+        "gunw_desc": "NISAR_L2_PR_GUNW_037_078_D_079_038_2000_SH_20261204T145734_20261204T145808_20261216T145734_20261216T145809_P05036_N_F_J_001",
+        "gunw_asc": "NISAR_L2_PR_GUNW_036_157_A_011_037_2000_SH_20261128T014942_20261128T015017_20261210T014943_20261210T015017_P05036_N_F_J_001",
+        "chip_path": "outputs/chips/round18_thin_sand/A3_Shisr_Dhofar_Apron-MS-DARK-C178_gate4_6panel.png",
+        "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+        "osm_overlap_150m_pct": 0.0,
+        "osm_overlap_100m_pct": 0.0,
+        "osm_nearest_m": 6888.5,
+        "osm_nearest_type": "waterway=river (Wadi Ayun)",
+        "g1_osm_pass_150m": true,
+        "g1_osm_pass_100m": true,
+        "depth_estimate_m": null,
+        "depth_note": "Withheld (null): zero online ISRO Bhoonidhi S-band granules outside India (R17M2); L-band-only cross-orbit discovery",
+        "verification_tier": "ROUND18_MULTISCALE_CROSS_ORBIT_LBAND_VERIFIED"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            53.97469,
+            18.61056
+          ],
+          [
+            53.974677,
+            18.609838
+          ],
+          [
+            53.974665,
+            18.609116
+          ],
+          [
+            53.973895,
+            18.608406
+          ],
+          [
+            53.973137,
+            18.608418
+          ],
+          [
+            53.972368,
+            18.607708
+          ],
+          [
+            53.97161,
+            18.60772
+          ],
+          [
+            53.970853,
+            18.607732
+          ],
+          [
+            53.970096,
+            18.607744
+          ],
+          [
+            53.969338,
+            18.607756
+          ],
+          [
+            53.968581,
+            18.607768
+          ],
+          [
+            53.967824,
+            18.60778
+          ],
+          [
+            53.967079,
+            18.608514
+          ],
+          [
+            53.966322,
+            18.608526
+          ],
+          [
+            53.965564,
+            18.608537
+          ],
+          [
+            53.964807,
+            18.608549
+          ],
+          [
+            53.96405,
+            18.608561
+          ],
+          [
+            53.963292,
+            18.608573
+          ],
+          [
+            53.962535,
+            18.608585
+          ],
+          [
+            53.961778,
+            18.608597
+          ],
+          [
+            53.96102,
+            18.608609
+          ],
+          [
+            53.960276,
+            18.609343
+          ],
+          [
+            53.959518,
+            18.609355
+          ],
+          [
+            53.958761,
+            18.609367
+          ],
+          [
+            53.958016,
+            18.610101
+          ],
+          [
+            53.957259,
+            18.610113
+          ],
+          [
+            53.956501,
+            18.610125
+          ],
+          [
+            53.955744,
+            18.610137
+          ],
+          [
+            53.954987,
+            18.610148
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C967",
+        "target_id": "A3_Shisr_Dhofar_Apron",
+        "region": "Rub' al Khali (P2)",
+        "polarity": "DARK",
+        "centroid_lon": 53.96482,
+        "centroid_lat": 18.60927,
+        "length_km": 2.406,
+        "width_m": 160.0,
+        "sinuosity": 1.1557,
+        "joint_abs_dB": 4.02,
+        "desc_signed_dB": -4.35,
+        "asc_signed_dB": -3.74,
+        "cross_orbit_r": 0.714,
+        "prom_1km_dB": 3.3,
+        "prom_2km_dB": 3.78,
+        "temp_ov_joint": 1.0,
+        "temp_ov_desc": 1.0,
+        "temp_ov_asc": 1.0,
+        "coh_desc_med": 0.657,
+        "coh_asc_med": 0.539,
+        "coh_mean": 0.598,
+        "coh_bg_desc": 0.681,
+        "coh_bg_asc": 0.562,
+        "ndvi_max_3yr": 0.1063,
+        "ndvi_p90_3yr": 0.112,
+        "mean_slope_deg": 0.21,
+        "mean_tpi_500m": -0.94,
+        "mc_p": 0.000999000999000999,
+        "mc_z": 5.66,
+        "gate4_verdict": "VERIFIED_BURIED_PALEOCHANNEL",
+        "visual_notes": "Authentic optically invisible curving E-W dark L-band paleochannel reach (D=-4.3 dB, A=-3.7 dB, r=+0.71, Prom_1km=3.30 dB, Coh=0.60) in buried Nejd dendritic network on dead-flat plain (slp=0.21 deg, TPI=-0.94 m, NDVI=0.106); desert track lies >1.5 km SE.",
+        "desc_granules": [
+          "NISAR_L2_PR_GCOV_034_078_D_079_2005_DHDH_M_20261029T145732_20261029T145806_P05036_N_F_J_001",
+          "NISAR_L2_PR_GCOV_036_078_D_079_2005_DHDH_M_20261122T145733_20261122T145807_P05036_N_F_J_001"
+        ],
+        "asc_granules": [
+          "NISAR_L2_PR_GCOV_033_157_A_011_2005_DHDH_M_20261023T014941_20261023T015015_P05036_N_F_J_001",
+          "NISAR_L2_PR_GCOV_034_157_A_011_2005_DHDH_M_20261104T014941_20261104T015016_P05036_N_F_J_001"
+        ],
+        "gunw_desc": "NISAR_L2_PR_GUNW_037_078_D_079_038_2000_SH_20261204T145734_20261204T145808_20261216T145734_20261216T145809_P05036_N_F_J_001",
+        "gunw_asc": "NISAR_L2_PR_GUNW_036_157_A_011_037_2000_SH_20261128T014942_20261128T015017_20261210T014943_20261210T015017_P05036_N_F_J_001",
+        "chip_path": "outputs/chips/round18_thin_sand/A3_Shisr_Dhofar_Apron-MS-DARK-C967_gate4_6panel.png",
+        "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+        "osm_overlap_150m_pct": 0.0,
+        "osm_overlap_100m_pct": 0.0,
+        "osm_nearest_m": 829.6,
+        "osm_nearest_type": "highway=unclassified",
+        "g1_osm_pass_150m": true,
+        "g1_osm_pass_100m": true,
+        "depth_estimate_m": null,
+        "depth_note": "Withheld (null): zero online ISRO Bhoonidhi S-band granules outside India (R17M2); L-band-only cross-orbit discovery",
+        "verification_tier": "ROUND18_MULTISCALE_CROSS_ORBIT_LBAND_VERIFIED"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            53.926804,
+            18.601199
+          ],
+          [
+            53.927549,
+            18.600465
+          ],
+          [
+            53.927537,
+            18.599743
+          ],
+          [
+            53.927525,
+            18.599021
+          ],
+          [
+            53.92827,
+            18.598287
+          ],
+          [
+            53.928257,
+            18.597565
+          ],
+          [
+            53.929002,
+            18.596831
+          ],
+          [
+            53.929747,
+            18.596097
+          ],
+          [
+            53.930504,
+            18.596086
+          ],
+          [
+            53.931249,
+            18.595352
+          ],
+          [
+            53.931994,
+            18.594618
+          ],
+          [
+            53.932739,
+            18.593884
+          ],
+          [
+            53.933484,
+            18.59315
+          ],
+          [
+            53.934241,
+            18.593138
+          ],
+          [
+            53.934999,
+            18.593126
+          ],
+          [
+            53.935744,
+            18.592393
+          ],
+          [
+            53.936501,
+            18.592381
+          ],
+          [
+            53.937246,
+            18.591647
+          ],
+          [
+            53.937991,
+            18.590913
+          ],
+          [
+            53.938748,
+            18.590901
+          ],
+          [
+            53.939505,
+            18.590889
+          ],
+          [
+            53.940275,
+            18.5916
+          ],
+          [
+            53.941032,
+            18.591588
+          ],
+          [
+            53.941777,
+            18.590854
+          ],
+          [
+            53.942534,
+            18.590842
+          ],
+          [
+            53.943291,
+            18.59083
+          ],
+          [
+            53.944061,
+            18.59154
+          ],
+          [
+            53.944818,
+            18.591529
+          ],
+          [
+            53.945588,
+            18.592239
+          ],
+          [
+            53.9456,
+            18.592961
+          ],
+          [
+            53.945613,
+            18.593683
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1029",
+        "target_id": "A3_Shisr_Dhofar_Apron",
+        "region": "Rub' al Khali (P2)",
+        "polarity": "DARK",
+        "centroid_lon": 53.93653,
+        "centroid_lat": 18.59382,
+        "length_km": 2.897,
+        "width_m": 174.3,
+        "sinuosity": 1.3449,
+        "joint_abs_dB": 4.43,
+        "desc_signed_dB": -4.94,
+        "asc_signed_dB": -4.0,
+        "cross_orbit_r": 0.784,
+        "prom_1km_dB": 2.74,
+        "prom_2km_dB": 4.52,
+        "temp_ov_joint": 1.0,
+        "temp_ov_desc": 1.0,
+        "temp_ov_asc": 1.0,
+        "coh_desc_med": 0.605,
+        "coh_asc_med": 0.467,
+        "coh_mean": 0.536,
+        "coh_bg_desc": 0.681,
+        "coh_bg_asc": 0.562,
+        "ndvi_max_3yr": 0.1115,
+        "ndvi_p90_3yr": 0.1147,
+        "mean_slope_deg": 0.27,
+        "mean_tpi_500m": -0.76,
+        "mc_p": 0.000999000999000999,
+        "mc_z": 6.71,
+        "gate4_verdict": "VERIFIED_BURIED_PALEOCHANNEL",
+        "visual_notes": "Authentic optically invisible curved single-thread dark L-band paleochannel (D=-4.9 dB, A=-4.0 dB, r=+0.78, Prom_1km=2.74 dB, Prom_2km=4.52 dB, Coh=0.54) on dead-flat Nejd desert plain (slp=0.27 deg, TPI=-0.76 m, NDVI=0.112).",
+        "desc_granules": [
+          "NISAR_L2_PR_GCOV_034_078_D_079_2005_DHDH_M_20261029T145732_20261029T145806_P05036_N_F_J_001",
+          "NISAR_L2_PR_GCOV_036_078_D_079_2005_DHDH_M_20261122T145733_20261122T145807_P05036_N_F_J_001"
+        ],
+        "asc_granules": [
+          "NISAR_L2_PR_GCOV_033_157_A_011_2005_DHDH_M_20261023T014941_20261023T015015_P05036_N_F_J_001",
+          "NISAR_L2_PR_GCOV_034_157_A_011_2005_DHDH_M_20261104T014941_20261104T015016_P05036_N_F_J_001"
+        ],
+        "gunw_desc": "NISAR_L2_PR_GUNW_037_078_D_079_038_2000_SH_20261204T145734_20261204T145808_20261216T145734_20261216T145809_P05036_N_F_J_001",
+        "gunw_asc": "NISAR_L2_PR_GUNW_036_157_A_011_037_2000_SH_20261128T014942_20261128T015017_20261210T014943_20261210T015017_P05036_N_F_J_001",
+        "chip_path": "outputs/chips/round18_thin_sand/A3_Shisr_Dhofar_Apron-MS-DARK-C1029_gate4_6panel.png",
+        "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+        "osm_overlap_150m_pct": 0.0,
+        "osm_overlap_100m_pct": 0.0,
+        "osm_nearest_m": 1829.9,
+        "osm_nearest_type": "highway=unclassified",
+        "g1_osm_pass_150m": true,
+        "g1_osm_pass_100m": true,
+        "depth_estimate_m": null,
+        "depth_note": "Withheld (null): zero online ISRO Bhoonidhi S-band granules outside India (R17M2); L-band-only cross-orbit discovery",
+        "verification_tier": "ROUND18_MULTISCALE_CROSS_ORBIT_LBAND_VERIFIED"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            54.042192,
+            18.572647
+          ],
+          [
+            54.042179,
+            18.571925
+          ],
+          [
+            54.041409,
+            18.571215
+          ],
+          [
+            54.040639,
+            18.570505
+          ],
+          [
+            54.040627,
+            18.569783
+          ],
+          [
+            54.040614,
+            18.569061
+          ],
+          [
+            54.040601,
+            18.568339
+          ],
+          [
+            54.040588,
+            18.567617
+          ],
+          [
+            54.040575,
+            18.566895
+          ],
+          [
+            54.04132,
+            18.566161
+          ],
+          [
+            54.041307,
+            18.565439
+          ],
+          [
+            54.041294,
+            18.564717
+          ],
+          [
+            54.042038,
+            18.563983
+          ],
+          [
+            54.042025,
+            18.563261
+          ],
+          [
+            54.04277,
+            18.562527
+          ],
+          [
+            54.043514,
+            18.561792
+          ],
+          [
+            54.044271,
+            18.56178
+          ],
+          [
+            54.045015,
+            18.561046
+          ],
+          [
+            54.045759,
+            18.560312
+          ],
+          [
+            54.046517,
+            18.560299
+          ],
+          [
+            54.047261,
+            18.559565
+          ],
+          [
+            54.048018,
+            18.559553
+          ],
+          [
+            54.048775,
+            18.559541
+          ],
+          [
+            54.049532,
+            18.559528
+          ],
+          [
+            54.050302,
+            18.560238
+          ],
+          [
+            54.051059,
+            18.560226
+          ],
+          [
+            54.051803,
+            18.559492
+          ],
+          [
+            54.052547,
+            18.558757
+          ],
+          [
+            54.053291,
+            18.558023
+          ],
+          [
+            54.054048,
+            18.558011
+          ],
+          [
+            54.054805,
+            18.557999
+          ],
+          [
+            54.055562,
+            18.557986
+          ],
+          [
+            54.056307,
+            18.557252
+          ],
+          [
+            54.057064,
+            18.55724
+          ],
+          [
+            54.057821,
+            18.557227
+          ],
+          [
+            54.058591,
+            18.557937
+          ],
+          [
+            54.059348,
+            18.557925
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1245",
+        "target_id": "A3_Shisr_Dhofar_Apron",
+        "region": "Rub' al Khali (P2)",
+        "polarity": "DARK",
+        "centroid_lon": 54.04731,
+        "centroid_lat": 18.56245,
+        "length_km": 3.377,
+        "width_m": 173.9,
+        "sinuosity": 1.385,
+        "joint_abs_dB": 4.02,
+        "desc_signed_dB": -4.21,
+        "asc_signed_dB": -3.76,
+        "cross_orbit_r": 0.917,
+        "prom_1km_dB": 3.79,
+        "prom_2km_dB": 2.79,
+        "temp_ov_joint": 1.0,
+        "temp_ov_desc": 1.0,
+        "temp_ov_asc": 1.0,
+        "coh_desc_med": 0.603,
+        "coh_asc_med": 0.524,
+        "coh_mean": 0.563,
+        "coh_bg_desc": 0.681,
+        "coh_bg_asc": 0.562,
+        "ndvi_max_3yr": 0.1125,
+        "ndvi_p90_3yr": 0.1161,
+        "mean_slope_deg": 0.32,
+        "mean_tpi_500m": -0.78,
+        "mc_p": 0.000999000999000999,
+        "mc_z": 5.81,
+        "gate4_verdict": "VERIFIED_BURIED_PALEOCHANNEL",
+        "visual_notes": "Authentic optically invisible sinuous dark L-band paleochannel (D=-4.2 dB, A=-3.8 dB, r=+0.92, Prom_1km=3.79 dB, Coh=0.56) on dead-flat plain (slp=0.32 deg, TPI=-0.78 m, NDVI=0.113). Proximity note: eastern terminus lies ~600 m west of a N-S desert highway/pipeline visible in Sentinel-2 RGB.",
+        "desc_granules": [
+          "NISAR_L2_PR_GCOV_034_078_D_079_2005_DHDH_M_20261029T145732_20261029T145806_P05036_N_F_J_001",
+          "NISAR_L2_PR_GCOV_036_078_D_079_2005_DHDH_M_20261122T145733_20261122T145807_P05036_N_F_J_001"
+        ],
+        "asc_granules": [
+          "NISAR_L2_PR_GCOV_033_157_A_011_2005_DHDH_M_20261023T014941_20261023T015015_P05036_N_F_J_001",
+          "NISAR_L2_PR_GCOV_034_157_A_011_2005_DHDH_M_20261104T014941_20261104T015016_P05036_N_F_J_001"
+        ],
+        "gunw_desc": "NISAR_L2_PR_GUNW_037_078_D_079_038_2000_SH_20261204T145734_20261204T145808_20261216T145734_20261216T145809_P05036_N_F_J_001",
+        "gunw_asc": "NISAR_L2_PR_GUNW_036_157_A_011_037_2000_SH_20261128T014942_20261128T015017_20261210T014943_20261210T015017_P05036_N_F_J_001",
+        "chip_path": "outputs/chips/round18_thin_sand/A3_Shisr_Dhofar_Apron-MS-DARK-C1245_gate4_6panel.png",
+        "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+        "osm_overlap_150m_pct": 0.0,
+        "osm_overlap_100m_pct": 0.0,
+        "osm_nearest_m": 653.4,
+        "osm_nearest_type": "highway=service",
+        "g1_osm_pass_150m": true,
+        "g1_osm_pass_100m": true,
+        "depth_estimate_m": null,
+        "depth_note": "Withheld (null): zero online ISRO Bhoonidhi S-band granules outside India (R17M2); L-band-only cross-orbit discovery",
+        "verification_tier": "ROUND18_MULTISCALE_CROSS_ORBIT_LBAND_VERIFIED"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            53.895915,
+            18.521501
+          ],
+          [
+            53.89666,
+            18.520767
+          ],
+          [
+            53.896648,
+            18.520045
+          ],
+          [
+            53.897393,
+            18.519311
+          ],
+          [
+            53.898137,
+            18.518578
+          ],
+          [
+            53.898882,
+            18.517844
+          ],
+          [
+            53.899627,
+            18.51711
+          ],
+          [
+            53.900384,
+            18.517098
+          ],
+          [
+            53.901141,
+            18.517087
+          ],
+          [
+            53.901898,
+            18.517075
+          ],
+          [
+            53.902655,
+            18.517064
+          ],
+          [
+            53.903412,
+            18.517052
+          ],
+          [
+            53.904169,
+            18.51704
+          ],
+          [
+            53.904926,
+            18.517029
+          ],
+          [
+            53.905695,
+            18.517739
+          ],
+          [
+            53.906452,
+            18.517728
+          ],
+          [
+            53.907209,
+            18.517716
+          ],
+          [
+            53.907966,
+            18.517704
+          ],
+          [
+            53.90871,
+            18.51697
+          ],
+          [
+            53.909467,
+            18.516959
+          ],
+          [
+            53.910212,
+            18.516225
+          ],
+          [
+            53.910969,
+            18.516213
+          ],
+          [
+            53.911726,
+            18.516202
+          ],
+          [
+            53.912483,
+            18.51619
+          ],
+          [
+            53.913228,
+            18.515456
+          ],
+          [
+            53.913972,
+            18.514722
+          ],
+          [
+            53.914729,
+            18.514711
+          ],
+          [
+            53.915486,
+            18.514699
+          ],
+          [
+            53.916243,
+            18.514687
+          ],
+          [
+            53.916988,
+            18.513954
+          ],
+          [
+            53.917745,
+            18.513942
+          ],
+          [
+            53.918502,
+            18.51393
+          ],
+          [
+            53.919259,
+            18.513919
+          ],
+          [
+            53.920016,
+            18.513907
+          ],
+          [
+            53.92076,
+            18.513173
+          ],
+          [
+            53.921505,
+            18.512439
+          ],
+          [
+            53.92225,
+            18.511705
+          ],
+          [
+            53.923007,
+            18.511694
+          ],
+          [
+            53.923751,
+            18.51096
+          ],
+          [
+            53.924508,
+            18.510948
+          ],
+          [
+            53.925253,
+            18.510214
+          ],
+          [
+            53.92601,
+            18.510203
+          ],
+          [
+            53.926754,
+            18.509469
+          ],
+          [
+            53.927511,
+            18.509457
+          ],
+          [
+            53.928256,
+            18.508723
+          ],
+          [
+            53.928243,
+            18.508001
+          ],
+          [
+            53.927474,
+            18.507291
+          ],
+          [
+            53.927462,
+            18.506569
+          ],
+          [
+            53.92745,
+            18.505847
+          ],
+          [
+            53.928194,
+            18.505113
+          ],
+          [
+            53.928939,
+            18.504379
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1525",
+        "target_id": "A3_Shisr_Dhofar_Apron",
+        "region": "Rub' al Khali (P2)",
+        "polarity": "DARK",
+        "centroid_lon": 53.91472,
+        "centroid_lat": 18.51399,
+        "length_km": 4.696,
+        "width_m": 162.1,
+        "sinuosity": 1.1823,
+        "joint_abs_dB": 4.04,
+        "desc_signed_dB": -4.54,
+        "asc_signed_dB": -3.61,
+        "cross_orbit_r": 0.774,
+        "prom_1km_dB": 2.79,
+        "prom_2km_dB": 2.99,
+        "temp_ov_joint": 1.0,
+        "temp_ov_desc": 1.0,
+        "temp_ov_asc": 1.0,
+        "coh_desc_med": 0.572,
+        "coh_asc_med": 0.422,
+        "coh_mean": 0.497,
+        "coh_bg_desc": 0.681,
+        "coh_bg_asc": 0.562,
+        "ndvi_max_3yr": 0.1075,
+        "ndvi_p90_3yr": 0.1102,
+        "mean_slope_deg": 0.29,
+        "mean_tpi_500m": -0.6,
+        "mc_p": 0.000999000999000999,
+        "mc_z": 6.56,
+        "gate4_verdict": "VERIFIED_BURIED_PALEOCHANNEL",
+        "visual_notes": "Authentic optically invisible 4.70 km WNW-ESE buried paleotributary (D=-4.5 dB, A=-3.6 dB, r=+0.77, Prom_1km=2.79 dB, Coh=0.50) feeding toward the western Shisr trunk drainage across dead-flat plain (slp=0.29 deg, TPI=-0.60 m, NDVI=0.107); straight desert track crosses NW tip orthogonally at ~75 deg.",
+        "desc_granules": [
+          "NISAR_L2_PR_GCOV_034_078_D_079_2005_DHDH_M_20261029T145732_20261029T145806_P05036_N_F_J_001",
+          "NISAR_L2_PR_GCOV_036_078_D_079_2005_DHDH_M_20261122T145733_20261122T145807_P05036_N_F_J_001"
+        ],
+        "asc_granules": [
+          "NISAR_L2_PR_GCOV_033_157_A_011_2005_DHDH_M_20261023T014941_20261023T015015_P05036_N_F_J_001",
+          "NISAR_L2_PR_GCOV_034_157_A_011_2005_DHDH_M_20261104T014941_20261104T015016_P05036_N_F_J_001"
+        ],
+        "gunw_desc": "NISAR_L2_PR_GUNW_037_078_D_079_038_2000_SH_20261204T145734_20261204T145808_20261216T145734_20261216T145809_P05036_N_F_J_001",
+        "gunw_asc": "NISAR_L2_PR_GUNW_036_157_A_011_037_2000_SH_20261128T014942_20261128T015017_20261210T014943_20261210T015017_P05036_N_F_J_001",
+        "chip_path": "outputs/chips/round18_thin_sand/A3_Shisr_Dhofar_Apron-MS-DARK-C1525_gate4_6panel.png",
+        "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+        "osm_overlap_150m_pct": 0.0,
+        "osm_overlap_100m_pct": 0.0,
+        "osm_nearest_m": 266.0,
+        "osm_nearest_type": "highway=unclassified",
+        "g1_osm_pass_150m": true,
+        "g1_osm_pass_100m": true,
+        "depth_estimate_m": null,
+        "depth_note": "Withheld (null): zero online ISRO Bhoonidhi S-band granules outside India (R17M2); L-band-only cross-orbit discovery",
+        "verification_tier": "ROUND18_MULTISCALE_CROSS_ORBIT_LBAND_VERIFIED"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            53.966088,
+            18.507411
+          ],
+          [
+            53.966857,
+            18.508121
+          ],
+          [
+            53.967626,
+            18.508832
+          ],
+          [
+            53.968396,
+            18.509542
+          ],
+          [
+            53.969165,
+            18.510252
+          ],
+          [
+            53.969935,
+            18.510962
+          ],
+          [
+            53.970691,
+            18.51095
+          ],
+          [
+            53.971448,
+            18.510938
+          ],
+          [
+            53.972193,
+            18.510204
+          ],
+          [
+            53.972937,
+            18.50947
+          ],
+          [
+            53.973682,
+            18.508736
+          ],
+          [
+            53.974426,
+            18.508002
+          ],
+          [
+            53.97517,
+            18.507268
+          ],
+          [
+            53.975158,
+            18.506546
+          ],
+          [
+            53.975145,
+            18.505824
+          ],
+          [
+            53.974376,
+            18.505114
+          ],
+          [
+            53.973607,
+            18.504404
+          ],
+          [
+            53.972837,
+            18.503694
+          ],
+          [
+            53.972068,
+            18.502984
+          ],
+          [
+            53.972056,
+            18.502262
+          ],
+          [
+            53.971286,
+            18.501551
+          ],
+          [
+            53.970517,
+            18.500841
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1566",
+        "target_id": "A3_Shisr_Dhofar_Apron",
+        "region": "Rub' al Khali (P2)",
+        "polarity": "DARK",
+        "centroid_lon": 53.97289,
+        "centroid_lat": 18.50658,
+        "length_km": 2.21,
+        "width_m": 164.3,
+        "sinuosity": 2.5542,
+        "joint_abs_dB": 4.02,
+        "desc_signed_dB": -4.55,
+        "asc_signed_dB": -3.58,
+        "cross_orbit_r": 0.826,
+        "prom_1km_dB": 2.66,
+        "prom_2km_dB": 3.71,
+        "temp_ov_joint": 1.0,
+        "temp_ov_desc": 1.0,
+        "temp_ov_asc": 1.0,
+        "coh_desc_med": 0.579,
+        "coh_asc_med": 0.449,
+        "coh_mean": 0.514,
+        "coh_bg_desc": 0.681,
+        "coh_bg_asc": 0.562,
+        "ndvi_max_3yr": 0.1126,
+        "ndvi_p90_3yr": 0.1154,
+        "mean_slope_deg": 0.21,
+        "mean_tpi_500m": -0.49,
+        "mc_p": 0.000999000999000999,
+        "mc_z": 5.86,
+        "gate4_verdict": "VERIFIED_BURIED_PALEOCHANNEL",
+        "visual_notes": "Authentic optically invisible horseshoe-meander dark L-band paleochannel (D=-4.5 dB, A=-3.6 dB, r=+0.83, Prom_1km=2.66 dB, Coh=0.51) beneath featureless mottled Nejd pavement (slp=0.21 deg, TPI=-0.49 m, NDVI=0.113).",
+        "desc_granules": [
+          "NISAR_L2_PR_GCOV_034_078_D_079_2005_DHDH_M_20261029T145732_20261029T145806_P05036_N_F_J_001",
+          "NISAR_L2_PR_GCOV_036_078_D_079_2005_DHDH_M_20261122T145733_20261122T145807_P05036_N_F_J_001"
+        ],
+        "asc_granules": [
+          "NISAR_L2_PR_GCOV_033_157_A_011_2005_DHDH_M_20261023T014941_20261023T015015_P05036_N_F_J_001",
+          "NISAR_L2_PR_GCOV_034_157_A_011_2005_DHDH_M_20261104T014941_20261104T015016_P05036_N_F_J_001"
+        ],
+        "gunw_desc": "NISAR_L2_PR_GUNW_037_078_D_079_038_2000_SH_20261204T145734_20261204T145808_20261216T145734_20261216T145809_P05036_N_F_J_001",
+        "gunw_asc": "NISAR_L2_PR_GUNW_036_157_A_011_037_2000_SH_20261128T014942_20261128T015017_20261210T014943_20261210T015017_P05036_N_F_J_001",
+        "chip_path": "outputs/chips/round18_thin_sand/A3_Shisr_Dhofar_Apron-MS-DARK-C1566_gate4_6panel.png",
+        "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+        "osm_overlap_150m_pct": 0.0,
+        "osm_overlap_100m_pct": 0.0,
+        "osm_nearest_m": 5615.7,
+        "osm_nearest_type": "highway=track",
+        "g1_osm_pass_150m": true,
+        "g1_osm_pass_100m": true,
+        "depth_estimate_m": null,
+        "depth_note": "Withheld (null): zero online ISRO Bhoonidhi S-band granules outside India (R17M2); L-band-only cross-orbit discovery",
+        "verification_tier": "ROUND18_MULTISCALE_CROSS_ORBIT_LBAND_VERIFIED"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            53.912934,
+            18.498126
+          ],
+          [
+            53.912922,
+            18.497403
+          ],
+          [
+            53.91291,
+            18.496681
+          ],
+          [
+            53.912898,
+            18.495959
+          ],
+          [
+            53.912885,
+            18.495237
+          ],
+          [
+            53.912873,
+            18.494515
+          ],
+          [
+            53.912861,
+            18.493793
+          ],
+          [
+            53.912849,
+            18.493071
+          ],
+          [
+            53.91208,
+            18.49236
+          ],
+          [
+            53.912824,
+            18.491627
+          ],
+          [
+            53.913569,
+            18.490893
+          ],
+          [
+            53.914314,
+            18.490159
+          ],
+          [
+            53.91507,
+            18.490147
+          ],
+          [
+            53.915815,
+            18.489414
+          ],
+          [
+            53.91656,
+            18.48868
+          ],
+          [
+            53.917316,
+            18.488668
+          ],
+          [
+            53.918073,
+            18.488656
+          ],
+          [
+            53.91883,
+            18.488645
+          ],
+          [
+            53.919575,
+            18.487911
+          ],
+          [
+            53.920319,
+            18.487177
+          ],
+          [
+            53.921064,
+            18.486443
+          ],
+          [
+            53.921808,
+            18.48571
+          ],
+          [
+            53.922553,
+            18.484976
+          ],
+          [
+            53.923297,
+            18.484242
+          ],
+          [
+            53.924042,
+            18.483508
+          ],
+          [
+            53.924787,
+            18.482774
+          ],
+          [
+            53.925543,
+            18.482763
+          ],
+          [
+            53.926288,
+            18.482029
+          ],
+          [
+            53.927032,
+            18.481295
+          ],
+          [
+            53.927777,
+            18.480561
+          ],
+          [
+            53.928521,
+            18.479827
+          ],
+          [
+            53.929266,
+            18.479094
+          ],
+          [
+            53.930023,
+            18.479082
+          ],
+          [
+            53.930779,
+            18.47907
+          ]
+        ]
+      },
+      "properties": {
+        "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1637",
+        "target_id": "A3_Shisr_Dhofar_Apron",
+        "region": "Rub' al Khali (P2)",
+        "polarity": "DARK",
+        "centroid_lon": 53.91883,
+        "centroid_lat": 18.48864,
+        "length_km": 3.27,
+        "width_m": 165.0,
+        "sinuosity": 1.1551,
+        "joint_abs_dB": 3.84,
+        "desc_signed_dB": -4.32,
+        "asc_signed_dB": -3.43,
+        "cross_orbit_r": 0.519,
+        "prom_1km_dB": 3.28,
+        "prom_2km_dB": 2.27,
+        "temp_ov_joint": 1.0,
+        "temp_ov_desc": 1.0,
+        "temp_ov_asc": 1.0,
+        "coh_desc_med": 0.552,
+        "coh_asc_med": 0.424,
+        "coh_mean": 0.488,
+        "coh_bg_desc": 0.681,
+        "coh_bg_asc": 0.562,
+        "ndvi_max_3yr": 0.1069,
+        "ndvi_p90_3yr": 0.1083,
+        "mean_slope_deg": 0.28,
+        "mean_tpi_500m": -0.8,
+        "mc_p": 0.000999000999000999,
+        "mc_z": 5.73,
+        "gate4_verdict": "VERIFIED_BURIED_PALEOCHANNEL",
+        "visual_notes": "Authentic optically invisible 3.27 km NW-SE buried dendritic paleochannel (D=-4.3 dB, A=-3.4 dB, r=+0.52, Prom_1km=3.28 dB, Coh=0.49) across dead-flat Nejd plain (slp=0.28 deg, TPI=-0.80 m, NDVI=0.107), 3 km east of the exposed surface wadi.",
+        "desc_granules": [
+          "NISAR_L2_PR_GCOV_034_078_D_079_2005_DHDH_M_20261029T145732_20261029T145806_P05036_N_F_J_001",
+          "NISAR_L2_PR_GCOV_036_078_D_079_2005_DHDH_M_20261122T145733_20261122T145807_P05036_N_F_J_001"
+        ],
+        "asc_granules": [
+          "NISAR_L2_PR_GCOV_033_157_A_011_2005_DHDH_M_20261023T014941_20261023T015015_P05036_N_F_J_001",
+          "NISAR_L2_PR_GCOV_034_157_A_011_2005_DHDH_M_20261104T014941_20261104T015016_P05036_N_F_J_001"
+        ],
+        "gunw_desc": "NISAR_L2_PR_GUNW_037_078_D_079_038_2000_SH_20261204T145734_20261204T145808_20261216T145734_20261216T145809_P05036_N_F_J_001",
+        "gunw_asc": "NISAR_L2_PR_GUNW_036_157_A_011_037_2000_SH_20261128T014942_20261128T015017_20261210T014943_20261210T015017_P05036_N_F_J_001",
+        "chip_path": "outputs/chips/round18_thin_sand/A3_Shisr_Dhofar_Apron-MS-DARK-C1637_gate4_6panel.png",
+        "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+        "osm_overlap_150m_pct": 0.0,
+        "osm_overlap_100m_pct": 0.0,
+        "osm_nearest_m": 1143.9,
+        "osm_nearest_type": "highway=track",
+        "g1_osm_pass_150m": true,
+        "g1_osm_pass_100m": true,
+        "depth_estimate_m": null,
+        "depth_note": "Withheld (null): zero online ISRO Bhoonidhi S-band granules outside India (R17M2); L-band-only cross-orbit discovery",
+        "verification_tier": "ROUND18_MULTISCALE_CROSS_ORBIT_LBAND_VERIFIED"
+      }
+    }
+  ]
+}

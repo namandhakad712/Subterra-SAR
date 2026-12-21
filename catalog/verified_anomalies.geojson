@@ -2288,7 +2288,19 @@
      "GATE4"
     ],
     "contrast_model": "L_ONLY_TWO_SIDED_local_contrast |L_HH_dB - local_median(2.5 km)| on a DHDH pair -- a SUSCEPTIBILITY surrogate, NOT a cross-frequency L-S differential (delta_sigma_sub unobservable)",
-    "contrast_property_semantics": "mean_delta_sigma_sub_db is the mean of the contrast model named above, in dB (positive = brighter than the local background)"
+    "contrast_property_semantics": "mean_delta_sigma_sub_db is the mean of the contrast model named above, in dB (positive = brighter than the local background)",
+    "corroboration_tier": "FALSIFIED_MODERN_NILE_FLOODPLAIN_ROUND18",
+    "round18_erratum": {
+     "rule": "R18M2",
+     "audited_utc": "2026-12-21T08:32:04Z",
+     "verdict": "FALSIFIED_MODERN_NILE_FLOODPLAIN_ROUND18",
+     "osm_source": "OK_LOCAL_GEOFABRIK_PBF (sudan-latest.osm.pbf, 2026-12-20, R11M4 verified)",
+     "osm_overlap_150m_pct": 73.1,
+     "osm_nearest_m": 0.0,
+     "osm_nearest_type": "waterway=river (\u0646\u0647\u0631 \u0627\u0644\u0646\u064a\u0644)",
+     "evidence_chip": "outputs/chips/round18_thin_sand/PC0_catalog_v1_audit_overview.png",
+     "note": "Round-9 L-only positive control lacked live OSM (0 lines) and Sentinel-2 NDVI (UNAVAILABLE). Round-18 multi-sensor + Geofabrik OSM PBF audit proved C1220/C1430/C1808/C2325 lie on the modern Nile River channel and irrigated floodplain (NDVI_max_3yr 0.22-0.44, 12-day coherence 0.127-0.238). Retained in archival Round-9 GeoJSON with erratum flag; authentic Round-18 buried paleochannels (9 reaches, 28.634 km, 0.00% OSM overlap) live in catalog/round18_verified_paleochannels.geojson."
+    }
    },
    "monte_carlo": {
     "n": 1000,
@@ -2930,7 +2942,19 @@
      "GATE4"
     ],
     "contrast_model": "L_ONLY_TWO_SIDED_local_contrast |L_HH_dB - local_median(2.5 km)| on a DHDH pair -- a SUSCEPTIBILITY surrogate, NOT a cross-frequency L-S differential (delta_sigma_sub unobservable)",
-    "contrast_property_semantics": "mean_delta_sigma_sub_db is the mean of the contrast model named above, in dB (positive = brighter than the local background)"
+    "contrast_property_semantics": "mean_delta_sigma_sub_db is the mean of the contrast model named above, in dB (positive = brighter than the local background)",
+    "corroboration_tier": "FALSIFIED_MODERN_NILE_FLOODPLAIN_ROUND18",
+    "round18_erratum": {
+     "rule": "R18M2",
+     "audited_utc": "2026-12-21T08:32:04Z",
+     "verdict": "FALSIFIED_MODERN_NILE_FLOODPLAIN_ROUND18",
+     "osm_source": "OK_LOCAL_GEOFABRIK_PBF (sudan-latest.osm.pbf, 2026-12-20, R11M4 verified)",
+     "osm_overlap_150m_pct": 69.4,
+     "osm_nearest_m": 0.0,
+     "osm_nearest_type": "landuse=farmland",
+     "evidence_chip": "outputs/chips/round18_thin_sand/PC0_catalog_v1_audit_overview.png",
+     "note": "Round-9 L-only positive control lacked live OSM (0 lines) and Sentinel-2 NDVI (UNAVAILABLE). Round-18 multi-sensor + Geofabrik OSM PBF audit proved C1220/C1430/C1808/C2325 lie on the modern Nile River channel and irrigated floodplain (NDVI_max_3yr 0.22-0.44, 12-day coherence 0.127-0.238). Retained in archival Round-9 GeoJSON with erratum flag; authentic Round-18 buried paleochannels (9 reaches, 28.634 km, 0.00% OSM overlap) live in catalog/round18_verified_paleochannels.geojson."
+    }
    },
    "monte_carlo": {
     "n": 1000,
@@ -3504,7 +3528,19 @@
      "GATE4"
     ],
     "contrast_model": "L_ONLY_TWO_SIDED_local_contrast |L_HH_dB - local_median(2.5 km)| on a DHDH pair -- a SUSCEPTIBILITY surrogate, NOT a cross-frequency L-S differential (delta_sigma_sub unobservable)",
-    "contrast_property_semantics": "mean_delta_sigma_sub_db is the mean of the contrast model named above, in dB (positive = brighter than the local background)"
+    "contrast_property_semantics": "mean_delta_sigma_sub_db is the mean of the contrast model named above, in dB (positive = brighter than the local background)",
+    "corroboration_tier": "FALSIFIED_MODERN_NILE_FLOODPLAIN_ROUND18",
+    "round18_erratum": {
+     "rule": "R18M2",
+     "audited_utc": "2026-12-21T08:32:04Z",
+     "verdict": "FALSIFIED_MODERN_NILE_FLOODPLAIN_ROUND18",
+     "osm_source": "OK_LOCAL_GEOFABRIK_PBF (sudan-latest.osm.pbf, 2026-12-20, R11M4 verified)",
+     "osm_overlap_150m_pct": 2.67,
+     "osm_nearest_m": 141.0,
+     "osm_nearest_type": "highway=residential",
+     "evidence_chip": "outputs/chips/round18_thin_sand/PC0_catalog_v1_audit_overview.png",
+     "note": "Round-9 L-only positive control lacked live OSM (0 lines) and Sentinel-2 NDVI (UNAVAILABLE). Round-18 multi-sensor + Geofabrik OSM PBF audit proved C1220/C1430/C1808/C2325 lie on the modern Nile River channel and irrigated floodplain (NDVI_max_3yr 0.22-0.44, 12-day coherence 0.127-0.238). Retained in archival Round-9 GeoJSON with erratum flag; authentic Round-18 buried paleochannels (9 reaches, 28.634 km, 0.00% OSM overlap) live in catalog/round18_verified_paleochannels.geojson."
+    }
    },
    "monte_carlo": {
     "n": 1000,
@@ -4210,7 +4246,19 @@
      "GATE4"
     ],
     "contrast_model": "L_ONLY_TWO_SIDED_local_contrast |L_HH_dB - local_median(2.5 km)| on a DHDH pair -- a SUSCEPTIBILITY surrogate, NOT a cross-frequency L-S differential (delta_sigma_sub unobservable)",
-    "contrast_property_semantics": "mean_delta_sigma_sub_db is the mean of the contrast model named above, in dB (positive = brighter than the local background)"
+    "contrast_property_semantics": "mean_delta_sigma_sub_db is the mean of the contrast model named above, in dB (positive = brighter than the local background)",
+    "corroboration_tier": "FALSIFIED_MODERN_NILE_FLOODPLAIN_ROUND18",
+    "round18_erratum": {
+     "rule": "R18M2",
+     "audited_utc": "2026-12-21T08:32:04Z",
+     "verdict": "FALSIFIED_MODERN_NILE_FLOODPLAIN_ROUND18",
+     "osm_source": "OK_LOCAL_GEOFABRIK_PBF (sudan-latest.osm.pbf, 2026-12-20, R11M4 verified)",
+     "osm_overlap_150m_pct": 11.36,
+     "osm_nearest_m": 27.0,
+     "osm_nearest_type": "landuse=farmland",
+     "evidence_chip": "outputs/chips/round18_thin_sand/PC0_catalog_v1_audit_overview.png",
+     "note": "Round-9 L-only positive control lacked live OSM (0 lines) and Sentinel-2 NDVI (UNAVAILABLE). Round-18 multi-sensor + Geofabrik OSM PBF audit proved C1220/C1430/C1808/C2325 lie on the modern Nile River channel and irrigated floodplain (NDVI_max_3yr 0.22-0.44, 12-day coherence 0.127-0.238). Retained in archival Round-9 GeoJSON with erratum flag; authentic Round-18 buried paleochannels (9 reaches, 28.634 km, 0.00% OSM overlap) live in catalog/round18_verified_paleochannels.geojson."
+    }
    },
    "monte_carlo": {
     "n": 1000,
@@ -4288,7 +4336,7 @@
  "subterra_metadata": {
   "run_id": "subterra-c3677054",
   "generated_utc": "2026-12-01T14:05:09Z",
-  "live_data_status": "LIVE_VERIFIED_FEATURES_PRESENT (n=6) — round-9 frozen-parameter re-runs 2026-12-01: Sahara positive control RECOVERED (4 features on the documented lower Wadi Howar, all in-band 6.4-6.9 dB, SI 1.17-1.66); Kutch re-verified (C596 supersedes C443, same channel, in-band 6.29 dB); Thar western sand sheet: honest ZERO survivors after the round-9 dihedral band-pass purge (the 8 round-8 candidates were +17.4..+18.9 dB surface dihedral reflectors)",
+  "live_data_status": "LIVE_VERIFIED_FEATURES_PRESENT (n=6) \u2014 round-9 frozen-parameter re-runs 2026-12-01: Sahara positive control RECOVERED (4 features on the documented lower Wadi Howar, all in-band 6.4-6.9 dB, SI 1.17-1.66); Kutch re-verified (C596 supersedes C443, same channel, in-band 6.29 dB); Thar western sand sheet: honest ZERO survivors after the round-9 dihedral band-pass purge (the 8 round-8 candidates were +17.4..+18.9 dB surface dihedral reflectors)",
   "round9_bars": {
    "min_sinuosity": 1.15,
    "delta_sigma_sub_db_band": [

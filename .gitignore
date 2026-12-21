@@ -15,7 +15,11 @@ outputs/chips/*
 # round-10 Gate-4 evidence: the 6-panel diagnostic chips that were actually
 # reviewed (SHA-256 in state/gate4_visual_review.jsonl) are tracked
 !outputs/chips/round10_034/
-!outputs/chips/round10_034/**
+!outputs/chips/round18_thin_sand/
+!outputs/chips/round18_thin_sand/**
+!outputs/chips/round10_034/
+!outputs/chips/round18_thin_sand/
+!outputs/chips/round18_thin_sand/****
 *.npz
 *.h5
 *.tif

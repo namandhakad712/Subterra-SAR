@@ -1,0 +1,201 @@
+[
+  {
+    "id": "PC0_WadiHowar_Lower",
+    "name": "Lower Wadi Howar Positive Control (Mouth\u2013Gala Abu Ahmed)",
+    "bbox": [
+      30.6,
+      18.0,
+      31.05,
+      18.4
+    ],
+    "role": "POSITIVE_CONTROL (4/4 verified R9 features; now testing A+D + GUNW)",
+    "geology": "Documented buried lower Wadi Howar paleochannel (McCauley 1986; Pachur & Kr\u00f6pelin 1987); thin sand sheet",
+    "asc_stacks": [
+      "158_A_011_2005_DHDH(5d)",
+      "057_A_011_2005_DHDH(4d)"
+    ],
+    "desc_stacks": [
+      "151_D_079_2005_DHDH(3d)"
+    ],
+    "gunw_total": 15,
+    "gunw_A": 10,
+    "gunw_D": 5,
+    "s2_cloudfree_24_26": 821
+  },
+  {
+    "id": "S1_BirSafsaf_RadarRiver",
+    "name": "Bir Safsaf / Selima NE Radar River Sheet (S. Egypt)",
+    "bbox": [
+      29.4,
+      22.1,
+      29.85,
+      22.55
+    ],
+    "role": "DISCOVERY_P1 (Thin quartz sand sheet 0.5-1.5 m; SIR-A/B/C radar valleys)",
+    "geology": "Classic Bir Safsaf flat thin sand sheet (Schaber et al. 1986; McCauley et al. 1986); ultra-low relief",
+    "asc_stacks": [
+      "057_A_013_2005_DHDH(4d)"
+    ],
+    "desc_stacks": [
+      "079_D_077_2005_DHDH(5d)"
+    ],
+    "gunw_total": 10,
+    "gunw_A": 5,
+    "gunw_D": 5,
+    "s2_cloudfree_24_26": 356
+  },
+  {
+    "id": "S2_Selima_CentralSheet",
+    "name": "Central Selima Sand Sheet (N. Sudan)",
+    "bbox": [
+      29.1,
+      20.6,
+      29.55,
+      21.05
+    ],
+    "role": "DISCOVERY_P1 (5x12d A + 5x12d D DHDH overlap on flat sand sheet)",
+    "geology": "Hyper-arid flat Selima Sand Sheet (~0.5-2 m sand over Nubian sandstone/alluvial paleovalleys)",
+    "asc_stacks": [
+      "158_A_012_2005_DHDH(5d)"
+    ],
+    "desc_stacks": [
+      "079_D_078_2005_DHDH(5d)"
+    ],
+    "gunw_total": 10,
+    "gunw_A": 5,
+    "gunw_D": 5,
+    "s2_cloudfree_24_26": 377
+  },
+  {
+    "id": "S3_WadiHowar_MidLower_West",
+    "name": "Mid-Lower Wadi Howar Western Thin-Sand Margin (Sudan)",
+    "bbox": [
+      29.4,
+      17.9,
+      29.85,
+      18.35
+    ],
+    "role": "DISCOVERY_P1 (100 km west of PC0 control; A+D DHDH repeat overlap)",
+    "geology": "Buried mid-to-lower Wadi Howar paleochannel transition beneath thin wind-blown sand sheet",
+    "asc_stacks": [
+      "158_A_011_2005_DHDH(5d)"
+    ],
+    "desc_stacks": [
+      "079_D_079_2005_DHDH(3d)"
+    ],
+    "gunw_total": 10,
+    "gunw_A": 5,
+    "gunw_D": 5,
+    "s2_cloudfree_24_26": 673
+  },
+  {
+    "id": "S4_Nukheila_SelimaSouth",
+    "name": "Selima South / Nukheila\u2013Laqiya Paleodrainage Apron (NW Sudan)",
+    "bbox": [
+      27.3,
+      19.0,
+      27.75,
+      19.45
+    ],
+    "role": "DISCOVERY_P1 (Westernmost DHDH A+D cross-orbit thin-sand apron)",
+    "geology": "Thin sand apron linking Laqiya/Nukheila depressions toward Wadi Howar & Selima",
+    "asc_stacks": [
+      "086_A_011_2005_DHDH(5d)"
+    ],
+    "desc_stacks": [
+      "007_D_079_2005_DHDH(3d)"
+    ],
+    "gunw_total": 10,
+    "gunw_A": 5,
+    "gunw_D": 5,
+    "s2_cloudfree_24_26": 188
+  },
+  {
+    "id": "A1_WadiDawasir_Mundafan",
+    "name": "Wadi ad-Dawasir / Al-Mundafan Paleolake & Thin-Sand Apron (W. Rub' al Khali)",
+    "bbox": [
+      47.3,
+      18.55,
+      47.75,
+      19.0
+    ],
+    "role": "DISCOVERY_P2 (Western margin gravel/thin-sand fan; avoids central erg)",
+    "geology": "Wadi ad-Dawasir / Mundafan Holocene paleolake & buried alluvial fan apron (Dabbagh et al. 1997; Crassard et al. 2013)",
+    "asc_stacks": [
+      "114_A_011_2005_DHDH(4d)"
+    ],
+    "desc_stacks": [
+      "035_D_079_2005_DHDH(3d)"
+    ],
+    "gunw_total": 9,
+    "gunw_A": 4,
+    "gunw_D": 5,
+    "s2_cloudfree_24_26": 462
+  },
+  {
+    "id": "A2_WadiSahba_YabrinApron",
+    "name": "Wadi Sahba / Yabrin\u2013Al-Aflaj Gravel Apron (NW Rub' al Khali)",
+    "bbox": [
+      49.1,
+      22.35,
+      49.55,
+      22.8
+    ],
+    "role": "DISCOVERY_P2 (5x12d A + 5x12d D DHDH on NW gravel-sheet fan)",
+    "geology": "Wadi Sahba paleodrainage distributary fan beneath thin gravel-sand veneer (avoiding agricultural Yabrin oasis)",
+    "asc_stacks": [
+      "013_A_013_2005_DHDH(5d)"
+    ],
+    "desc_stacks": [
+      "035_D_077_2005_DHDH(5d)"
+    ],
+    "gunw_total": 10,
+    "gunw_A": 5,
+    "gunw_D": 5,
+    "s2_cloudfree_24_26": 1517
+  },
+  {
+    "id": "A3_Shisr_Dhofar_Apron",
+    "name": "Shisr\u2013Ramlat Fasad / Dhofar Northern Paleodrainage Apron (S. Rub' al Khali, Oman)",
+    "bbox": [
+      53.65,
+      18.45,
+      54.1,
+      18.9
+    ],
+    "role": "DISCOVERY_P2 (Thin sand/gravel plain flanking Dhofar paleodrainage)",
+    "geology": "Thin sand-sheet & gravel fan north of Dhofar mountains (SIR-C/X-SAR paleodrainage belt; Blom et al. 1997)",
+    "asc_stacks": [
+      "157_A_011_2005_DHDH(5d)"
+    ],
+    "desc_stacks": [
+      "078_D_079_2005_DHDH(3d)"
+    ],
+    "gunw_total": 10,
+    "gunw_A": 5,
+    "gunw_D": 5,
+    "s2_cloudfree_24_26": 825
+  },
+  {
+    "id": "A4_SabkhatMatti_40MHz",
+    "name": "NE Rub' al Khali / Sabkhat Matti Western Margin (40 MHz High-Res DHDH)",
+    "bbox": [
+      52.6,
+      22.55,
+      53.05,
+      23.0
+    ],
+    "role": "DISCOVERY_P2 (Rare 40 MHz 4005 high-res A+D 5x12d DHDH + GUNW)",
+    "geology": "Ultra-flat thin-sand & paleodrainage apron feeding Sabkhat Matti paleovalley (Goodall et al. 2000)",
+    "asc_stacks": [
+      "157_A_013_4005_DHDH(5d)"
+    ],
+    "desc_stacks": [
+      "006_D_077_4005_DHDH(5d)"
+    ],
+    "gunw_total": 10,
+    "gunw_A": 5,
+    "gunw_D": 5,
+    "s2_cloudfree_24_26": 694
+  }
+]

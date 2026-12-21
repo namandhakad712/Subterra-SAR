@@ -1,0 +1,10 @@
+{
+  "artifact": "round18_fig3_falsification_phase_diagram.png",
+  "bytes": 390018,
+  "sha256": "c7aef0b8f007fdeddf3c0a2968b0874f5253329ee01e3cf1ac0199b2d6933f51",
+  "generated_utc": "2026-12-21T08:32:04Z",
+  "round": 18,
+  "seed": 42,
+  "synthetic": false,
+  "svg_sha256": "2b2074d26ef3dded386a23bc460303f50a6dfefd59fd0b212b5aad1112adb701"
+}

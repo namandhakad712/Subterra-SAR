@@ -1,4 +1,4 @@
-/* SubTerra-SAR v1.0.0 — Interactive Controller, GSAP Choreography, Evidence Explorer & Pro Lightbox */
+/* SubTerra-SAR v2.0.0 — Interactive Controller, GSAP Choreography, Evidence Explorer & Pro Lightbox */
 (function () {
   "use strict";
 
@@ -379,6 +379,74 @@
     if (!tableEl) return;
 
     const tabs = {
+      r18_verified: {
+        cols: [
+          { k: "candidate_id", label: "Paleochannel ID" },
+          { k: "region", label: "Region" },
+          { k: "length_km", label: "Len (km)" },
+          { k: "sinuosity", label: "SI" },
+          { k: "desc_signed_dB", label: "DESC Δσ (dB)" },
+          { k: "asc_signed_dB", label: "ASC Δσ (dB)" },
+          { k: "prom_1km_dB", label: "Prom_1km (dB)" },
+          { k: "coh_mean", label: "Coh 12d" },
+          { k: "ndvi_max_3yr", label: "3-Yr NDVI" },
+          { k: "osm_overlap_150m_pct", label: "OSM 150m (%)" },
+          { k: "g25_status", label: "Gate 2.5" },
+          { k: "chip_id", label: "Proof" },
+        ],
+        rows: DATA.round18_verified || [],
+        renderCell: (r, col) => {
+          if (col === "candidate_id") return `<span class="mono" style="font-weight:700;">${escapeHTML(r[col])}</span>`;
+          if (col === "osm_overlap_150m_pct") return `<span class="pill pass">${Number(r[col]).toFixed(2)}%</span>`;
+          if (col === "g25_status") {
+            const s = r[col] || "";
+            const lbl = s.includes("PASS") ? "PASS" : (s.includes("ABSTAIN") ? "ABSTAIN (flat)" : "SOFT->G4 Clear");
+            return `<span class="pill ${s.includes("PASS") ? "pass" : "info"}">${lbl}</span>`;
+          }
+          if (col === "chip_id") return `<button class="chip-inspect-btn" data-open-proof="${escapeHTML(r[col])}">6-Panel Chip</button>`;
+          return `<span class="mono">${escapeHTML(r[col])}</span>`;
+        },
+      },
+      r18_targets: {
+        cols: [
+          { k: "target_id", label: "Window ID" },
+          { k: "region", label: "Region" },
+          { k: "area_km2", label: "Area (km²)" },
+          { k: "bare_sand_km2", label: "Bare Sand (km²)" },
+          { k: "bare_sand_pct", label: "Bare (%)" },
+          { k: "glo30_relief_2km_m", label: "Relief 2km (m)" },
+          { k: "cross_orbit_r_20m", label: "Cross-Orbit r" },
+          { k: "coh_mean_scene", label: "Coh 12d" },
+          { k: "osm_way_count", label: "OSM Ways (PBF)" },
+          { k: "g4_verified", label: "Verified" },
+        ],
+        rows: DATA.round18_targets || [],
+        renderCell: (r, col) => {
+          if (col === "target_id") return `<span class="mono" style="font-weight:700;">${escapeHTML(r[col])}</span>`;
+          if (col === "g4_verified") return `<span class="pill ${r[col] > 0 ? "pass" : "warn"}">${r[col]}</span>`;
+          return `<span class="mono">${escapeHTML(r[col])}</span>`;
+        },
+      },
+      r18_audit: {
+        cols: [
+          { k: "candidate_id", label: "Candidate ID" },
+          { k: "polarity", label: "Pol" },
+          { k: "length_km", label: "Len (km)" },
+          { k: "desc_signed_dB", label: "DESC (dB)" },
+          { k: "asc_signed_dB", label: "ASC (dB)" },
+          { k: "coh_mean", label: "Coh 12d" },
+          { k: "osm_overlap_150m_pct", label: "OSM 150m (%)" },
+          { k: "gate4_verdict", label: "Gate 4 Verdict" },
+          { k: "chip_id", label: "Proof" },
+        ],
+        rows: DATA.round18_audit || [],
+        renderCell: (r, col) => {
+          if (col === "candidate_id") return `<span class="mono" style="font-weight:600;">${escapeHTML(r[col])}</span>`;
+          if (col === "gate4_verdict") return `<span class="pill ${r.verified ? "pass" : "fail"}">${escapeHTML(r[col].replaceAll("_", " "))}</span>`;
+          if (col === "chip_id") return `<button class="chip-inspect-btn" data-open-proof="${escapeHTML(r[col])}">6-Panel Chip</button>`;
+          return `<span class="mono">${escapeHTML(r[col])}</span>`;
+        },
+      },
       catalog: {
         cols: [
           { k: "candidate_id", label: "Feature ID" },
@@ -397,7 +465,7 @@
           if (col === "ls_delta_db") return r[col] != null ? `<span class="mono">${r[col]} dB</span>` : `<span class="mono" style="color:var(--ink-soft);">0 S-band</span>`;
           if (col === "tier") {
             const isSahara = r.target_id.includes("sahara");
-            return `<span class="pill ${isSahara ? "pass" : "warn"}">${isSahara ? "Verified Control (4/4)" : "L-Only Surface (~1 dB)"}</span>`;
+            return `<span class="pill ${isSahara ? "fail" : "warn"}">${isSahara ? "Falsified Nile Floodplain (R18M2)" : "L-Only Surface (~1 dB)"}</span>`;
           }
           return `<span class="mono">${escapeHTML(r[col])}</span>`;
         },
@@ -492,7 +560,7 @@
       },
     };
 
-    let activeTab = "catalog";
+    let activeTab = "r18_verified";
     let query = "";
     let sortKey = null;
     let sortAsc = true;
@@ -556,18 +624,27 @@
     const grid = document.getElementById("featuredPlatesGrid");
     if (!grid) return;
     const featuredIds = [
+      "fig_round18_fig1_thin_sand_physics_regime",
+      "fig_round18_fig2_verified_paleochannel_showcase",
+      "fig_round18_fig3_falsification_phase_diagram",
       "fig_round17_fig1_western_thar_dualband_ls_qpdh_plate",
       "fig_round16_fig1_r01_r18_physical_falsification_plate",
-      "fig_sahara_selima_wadihowar_live_plate_300dpi",
-      "fig_kutch_northern_margin_live_r8_plate_300dpi",
-      "fig_round15_fig1_kutch_domain_shift_polsar_dem",
-      "fig_round15_fig2_thar_r14_glo30_gate2_audit",
+      "chip_r18_pc0_catalog_v1_audit_overview",
     ];
     const items = featuredIds.map((id) => GALLERY_BY_ID[id]).filter(Boolean);
     grid.innerHTML = items.map((item) => buildProofCardHTML(item)).join("");
     grid.querySelectorAll(".proof-card").forEach((card) => {
       card.addEventListener("click", () => openLightbox(card.getAttribute("data-id"), items));
     });
+
+    const r18Strip = document.getElementById("r18VerifiedChipsGrid");
+    if (r18Strip) {
+      const r18Chips = GALLERY.filter((g) => g.category === "r18_verified");
+      r18Strip.innerHTML = r18Chips.map((item) => buildProofCardHTML(item, true)).join("");
+      r18Strip.querySelectorAll(".proof-card").forEach((card) => {
+        card.addEventListener("click", () => openLightbox(card.getAttribute("data-id"), r18Chips));
+      });
+    }
 
     const chipStrip = document.getElementById("r17ChipsGrid");
     if (chipStrip) {
@@ -604,25 +681,25 @@
     const pre = document.getElementById("citationCode");
     if (!pre) return;
     const formats = {
-      bibtex: `@software{subterra_sar_2026_v1,
+      bibtex: `@software{subterra_sar_2026_v2,
   author       = {Dhakad, Naman and {SubTerra-SAR Research Collective}},
-  title        = {{SubTerra-SAR (v1.0.0 / SubTerra-SAR-Bench): Dual-Frequency L/S-Band and Quad-Pol NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark}},
-  version      = {1.0.0},
+  title        = {{SubTerra-SAR (v2.0.0 / SubTerra-SAR-Bench): Pure-Physics Multi-Orbit L-Band & Dual-Frequency NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark}},
+  version      = {2.0.0},
   year         = {2026},
   month        = dec,
   publisher    = {GitHub},
   url          = {https://github.com/namandhakad712/Subterra-SAR},
-  note         = {Release tag v1.0.0; CC-BY-4.0 dataset / MIT code; 310 passed, 4 skipped offline verification suite}
+  note         = {Release tag v2.0.0; 9 verified buried paleochannels (28.634 km, 0.00% OSM overlap); CC-BY-4.0 dataset / MIT code; 326 passed, 4 skipped offline verification suite}
 }`,
       preprint: `@misc{subterra_sar_2026_preprint,
   author       = {Dhakad, Naman and {SubTerra-SAR Research Collective}},
-  title        = {Physics-First Adversarial Falsification in Dual-Frequency (L/S-Band) and Quad-Polarimetric NISAR Subsurface Paleochannel Discovery},
+  title        = {Physics-First Multi-Orbit L-Band & Dual-Frequency NISAR Subsurface Paleochannel Discovery, Thin-Sand Verification, and Adversarial Falsification},
   year         = {2026},
-  howpublished = {SubTerra-SAR v1.0.0 Technical Preprint (paper/main.pdf)},
+  howpublished = {SubTerra-SAR v2.0.0 Technical Preprint (paper/main.pdf)},
   url          = {https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf}
 }`,
-      apa: `Dhakad, N., & SubTerra-SAR Research Collective. (2026). SubTerra-SAR (Version 1.0.0 / SubTerra-SAR-Bench): Dual-Frequency L/S-Band and Quad-Pol NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark [Computer software & dataset]. GitHub. https://github.com/namandhakad712/Subterra-SAR`,
-      ieee: `N. Dhakad and SubTerra-SAR Research Collective, "SubTerra-SAR (v1.0.0 / SubTerra-SAR-Bench): Dual-Frequency L/S-Band and Quad-Pol NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark," GitHub Repository, Release v1.0.0, Dec. 2026. [Online]. Available: https://github.com/namandhakad712/Subterra-SAR`,
+      apa: `Dhakad, N., & SubTerra-SAR Research Collective. (2026). SubTerra-SAR (Version 2.0.0 / SubTerra-SAR-Bench): Pure-Physics Multi-Orbit L-Band & Dual-Frequency NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark [Computer software & dataset]. GitHub. https://github.com/namandhakad712/Subterra-SAR`,
+      ieee: `N. Dhakad and SubTerra-SAR Research Collective, "SubTerra-SAR (v2.0.0 / SubTerra-SAR-Bench): Pure-Physics Multi-Orbit L-Band & Dual-Frequency NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark," GitHub Repository, Release v2.0.0, Dec. 2026. [Online]. Available: https://github.com/namandhakad712/Subterra-SAR`,
     };
     let current = "bibtex";
     pre.textContent = formats[current];
@@ -648,7 +725,9 @@
     const categories = [
       { id: "all", label: "All Proofs" },
       { id: "hero", label: "Hero Publication Plates" },
-      { id: "verified", label: "Verified Live Controls & Catalog" },
+      { id: "r18_verified", label: "Round 18 Verified Buried Paleochannels (9)" },
+      { id: "r18_chips_rejected", label: "Round 18 Rejected & Erratum Chips (25)" },
+      { id: "verified", label: "Legacy Round-9 Controls & Catalog" },
       { id: "r17_chips", label: "Round 17 Gate 4 Chips (WT1)" },
       { id: "r16_chips", label: "Round 16 Gate 4 Chips (R01–R18)" },
       { id: "dualband_sweeps", label: "Round 10–11 L−S Sweeps & Chips" },

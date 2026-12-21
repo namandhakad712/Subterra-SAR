@@ -1,141 +1,126 @@
-# SubTerra-SAR (`v1.0.0` · `SubTerra-SAR-Bench`)
+# SubTerra-SAR (`v2.0.0` · `SubTerra-SAR-Bench`)
 
-[![Release](https://img.shields.io/badge/release-v1.0.0-0f766e.svg)](release/v1.0.0/RELEASE_NOTES_v1.0.0.md)
-[![Live Monograph & Gallery](https://img.shields.io/badge/GitHub%20Pages-Monograph%20%26%2075--Proof%20Gallery-b45309.svg)](https://namandhakad712.github.io/Subterra-SAR/)
-[![Pytest Suite](https://img.shields.io/badge/pytest-310%20passed%20%7C%204%20skipped-16a34a.svg)](outputs/pytest_report.txt)
-[![Verified Catalog](https://img.shields.io/badge/live%20catalog-6%20Round--9%20features%20(depth%3Dnull)-2563eb.svg)](catalog/verified_anomalies.geojson)
-[![Visual Proof Archive](https://img.shields.io/badge/visual%20proofs-75%20PNG%20plates%20%26%20chips-7c3aed.svg)](https://namandhakad712.github.io/Subterra-SAR/gallery.html)
+[![Release](https://img.shields.io/badge/release-v2.0.0-0f766e.svg)](release/v2.0.0/RELEASE_NOTES_v2.0.0.md)
+[![Live Monograph & Gallery](https://img.shields.io/badge/GitHub%20Pages-Monograph%20%26%20112--Proof%20Gallery-b45309.svg)](https://namandhakad712.github.io/Subterra-SAR/)
+[![Pytest Suite](https://img.shields.io/badge/pytest-326%20passed%20%7C%204%20skipped-16a34a.svg)](outputs/pytest_report.txt)
+[![Round 18 Verified Buried](https://img.shields.io/badge/Round%2018%20buried-9%20reaches%20(28.634%20km%2C%200%25%20OSM)-0f766e.svg)](catalog/round18_verified_paleochannels.geojson)
+[![Visual Proof Archive](https://img.shields.io/badge/visual%20proofs-112%20PNG%20plates%20%26%20chips-7c3aed.svg)](https://namandhakad712.github.io/Subterra-SAR/gallery.html)
 [![Code License](https://img.shields.io/badge/code-MIT-475569.svg)](LICENSE)
-[![Dataset License](https://img.shields.io/badge/dataset-CC--BY--4.0-475569.svg)](release/v1.0.0/DATASET_CARD.md)
+[![Dataset License](https://img.shields.io/badge/dataset-CC--BY--4.0-475569.svg)](release/v2.0.0/DATASET_CARD.md)
 
-**Dual-frequency (L-band 24 cm + S-band 9.4 cm) and full quad-polarimetric (`QPDH`) NISAR subsurface paleochannel discovery, five-gate adversarial physical falsification, modality-firewall auditing, and cryptographically provenanced Earth-science benchmarking.**
+**Pure-physics multi-orbit L-band (`24 cm`) and dual-frequency (`L/S-band` + quad-pol `QPDH`) NISAR subsurface paleochannel discovery, five-gate adversarial physical falsification, modality-firewall auditing, and cryptographically provenanced Earth-science benchmarking.**
 
-> **Frozen `v1.0.0` Scientific Verdict (2026-12-19 · Round 17 Checkpoint):**
-> Across live authenticated NASA Earthdata (`NISAR_L2_GCOV_V1`) and ISRO Bhoonidhi (`NISAR_SSAR_GCOV`) campaigns (Rounds 6–17), SubTerra-SAR recovers **4/4** documented radar-river segments of the lower **Wadi Howar** positive control in the Eastern Sahara (`L = 2.67–6.80 km`, `SI = 1.17–1.66`, `p = 9.99e-4`) and **2** L-only surface geomorphic detections on the northern Great Rann of Kutch margin (`C049`, `C596`; live same-date `|L − S| ≈ 1.0 dB`). Full five-gate physical auditing of all **18 Round-14 Thar S-band ML reaches (`R01`–`R18`)** falsified **18/18 (`0/18` survivors)**, independently confirmed by live same-second dual-band `L − S` and `QPDH` measurements on `R01`–`R09` (**0/9** inside `[3.5, 9.5] dB`; `|L − S| = 1.010–2.223 dB`; Cloude–Pottier dihedral double-bounce `α = 74.79°–81.36°` on `R06/R07/R09`). A pure-physics, **zero-ML**, **zero-DEM-input (`R15M3`)** dual-band `L − S` + `QPDH` scan across **1,728 km²** of the hyper-arid Western Thar Sand Sea (**349.20 km²** unmasked `NDVI_max_3yr <= 0.14` outside 150 m live OSM) yielded an **honest zero** (**0** narrow-scale, **0/18** broad-scale, **0/8** Gate 4 visual survivors; max `|L − S| >= 3.5 dB` connected-component span **0.12–0.45 km** vs. `2.0 km` continuity gate), physically consistent with active 10–30 m mega-draa sand cover exceeding L-band two-way imaging depth (~0.8–1.6 m). The verified live catalog (`catalog/verified_anomalies.geojson`) remains untouched at **6 Round-9 features** (all `depth_estimate_m: null`).
+> **Release `v2.0.0` Scientific Verdict (2026-12-21 · Round 18 Thin-Sand Discovery + Full Falsification Lineage):**
+> Across **9 hyper-arid thin-sand windows totaling 22,028.32 km²** (**21,065.93 km²** bare sand = **95.63%**, `NDVI_max_3yr <= 0.145`; **17,628.53 km²** valid dual-orbit multiscale domain) in the **Eastern Sahara** and **Rub' al Khali margins**, live authenticated NASA NISAR L-band streaming (**36 `NISAR_L2_GCOV_V1`** + **18 `NISAR_L2_GUNW_V1`** granules) coupled with a strictly **zero-ML, zero-DEM-input (`R15M3`)** multi-scale cross-orbit detector (`src/subterra_sar/discovery/multiscale_lband.py`) verified **9 authentic, optically invisible buried paleochannels (`28.634 km` total length)**: **1** cutting orthogonally beneath wind-blown sand streaks in the **Central Selima Sand Sheet** (`S2-C863`, `3.264 km`) and **8** mapping a dendritic sand-filled paleodrainage network beneath the dead-flat **Shisr–Dhofar Nejd Apron, Oman** (`A3`, `25.370 km`). All **9/9** clear programmatic Geofabrik OSM PBF Gate 1 with **`0.00%` overlap** at both `150 m` and `100 m`, **100%** 6-panel Gate 4 visual inspection (`33/33` chips, zero abstentions), `Prom_1km = 2.63–4.51 dB`, `Temp = 1.00`, `MC p = 0.000999`, and **0/0** active-dune false positives (`A1`, `A4`). Simultaneously, Round 18 issued a transparent formal erratum (**`R18M2`**) falsifying the legacy Round-9 lower Wadi Howar control (`C1220/C1430/C1808/C2325`) as modern Nile River/floodplain false positives (`73.10%/69.40%` 150 m OSM overlap, `NDVI = 0.22–0.44`, `Coh = 0.127–0.238`). All earlier `v1.0.0` benchmark baselines—**0/18** Thar `R01`–`R18` S-band ML survivors, **0/9** live `R01`–`R09` `L − S` in-band (`QPDH α = 74.79°–81.36°`), and **349.20 km²** Western Thar `WT1`–`WT3` honest zero (`219` online Bhoonidhi S-band vs. `0` Sahara/Arabia)—remain archived and verified.
 
 ### Navigation & Key Deliverables
 - **Interactive Monograph Portal:** [GitHub Pages Monograph (`site/index.html`)](https://namandhakad712.github.io/Subterra-SAR/)
-- **75-Proof Optimized Visual Gallery (WebP + 4× Zoom Lightbox):** [Visual Proof Gallery (`site/gallery.html`)](https://namandhakad712.github.io/Subterra-SAR/gallery.html)
-- **Publication-Ready 8-Page Preprint:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex) · [`paper/references.bib`](paper/references.bib)
-- **Cryptographic Provenance & Benchmark Card:** [`catalog/AUDIT_CERTIFICATE.md`](catalog/AUDIT_CERTIFICATE.md) · [`release/v1.0.0/DATASET_CARD.md`](release/v1.0.0/DATASET_CARD.md) · [`release/v1.0.0/dataset_meta.yaml`](release/v1.0.0/dataset_meta.yaml)
-- **Next-Campaign Bootstrap & Citation:** [`HANDOFF_ROUND18_NEW_SESSION.md`](HANDOFF_ROUND18_NEW_SESSION.md) · [`CITATION.cff`](CITATION.cff)
+- **112-Proof Optimized Visual Gallery (WebP + 4× Zoom Lightbox):** [Visual Proof Gallery (`site/gallery.html`)](https://namandhakad712.github.io/Subterra-SAR/gallery.html)
+- **Round 18 Verified Buried Paleochannel Catalog & Verdict:** [`catalog/round18_verified_paleochannels.geojson`](catalog/round18_verified_paleochannels.geojson) · [`docs/ROUND18_SCIENTIFIC_VERDICT.md`](docs/ROUND18_SCIENTIFIC_VERDICT.md)
+- **Publication-Ready Preprint:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex) · [`paper/references.bib`](paper/references.bib)
+- **Cryptographic Provenance & Benchmark Cards:** [`catalog/AUDIT_CERTIFICATE.md`](catalog/AUDIT_CERTIFICATE.md) · [`release/v2.0.0/DATASET_CARD.md`](release/v2.0.0/DATASET_CARD.md) · [`release/v2.0.0/dataset_meta.yaml`](release/v2.0.0/dataset_meta.yaml) (plus archival [`release/v1.0.0/`](release/v1.0.0/DATASET_CARD.md))
+- **Citation & Session Lineage:** [`CITATION.cff`](CITATION.cff) · [`catalog/AGENT_MEMORY.md`](catalog/AGENT_MEMORY.md)
 
 ---
 
-## 1. Quantitative Empirical Summary (`v1.0.0`)
+## 1. Quantitative Empirical Summary (`v2.0.0` + Archival `v1.0.0`)
 
 | Benchmark / Audit Partition | Study Region & Scope | Ground-Truth Quantitative Metrics | Epistemic Verdict |
 | :--- | :--- | :--- | :--- |
-| **Eastern Sahara Positive Control** (`sahara_selima_wadihowar`) | Lower Wadi Howar documented radar river | **4/4** segments (`C1220`, `C1430`, `C1808`, `C2325`); `L = 2.67–6.80 km`, `SI = 1.17–1.66`, `p = 9.99e-4` | **PASS** (0 Bhoonidhi S-band → `depth_estimate_m: null`) |
-| **Great Rann of Kutch Margin** (`kutch_northern_margin`) | Allah Bund northern flank | **2** L-only features (`C049`: `2.502 km`, `C596`: `2.702 km`); live same-date `|L − S| = 1.054 / 1.028 dB` (`3.6–4.8%` in band) | **L-Only Surface Geomorphic** (`depth_estimate_m: null`) |
-| **Alpine Negative Control** (`ladakh_shyok_fan`) | Exposed high-relief Shyok alluvial fan | **0** false-positive catalog promotions under live L-band gating | **PASS** (0 FP) |
-| **Multi-Archive Dual-Band Census (`R17M2`)** | Western Thar, Rub' al Khali, Wadi Howar | Western Thar: **26 L (`6 QPDH`) / 219 S**; Rub' al Khali: **183 L / 0 S**; Wadi Howar: **66 L / 0 S** (`HTTP 404`) | Simultaneous `L − S` currently India/Thar only |
-| **Thar `R01`–`R18` Five-Gate Audit (Rounds 14–17)** | 5 Thar corridors (`23.42 km` local / `23.55 km` cloud) | Funnel: `18 → 12 OSM → 10 GLO-30 → 4 1km-GST → 0 S2-3yr-NDVI → 0 Gate-4`; live `R01`–`R09`: **0/9** in `[3.5, 9.5] dB`, `QPDH α = 74.79°–81.36°` (`R06/R07/R09`) | **0 / 18 Falsified** (100% surface confounders) |
-| **Western Thar Pure-Physics Dual-Band Scan (`WT1`–`WT3`)** | `1,728 km²` total (`349.20 km²` unmasked dry sand `NDVI_max_3yr <= 0.14`) | Zero ML, zero DEM input (`R15M3`); **0** narrow-scale, **0/18** broad-scale, **0/8** Gate 4 visual; max `|Δσ_sub| >= 3.5 dB` span **0.12–0.45 km** | **Honest Zero** (10–30 m active dunes > L-band imaging depth) |
+| **Round 18 Verified Buried Paleochannels** (`catalog/round18_verified_paleochannels.geojson`) | 9 Eastern Sahara & Rub' al Khali windows (`22,028.32 km²`; `21,065.93 km²` bare sand = `95.63%`) | **9** optically invisible dark buried reaches (**`28.634 km`**): `1` Selima (`3.264 km`) + `8` Shisr–Dhofar (`25.370 km`); `Δσ = −5.06 to −3.43 dB`, `Prom_1km = 2.63–4.51 dB`, `Coh = 0.447–0.598`, `OSM 150m/100m = 0.00%`, `MC p = 0.000999` | **VERIFIED (`9/9`, `depth = null`)** |
+| **Round 18 Active-Dune Negative Controls** (`A1`, `A4`) | Wadi Dawasir–Mundafan & Sabkhat Matti (`4,793.78 km²`) | `Coh_12d = 0.102–0.158`, cross-orbit `r = −0.0592 to +0.1155`, `0` candidates extracted | **PASS (`0/0` FP)** |
+| **Archival Round-9 Wadi Howar Erratum (`R18M2`)** (`catalog/verified_anomalies.geojson`) | Lower Wadi Howar (`C1220`, `C1430`, `C1808`, `C2325`) | Geofabrik OSM PBF 150 m overlap **`73.10%`** (`0.0 m` Nile River), **`69.40%`** (`0.0 m` farmland), `2.67%`, `11.36%`; `NDVI = 0.22–0.44`, `Coh = 0.127–0.238` | **FALSIFIED ERRATUM (`R18M2`)** |
+| **Great Rann of Kutch Margin** (`kutch_northern_margin`) | Allah Bund northern flank (`C049`, `C596`) | `2.502 km` / `2.702 km`; live same-date `|L − S| = 1.054 / 1.028 dB` (`3.6–4.8%` in band) | **L-Only Surface Geomorphic (`depth = null`)** |
+| **Multi-Archive Dual-Band Census (`R17M2`)** | Western Thar, Rub' al Khali, Sahara | Western Thar: **26 L (`6 QPDH`) / 219 S**; Rub' al Khali: **183 L / 0 S**; Sahara Wadi Howar: **66 L / 0 S**; Sahara/Arabia CMR `QPDH` = **0**, Kufrah = `145/145 NASV` | Simultaneous `L − S` India/Thar only |
+| **Thar `R01`–`R18` Five-Gate Audit (Rounds 14–17)** | 5 Thar corridors (`23.42 km` local / `23.55 km` cloud) | Funnel: `18 → 12 OSM → 10 GLO-30 → 4 1km-GST → 0 S2-3yr-NDVI → 0 Gate-4`; live `R01`–`R09`: **0/9** in `[3.5, 9.5] dB`, `QPDH α = 74.79°–81.36°` (`R06/R07/R09`) | **0 / 18 Falsified** |
+| **Western Thar Pure-Physics Dual-Band Scan (`WT1`–`WT3`)** | `1,728 km²` total (`349.20 km²` unmasked dry sand `NDVI_max_3yr <= 0.14`) | Zero ML, zero DEM input (`R15M3`); **0** narrow-scale, **0/18** broad-scale, **0/8** Gate 4 visual; max `|Δσ_sub| >= 3.5 dB` span **0.12–0.45 km** | **Honest Zero** (10–30 m active dunes) |
 
-![Round 17 Dual-Band L-S and Full Quad-Pol Western Thar Audit Plate](outputs/figures/round17_fig1_western_thar_dualband_ls_qpdh_plate.png)
+![Round 18 Verified Thin-Sand Paleochannel Showcase](outputs/figures/round18_fig2_verified_paleochannel_showcase.png)
+
+![Round 18 Three-Axis Desert Falsification Phase Diagram](outputs/figures/round18_fig3_falsification_phase_diagram.png)
 
 ---
 
 ## 2. Electromagnetic Formulation & Institutional Failure-Memory Guardrails
 
-SubTerra-SAR enforces four binding methodological invariants extracted from empirical failure audits across Rounds 10–17 (`state/memory/`):
+SubTerra-SAR enforces six binding methodological invariants extracted from empirical failure audits across Rounds 10–18 (`state/memory/3_failure_registry.yaml`, `generation = 5`):
 
 | Physical Law / Guardrail | Mathematical Formulation & Thresholds | Scientific Rationale |
 | :--- | :--- | :--- |
-| **Dry-Sand Dielectric Skin Depth** (`ε' = 2.55, ε'' = 0.012`) | $\delta_p = \lambda_0 / (2\pi \varepsilon'')$: **L-band (24 cm)** $\delta_p = 3.18\text{ m}$ (two-way imaging $\approx 0.8\text{–}1.6\text{ m}$); **S-band (9.4 cm)** $\delta_p = 1.24\text{ m}$ ($\approx 0.3\text{–}0.6\text{ m}$) | Explains why S-band alone cannot image deep Thar paleochannels and why active 10–30 m Western Thar mega-draa exceed L-band penetration. |
-| **Dry-Sand-Centered Span Differential (`R17M1`)** | $\Delta\sigma_{\text{sub}} = 10\log_{10}(\text{Span}_L) - 10\log_{10}(\text{Span}_S) - b_{\text{dry}}$; band-pass $3.5 \le |\Delta\sigma_{\text{sub}}| \le 9.5\text{ dB}$, $L_{\text{HH}} \le -8.0\text{ dB}$ | Centering $b_{\text{dry}}$ strictly on unmasked hyper-arid dry sand eliminates inter-band bias from irrigated cropland and dune slopes. |
-| **Full `3×3` Pauli `[T₃]` Cloude–Pottier `H / α`** | $H = -\sum_{i=1}^3 p_i \log_3 p_i$, $\bar{\alpha} = \sum_{i=1}^3 p_i \alpha_i$ (surface $\alpha < 42^\circ$, volume $42^\circ\text{–}55^\circ$, dihedral $\alpha > 60^\circ$) | Distinguishes buried rough-bed Bragg scattering from anthropogenic dihedral double-bounce (`R06/R07/R09` exposed at `74.79°–81.36°`). |
+| **Dry-Sand Dielectric Skin Depth** (`ε' = 2.55, ε'' = 0.012`) | $\delta_p = \lambda_0 / (2\pi \varepsilon'')$: **L-band (24 cm)** $\delta_p = 3.18\text{ m}$ (two-way imaging $\approx 0.8\text{--}1.6\text{ m}$); **S-band (9.4 cm)** $\delta_p = 1.24\text{ m}$ ($\approx 0.3\text{--}0.6\text{ m}$) | Explains why thin-sand (`< 2 m`) Selima & Shisr–Dhofar aprons yield authentic buried channels while 10–30 m Western Thar mega-draa return an honest zero. |
+| **Multi-Scale Cross-Orbit L-Band + `1,500 m` Erosion (`R18M1`)** | `80 m` multi-looked `DESC + ASC` L-HH, `10 km` NaN-safe nearest-valid background median, `1,500 m` dual-orbit footprint erosion, `|Δσ| <= 9.5 dB`, `L_HH <= −8.0 dB` | Eliminates single-orbit swath-edge median-filter bleed (`7/7` `PC0` ASC halos) and resolves `0.3–3.0 km`-wide buried desert radar rivers flattened by narrow `2.5 km` windows. |
+| **Three-Axis Phase Separation + Geofabrik OSM PBF (`R11M4`)** | Dark cross-orbit contrast (`−5.06 to −3.43 dB`) + intermediate 12-day `GUNW` coherence (`0.447–0.598`) + dead-flat GLO-30 (`slope <= 0.58°`, `TPI >= −1.39 m`) + `0.00%` OSM PBF overlap | Isolates all `9/9` buried paleochannels cleanly from active mobile dunes (`Coh 0.10–0.16`), exposed rock/infrastructure (`+3.8..+6.3 dB`), and incised visible wadis (`TPI −4.87..−3.01 m`). |
 | **Modality Firewall (`R15M3`)** | $\text{Inputs}(\text{detector}) \cap \{\text{DEM}, \text{slope}, \text{TPI}\} = \emptyset$ | Prevents circular evaluation leakage into Gate 2 Copernicus GLO-30 scoring (retired Gen-2 run `7260013705553772545` at 857 candidates). |
-| **Multi-Season Optical Pre-Masking (`R16M1`)** | Sentinel-2 L2A PB05 (`−0.1` BOA offset) 3-year max $\text{NDVI}_{2024\text{–}2026} \le 0.14$ (strict) / $< 0.18$ + 150 m live Overpass OSM | Single dry-season acquisitions miss winter-irrigated Thar parcels; 3-year max NDVI eliminates 100% of seasonal cropland confounders prior to radar inference. |
-| **Multi-Archive Coverage Discipline (`R17M2`)** | Live CMR + Bhoonidhi census required before assuming dual-band `L − S` availability | Confirms 0 online Bhoonidhi S-band granules over Sahara and Arabia (`HTTP 404`), preserving `depth_estimate_m: null` where `L − S` is unobserved. |
+| **Multi-Season Optical Pre-Masking (`R16M1`) & Dry-Sand Centering (`R17M1`)** | Sentinel-2 L2A PB05 (`−0.1` BOA offset) 3-year max $\text{NDVI}_{2024\text{--}2026} \le 0.145$ (thin-sand bare quartz) / $\le 0.14$ (Thar) + dry-sand `Δσ_sub` centering | Eliminates 100% of seasonal cropland confounders and cropland median-centering bias (`−1.11 to −1.82 dB`). |
+| **Multi-Archive Coverage (`R17M2`) & Positive-Control Audit (`R18M2`)** | Live CMR + Bhoonidhi census required; `depth_estimate_m: null` without `L − S`; never trust blind-OSM/blind-NDVI legacy controls | Documents 0 non-India S-band granules (`HTTP 404`) and transparently re-tags legacy Round-9 Wadi Howar `C1220/C1430/C1808/C2325` as modern Nile floodplain false positives. |
 
 ---
 
-## 3. Five-Gate Physical Falsification Funnel (`R01`–`R18`, Rounds 14–17)
+## 3. Complete Archived Proof & Visual Evidence Inventory (112 Unique Proofs)
 
-Round 14 evolutionary optimization (Candidate 463 across 986 search candidates) lifted the single-band S-band discovery score by `+49.8%` (`0.4153 → 0.6223`) and extracted 18 unseen-T2 Thar reaches (`23.42 km` local / `23.55 km` cloud). Independent five-gate physical auditing in Rounds 16–17 falsified every single reach:
-
-| Falsification Stage | Surviving Reaches | Quantitative Empirical Findings |
-| :--- | :---: | :--- |
-| **0. Round 14 S-Band Unseen-T2 (Cand. 463)** | **18 / 18** | `23.42 km` local / `23.55 km` cloud across 5 Thar corridors (`catalog/round16_r01_r18_full_audit.csv`) |
-| **+ Gate 1: Live Overpass OSM** (`100 m`, `< 15%`) | **12 / 18** | Rejects `R01, R02, R05, R07, R09` (`power=line` at `0–6.1 m`) and `R08` (`railway=rail`, `36.7 m`) |
-| **+ Gate 2: Copernicus GLO-30 Strict** (`slope <= 3.5°`, `TPI <= +2.0 m`) | **10 / 18** | Rejects topographic highs `R14` (`TPI = +3.08 m` sand mound) and `R06` (`+2.34 m`) |
-| **+ Gate 2.5: 1 km Flanking GST & Interdune Periodicity** | **4 / 18** | Flags 4/4 deep Pugal interdune playas (`R10`–`R13`, `TPI = −4.29 to −5.14 m`) plus `R01, R15, R17` |
-| **+ Gate 3: Sentinel-2 3-Yr Max NDVI** (2024–2026, `< 0.18`) | **0 / 18** | 100% of reaches green seasonally (`NDVI_max_3yr = 0.186–0.768`) — zero hyper-arid sand |
-| **+ Gate 4: 18/18 Six-Panel Visual Audit** (10 m Dry RGB) | **0 / 18** | 8 farm parcels, 4 exposed white gypsum playas, 4 village/expressway margins (`R16`), 1 dune mound, 1 exposed piedmont wash (`R03`) |
-| **+ Round 17 Live Same-Second `L − S` + `QPDH`** (`R01`–`R09`) | **0 / 9** | `|L − S| = 1.010–2.223 dB` (`0.0–2.5%` in `[3.5, 9.5] dB`); dihedral double-bounce `α = 74.79°–81.36°` on `R06/R07/R09` |
-
-![Round 16 Five-Gate Physical Falsification Summary Plate](outputs/figures/round16_fig1_r01_r18_physical_falsification_plate.png)
-
----
-
-## 4. Complete Archived Proof & Visual Evidence Inventory (75 Unique Proofs)
-
-Every machine-readable audit ledger, cryptographic SHA-256 manifest, Gate 4 visual review log, and high-resolution 300-DPI plate/chip is committed in this repository and rendered in the **[75-Proof WebP Visual Gallery](https://namandhakad712.github.io/Subterra-SAR/gallery.html)** (`275.1 MB` archival PNGs compressed **79.4×** to `3.47 MB` WebP thumbnails + `19.67 MB` high-resolution `1800 px` lightbox assets):
+Every machine-readable audit ledger, cryptographic SHA-256 manifest, Gate 4 visual review log, and high-resolution 300-DPI plate/chip is committed in this repository and rendered in the **[112-Proof WebP Visual Gallery](https://namandhakad712.github.io/Subterra-SAR/gallery.html)** (`348.3 MB` archival PNGs compressed **66.0×** to `5.28 MB` WebP thumbnails + `1800 px` lightbox assets):
 
 | Proof Archive Partition | Count | Tracked Repository Path | Verification Status |
 | :--- | :---: | :--- | :--- |
-| **Hero Publication Plates (Rounds 15–17)** | `4` PNG (+ `4` SVG) | `outputs/figures/round{15,16,17}_fig*.png` | SHA-256 hashed in `release/v1.0.0/dataset_meta.yaml` |
-| **Live Positive & Negative Control Plates + Funnels** | `8` PNG | `outputs/figures/{sahara,kutch,ladakh}_*live*.png` | Grounds `catalog/verified_anomalies.geojson` (6 features) |
-| **Round 17 Western Thar Gate 4 Six-Panel Chips** | `8` PNG | `outputs/chips/round17_western_thar/*.png` | Zero-abstention audited (`state/round17_gate4_visual_review.jsonl`) |
-| **Round 16 Thar `R01`–`R18` Gate 4 Six-Panel Chips** | `18` PNG | `outputs/chips/round16_r01_r18/*.png` | Zero-abstention audited (`state/gate4_visual_review.jsonl`) |
-| **Round 10–11 Live Dual-Band Sweeps & 6-Panel Chips** | `19` PNG | `outputs/figures/{sweep_round11,thar_course}_*.png` & `outputs/chips/round10_034/*.png` | Same-pass L−S & GLO-30 dune orientation archive |
-| **Round 14 S-Band ML Archive (Falsified in R16–17)** | `8` PNG | `outputs/figures/round14_fig{1..8}_*.png` | Transparently retained & badged superseded/falsified |
-| **Synthetic Calibration & Baseline Live Scans** | `10` PNG | `outputs/figures/*_plate_300dpi.png` & `*_gate_funnel.png` | Frozen seed `42` pre-live calibration benchmarks |
-| **Structured Audit Ledgers & Manifests** | `10+` CSV/JSON/GeoJSON | `catalog/*.{csv,geojson,md}`, `state/*.{json,jsonl}`, `outputs/pytest_report.txt` | **310 passed, 4 skipped** (`0` failed) CI verified |
+| **Round 18 Hero Publication Plates** | `3` PNG (+ `3` SVG) | `outputs/figures/round18_fig{1,2,3}_*.png` | SHA-256 hashed in `release/v2.0.0/dataset_meta.yaml` |
+| **Round 18 Verified Buried Paleochannel Chips** | `9` PNG | `outputs/chips/round18_thin_sand/*-MS-DARK-*` | Zero-abstention audited (`state/round18_gate4_visual_review.jsonl`) |
+| **Round 18 Rejected & `R18M2` Erratum Chips** | `25` PNG | `outputs/chips/round18_thin_sand/*.png` | `24` Gate-4 rejected (`7` halos + `17` multiscale) + `1` Nile erratum overview |
+| **Hero Publication Plates (Rounds 15–17)** | `4` PNG (+ `4` SVG) | `outputs/figures/round{15,16,17}_fig*.png` | SHA-256 hashed in `release/v1.0.0/` & `release/v2.0.0/` |
+| **Archival Round-9 Controls & Funnels** | `8` PNG | `outputs/figures/{sahara,kutch,ladakh}_*live*.png` | Archival `catalog/verified_anomalies.geojson` (`R18M2` annotated) |
+| **Round 17 Western Thar Gate 4 Chips** | `8` PNG | `outputs/chips/round17_western_thar/*.png` | Zero-abstention audited (`state/round17_gate4_visual_review.jsonl`) |
+| **Round 16 Thar `R01`–`R18` Gate 4 Chips** | `18` PNG | `outputs/chips/round16_r01_r18/*.png` | Zero-abstention audited (`state/gate4_visual_review.jsonl`) |
+| **Round 10–11 Sweeps, Round 14 Archive & Calibration** | `37` PNG | `outputs/figures/` & `outputs/chips/round10_034/` | Complete historical falsification & synthetic calibration lineage |
+| **Structured Audit Ledgers & Test Suite** | `30+` CSV/JSON/GeoJSON | `catalog/`, `state/`, `outputs/pytest_report.txt` | **326 passed, 4 skipped** (`0` failed) |
 
 ---
 
-## 5. Installation, Verification & Authenticated Reproduction
+## 4. Installation, Verification & Authenticated Reproduction
 
 ```bash
 pip install -e ".[dev,geo,earthdata]"
-python3 -m pytest -v                        # 310 passed, 4 skipped (outputs/pytest_report.txt)
+python3 -m pytest -v                        # 326 passed, 4 skipped (outputs/pytest_report.txt)
 subterra-sar scan --target thar_jaisalmer_core --mode live
 subterra-sar scan --target kutch_northern_margin --mode live
 ```
 
 ### Live Satellite Archive Credentials (Zero Secrets Committed)
-- **NASA Earthdata (`NISAR_L2_GCOV_V1` L-Band):** Generate an EDL Bearer JWT at `https://urs.earthdata.nasa.gov` and export `SUBTERRA_EDL_TOKEN` (or `EARTHDATA_TOKEN`). Byte-range HDF5 streaming resolves CloudFront presigned URLs (`HTTP 303`) directly without downloading full multi-gigabyte granules.
-- **ISRO Bhoonidhi (`NISAR_SSAR_GCOV` S-Band):** Register at `https://bhoonidhi.nrsc.gov.in` and export `BHOO_USERNAME` and `BHOO_PASSWORD`. The client (`src/subterra_sar/ingest/bhoonidhi.py`) enforces API rate limits and never writes credentials to disk or logs.
+- **NASA Earthdata (`NISAR_L2_GCOV_V1` & `NISAR_L2_GUNW_V1`):** Generate an EDL Bearer JWT at `https://urs.earthdata.nasa.gov` and export `SUBTERRA_EDL_TOKEN` (or `EARTHDATA_TOKEN`). Byte-range HDF5 streaming resolves CloudFront presigned URLs (`HTTP 303`) directly without downloading full multi-gigabyte granules.
+- **ISRO Bhoonidhi (`NISAR_SSAR_GCOV` S-Band):** Register at `https://bhoonidhi.nrsc.gov.in` and export `BHOO_USERNAME` and `BHOO_PASSWORD`.
 
 ---
 
-## 6. Repository Architecture (`v1.0.0`)
+## 5. Repository Architecture (`v2.0.0`)
 
 | Path | Role |
 | :--- | :--- |
-| `paper/main.pdf` · `paper/main.tex` · `paper/references.bib` | Publication-grade 8-page preprint (3 figures, 4 tables, 12 verified CrossRef references) |
-| `site/index.html` · `site/gallery.html` · `site/assets/` | GSAP-animated GitHub Pages monograph portal + 75-proof WebP visual gallery (`4×` zoom/pan Lightbox) |
-| `release/v1.0.0/` | `SubTerra-SAR-Bench v1.0.0` metadata (`dataset_meta.yaml` with 18 SHA-256 checksums, `DATASET_CARD.md`, `RELEASE_NOTES_v1.0.0.md`) |
-| `CITATION.cff` | Machine-readable Citation File Format (`CFF 1.2.0`) parsed natively by GitHub |
-| `HANDOFF_ROUND18_NEW_SESSION.md` | Clean Round 18 session bootstrap for thin-sand (`< 2 m`) Sahara/Arabia `QPDH` + InSAR coherence |
-| `catalog/verified_anomalies.geojson` | Frozen Round-9 verified live catalog (**6 features**, all `depth_estimate_m: null`) |
-| `catalog/round16_r01_r18_full_audit.csv` | Five-gate falsification ledger for `R01`–`R18` (`0/18` survivors) |
-| `catalog/round17_r01_r09_live_dualband_audit.csv` | Live same-second `L − S` & `QPDH` audit of `R01`–`R09` (`0/9` in `[3.5, 9.5] dB`) |
-| `catalog/round17_western_thar_dualband_candidates.csv` | Western Thar `WT1` broad-scale pure-physics candidates (`0/18` survivors) |
-| `catalog/AUDIT_CERTIFICATE.md` & `catalog/AGENT_MEMORY.md` | Reconciled cryptographic provenance certificate (`310 passed / 310 collected`) & cross-round memory |
-| `outputs/figures/` & `outputs/chips/` | All 75 archival 300-DPI PNG plates & six-panel Gate 4 verification chips |
-| `src/subterra_sar/` & `tests/` | Dual-band SAR physics, Cloude–Pottier `QPDH`, five-gate falsifiers, and **310 passing** offline regression tests |
+| `catalog/round18_verified_paleochannels.geojson` | **Round 18 strictly verified buried paleochannel catalog (`9` reaches, `28.634 km`, `0.00%` OSM overlap, `depth_estimate_m: null`)** |
+| `catalog/round18_target_summary.csv` & `catalog/round18_candidates_audit.csv` | 9-window thin-sand summary (`22,028.32 km²`) & 26-candidate multiscale + Geofabrik OSM PBF audit ledger |
+| `src/subterra_sar/discovery/multiscale_lband.py` | Production pure-physics (zero-ML, zero-DEM `R15M3`) multi-scale cross-orbit L-band detector module |
+| `docs/ROUND18_SCIENTIFIC_VERDICT.md` | Complete Round 18 scientific verdict, Gate 1–4 breakdown, and `R18M1`/`R18M2` failure analyses |
+| `paper/main.pdf` · `paper/main.tex` · `paper/references.bib` | Upgraded `v2.0.0` technical preprint integrating Round 18 discoveries, Thar falsification, and `R18M2` erratum |
+| `site/index.html` · `site/gallery.html` · `site/assets/` | GSAP-animated GitHub Pages monograph portal (8-tab explorer) + **112-proof** WebP visual gallery |
+| `release/v2.0.0/` & `release/v1.0.0/` | `SubTerra-SAR-Bench` release metadata, dataset cards, release notes, and SHA-256 checksums |
+| `catalog/verified_anomalies.geojson` | Archival Round-9 live catalog (`6` features, `C1220–C2325` tagged `FALSIFIED_MODERN_NILE_FLOODPLAIN_ROUND18` under `R18M2`) |
+| `catalog/AUDIT_CERTIFICATE.md` & `catalog/AGENT_MEMORY.md` | Cryptographic provenance certificate (`326 passed / 4 local-OSM skipped (330 collected)`) & Generation-5 memory |
+| `CITATION.cff` | Machine-readable Citation File Format (`CFF 1.2.0`, `version: 2.0.0`) |
 
 ---
 
-## 7. How to Cite SubTerra-SAR (`v1.0.0`)
+## 6. How to Cite SubTerra-SAR (`v2.0.0`)
 
-GitHub parses [`CITATION.cff`](CITATION.cff) directly via the **"Cite this repository"** button. For manuscripts, theses, or benchmark evaluations, use the BibTeX, APA, or IEEE entries below:
+GitHub parses [`CITATION.cff`](CITATION.cff) directly via the **"Cite this repository"** button.
 
-### BibTeX (Software & `SubTerra-SAR-Bench v1.0.0` Dataset)
+### BibTeX (Software & `SubTerra-SAR-Bench v2.0.0` Dataset)
 ```bibtex
-@software{subterra_sar_2026_v1,
+@software{subterra_sar_2026_v2,
   author       = {Dhakad, Naman and {SubTerra-SAR Research Collective}},
-  title        = {{SubTerra-SAR (v1.0.0 / SubTerra-SAR-Bench): Dual-Frequency L/S-Band and Quad-Pol NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark}},
-  version      = {1.0.0},
+  title        = {{SubTerra-SAR (v2.0.0 / SubTerra-SAR-Bench): Pure-Physics Multi-Orbit L-Band & Dual-Frequency NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark}},
+  version      = {2.0.0},
   year         = {2026},
   month        = dec,
   publisher    = {GitHub},
   url          = {https://github.com/namandhakad712/Subterra-SAR},
-  note         = {Release tag v1.0.0; CC-BY-4.0 dataset / MIT code; 310 passed, 4 skipped offline verification suite}
+  note         = {Release tag v2.0.0 (superseding v1.0.0); 9 verified buried paleochannels (28.634 km, 0.00% OSM); CC-BY-4.0 dataset / MIT code; 326 passed, 4 skipped}
 }
 ```
 
@@ -143,22 +128,22 @@ GitHub parses [`CITATION.cff`](CITATION.cff) directly via the **"Cite this repos
 ```bibtex
 @misc{subterra_sar_2026_preprint,
   author       = {Dhakad, Naman and {SubTerra-SAR Research Collective}},
-  title        = {Physics-First Adversarial Falsification in Dual-Frequency (L/S-Band) and Quad-Polarimetric NISAR Subsurface Paleochannel Discovery},
+  title        = {Physics-First Multi-Orbit L-Band and Dual-Frequency NISAR Subsurface Paleochannel Discovery, Thin-Sand Verification, and Adversarial Falsification},
   year         = {2026},
-  howpublished = {SubTerra-SAR v1.0.0 Technical Preprint (paper/main.pdf)},
+  howpublished = {SubTerra-SAR v2.0.0 Technical Preprint (paper/main.pdf)},
   url          = {https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf}
 }
 ```
 
 ### APA / Nature Style
-> Dhakad, N., & SubTerra-SAR Research Collective. (2026). *SubTerra-SAR (Version 1.0.0 / SubTerra-SAR-Bench): Dual-Frequency L/S-Band and Quad-Pol NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark* [Computer software & dataset]. GitHub. https://github.com/namandhakad712/Subterra-SAR
+> Dhakad, N., & SubTerra-SAR Research Collective. (2026). *SubTerra-SAR (Version 2.0.0 / SubTerra-SAR-Bench): Pure-Physics Multi-Orbit L-Band & Dual-Frequency NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark* [Computer software & dataset]. GitHub. https://github.com/namandhakad712/Subterra-SAR
 
 ### IEEE Style
-> N. Dhakad and SubTerra-SAR Research Collective, "SubTerra-SAR (v1.0.0 / SubTerra-SAR-Bench): Dual-Frequency L/S-Band and Quad-Pol NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark," GitHub Repository, Release v1.0.0, Dec. 2026. [Online]. Available: https://github.com/namandhakad712/Subterra-SAR
+> N. Dhakad and SubTerra-SAR Research Collective, "SubTerra-SAR (v2.0.0 / SubTerra-SAR-Bench): Pure-Physics Multi-Orbit L-Band & Dual-Frequency NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark," GitHub Repository, Release v2.0.0, Dec. 2026. [Online]. Available: https://github.com/namandhakad712/Subterra-SAR
 
 ---
 
-## 8. Foundational Literature References
+## 7. Foundational Literature References
 
 All foundational radar-penetration, polarimetric decomposition, and paleohydrology citations below match `paper/references.bib` verbatim:
 
@@ -177,7 +162,7 @@ All foundational radar-penetration, polarimetric decomposition, and paleohydrolo
 
 ---
 
-## 9. Dual Licensing
+## 8. Dual Licensing
 
 - **Source Code (`src/`, `tests/`, `site/`):** [MIT License](LICENSE).
-- **Benchmark Catalogs, Audit Tables, Visual Plates, Chips & Technical Preprint (`catalog/`, `outputs/`, `release/v1.0.0/`, `paper/`):** CC-BY-4.0.
+- **Benchmark Catalogs, Audit Tables, Visual Plates, Chips & Technical Preprint (`catalog/`, `outputs/`, `release/v2.0.0/`, `release/v1.0.0/`, `paper/`):** CC-BY-4.0.

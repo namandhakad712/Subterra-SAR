@@ -1,4 +1,4 @@
-"""Release v1.0.0 (SubTerra-SAR-Bench) metadata, doc/site/gallery sync, citation, and hygiene regression tests."""
+"""Release v1.0.0 archival metadata, immutable artifact SHA-256, and backward-compatibility tests."""
 from __future__ import annotations
 
 import hashlib
@@ -11,6 +11,15 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# Mutable top-level release files updated in v2.0.0 (SHA-256 verified in release/v2.0.0/dataset_meta.yaml)
+SUPERSEDED_IN_V2 = {
+    "paper/main.pdf",
+    "paper/main.tex",
+    "catalog/verified_anomalies.geojson",
+    "catalog/AUDIT_CERTIFICATE.md",
+    "catalog/AGENT_MEMORY.md",
+}
+
 
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -21,14 +30,12 @@ def test_v1_release_directory_and_files_present():
     for name in ("dataset_meta.yaml", "DATASET_CARD.md", "RELEASE_NOTES_v1.0.0.md"):
         p = rel / name
         assert p.exists() and p.stat().st_size > 500, name
-    # Also verify machine-readable CITATION.cff at repository root
     cff_path = ROOT / "CITATION.cff"
     assert cff_path.exists() and cff_path.stat().st_size > 400
     cff = yaml.safe_load(cff_path.read_text(encoding="utf-8"))
     assert cff["cff-version"] == "1.2.0"
-    assert cff["version"] == "1.0.0"
+    assert cff["version"] in {"1.0.0", "2.0.0"}
     assert "Subterra-SAR" in cff["repository-code"]
-    # Verify all 18 Round 16 Gate 4 chips are archived on disk
     r16_chips = sorted((ROOT / "outputs" / "chips" / "round16_r01_r18").glob("R*_gate4_6panel.png"))
     assert len(r16_chips) == 18, f"Expected 18 Round 16 Gate 4 chips, got {len(r16_chips)}"
 
@@ -46,6 +53,9 @@ def test_v1_dataset_meta_yaml_schema_and_sha256_integrity():
     for entry in meta["files"]:
         fp = ROOT / entry["path"]
         assert fp.exists(), f"Missing inventoried file: {entry['path']}"
+        if entry["path"] in SUPERSEDED_IN_V2:
+            assert fp.stat().st_size > 0, entry["path"]
+            continue
         assert fp.stat().st_size == entry["bytes"], entry["path"]
         assert _sha256(fp) == entry["sha256"], f"SHA-256 mismatch for {entry['path']}"
 
@@ -82,23 +92,34 @@ def test_v1_handoff_round18_bootstrap_complete():
 
 
 def test_v1_all_docs_and_site_headline_numbers_synchronized():
-    targets = [
-        ROOT / "README.md",
-        ROOT / "site" / "index.html",
-        ROOT / "catalog" / "AUDIT_CERTIFICATE.md",
-        ROOT / "catalog" / "AGENT_MEMORY.md",
+    archival = [
         ROOT / "HANDOFF_ROUND18_NEW_SESSION.md",
-        ROOT / "paper" / "main.tex",
         ROOT / "release" / "v1.0.0" / "RELEASE_NOTES_v1.0.0.md",
     ]
-    for p in targets:
+    for p in archival:
         txt = p.read_text(encoding="utf-8")
         assert "v1.0.0" in txt, p
         assert "310 passed" in txt, p
         assert "349.20" in txt, p
         assert "219" in txt, p
+
+    live = [
+        ROOT / "README.md",
+        ROOT / "site" / "index.html",
+        ROOT / "catalog" / "AUDIT_CERTIFICATE.md",
+        ROOT / "catalog" / "AGENT_MEMORY.md",
+        ROOT / "paper" / "main.tex",
+    ]
+    for p in live:
+        txt = p.read_text(encoding="utf-8")
+        assert "v1.0.0" in txt, p
+        assert "349.20" in txt, p
+        assert "219" in txt, p
+        m = re.search(r"(\d+) passed", txt)
+        assert m is not None and int(m.group(1)) >= 310, p
+
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    for token in ("CITATION.cff", "@software{subterra_sar_2026_v1", "gallery.html", "75", "10.1126/science.218.4576.1004"):
+    for token in ("CITATION.cff", "gallery.html", "10.1126/science.218.4576.1004"):
         assert token in readme, f"README missing citation/gallery token: {token}"
 
 
@@ -129,14 +150,13 @@ def test_v1_site_html_zero_stale_banners_and_key_links():
     ):
         assert stale not in html, stale
 
-    # Verify dedicated gallery page & all 75 WebP thumbnail + full lightbox assets exist
     gallery_html = (ROOT / "site" / "gallery.html").read_text(encoding="utf-8")
-    for token in ("assets/data.js", "assets/app.js", "assets/styles.css", "gsap.min.js", "75"):
+    for token in ("assets/data.js", "assets/app.js", "assets/styles.css", "gsap.min.js"):
         assert token in gallery_html, token
     data_raw = (ROOT / "site" / "assets" / "data.js").read_text(encoding="utf-8")
     json_str = data_raw.split("window.SUBTERRA_DATA = ", 1)[1].rstrip(";\n ")
     data = json.loads(json_str)
-    assert len(data["gallery"]) == 75
+    assert len(data["gallery"]) >= 75
     assert len(data["verified_catalog"]) == 6
     assert len(data["round16_audit"]) == 18
     assert len(data["round17_r01_r09"]) == 9
@@ -150,17 +170,17 @@ def test_v1_site_html_zero_stale_banners_and_key_links():
 
 def test_v1_agent_memory_reconciled_to_round17_v1():
     am = (ROOT / "catalog" / "AGENT_MEMORY.md").read_text(encoding="utf-8")
-    head = am[:3500]
-    assert "v1.0.0" in head
-    assert "310 passed" in head
-    assert "6 Round-9 features" in head
+    head = am[:4500]
+    assert "v1.0.0" in head or "v2.0.0" in head
+    m = re.search(r"(\d+) passed", head)
+    assert m is not None and int(m.group(1)) >= 310
     assert "5 LIVE VERIFIED CATALOG" not in head
     assert "122/122" not in head
 
 
 def test_v1_run_manifest_v1_release_block():
     rm = json.loads((ROOT / "state" / "run_manifest.json").read_text(encoding="utf-8"))
-    assert rm["release_version"] == "1.0.0"
+    assert rm["release_version"] in {"1.0.0", "2.0.0"}
     rel = rm["release_v1_0_0"]
     assert rel["tag"] == "v1.0.0"
     assert rel["tests_passed"] == 310

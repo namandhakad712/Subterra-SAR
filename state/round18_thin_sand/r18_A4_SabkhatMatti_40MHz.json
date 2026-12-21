@@ -1,0 +1,84 @@
+{
+  "target_id": "A4_SabkhatMatti_40MHz",
+  "name": "NE Rub' al Khali / Sabkhat Matti Western Margin (40 MHz DHDH)",
+  "region": "Rub' al Khali (P2)",
+  "role": "DISCOVERY_P2",
+  "bbox": [
+    52.6,
+    22.55,
+    53.05,
+    23.0
+  ],
+  "epsg": 32639,
+  "area_km2": 2359.73,
+  "hyperarid_km2": 2308.15,
+  "hyperarid_pct": 97.81,
+  "strict_ndvi_max": 0.145,
+  "desc_granules": [
+    "NISAR_L2_PR_GCOV_034_006_D_077_4005_DHDH_A_20261024T150444_20261024T150519_P05036_N_F_J_001",
+    "NISAR_L2_PR_GCOV_035_006_D_077_4005_DHDH_A_20261105T150445_20261105T150519_P05036_N_F_J_001"
+  ],
+  "desc_dt_days": 12,
+  "asc_granules": [
+    "NISAR_L2_PR_GCOV_033_157_A_013_4005_DHDH_A_20261023T015048_20261023T015122_P05036_N_F_J_001",
+    "NISAR_L2_PR_GCOV_034_157_A_013_4005_DHDH_A_20261104T015045_20261104T015123_P05036_N_F_J_001"
+  ],
+  "asc_dt_days": 12,
+  "gunw_desc": "NISAR_L2_PR_GUNW_037_006_D_077_038_4000_SH_20261129T150446_20261129T150520_20261211T150446_20261211T150521_P05036_N_F_J_001",
+  "gunw_asc": "NISAR_L2_PR_GUNW_036_157_A_013_037_4000_SH_20261128T015046_20261128T015124_20261210T015050_20261210T015124_P05036_N_F_J_001",
+  "s2_meta": {
+    "n_seasons": 4,
+    "scenes_used": [
+      "2024_spr:S2B_39QXF_20240116_0_L2A",
+      "2024_aut:S2A_39QXF_20240917_0_L2A",
+      "2025_aut:S2A_39QXF_20251113_0_L2A",
+      "2026_full:S2B_39QXF_20260204_0_L2A"
+    ],
+    "rgb_items": [
+      "S2B_39QXF_20260204_0_L2A",
+      "S2A_39QYF_20261019_1_L2A",
+      "S2B_39QXE_20261101_0_L2A",
+      "S2B_39QYE_20260214_0_L2A"
+    ],
+    "ndvi_valid_frac": 0.9782,
+    "ndvi_p50": 0.1075,
+    "ndvi_p95": 0.1197,
+    "hyperarid_le010_frac": 0.0682,
+    "hyperarid_le014_frac": 0.9779
+  },
+  "osm_lines": 0,
+  "osm_status": "FAILED",
+  "glo30_meta": {
+    "elev_median_m": 114.69,
+    "slope_median_deg": 2.734,
+    "slope_p95_deg": 8.096,
+    "local_relief_2km_p95_p05_m": 17.39,
+    "tpi_500m_std_m": 4.83
+  },
+  "scene_physics": {
+    "cross_orbit_r": -0.0592,
+    "temp_r_desc": 0.5534,
+    "abs_contrast_vs_slope_r": 0.1831,
+    "dihedral_rej_frac": 0.00064,
+    "in_pen_band_frac_desc": 0.00952,
+    "in_pen_band_frac_asc": 0.00231,
+    "coh_desc_med_scene": 0.116,
+    "coh_asc_med_scene": 0.088
+  },
+  "funnel": {
+    "raw_components_desc": 84,
+    "raw_components_asc": 78,
+    "candidates_desc": 0,
+    "candidates_asc": 0,
+    "candidates_total": 0,
+    "prom_ge_2p5": 0,
+    "temp_ge_0p70": 0,
+    "mc_lt_0p001": 0,
+    "pre_g4_pass": 0,
+    "chips_rendered": 0
+  },
+  "positive_control_eval": null,
+  "candidates": [],
+  "elapsed_s": 702.2,
+  "utc": "2026-12-20T20:32:20Z"
+}

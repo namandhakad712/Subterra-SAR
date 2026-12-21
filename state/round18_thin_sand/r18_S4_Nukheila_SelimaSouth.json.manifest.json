@@ -1,0 +1,22 @@
+{
+  "artifact": "r18_S4_Nukheila_SelimaSouth.json",
+  "sha256": "6a8c242d3bf466f7fd1f2dddb07e454ba748aa18f499eca673f1242f6827dfb5",
+  "software": {
+    "earthaccess": "not-installed",
+    "fsspec": "2026.9.0",
+    "geopandas": "not-installed",
+    "h5py": "3.16.0",
+    "matplotlib": "3.11.2",
+    "networkx": "3.7",
+    "numpy": "2.3.5",
+    "pyproj": "3.8.0",
+    "rasterio": "1.5.2",
+    "scikit-image": "0.26.0",
+    "scipy": "1.18.1",
+    "shapely": "2.2.0",
+    "subterra-sar": "not-installed"
+  },
+  "software_manifest_sha256": "9b296203b5dcdb4050358786bcdffd0e2539384c36d9769bbfe25e32da03cce3",
+  "target_id": "S4_Nukheila_SelimaSouth",
+  "utc": "2026-12-20T19:51:18Z"
+}

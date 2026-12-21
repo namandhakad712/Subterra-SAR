@@ -1,0 +1,9 @@
+{
+  "artifact": "round18_cmr_census.json",
+  "bytes": 314568,
+  "sha256": "d14ed3f290340e9ec1c95fe90758d37486c9229985e29f2f2a446b556926be00",
+  "generated_utc": "2026-12-21T08:32:04Z",
+  "round": 18,
+  "seed": 42,
+  "synthetic": false
+}

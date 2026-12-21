@@ -143,7 +143,8 @@ def test_round17_audit_certificate_clean_section5_and_block():
     assert "No VLM API key configured" not in cert
     assert "<!-- ROUND17:BEGIN -->" in cert
     assert "<!-- ROUND17:END -->" in cert
-    assert "310 passed / 310 collected" in cert
+    m = re.search(r"(\d+) passed / (\d+) collected", cert)
+    assert m is not None and int(m.group(1)) == int(m.group(2)) >= 310
 
 
 def test_round17_manuscript_and_pdf_clean():
@@ -155,14 +156,17 @@ def test_round17_manuscript_and_pdf_clean():
     assert "rankify-ai/subterra-sar" not in tex
     assert "Nubra" not in tex and "Shyok" not in tex
     assert "live ingestion was credibly blocked" not in tex
-    assert "310 passed / 4 local-OSM skipped" in tex
+    m = re.search(r"(\d+) passed / 4 local-OSM skipped", tex)
+    assert m is not None and int(m.group(1)) >= 310
     assert "10.1109/TGRS.1986.289677" in bib and "10.1109/36.551935" in bib
 
 
 def test_round17_docs_and_site_test_count_parity():
+    assert "310 passed" in (ROOT / "HANDOFF_ROUND17.md").read_text(encoding="utf-8")
     for rel in ("README.md", "site/index.html", "HANDOFF_ROUND17.md"):
         text = (ROOT / rel).read_text(encoding="utf-8")
-        assert "310 passed" in text, rel
+        m = re.search(r"(\d+) passed", text)
+        assert m is not None and int(m.group(1)) >= 310, rel
         assert "Round 17" in text or "ROUND 17" in text, rel
 
 

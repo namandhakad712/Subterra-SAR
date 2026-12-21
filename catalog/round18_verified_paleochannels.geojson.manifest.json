@@ -1,0 +1,29 @@
+{
+  "artifact": "round18_verified_paleochannels.geojson",
+  "n_verified": 9,
+  "sha256": "359169309c775e5483b7b109af0b506c37e51269ca0a22ade1326ebaef972c5f",
+  "software": {
+    "earthaccess": "not-installed",
+    "fsspec": "2026.9.0",
+    "geopandas": "not-installed",
+    "h5py": "3.16.0",
+    "matplotlib": "3.11.2",
+    "networkx": "3.7",
+    "numpy": "2.3.5",
+    "pyproj": "3.8.0",
+    "rasterio": "1.5.2",
+    "scikit-image": "0.26.0",
+    "scipy": "1.18.1",
+    "shapely": "2.2.0",
+    "subterra-sar": "not-installed"
+  },
+  "software_manifest_sha256": "9b296203b5dcdb4050358786bcdffd0e2539384c36d9769bbfe25e32da03cce3",
+  "utc": "2026-12-20T20:59:55Z",
+  "bytes": 47928,
+  "generated_utc": "2026-12-21T08:30:47Z",
+  "round": 18,
+  "seed": 42,
+  "synthetic": false,
+  "n_features": 9,
+  "total_length_km": 28.634
+}

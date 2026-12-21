@@ -1,0 +1,23 @@
+{
+  "artifact": "r18_multiscale_A4_SabkhatMatti_40MHz.json",
+  "mode": "multiscale_cross_orbit_80m",
+  "sha256": "3770f74075a14e48aa90be7134b1f10e5e4d2d8b148228e7a3a5c6e7a37fa708",
+  "software": {
+    "earthaccess": "not-installed",
+    "fsspec": "2026.9.0",
+    "geopandas": "not-installed",
+    "h5py": "3.16.0",
+    "matplotlib": "3.11.2",
+    "networkx": "3.7",
+    "numpy": "2.3.5",
+    "pyproj": "3.8.0",
+    "rasterio": "1.5.2",
+    "scikit-image": "0.26.0",
+    "scipy": "1.18.1",
+    "shapely": "2.2.0",
+    "subterra-sar": "not-installed"
+  },
+  "software_manifest_sha256": "9b296203b5dcdb4050358786bcdffd0e2539384c36d9769bbfe25e32da03cce3",
+  "target_id": "A4_SabkhatMatti_40MHz",
+  "utc": "2026-12-20T20:53:53Z"
+}

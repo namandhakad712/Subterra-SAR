@@ -1,0 +1,571 @@
+{
+  "generated_utc": "2026-12-21T08:26:33Z",
+  "method": "Local Geofabrik OSM PBF exact UTM metric buffer (150 m & 100 m) with R11M4 extract bbox coverage check",
+  "target_summary": {
+    "PC0_WadiHowar_Lower": {
+      "status": "OK_LOCAL_GEOFABRIK_PBF",
+      "extract_file": "sudan-latest.osm.pbf",
+      "extract_url": "https://download.geofabrik.de/africa/sudan-latest.osm.pbf",
+      "extract_bbox": [
+        21.781,
+        8.65375,
+        39.62781,
+        22.48111
+      ],
+      "target_bbox": [
+        30.55,
+        17.98,
+        31.08,
+        18.42
+      ],
+      "bbox_covered": true,
+      "way_count_total": 4986,
+      "highway_count": 4746,
+      "power_count": 7,
+      "pipeline_count": 1,
+      "railway_count": 0,
+      "waterway_count": 27,
+      "landuse_count": 190
+    },
+    "S2_Selima_CentralSheet": {
+      "status": "OK_LOCAL_GEOFABRIK_PBF",
+      "extract_file": "sudan-latest.osm.pbf",
+      "extract_url": "https://download.geofabrik.de/africa/sudan-latest.osm.pbf",
+      "extract_bbox": [
+        21.781,
+        8.65375,
+        39.62781,
+        22.48111
+      ],
+      "target_bbox": [
+        29.1,
+        20.6,
+        29.55,
+        21.05
+      ],
+      "bbox_covered": true,
+      "way_count_total": 0,
+      "highway_count": 0,
+      "power_count": 0,
+      "pipeline_count": 0,
+      "railway_count": 0,
+      "waterway_count": 0,
+      "landuse_count": 0
+    },
+    "S3_WadiHowar_MidLower_West": {
+      "status": "OK_LOCAL_GEOFABRIK_PBF",
+      "extract_file": "sudan-latest.osm.pbf",
+      "extract_url": "https://download.geofabrik.de/africa/sudan-latest.osm.pbf",
+      "extract_bbox": [
+        21.781,
+        8.65375,
+        39.62781,
+        22.48111
+      ],
+      "target_bbox": [
+        29.4,
+        17.9,
+        29.85,
+        18.35
+      ],
+      "bbox_covered": true,
+      "way_count_total": 1,
+      "highway_count": 1,
+      "power_count": 0,
+      "pipeline_count": 0,
+      "railway_count": 0,
+      "waterway_count": 0,
+      "landuse_count": 0
+    },
+    "S4_Nukheila_SelimaSouth": {
+      "status": "OK_LOCAL_GEOFABRIK_PBF",
+      "extract_file": "sudan-latest.osm.pbf",
+      "extract_url": "https://download.geofabrik.de/africa/sudan-latest.osm.pbf",
+      "extract_bbox": [
+        21.781,
+        8.65375,
+        39.62781,
+        22.48111
+      ],
+      "target_bbox": [
+        27.3,
+        19.0,
+        27.75,
+        19.45
+      ],
+      "bbox_covered": true,
+      "way_count_total": 2,
+      "highway_count": 2,
+      "power_count": 0,
+      "pipeline_count": 0,
+      "railway_count": 0,
+      "waterway_count": 0,
+      "landuse_count": 0
+    },
+    "S1_BirSafsaf_RadarRiver": {
+      "status": "OK_LOCAL_GEOFABRIK_PBF",
+      "extract_file": "egypt-latest.osm.pbf",
+      "extract_url": "https://download.geofabrik.de/africa/egypt-latest.osm.pbf",
+      "extract_bbox": [
+        24.62628,
+        21.9838,
+        37.16263,
+        32.52518
+      ],
+      "target_bbox": [
+        29.4,
+        22.1,
+        29.85,
+        22.55
+      ],
+      "bbox_covered": true,
+      "way_count_total": 96,
+      "highway_count": 93,
+      "power_count": 1,
+      "pipeline_count": 0,
+      "railway_count": 0,
+      "waterway_count": 0,
+      "landuse_count": 2
+    },
+    "A1_WadiDawasir_Mundafan": {
+      "status": "OK_LOCAL_GEOFABRIK_PBF",
+      "extract_file": "gcc-states-latest.osm.pbf",
+      "extract_url": "https://download.geofabrik.de/asia/gcc-states-latest.osm.pbf",
+      "extract_bbox": [
+        34.43489,
+        15.24752,
+        60.94748,
+        32.19653
+      ],
+      "target_bbox": [
+        47.3,
+        18.55,
+        47.75,
+        19.0
+      ],
+      "bbox_covered": true,
+      "way_count_total": 1,
+      "highway_count": 1,
+      "power_count": 0,
+      "pipeline_count": 0,
+      "railway_count": 0,
+      "waterway_count": 0,
+      "landuse_count": 0
+    },
+    "A2_WadiSahba_YabrinApron": {
+      "status": "OK_LOCAL_GEOFABRIK_PBF",
+      "extract_file": "gcc-states-latest.osm.pbf",
+      "extract_url": "https://download.geofabrik.de/asia/gcc-states-latest.osm.pbf",
+      "extract_bbox": [
+        34.43489,
+        15.24752,
+        60.94748,
+        32.19653
+      ],
+      "target_bbox": [
+        49.1,
+        22.35,
+        49.55,
+        22.8
+      ],
+      "bbox_covered": true,
+      "way_count_total": 97,
+      "highway_count": 77,
+      "power_count": 7,
+      "pipeline_count": 0,
+      "railway_count": 0,
+      "waterway_count": 4,
+      "landuse_count": 9
+    },
+    "A3_Shisr_Dhofar_Apron": {
+      "status": "OK_LOCAL_GEOFABRIK_PBF",
+      "extract_file": "gcc-states-latest.osm.pbf",
+      "extract_url": "https://download.geofabrik.de/asia/gcc-states-latest.osm.pbf",
+      "extract_bbox": [
+        34.43489,
+        15.24752,
+        60.94748,
+        32.19653
+      ],
+      "target_bbox": [
+        53.65,
+        18.45,
+        54.1,
+        18.9
+      ],
+      "bbox_covered": true,
+      "way_count_total": 77,
+      "highway_count": 49,
+      "power_count": 0,
+      "pipeline_count": 0,
+      "railway_count": 0,
+      "waterway_count": 2,
+      "landuse_count": 24
+    },
+    "A4_SabkhatMatti_40MHz": {
+      "status": "OK_LOCAL_GEOFABRIK_PBF",
+      "extract_file": "gcc-states-latest.osm.pbf",
+      "extract_url": "https://download.geofabrik.de/asia/gcc-states-latest.osm.pbf",
+      "extract_bbox": [
+        34.43489,
+        15.24752,
+        60.94748,
+        32.19653
+      ],
+      "target_bbox": [
+        52.6,
+        22.55,
+        53.05,
+        23.0
+      ],
+      "bbox_covered": true,
+      "way_count_total": 67,
+      "highway_count": 49,
+      "power_count": 0,
+      "pipeline_count": 1,
+      "railway_count": 0,
+      "waterway_count": 0,
+      "landuse_count": 16
+    }
+  },
+  "candidates": [
+    {
+      "candidate_id": "PC0_WadiHowar_Lower-MS-DARK-C325",
+      "target_id": "PC0_WadiHowar_Lower",
+      "verified": false,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": 13578.3,
+      "osm_nearest_type": "highway=primary",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    },
+    {
+      "candidate_id": "PC0_WadiHowar_Lower-MS-BRIGHT-C091",
+      "target_id": "PC0_WadiHowar_Lower",
+      "verified": false,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": 202.4,
+      "osm_nearest_type": "landuse=farmland",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    },
+    {
+      "candidate_id": "PC0_WadiHowar_Lower-MS-BRIGHT-C838",
+      "target_id": "PC0_WadiHowar_Lower",
+      "verified": false,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 96.08,
+      "osm_overlap_100m_pct": 69.93,
+      "osm_nearest_m": 0.0,
+      "osm_nearest_type": "highway=tertiary",
+      "g1_osm_pass_150m": false,
+      "g1_osm_pass_100m": false
+    },
+    {
+      "candidate_id": "PC0_WadiHowar_Lower-MS-BRIGHT-C1140",
+      "target_id": "PC0_WadiHowar_Lower",
+      "verified": false,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 84.01,
+      "osm_overlap_100m_pct": 70.38,
+      "osm_nearest_m": 0.0,
+      "osm_nearest_type": "power=line",
+      "g1_osm_pass_150m": false,
+      "g1_osm_pass_100m": false
+    },
+    {
+      "candidate_id": "S2_Selima_CentralSheet-MS-DARK-C863",
+      "target_id": "S2_Selima_CentralSheet",
+      "verified": true,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": null,
+      "osm_nearest_type": "NONE_IN_WINDOW",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    },
+    {
+      "candidate_id": "S2_Selima_CentralSheet-MS-DARK-C969",
+      "target_id": "S2_Selima_CentralSheet",
+      "verified": false,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": null,
+      "osm_nearest_type": "NONE_IN_WINDOW",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    },
+    {
+      "candidate_id": "S2_Selima_CentralSheet-MS-DARK-C997",
+      "target_id": "S2_Selima_CentralSheet",
+      "verified": false,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": null,
+      "osm_nearest_type": "NONE_IN_WINDOW",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    },
+    {
+      "candidate_id": "S4_Nukheila_SelimaSouth-MS-DARK-C1251",
+      "target_id": "S4_Nukheila_SelimaSouth",
+      "verified": false,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": 44470.5,
+      "osm_nearest_type": "highway=path",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    },
+    {
+      "candidate_id": "S4_Nukheila_SelimaSouth-MS-BRIGHT-C1619",
+      "target_id": "S4_Nukheila_SelimaSouth",
+      "verified": false,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": 37318.4,
+      "osm_nearest_type": "highway=track",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    },
+    {
+      "candidate_id": "A2_WadiSahba_YabrinApron-MS-DARK-C297",
+      "target_id": "A2_WadiSahba_YabrinApron",
+      "verified": false,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": 15808.9,
+      "osm_nearest_type": "landuse=residential",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    },
+    {
+      "candidate_id": "A2_WadiSahba_YabrinApron-MS-DARK-C437",
+      "target_id": "A2_WadiSahba_YabrinApron",
+      "verified": false,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": 15424.6,
+      "osm_nearest_type": "highway=track",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    },
+    {
+      "candidate_id": "A2_WadiSahba_YabrinApron-MS-BRIGHT-C1033",
+      "target_id": "A2_WadiSahba_YabrinApron",
+      "verified": false,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": 11190.8,
+      "osm_nearest_type": "highway=track",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    },
+    {
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C010",
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "verified": true,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": 13180.4,
+      "osm_nearest_type": "waterway=river (Wadi Ayun)",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    },
+    {
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C178",
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "verified": true,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": 6888.5,
+      "osm_nearest_type": "waterway=river (Wadi Ayun)",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    },
+    {
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C215",
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "verified": false,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": 6690.9,
+      "osm_nearest_type": "waterway=river (Wadi Ayun)",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    },
+    {
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C967",
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "verified": true,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": 829.6,
+      "osm_nearest_type": "highway=unclassified",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    },
+    {
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1029",
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "verified": true,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": 1829.9,
+      "osm_nearest_type": "highway=unclassified",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    },
+    {
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1245",
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "verified": true,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": 653.4,
+      "osm_nearest_type": "highway=service",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    },
+    {
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1525",
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "verified": true,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": 266.0,
+      "osm_nearest_type": "highway=unclassified",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    },
+    {
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1566",
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "verified": true,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": 5615.7,
+      "osm_nearest_type": "highway=track",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    },
+    {
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1637",
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "verified": true,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": 1143.9,
+      "osm_nearest_type": "highway=track",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    },
+    {
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1719",
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "verified": false,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 21.83,
+      "osm_overlap_100m_pct": 16.97,
+      "osm_nearest_m": 0.0,
+      "osm_nearest_type": "highway=track",
+      "g1_osm_pass_150m": false,
+      "g1_osm_pass_100m": false
+    },
+    {
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-BRIGHT-C744",
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "verified": false,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": 1185.3,
+      "osm_nearest_type": "highway=track",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    },
+    {
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-BRIGHT-C1170",
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "verified": false,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": 1668.1,
+      "osm_nearest_type": "waterway=river",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    },
+    {
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-BRIGHT-C1849",
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "verified": false,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 43.32,
+      "osm_overlap_100m_pct": 40.06,
+      "osm_nearest_m": 0.0,
+      "osm_nearest_type": "waterway=river (Wadi Ayun)",
+      "g1_osm_pass_150m": false,
+      "g1_osm_pass_100m": false
+    },
+    {
+      "candidate_id": "A3_Shisr_Dhofar_Apron-MS-BRIGHT-C1887",
+      "target_id": "A3_Shisr_Dhofar_Apron",
+      "verified": false,
+      "osm_status": "OK_LOCAL_GEOFABRIK_PBF",
+      "osm_overlap_150m_pct": 0.0,
+      "osm_overlap_100m_pct": 0.0,
+      "osm_nearest_m": 360.3,
+      "osm_nearest_type": "waterway=river",
+      "g1_osm_pass_150m": true,
+      "g1_osm_pass_100m": true
+    }
+  ],
+  "legacy_v1_wadi_howar": [
+    {
+      "candidate_id": "sahara_selima_wadihowar-LIVE-C1220",
+      "osm_overlap_150m_pct": 73.1,
+      "osm_nearest_m": 0.0,
+      "osm_nearest_type": "waterway=river (\u0646\u0647\u0631 \u0627\u0644\u0646\u064a\u0644)"
+    },
+    {
+      "candidate_id": "sahara_selima_wadihowar-LIVE-C1430",
+      "osm_overlap_150m_pct": 69.4,
+      "osm_nearest_m": 0.0,
+      "osm_nearest_type": "landuse=farmland"
+    },
+    {
+      "candidate_id": "sahara_selima_wadihowar-LIVE-C1808",
+      "osm_overlap_150m_pct": 2.67,
+      "osm_nearest_m": 141.0,
+      "osm_nearest_type": "highway=residential"
+    },
+    {
+      "candidate_id": "sahara_selima_wadihowar-LIVE-C2325",
+      "osm_overlap_150m_pct": 11.36,
+      "osm_nearest_m": 27.0,
+      "osm_nearest_type": "landuse=farmland"
+    }
+  ]
+}

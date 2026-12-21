@@ -1,0 +1,781 @@
+{
+  "target_id": "S3_WadiHowar_MidLower_West",
+  "region": "Eastern Sahara (P1)",
+  "role": "DISCOVERY_P1",
+  "bbox": [
+    29.4,
+    17.9,
+    29.85,
+    18.35
+  ],
+  "epsg": 32635,
+  "pixel_m": 80.0,
+  "bg_window_km": 10.0,
+  "swath_erosion_m": 1500.0,
+  "valid_phys_km2": 2130.86,
+  "diag_dark": {
+    "raw_components": 64,
+    "n_bridges": 20,
+    "rejections": {
+      "SPUR_LT_1.8KM": 56,
+      "CONTRAST_LT_3.5DB": 3,
+      "LENGTH_LT_2KM": 3
+    }
+  },
+  "diag_bright": {
+    "raw_components": 266,
+    "n_bridges": 64,
+    "rejections": {
+      "SPUR_LT_1.8KM": 244,
+      "SINUOSITY_LT_1.15": 2,
+      "LENGTH_LT_2KM": 9
+    }
+  },
+  "n_candidates_extracted": 5,
+  "n_pre_g4_strict_1k": 0,
+  "n_pre_g4_wide_2k": 0,
+  "chips_rendered": 0,
+  "candidates": [
+    {
+      "target_id": "S3_WadiHowar_MidLower_West",
+      "candidate_id": "S3_WadiHowar_MidLower_West-MS-BRIGHT-C667",
+      "polarity": "BRIGHT",
+      "lon": 29.82904,
+      "lat": 18.19312,
+      "polyline_lonlat": [
+        [
+          29.827641,
+          18.200365
+        ],
+        [
+          29.826874,
+          18.199654
+        ],
+        [
+          29.826862,
+          18.198932
+        ],
+        [
+          29.82685,
+          18.19821
+        ],
+        [
+          29.826839,
+          18.197488
+        ],
+        [
+          29.826827,
+          18.196766
+        ],
+        [
+          29.827571,
+          18.196032
+        ],
+        [
+          29.827559,
+          18.19531
+        ],
+        [
+          29.828303,
+          18.194577
+        ],
+        [
+          29.828292,
+          18.193855
+        ],
+        [
+          29.82828,
+          18.193132
+        ],
+        [
+          29.828268,
+          18.19241
+        ],
+        [
+          29.829012,
+          18.191677
+        ],
+        [
+          29.829756,
+          18.190944
+        ],
+        [
+          29.829745,
+          18.190221
+        ],
+        [
+          29.830489,
+          18.189488
+        ],
+        [
+          29.831244,
+          18.189477
+        ],
+        [
+          29.832,
+          18.189466
+        ],
+        [
+          29.832755,
+          18.189455
+        ],
+        [
+          29.833499,
+          18.188721
+        ],
+        [
+          29.833488,
+          18.187999
+        ],
+        [
+          29.834231,
+          18.187266
+        ],
+        [
+          29.834975,
+          18.186532
+        ]
+      ],
+      "length_km": 2.058,
+      "sinuosity": 1.1983,
+      "width_m": 160.0,
+      "aspect": 16.97,
+      "rms_perp_dev_m": 102.7,
+      "joint_abs_dB": 4.19,
+      "desc_signed_dB": 4.03,
+      "asc_signed_dB": 4.41,
+      "d_vol": 0.2762,
+      "prom_1km_dB": 0.58,
+      "prom_2km_dB": 3.44,
+      "prom_1k_ok": false,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.576,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.718,
+      "coh_asc_med": 0.812,
+      "coh_mean": 0.765,
+      "coh_bg_desc": 0.376,
+      "coh_bg_asc": 0.46,
+      "ndvi_max_3yr": 0.1172,
+      "ndvi_p90_3yr": 0.12,
+      "mean_slope_deg": 1.48,
+      "mean_tpi_500m": 2.38,
+      "g2_strict_ok": false,
+      "g25_ok": true,
+      "g25_status": "PASS_DELTA_ABOVE_SOFT_BAND",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 5.67,
+      "mc_ok": true,
+      "pre_g4_strict_1k": false,
+      "pre_g4_wide_2k": false,
+      "chip_path": null
+    },
+    {
+      "target_id": "S3_WadiHowar_MidLower_West",
+      "candidate_id": "S3_WadiHowar_MidLower_West-MS-BRIGHT-C878",
+      "polarity": "BRIGHT",
+      "lon": 29.53613,
+      "lat": 18.16615,
+      "polyline_lonlat": [
+        [
+          29.530055,
+          18.164062
+        ],
+        [
+          29.530821,
+          18.164774
+        ],
+        [
+          29.530831,
+          18.165497
+        ],
+        [
+          29.530842,
+          18.166219
+        ],
+        [
+          29.531608,
+          18.166932
+        ],
+        [
+          29.532374,
+          18.167644
+        ],
+        [
+          29.533129,
+          18.167634
+        ],
+        [
+          29.533895,
+          18.168346
+        ],
+        [
+          29.534641,
+          18.167614
+        ],
+        [
+          29.535386,
+          18.166882
+        ],
+        [
+          29.535376,
+          18.166159
+        ],
+        [
+          29.536121,
+          18.165427
+        ],
+        [
+          29.536866,
+          18.164695
+        ],
+        [
+          29.537611,
+          18.163962
+        ],
+        [
+          29.538367,
+          18.163952
+        ],
+        [
+          29.539133,
+          18.164665
+        ],
+        [
+          29.539899,
+          18.165377
+        ],
+        [
+          29.540655,
+          18.165367
+        ],
+        [
+          29.54141,
+          18.165357
+        ],
+        [
+          29.542166,
+          18.165347
+        ],
+        [
+          29.542922,
+          18.165337
+        ],
+        [
+          29.543667,
+          18.164605
+        ],
+        [
+          29.544423,
+          18.164595
+        ]
+      ],
+      "length_km": 2.158,
+      "sinuosity": 1.4175,
+      "width_m": 160.0,
+      "aspect": 19.66,
+      "rms_perp_dev_m": 126.4,
+      "joint_abs_dB": 4.44,
+      "desc_signed_dB": 4.3,
+      "asc_signed_dB": 4.54,
+      "d_vol": 0.2784,
+      "prom_1km_dB": 0.81,
+      "prom_2km_dB": 2.43,
+      "prom_1k_ok": false,
+      "prom_best_ok": false,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.818,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.768,
+      "coh_asc_med": 0.766,
+      "coh_mean": 0.767,
+      "coh_bg_desc": 0.376,
+      "coh_bg_asc": 0.46,
+      "ndvi_max_3yr": 0.1133,
+      "ndvi_p90_3yr": 0.1149,
+      "mean_slope_deg": 3.64,
+      "mean_tpi_500m": 5.58,
+      "g2_strict_ok": false,
+      "g25_ok": true,
+      "g25_status": "PASS_DELTA_ABOVE_SOFT_BAND",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 5.66,
+      "mc_ok": true,
+      "pre_g4_strict_1k": false,
+      "pre_g4_wide_2k": false,
+      "chip_path": null
+    },
+    {
+      "target_id": "S3_WadiHowar_MidLower_West",
+      "candidate_id": "S3_WadiHowar_MidLower_West-MS-BRIGHT-C1480",
+      "polarity": "BRIGHT",
+      "lon": 29.46664,
+      "lat": 18.00737,
+      "polyline_lonlat": [
+        [
+          29.468977,
+          18.012401
+        ],
+        [
+          29.469722,
+          18.011669
+        ],
+        [
+          29.470467,
+          18.010937
+        ],
+        [
+          29.471212,
+          18.010205
+        ],
+        [
+          29.471957,
+          18.009473
+        ],
+        [
+          29.471192,
+          18.00876
+        ],
+        [
+          29.470427,
+          18.008047
+        ],
+        [
+          29.469672,
+          18.008057
+        ],
+        [
+          29.468907,
+          18.007344
+        ],
+        [
+          29.468142,
+          18.006631
+        ],
+        [
+          29.467377,
+          18.005918
+        ],
+        [
+          29.466611,
+          18.005206
+        ],
+        [
+          29.465846,
+          18.004493
+        ],
+        [
+          29.465081,
+          18.00378
+        ],
+        [
+          29.464326,
+          18.00379
+        ],
+        [
+          29.463571,
+          18.003799
+        ],
+        [
+          29.462816,
+          18.003809
+        ],
+        [
+          29.462061,
+          18.003818
+        ],
+        [
+          29.461306,
+          18.003828
+        ],
+        [
+          29.460551,
+          18.003838
+        ],
+        [
+          29.459796,
+          18.003847
+        ],
+        [
+          29.459051,
+          18.004579
+        ],
+        [
+          29.458296,
+          18.004589
+        ]
+      ],
+      "length_km": 2.191,
+      "sinuosity": 1.5381,
+      "width_m": 174.2,
+      "aspect": 9.04,
+      "rms_perp_dev_m": 158.9,
+      "joint_abs_dB": 6.6,
+      "desc_signed_dB": 6.27,
+      "asc_signed_dB": 6.95,
+      "d_vol": 0.2286,
+      "prom_1km_dB": 3.89,
+      "prom_2km_dB": 4.0,
+      "prom_1k_ok": true,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.915,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.846,
+      "coh_asc_med": 0.875,
+      "coh_mean": 0.861,
+      "coh_bg_desc": 0.376,
+      "coh_bg_asc": 0.46,
+      "ndvi_max_3yr": 0.117,
+      "ndvi_p90_3yr": 0.121,
+      "mean_slope_deg": 2.17,
+      "mean_tpi_500m": 3.31,
+      "g2_strict_ok": false,
+      "g25_ok": true,
+      "g25_status": "ABSTAIN_LOW_VALID_COVERAGE",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 9.6,
+      "mc_ok": true,
+      "pre_g4_strict_1k": false,
+      "pre_g4_wide_2k": false,
+      "chip_path": null
+    },
+    {
+      "target_id": "S3_WadiHowar_MidLower_West",
+      "candidate_id": "S3_WadiHowar_MidLower_West-MS-BRIGHT-C1533",
+      "polarity": "BRIGHT",
+      "lon": 29.45735,
+      "lat": 17.99087,
+      "polyline_lonlat": [
+        [
+          29.462011,
+          18.000206
+        ],
+        [
+          29.461246,
+          17.999493
+        ],
+        [
+          29.461236,
+          17.998771
+        ],
+        [
+          29.460471,
+          17.998058
+        ],
+        [
+          29.460461,
+          17.997336
+        ],
+        [
+          29.459696,
+          17.996623
+        ],
+        [
+          29.459686,
+          17.995901
+        ],
+        [
+          29.459676,
+          17.995178
+        ],
+        [
+          29.458911,
+          17.994465
+        ],
+        [
+          29.458901,
+          17.993743
+        ],
+        [
+          29.458136,
+          17.99303
+        ],
+        [
+          29.458126,
+          17.992308
+        ],
+        [
+          29.457361,
+          17.991595
+        ],
+        [
+          29.456606,
+          17.991604
+        ],
+        [
+          29.455851,
+          17.991614
+        ],
+        [
+          29.455106,
+          17.992346
+        ],
+        [
+          29.454341,
+          17.991633
+        ],
+        [
+          29.453576,
+          17.99092
+        ],
+        [
+          29.453566,
+          17.990198
+        ],
+        [
+          29.453556,
+          17.989475
+        ],
+        [
+          29.453546,
+          17.988753
+        ],
+        [
+          29.453536,
+          17.98803
+        ],
+        [
+          29.453526,
+          17.987308
+        ],
+        [
+          29.454271,
+          17.986576
+        ],
+        [
+          29.455026,
+          17.986567
+        ],
+        [
+          29.455781,
+          17.986557
+        ],
+        [
+          29.456546,
+          17.98727
+        ],
+        [
+          29.457311,
+          17.987983
+        ],
+        [
+          29.458076,
+          17.988695
+        ],
+        [
+          29.458831,
+          17.988686
+        ],
+        [
+          29.459586,
+          17.988676
+        ],
+        [
+          29.460331,
+          17.987944
+        ],
+        [
+          29.460321,
+          17.987222
+        ],
+        [
+          29.460311,
+          17.986499
+        ]
+      ],
+      "length_km": 3.104,
+      "sinuosity": 2.0308,
+      "width_m": 165.9,
+      "aspect": 21.82,
+      "rms_perp_dev_m": 215.7,
+      "joint_abs_dB": 5.88,
+      "desc_signed_dB": 6.21,
+      "asc_signed_dB": 6.63,
+      "d_vol": 0.2526,
+      "prom_1km_dB": 4.5,
+      "prom_2km_dB": 5.13,
+      "prom_1k_ok": true,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.816,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.837,
+      "coh_asc_med": 0.875,
+      "coh_mean": 0.856,
+      "coh_bg_desc": 0.376,
+      "coh_bg_asc": 0.46,
+      "ndvi_max_3yr": 0.1187,
+      "ndvi_p90_3yr": 0.1236,
+      "mean_slope_deg": 4.51,
+      "mean_tpi_500m": 4.74,
+      "g2_strict_ok": false,
+      "g25_ok": true,
+      "g25_status": "ABSTAIN_LOW_VALID_COVERAGE",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 8.76,
+      "mc_ok": true,
+      "pre_g4_strict_1k": false,
+      "pre_g4_wide_2k": false,
+      "chip_path": null
+    },
+    {
+      "target_id": "S3_WadiHowar_MidLower_West",
+      "candidate_id": "S3_WadiHowar_MidLower_West-MS-BRIGHT-C1640",
+      "polarity": "BRIGHT",
+      "lon": 29.51974,
+      "lat": 17.97129,
+      "polyline_lonlat": [
+        [
+          29.512951,
+          17.971373
+        ],
+        [
+          29.513695,
+          17.970641
+        ],
+        [
+          29.51445,
+          17.970632
+        ],
+        [
+          29.515205,
+          17.970622
+        ],
+        [
+          29.51597,
+          17.971334
+        ],
+        [
+          29.516735,
+          17.972047
+        ],
+        [
+          29.5175,
+          17.97276
+        ],
+        [
+          29.518255,
+          17.97275
+        ],
+        [
+          29.519,
+          17.972018
+        ],
+        [
+          29.519744,
+          17.971285
+        ],
+        [
+          29.520499,
+          17.971276
+        ],
+        [
+          29.521254,
+          17.971266
+        ],
+        [
+          29.522019,
+          17.971978
+        ],
+        [
+          29.522774,
+          17.971968
+        ],
+        [
+          29.523529,
+          17.971959
+        ],
+        [
+          29.524273,
+          17.971226
+        ],
+        [
+          29.525018,
+          17.970494
+        ],
+        [
+          29.525773,
+          17.970484
+        ],
+        [
+          29.526517,
+          17.969752
+        ],
+        [
+          29.527262,
+          17.96902
+        ],
+        [
+          29.528006,
+          17.968288
+        ],
+        [
+          29.528761,
+          17.968278
+        ]
+      ],
+      "length_km": 2.078,
+      "sinuosity": 1.2149,
+      "width_m": 169.1,
+      "aspect": 12.97,
+      "rms_perp_dev_m": 109.5,
+      "joint_abs_dB": 4.17,
+      "desc_signed_dB": 4.1,
+      "asc_signed_dB": 4.29,
+      "d_vol": 0.3023,
+      "prom_1km_dB": 3.41,
+      "prom_2km_dB": 2.74,
+      "prom_1k_ok": true,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.832,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.765,
+      "coh_asc_med": 0.81,
+      "coh_mean": 0.788,
+      "coh_bg_desc": 0.376,
+      "coh_bg_asc": 0.46,
+      "ndvi_max_3yr": 0.1152,
+      "ndvi_p90_3yr": 0.1217,
+      "mean_slope_deg": 2.38,
+      "mean_tpi_500m": 5.42,
+      "g2_strict_ok": false,
+      "g25_ok": true,
+      "g25_status": "PASS_DELTA_ABOVE_SOFT_BAND",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 5.34,
+      "mc_ok": true,
+      "pre_g4_strict_1k": false,
+      "pre_g4_wide_2k": false,
+      "chip_path": null
+    }
+  ],
+  "elapsed_s": 25.8
+}

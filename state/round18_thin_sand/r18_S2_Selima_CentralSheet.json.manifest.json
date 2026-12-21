@@ -1,0 +1,22 @@
+{
+  "artifact": "r18_S2_Selima_CentralSheet.json",
+  "sha256": "33d7ebba5a8a7fbbc0723ff2adf3b2a6ad45c45c132eabd56aa73205e4b7fc82",
+  "software": {
+    "earthaccess": "not-installed",
+    "fsspec": "2026.9.0",
+    "geopandas": "not-installed",
+    "h5py": "3.16.0",
+    "matplotlib": "3.11.2",
+    "networkx": "3.7",
+    "numpy": "2.3.5",
+    "pyproj": "3.8.0",
+    "rasterio": "1.5.2",
+    "scikit-image": "0.26.0",
+    "scipy": "1.18.1",
+    "shapely": "2.2.0",
+    "subterra-sar": "not-installed"
+  },
+  "software_manifest_sha256": "9b296203b5dcdb4050358786bcdffd0e2539384c36d9769bbfe25e32da03cce3",
+  "target_id": "S2_Selima_CentralSheet",
+  "utc": "2026-12-20T19:34:33Z"
+}

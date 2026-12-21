@@ -1,6 +1,12 @@
 {
- "n_features": 6,
- "policy": "round-9 bars asserted; round-10 annotates the contrast model per feature (L-only surrogate, not a cross-frequency differential) and the Kutch dual-band evidence",
- "sha256": "a3f39ab2f2e2f477524048fe070eee8ffbba65db8d4f6396fefc831bfdf50e28",
- "utc": "2026-12-02T10:45:42Z"
+  "artifact": "verified_anomalies.geojson",
+  "bytes": 90335,
+  "sha256": "96238c8e146cc27e1d0f4bbb7841305518b96512f17becc0c1c1e007fa27210f",
+  "generated_utc": "2026-12-21T08:32:04Z",
+  "round": 18,
+  "seed": 42,
+  "synthetic": false,
+  "n_features": 6,
+  "erratum_round": 18,
+  "erratum_rule": "R18M2"
 }

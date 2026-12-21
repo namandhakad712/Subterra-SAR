@@ -1,0 +1,22 @@
+{
+  "artifact": "r18_A3_Shisr_Dhofar_Apron.json",
+  "sha256": "67dd4ff40282bae5fdcf5ad3ab65c1f121ed2602d59b9ea9d146403c8b34e102",
+  "software": {
+    "earthaccess": "not-installed",
+    "fsspec": "2026.9.0",
+    "geopandas": "not-installed",
+    "h5py": "3.16.0",
+    "matplotlib": "3.11.2",
+    "networkx": "3.7",
+    "numpy": "2.3.5",
+    "pyproj": "3.8.0",
+    "rasterio": "1.5.2",
+    "scikit-image": "0.26.0",
+    "scipy": "1.18.1",
+    "shapely": "2.2.0",
+    "subterra-sar": "not-installed"
+  },
+  "software_manifest_sha256": "9b296203b5dcdb4050358786bcdffd0e2539384c36d9769bbfe25e32da03cce3",
+  "target_id": "A3_Shisr_Dhofar_Apron",
+  "utc": "2026-12-20T20:20:38Z"
+}

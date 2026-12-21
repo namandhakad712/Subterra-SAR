@@ -1,0 +1,518 @@
+{
+  "target_id": "S1_BirSafsaf_RadarRiver",
+  "region": "Eastern Sahara (P1)",
+  "role": "DISCOVERY_P1",
+  "bbox": [
+    29.4,
+    22.1,
+    29.85,
+    22.55
+  ],
+  "epsg": 32636,
+  "pixel_m": 80.0,
+  "bg_window_km": 10.0,
+  "swath_erosion_m": 1500.0,
+  "valid_phys_km2": 1338.46,
+  "diag_dark": {
+    "raw_components": 15,
+    "n_bridges": 3,
+    "rejections": {
+      "SPUR_LT_1.8KM": 14
+    }
+  },
+  "diag_bright": {
+    "raw_components": 142,
+    "n_bridges": 26,
+    "rejections": {
+      "SPUR_LT_1.8KM": 128,
+      "LENGTH_LT_2KM": 5
+    }
+  },
+  "n_candidates_extracted": 3,
+  "n_pre_g4_strict_1k": 0,
+  "n_pre_g4_wide_2k": 0,
+  "chips_rendered": 0,
+  "candidates": [
+    {
+      "target_id": "S1_BirSafsaf_RadarRiver",
+      "candidate_id": "S1_BirSafsaf_RadarRiver-MS-BRIGHT-C511",
+      "polarity": "BRIGHT",
+      "lon": 29.76712,
+      "lat": 22.38426,
+      "polyline_lonlat": [
+        [
+          29.769285,
+          22.391526
+        ],
+        [
+          29.769301,
+          22.390805
+        ],
+        [
+          29.768542,
+          22.390068
+        ],
+        [
+          29.768559,
+          22.389346
+        ],
+        [
+          29.769351,
+          22.38864
+        ],
+        [
+          29.769368,
+          22.387919
+        ],
+        [
+          29.768609,
+          22.387182
+        ],
+        [
+          29.768626,
+          22.38646
+        ],
+        [
+          29.768642,
+          22.385738
+        ],
+        [
+          29.768659,
+          22.385017
+        ],
+        [
+          29.768676,
+          22.384295
+        ],
+        [
+          29.768692,
+          22.383574
+        ],
+        [
+          29.767933,
+          22.382837
+        ],
+        [
+          29.76795,
+          22.382115
+        ],
+        [
+          29.767966,
+          22.381393
+        ],
+        [
+          29.767983,
+          22.380672
+        ],
+        [
+          29.768,
+          22.37995
+        ],
+        [
+          29.767241,
+          22.379213
+        ],
+        [
+          29.766481,
+          22.378476
+        ],
+        [
+          29.765706,
+          22.378461
+        ],
+        [
+          29.76493,
+          22.378445
+        ],
+        [
+          29.764171,
+          22.377708
+        ],
+        [
+          29.764187,
+          22.376986
+        ],
+        [
+          29.764204,
+          22.376265
+        ]
+      ],
+      "length_km": 2.072,
+      "sinuosity": 1.17,
+      "width_m": 167.6,
+      "aspect": 13.69,
+      "rms_perp_dev_m": 89.4,
+      "joint_abs_dB": 4.48,
+      "desc_signed_dB": 4.5,
+      "asc_signed_dB": 4.56,
+      "d_vol": 0.2586,
+      "prom_1km_dB": 3.79,
+      "prom_2km_dB": 4.05,
+      "prom_1k_ok": true,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.79,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.737,
+      "coh_asc_med": 0.811,
+      "coh_mean": 0.774,
+      "coh_bg_desc": 0.415,
+      "coh_bg_asc": 0.53,
+      "ndvi_max_3yr": 0.112,
+      "ndvi_p90_3yr": 0.1154,
+      "mean_slope_deg": 5.15,
+      "mean_tpi_500m": 6.7,
+      "g2_strict_ok": false,
+      "g25_ok": true,
+      "g25_status": "ABSTAIN_LOW_VALID_COVERAGE",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 9.44,
+      "mc_ok": true,
+      "pre_g4_strict_1k": false,
+      "pre_g4_wide_2k": false,
+      "chip_path": null
+    },
+    {
+      "target_id": "S1_BirSafsaf_RadarRiver",
+      "candidate_id": "S1_BirSafsaf_RadarRiver-MS-BRIGHT-C536",
+      "polarity": "BRIGHT",
+      "lon": 29.69502,
+      "lat": 22.38064,
+      "polyline_lonlat": [
+        [
+          29.684882,
+          22.382598
+        ],
+        [
+          29.685675,
+          22.381892
+        ],
+        [
+          29.686468,
+          22.381187
+        ],
+        [
+          29.687261,
+          22.380481
+        ],
+        [
+          29.688036,
+          22.380497
+        ],
+        [
+          29.688812,
+          22.380513
+        ],
+        [
+          29.689588,
+          22.380529
+        ],
+        [
+          29.690347,
+          22.381266
+        ],
+        [
+          29.691105,
+          22.382004
+        ],
+        [
+          29.691864,
+          22.382741
+        ],
+        [
+          29.692657,
+          22.382035
+        ],
+        [
+          29.69345,
+          22.38133
+        ],
+        [
+          29.694226,
+          22.381346
+        ],
+        [
+          29.695002,
+          22.381362
+        ],
+        [
+          29.695778,
+          22.381377
+        ],
+        [
+          29.696553,
+          22.381393
+        ],
+        [
+          29.697346,
+          22.380688
+        ],
+        [
+          29.698122,
+          22.380703
+        ],
+        [
+          29.698915,
+          22.379998
+        ],
+        [
+          29.699708,
+          22.379292
+        ],
+        [
+          29.700484,
+          22.379308
+        ],
+        [
+          29.70126,
+          22.379324
+        ],
+        [
+          29.702052,
+          22.378618
+        ],
+        [
+          29.702845,
+          22.377912
+        ],
+        [
+          29.703621,
+          22.377928
+        ],
+        [
+          29.704414,
+          22.377223
+        ],
+        [
+          29.705207,
+          22.376517
+        ],
+        [
+          29.705982,
+          22.376533
+        ]
+      ],
+      "length_km": 2.657,
+      "sinuosity": 1.167,
+      "width_m": 176.9,
+      "aspect": 17.51,
+      "rms_perp_dev_m": 106.1,
+      "joint_abs_dB": 4.51,
+      "desc_signed_dB": 4.12,
+      "asc_signed_dB": 5.03,
+      "d_vol": 0.2543,
+      "prom_1km_dB": 4.18,
+      "prom_2km_dB": 4.65,
+      "prom_1k_ok": true,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.756,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.759,
+      "coh_asc_med": 0.859,
+      "coh_mean": 0.809,
+      "coh_bg_desc": 0.415,
+      "coh_bg_asc": 0.53,
+      "ndvi_max_3yr": 0.1084,
+      "ndvi_p90_3yr": 0.1156,
+      "mean_slope_deg": 3.54,
+      "mean_tpi_500m": 7.97,
+      "g2_strict_ok": false,
+      "g25_ok": true,
+      "g25_status": "ABSTAIN_LOW_VALID_COVERAGE",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 9.76,
+      "mc_ok": true,
+      "pre_g4_strict_1k": false,
+      "pre_g4_wide_2k": false,
+      "chip_path": null
+    },
+    {
+      "target_id": "S1_BirSafsaf_RadarRiver",
+      "candidate_id": "S1_BirSafsaf_RadarRiver-MS-BRIGHT-C544",
+      "polarity": "BRIGHT",
+      "lon": 29.64618,
+      "lat": 22.37819,
+      "polyline_lonlat": [
+        [
+          29.658573,
+          22.379169
+        ],
+        [
+          29.65778,
+          22.379874
+        ],
+        [
+          29.657004,
+          22.379858
+        ],
+        [
+          29.656228,
+          22.379842
+        ],
+        [
+          29.65547,
+          22.379105
+        ],
+        [
+          29.654694,
+          22.379089
+        ],
+        [
+          29.653918,
+          22.379073
+        ],
+        [
+          29.653142,
+          22.379056
+        ],
+        [
+          29.652367,
+          22.37904
+        ],
+        [
+          29.651573,
+          22.379746
+        ],
+        [
+          29.650798,
+          22.37973
+        ],
+        [
+          29.650005,
+          22.380435
+        ],
+        [
+          29.649229,
+          22.380419
+        ],
+        [
+          29.64847,
+          22.379681
+        ],
+        [
+          29.647695,
+          22.379665
+        ],
+        [
+          29.646936,
+          22.378928
+        ],
+        [
+          29.646178,
+          22.37819
+        ],
+        [
+          29.645402,
+          22.378174
+        ],
+        [
+          29.644643,
+          22.377437
+        ],
+        [
+          29.643868,
+          22.37742
+        ],
+        [
+          29.643109,
+          22.376683
+        ],
+        [
+          29.642333,
+          22.376667
+        ],
+        [
+          29.641558,
+          22.376651
+        ],
+        [
+          29.640782,
+          22.376634
+        ],
+        [
+          29.640006,
+          22.376618
+        ],
+        [
+          29.63923,
+          22.376602
+        ],
+        [
+          29.638472,
+          22.375865
+        ],
+        [
+          29.637713,
+          22.375127
+        ],
+        [
+          29.637731,
+          22.374406
+        ],
+        [
+          29.638524,
+          22.3737
+        ],
+        [
+          29.6393,
+          22.373716
+        ],
+        [
+          29.640093,
+          22.373011
+        ]
+      ],
+      "length_km": 2.911,
+      "sinuosity": 1.4382,
+      "width_m": 166.0,
+      "aspect": 23.23,
+      "rms_perp_dev_m": 121.0,
+      "joint_abs_dB": 4.23,
+      "desc_signed_dB": 3.94,
+      "asc_signed_dB": 4.49,
+      "d_vol": 0.2764,
+      "prom_1km_dB": 2.66,
+      "prom_2km_dB": 2.46,
+      "prom_1k_ok": true,
+      "prom_best_ok": true,
+      "temp_ov_joint": 1.0,
+      "temp_ov_desc": 1.0,
+      "temp_ov_asc": 1.0,
+      "temp_ok": true,
+      "cross_orbit_r": 0.904,
+      "cross_orbit_sign": 1.0,
+      "cross_orbit_ok": true,
+      "coh_desc_med": 0.72,
+      "coh_asc_med": 0.823,
+      "coh_mean": 0.772,
+      "coh_bg_desc": 0.415,
+      "coh_bg_asc": 0.53,
+      "ndvi_max_3yr": 0.109,
+      "ndvi_p90_3yr": 0.1137,
+      "mean_slope_deg": 4.23,
+      "mean_tpi_500m": 5.18,
+      "g2_strict_ok": false,
+      "g25_ok": true,
+      "g25_status": "ABSTAIN_LOW_VALID_COVERAGE",
+      "g3_ok": true,
+      "mc_p": 0.000999000999000999,
+      "mc_z": 9.23,
+      "mc_ok": true,
+      "pre_g4_strict_1k": false,
+      "pre_g4_wide_2k": false,
+      "chip_path": null
+    }
+  ],
+  "elapsed_s": 21.8
+}

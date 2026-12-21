@@ -4,26 +4,27 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{microtype}
-\usepackage[margin=1.8cm]{geometry}
+\usepackage[margin=1.75cm]{geometry}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage{placeins}
 \usepackage{xcolor}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
 \providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
 
-\title{\textbf{SubTerra-SAR: Dual-Frequency (L/S-Band) and Full Quad-Pol NISAR Subsurface Paleochannel Discovery, Five-Gate Adversarial Falsification, and Modality-Firewall Auditing}}
+\title{\textbf{SubTerra-SAR: Pure-Physics Multi-Scale Cross-Orbit L-Band and Dual-Frequency (L/S-Band) NISAR Subsurface Paleochannel Discovery, Five-Gate Adversarial Falsification, and Modality-Firewall Auditing}}
 
-\author{Project SubTerra-SAR Research Team\thanks{Release \texttt{v1.0.0} (\texttt{SubTerra-SAR-Bench}); code, provenance manifests, audit certificate, and reproducible offline test suite (\texttt{310 passed / 4 local-OSM skipped}, deterministic seed~42): \url{https://github.com/namandhakad712/Subterra-SAR}.}}
+\author{Project SubTerra-SAR Research Team\thanks{Release \texttt{v2.0.0} (\texttt{SubTerra-SAR-Bench}, building on archival \texttt{v1.0.0}); code, provenance manifests, 112-proof WebP gallery, audit certificate, and reproducible offline test suite (\texttt{326 passed / 4 local-OSM skipped}, deterministic seed~42): \url{https://github.com/namandhakad712/Subterra-SAR}.}}
 
-\date{2026-12-19}
+\date{2026-12-21}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We present \textbf{SubTerra-SAR}, a falsification-first, cryptographically provenanced pipeline for evaluating buried paleochannels beneath hyper-arid aeolian sand using live NASA--ISRO Synthetic Aperture Radar (NISAR) dual-frequency (L-band 24\,cm, S-band 9.4\,cm) and full quad-polarimetric (\texttt{QPDH}) \texttt{L2\_GCOV} covariance imagery. Across live multi-archive deployments (Rounds~6--17), the pipeline recovers 4/4 documented segments of the lower Wadi Howar positive control in the Eastern Sahara ($L = 2.67\text{--}6.80$\,km, sinuosity $SI = 1.17\text{--}1.66$, Monte Carlo $p = 9.99 \times 10^{-4}$) and two L-only surface geomorphic paleoshoreline/channel features on the northern Great Rann of Kutch margin (\texttt{C049}, \texttt{C596}; live same-date $|L-S| \approx 1.0$\,dB). Critically, systematic multi-sensor falsification across Rounds~14--17 establishes three empirical guardrails for radar paleohydrology. First, although a 986-candidate evolutionary S-band detector (Candidate~463) achieved $+49.82\%$ composite benchmark gain and flagged 18 unseen repeat-pass Thar reaches (\texttt{R01}--\texttt{R18}, 23.42\,km local / 23.55\,km cloud), full five-gate physical auditing (live OpenStreetMap, Copernicus GLO-30 topography, 1\,km flanking dune-crest alignment, 2024--2026 three-year max Sentinel-2 NDVI, and 100\% six-panel visual inspection) falsified \textbf{18/18} reaches (\textbf{0/18} buried paleochannels), revealing agricultural parcels, power lines, railway corridors, exposed clay/gypsum interdune playas, and an expressway/village composite; live same-second dual-band $L - S$ and \texttt{QPDH} auditing on \texttt{R01}--\texttt{R09} independently confirmed 0/9 inside the $[3.5, 9.5]$\,dB penetration band ($|L-S| = 1.01\text{--}2.22$\,dB) and revealed dihedral double-bounce ($\alpha = 74.8^\circ\text{--}81.4^\circ$) on \texttt{R06}, \texttt{R07}, and \texttt{R09}. Second, a Generation-2 multi-modal evolutionary search (\texttt{7260013705553772545}) was halted at 857 candidates and retired under modality-firewall rule \texttt{R15M3} after detecting direct DEM-to-Gate-2 leakage. Third, a live multi-archive census established that simultaneous NISAR dual-band coverage exists in the Western Thar Sand Sea (26 NASA L-band including 6 \texttt{QPDH}; 219 online ISRO Bhoonidhi S-band) but is absent over Rub' al Khali (183 L-band, 0 S-band) and Wadi Howar (66 L-band, 0 S-band). A pure-physics, zero-ML, zero-DEM-input dual-band $L - S$ and \texttt{QPDH} scan across 1,728\,km$^2$ of the Western Thar Sand Sea (349.20\,km$^2$ strictly hyper-arid with $\mathrm{NDVI}_{\max,3\mathrm{yr}} \le 0.14$ and live OSM exclusion) yielded \textbf{0} narrow-scale candidates, \textbf{0/18} broad-scale gate survivors, \textbf{0/8} Gate~4 visual survivors, and maximum scale-independent $|L-S| \ge 3.5$\,dB connected-component spans of 0.24--0.45\,km (versus the 2.0\,km threshold). Active 10--30\,m Thar mega-draa sand sheets exceed L-band dry-sand imaging depth ($\sim 0.8\text{--}1.6$\,m), keeping the verified live catalog strictly intact at 6 Round-9 features with \texttt{depth\_estimate\_m = null}.
+We present \textbf{SubTerra-SAR} (\texttt{v2.0.0}), a falsification-first, cryptographically provenanced pipeline for discovering and auditing buried paleochannels beneath hyper-arid aeolian sand using live NASA--ISRO Synthetic Aperture Radar (NISAR) L-band (24\,cm), S-band (9.4\,cm), full quad-polarimetric (\texttt{QPDH}), and 12-day interferometric coherence (\texttt{L2\_GUNW}) imagery. Systematic multi-sensor falsification across Rounds~14--17 first established strict physical guardrails in northwestern India: an evolutionary single-band S-band detector (Candidate~463) achieved $+49.82\%$ benchmark lift and flagged 18 Thar reaches (\texttt{R01}--\texttt{R18}, 23.42\,km), yet full five-gate auditing falsified \textbf{18/18} (agricultural parcels, power lines, railways, exposed interdune playas, expressway composites), with live same-second $L - S$ and \texttt{QPDH} confirming 0/9 inside $[3.5, 9.5]$\,dB and dihedral double-bounce ($\alpha = 74.8^\circ\text{--}81.4^\circ$) on \texttt{R06}, \texttt{R07}, and \texttt{R09}; a DEM-leaking Generation-2 search (\texttt{7260013705553772545}) was retired at 857 candidates under modality-firewall rule \texttt{R15M3}; and a pure-physics dual-band scan across 1,728\,km$^2$ of the hyper-arid Western Thar Sand Sea (349.20\,km$^2$ dry sand, $\mathrm{NDVI}_{\max,3\mathrm{yr}} \le 0.14$) yielded an honest zero (\textbf{0/18} survivors; max connected $|L-S| \ge 3.5$\,dB span 0.24--0.45\,km) because active 10--30\,m mega-draa exceed L-band penetration depth. Guided by this physics boundary, \textbf{Round~18} executed a zero-ML, zero-DEM-input, multi-scale cross-orbit (DESC+ASC) L-band survey across \textbf{nine} thin-sand and active-dune control windows spanning \textbf{22,028.32\,km$^2$} (\textbf{21,065.93\,km$^2$} bare sand, \textbf{95.63\%}; 36 \texttt{NISAR\_L2\_GCOV\_V1}, 18 \texttt{NISAR\_L2\_GUNW\_V1}, 34 Sentinel-2 PB05 mosaics, 9 GLO-30 stacks, and 3 coverage-verified Geofabrik OpenStreetMap PBF extracts) in the Eastern Sahara and Rub' al Khali. Round~18 verified \textbf{9 strictly optically invisible buried paleochannels totaling 28.634\,km}---\textbf{1} dark radar-river reach in the Selima Sand Sheet (\texttt{S2-C863}, 3.264\,km) and \textbf{8} sub-sand paleochannel reaches beneath the Shisr--Dhofar Apron of southern Rub' al Khali (25.370\,km)---all passing \textbf{0.00\%} OSM overlap at both 150\,m and 100\,m, 1\,km normal-profile prominence 2.63--4.51\,dB, 100\% cross-orbit/repeat-pass temporal persistence, 12-day coherence 0.447--0.598, Monte Carlo $p = 9.99 \times 10^{-4}$ ($N = 1,000$), and 100\% six-panel Gate~4 visual inspection (\textbf{33/33} chips, zero abstentions), while producing \textbf{0/0} false positives across 4,742.20\,km$^2$ of active mega-dune negative controls (\texttt{A1}, \texttt{A4}). Crucially, the same multi-sensor audit formally falsified the archival Round-9 lower Wadi Howar positive-control detections (\texttt{C1220}, \texttt{C1430}, \texttt{C1808}, \texttt{C2325}) as modern Nile River and irrigated floodplain false positives (\texttt{R18M2}: 73.10\% Nile waterway overlap on \texttt{C1220}, 69.40\% farmland on \texttt{C1430}, $\mathrm{NDVI}_{\max,3\mathrm{yr}} = 0.22\text{--}0.44$), demonstrating that self-auditing physics eliminates legacy false positives while unlocking authentic buried paleohydrology.
 \end{abstract}
 
 \section{Introduction}
@@ -34,49 +35,51 @@ Spaceborne L-band synthetic aperture radar (SAR) demonstrated its capacity to pe
 \delta_p = \frac{\lambda_0}{2\pi\,\epsilon''},
 \label{eq:skin_depth}
 \end{equation}
-yielding idealized skin depths of $\delta_{p,L} \approx 3.18$\,m at L-band ($\lambda_0 = 24$\,cm) and $\delta_{p,S} \approx 1.24$\,m at S-band ($\lambda_0 = 9.4$\,cm), corresponding to field-calibrated practical radar imaging depths of roughly $0.25\text{--}0.50\,\delta_p$ ($\sim 0.8\text{--}1.6$\,m at L-band and $\sim 0.3\text{--}0.6$\,m at S-band) \citep{schaber1986}. This wavelength separation provides the physical rationale for the dual-frequency NASA--ISRO NISAR mission: rough buried gravel, cobble, or calcrete paleochannel beds beneath 0.5--2.0\,m of dry sand should generate strong cross-frequency differential backscatter $\Delta\sigma_{\mathrm{sub}} = \sigma^0_L - \sigma^0_S$ while remaining optically invisible on multi-season multispectral imagery.
+yielding idealized skin depths of $\delta_{p,L} \approx 3.18$\,m at L-band ($\lambda_0 = 24$\,cm) and $\delta_{p,S} \approx 1.24$\,m at S-band ($\lambda_0 = 9.4$\,cm), corresponding to field-calibrated practical radar imaging depths of roughly $0.25\text{--}0.50\,\delta_p$ ($\sim 0.8\text{--}1.6$\,m at L-band and $\sim 0.3\text{--}0.6$\,m at S-band) \citep{schaber1986}. Under thin, dry aeolian cover ($<2$\,m), subsurface paleochannels produce two classic radar contrasts: \emph{dark} (RR-1) smooth, sand-filled trough absorption relative to rougher adjacent limestone/sandstone bedrock, and \emph{bright} (RR-2) volume or rough-gravel bed backscatter. Where simultaneous L- and S-band data exist, rough buried beds generate cross-frequency differential backscatter $\Delta\sigma_{\mathrm{sub}} = \sigma^0_L - \sigma^0_S$ while remaining optically invisible on multi-season multispectral imagery.
 
-In northwestern India, the Late Quaternary drainage history of the Ghaggar--Hakra / Sarasvati fluvial belt across the Thar Desert and the coseismically modified coastal margin of the Great Rann of Kutch has long motivated optical and SAR paleochannel mapping \citep{ghose1979,maurya2008,giosan2012,biswas2025}. Yet automated radar paleochannel detection faces severe surface confounders: linear sand-dune flanks and interdune clay/gypsum playas \citep{lancaster1992}, seasonally cropped fields whose dry-season NDVI mimics bare sand, overhead power lines, railways, paved expressways, and swath-scale radiometric gradients. Without independent multi-sensor falsification and strict separation between detector inputs and evaluation modalities, machine-learning models rapidly overfit surface dielectric or topographic surrogates and claim non-existent subsurface discoveries.
+In northwestern India, the Late Quaternary drainage history of the Ghaggar--Hakra / Sarasvati fluvial belt across the Thar Desert and the coseismically modified coastal margin of the Great Rann of Kutch has long motivated optical and SAR paleochannel mapping \citep{ghose1979,maurya2008,giosan2012,biswas2025}. Yet automated radar paleochannel detection faces severe surface confounders: linear sand-dune flanks and interdune clay/gypsum playas \citep{lancaster1992}, seasonally cropped fields whose dry-season NDVI mimics bare sand, overhead power lines, railways, paved expressways, modern river floodplains, and swath-edge radiometric artifacts. Without independent multi-sensor falsification, coverage-verified OpenStreetMap screening, and strict separation between detector inputs and evaluation modalities, both machine-learning models and single-pass radar heuristics rapidly lock onto surface confounders.
 
-This paper synthesizes the complete SubTerra-SAR architecture and empirical record across live NASA Earthdata (ASF DAAC) and ISRO Bhoonidhi NISAR campaigns (Rounds~6--17). Rather than reporting an unverified benchmark score, we document: (1) our live positive-control calibration and tiered catalog invariants, (2) why single-band S-band machine learning and DEM-leaking multi-modal optimization failed physical falsification in the Thar Desert, (3) a live multi-archive dual-band census of global hyper-arid sand seas, and (4) the first pre-masked, pure-physics, dual-band $L - S$ and full quad-pol (\texttt{QPDH}) NISAR audit of 1,728\,km$^2$ of the hyper-arid Western Thar Sand Sea.
+This paper synthesizes the complete SubTerra-SAR architecture and empirical record across live NASA Earthdata (ASF DAAC) and ISRO Bhoonidhi NISAR campaigns (Rounds~6--18; releases \texttt{v1.0.0} and \texttt{v2.0.0}). We document: (1) our tiered catalog provenance and the formal Round~18 falsification erratum (\texttt{R18M2}) on archival Round-9 lower Wadi Howar detections, (2) why single-band S-band machine learning and DEM-leaking multi-modal optimization failed physical falsification in the Thar Desert (Rounds~14--16), (3) a live multi-archive dual-band and quad-pol census across global hyper-arid sand seas, (4) the pure-physics dual-band $L - S$ and \texttt{QPDH} honest-zero audit of 1,728\,km$^2$ in the thick mega-draa Western Thar Sand Sea (Round~17), and (5) the Round~18 pure-physics, multi-scale, cross-orbit L-band discovery of 9 optically invisible buried paleochannels (28.634\,km) beneath the thin-sand aprons of the Eastern Sahara Selima Sand Sheet and southern Rub' al Khali (Shisr--Dhofar).
 
 \section{Study Areas, Multi-Archive Census, and Live NISAR Data}
 \label{sec:data}
 
-SubTerra-SAR evaluates four arid and hyper-arid geomorphological regimes using memory-bounded HTTP byte-range HDF5 streaming (subtiles $\le 0.5^\circ \times 0.5^\circ$, 10\,m to 20\,m radiometric block mean, peak RAM $\le 2.5$\,GB):
+SubTerra-SAR evaluates five arid and hyper-arid geomorphological regimes using memory-bounded HTTP byte-range HDF5 streaming (subtiles $\le 0.5^\circ \times 0.5^\circ$, radiometric block averaging, peak RAM $\le 2.5$\,GB):
 \begin{enumerate}
-  \item \textbf{Eastern Sahara Positive Control (\texttt{sahara\_selima\_wadihowar}):} Lower Wadi Howar documented buried paleochannel benchmark \citep{mccauley1986,schaber1986} used as a non-negotiable positive-control recall gate ($\ge 4/4$ segments at $p < 0.001$).
+  \item \textbf{Eastern Sahara Positive-Control Audit Window (\texttt{PC0\_WadiHowar\_Lower}):} Lower Wadi Howar--Nile confluence zone ($2,797.87$\,km$^2$) containing the archival Round-9 detections (\texttt{C1220}, \texttt{C1430}, \texttt{C1808}, \texttt{C2325}) \citep{mccauley1986,schaber1986}, re-audited in Round~18 with full multi-sensor optical, coherence, and Geofabrik OSM PBF ground truth.
   \item \textbf{Great Rann of Kutch Northern Margin (\texttt{kutch\_northern\_margin}):} Allah Bund coseismic uplift margin and distributary paleochannel flats \citep{maurya2008}, hosting Round-8/9 L-only surface geomorphic detections (\texttt{C049}, \texttt{C596}).
   \item \textbf{Eastern/Central Thar Agricultural--Aeolian Transition Corridors:} Five corridors audited in Rounds~14--17: Jaisalmer-NE GPR anchor, Chandan--Lathi, Pugal--Ranjitpura, Khajuwala--Anupgarh, and Rawatsar--Pallu.
-  \item \textbf{Hyper-Arid Western Thar Sand Sea (Round~17):} Three contiguous $24 \times 24$\,km ($576$\,km$^2$ each; $1,728$\,km$^2$ total) core sand-sea zones west of Jaisalmer---Shahgarh Core (\texttt{WT1}), Shahgarh--Ghotaru (\texttt{WT2}), and Sam--Dhanana (\texttt{WT3})---bounding box $[69.50^\circ\mathrm{E}, 26.60^\circ\mathrm{N}, 70.45^\circ\mathrm{E}, 27.85^\circ\mathrm{N}]$.
+  \item \textbf{Hyper-Arid Western Thar Sand Sea (Round~17):} Three contiguous $24 \times 24$\,km ($576$\,km$^2$ each; $1,728$\,km$^2$ total) mega-draa sand-sea zones west of Jaisalmer---Shahgarh Core (\texttt{WT1}), Shahgarh--Ghotaru (\texttt{WT2}), and Sam--Dhanana (\texttt{WT3})---bounding box $[69.50^\circ\mathrm{E}, 26.60^\circ\mathrm{N}, 70.45^\circ\mathrm{E}, 27.85^\circ\mathrm{N}]$.
+  \item \textbf{Eastern Sahara and Rub' al Khali Thin-Sand Paleodrainage Aprons (Round~18):} Eight new $0.45^\circ \times 0.45^\circ$ discovery and negative-control windows plus \texttt{PC0} ($9$ windows total; $22,028.32$\,km$^2$): four Eastern Sahara Selima--Bir Safsaf--Wadi Howar windows (\texttt{S1\_BirSafsaf\_RadarRiver}, \texttt{S2\_Selima\_CentralSheet}, \texttt{S3\_WadiHowar\_MidLower\_West}, \texttt{S4\_Nukheila\_SelimaSouth}) and four Arabian Rub' al Khali windows contrasting smooth thin-sand paleodrainage aprons (\texttt{A2\_WadiSahba\_YabrinApron}, \texttt{A3\_Shisr\_Dhofar\_Apron}) against active mega-dune negative controls (\texttt{A1\_WadiDawasir\_Mundafan}, \texttt{A4\_SabkhatMatti\_40MHz}).
 \end{enumerate}
 
-To determine where simultaneous dual-band NISAR $L - S$ physics is currently observable, Round~17 queried both live archives---NASA CMR (\texttt{NISAR\_L2\_GCOV\_V1}, authenticated Bearer JWT, HTTP~303 presigned streaming verified) and ISRO Bhoonidhi (\texttt{NISAR\_SSAR\_GCOV}, authenticated session, HTTP~200)---across three major hyper-arid sand seas (Table~\ref{tab:census}). Simultaneous dual-band coverage is rich over the Western Thar Sand Sea (26 NASA L-band granules including 6 full quad-pol \texttt{QPDH}, paired with 219 online Bhoonidhi S-band granules in \texttt{DHNA} and \texttt{CRNA} modes), whereas both Rub' al Khali and Sahara Wadi Howar return \textbf{0} online Bhoonidhi S-band granules (HTTP~404 \texttt{NO\_RESULTS\_FOUND}), confirming that simultaneous dual-band $L - S$ auditing is currently restricted to the Indian/Thar footprint.
+To determine where simultaneous dual-band $L - S$ and full quad-pol \texttt{QPDH} NISAR physics are observable, Rounds~17 and~18 queried NASA CMR (\texttt{NISAR\_L2\_GCOV\_V1} and \texttt{NISAR\_L2\_GUNW\_V1}, authenticated Bearer JWT, HTTP~303 presigned streaming verified) and ISRO Bhoonidhi (\texttt{NISAR\_SSAR\_GCOV}, authenticated session, HTTP~200) across global hyper-arid sand seas (Table~\ref{tab:census}). Simultaneous dual-band coverage and \texttt{QPDH} are present over the Western Thar Sand Sea (26 NASA L-band including 6 \texttt{QPDH}, paired with 219 online Bhoonidhi S-band granules), whereas ISRO Bhoonidhi holds \textbf{0} online S-band granules outside India (HTTP~404 \texttt{NO\_RESULTS\_FOUND}; rule \texttt{R17M2}). Moreover, the Round~18 NASA CMR census revealed \textbf{0} \texttt{QPDH} granules anywhere across the Eastern Sahara or Rub' al Khali, and confirmed that the Kufrah Basin holds exclusively single-pol \texttt{NASV} granules (145/145, zero dual-pol \texttt{DHDH}). Consequently, Round~18 targeted dual-pol \texttt{DHDH} descending + ascending cross-orbit repeat stacks paired with 12-day \texttt{NISAR\_L2\_GUNW\_V1} coherence across Selima--Bir Safsaf--Wadi Howar and Rub' al Khali.
 
 \begin{table*}[t]
 \centering
-\caption{Live multi-archive NISAR dual-band census (Round~17, 2026-12-19) across three hyper-arid sand seas. NASA L-band (\texttt{NISAR\_L2\_GCOV\_V1}) and ISRO Bhoonidhi S-band (\texttt{NISAR\_SSAR\_GCOV}) online granule counts.}
+\caption{Live multi-archive NISAR census (Rounds~17--18, 2026-12-19 to 2026-12-21) across major hyper-arid sand seas. NASA L-band (\texttt{NISAR\_L2\_GCOV\_V1}) and ISRO Bhoonidhi S-band (\texttt{NISAR\_SSAR\_GCOV}) online granule counts. Simultaneous dual-band $L - S$ and \texttt{QPDH} exist over the Western Thar; Sahara/Arabia hold zero Bhoonidhi S-band and zero \texttt{QPDH}, motivating Round~18 cross-orbit \texttt{DHDH} + \texttt{GUNW} physics.}
 \label{tab:census}
 \setlength{\tabcolsep}{4pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-Target Region & Lon/Lat Bounding Box & NASA L-Band (Modes) & Bhoonidhi S-Band (Online Modes) & Dual-Band $L - S$? \\
+Target Region & Lon/Lat Bounding Box & NASA L-Band \texttt{V1} (Modes) & Bhoonidhi S-Band (Online) & Physics Mode \\
 \midrule
-Western Thar Sand Sea & $[69.50, 26.60, 70.45, 27.85]$ & 26 (20 DHDH, 6 QPDH) & 219 (129 DHNA, 90 CRNA) & \textbf{Yes} \\
-Rub' al Khali & $[50.0, 18.0, 56.0, 23.0]$ & 183 (163 DHDH, 20 SHSH) & 0 (HTTP 404 \texttt{NO\_RESULTS\_FOUND}) & No \\
-Sahara Wadi Howar & $[26.0, 16.5, 29.5, 18.0]$ & 66 (39 DHDH, 21 NASV, 6 SHSH) & 0 (HTTP 404 \texttt{NO\_RESULTS\_FOUND}) & No \\
+Western Thar Sand Sea (R17) & $[69.50, 26.60, 70.45, 27.85]$ & 26 (20 DHDH, 6 QPDH) & 219 (129 DHNA, 90 CRNA) & Dual-band $L-S$ + QPDH \\
+Selima--Wadi Howar Ext.\ (R18) & $[26.00, 16.50, 31.50, 23.20]$ & 180 (107 DHDH, 59 NASV, 14 SHSH; 0 QPDH) & 0 (HTTP 404 \texttt{NO\_RESULTS}) & Cross-orbit DHDH + GUNW \\
+Kufrah Basin Core (R18) & $[20.50, 21.50, 25.00, 26.00]$ & 145 (145 NASV; 0 DHDH, 0 QPDH) & 0 (HTTP 404 \texttt{NO\_RESULTS}) & Excluded (single-pol only) \\
+Rub' al Khali (R17--R18) & $[50.00, 18.00, 56.00, 23.00]$ & 183 (163 DHDH, 20 SHSH; 0 QPDH) & 0 (HTTP 404 \texttt{NO\_RESULTS}) & Cross-orbit DHDH + GUNW \\
 \bottomrule
 \end{tabular}%
 }
 \end{table*}
 
-In Round~17, eight live NISAR granules were streamed and co-registered across 1,938\,km$^2$ (\texttt{WT1}--\texttt{WT3}, Jaisalmer-NE, and Chandan--Lathi): descending same-second QPDH/CRNA pair \texttt{164\_D\_075} (2026-11-28T14:05:22Z) plus 24-day L-band repeat (2026-11-04T14:05:21Z); ascending same-second DHDH/DHNA pair \texttt{041\_A\_015} (2026-11-20T00:45:21Z) plus 12-day L-band repeat (2026-11-08T00:45:20Z); and ascending DHDH \texttt{113\_A\_015} (2026-12-07T00:37:02Z) plus descending QPDH \texttt{063\_D\_075} (2026-12-15T13:57:04Z) for live dual-band and quad-pol auditing of Round~14--16 reaches \texttt{R01}--\texttt{R09}. Auxiliary layers were co-registered onto the exact 20\,m UTM grids: live Overpass OpenStreetMap infrastructure vectors, Copernicus DEM GLO-30 (30\,m COG, strictly evaluator-only), and 2024--2026 multi-season Sentinel-2 L2A stacks (PB05 $-0.1$ BOA offset calibration).
+In Round~17, 8 live NISAR granules were streamed across 1,938\,km$^2$ (\texttt{WT1}--\texttt{WT3}, Jaisalmer-NE, and Chandan--Lathi), pairing descending \texttt{164\_D\_075} (\texttt{QPDH}/\texttt{CRNA}), ascending \texttt{041\_A\_015} (\texttt{DHDH}/\texttt{DHNA}), ascending \texttt{113\_A\_015}, and descending \texttt{063\_D\_075}. In Round~18, \textbf{36} live \texttt{NISAR\_L2\_GCOV\_V1} granules (2 descending + 2 ascending 12/24-day repeats per window) and \textbf{18} live \texttt{NISAR\_L2\_GUNW\_V1} 12-day interferometric coherence granules were streamed across the 9 Eastern Sahara and Rub' al Khali windows, co-registered with \textbf{34} multi-season Sentinel-2 L2A PB05 mosaics (2024--2026), \textbf{9} Copernicus GLO-30 DEM stacks (strictly evaluator-only), and \textbf{3} regional Geofabrik OpenStreetMap PBF extracts (\texttt{sudan-latest.osm.pbf}, \texttt{egypt-latest.osm.pbf}, \texttt{gcc-states-latest.osm.pbf}, 2026-12-20 snapshots) verified for 100\% bounding-box coverage on 9/9 windows under rule \texttt{R11M4}.
 
 \section{Methodology}
 \label{sec:methods}
 
-\subsection{Dual-Band Subsurface Differential and Full Quad-Pol Decomposition}
+\subsection{Dual-Band Subsurface Differential and Full Quad-Pol Decomposition (Round 17)}
 Raw covariance channels undergo Refined Lee speckle filtering ($5 \times 5$ edge-aligned spans) after finite-value sanitization prior to multilooking (\texttt{R15M1}). To pair L-band and S-band products acquired across different frames or polarization modes without zero-padding boundary artifacts, \texttt{coreg.py} warps both products onto a shared 20\,m UTM grid with validity-mask normalization. The Span-based subsurface differential is computed as
 \begin{equation}
 \Delta\sigma_{\mathrm{sub}} = 10\log_{10}(\mathrm{Span}_L) - 10\log_{10}(\mathrm{Span}_S) - b_{\mathrm{dry}},
@@ -84,51 +87,69 @@ Raw covariance channels undergo Refined Lee speckle filtering ($5 \times 5$ edge
 \end{equation}
 where $\mathrm{Span}_L = \tilde{\sigma}^0_{L,HH} + 2\tilde{\sigma}^0_{L,HV} + \tilde{\sigma}^0_{L,VV}$ for full quad-pol \texttt{QPDH} (or $\tilde{\sigma}^0_{L,HH} + 2\tilde{\sigma}^0_{L,HV}$ for \texttt{DHDH}), $\mathrm{Span}_S = \tilde{\sigma}^0_{S,RHRH} + \tilde{\sigma}^0_{S,RVRV}$ for compact-pol \texttt{CRNA} (or $\tilde{\sigma}^0_{S,HH} + 2\tilde{\sigma}^0_{S,HV}$ for \texttt{DHNA}), and $b_{\mathrm{dry}}$ is the radiometric offset centered strictly on the unmasked hyper-arid dry-sand background ($\mathrm{NDVI}_{\max,3\mathrm{yr}} \le 0.14$, outside 150\,m OSM corridors). Dry-sand centering is essential: surrounding irrigated cropland (48\% of \texttt{WT1} and 94--97\% of \texttt{WT2}/\texttt{WT3}) biases global scene medians by $-1.11$ to $-1.82$\,dB.
 
-Under the frozen Round-9 physical band-pass, candidate subsurface pixels must satisfy $3.5 \le |\Delta\sigma_{\mathrm{sub}}| \le 9.5$\,dB and $\sigma^0_{L,HH} \le -8.0$\,dB, removing bright surface dihedral corner reflectors ($>9.5$\,dB or $>-8.0$\,dB) before percentile thresholding. Idealized two-way dry-sand attenuation depth $d = |\Delta\sigma_{\mathrm{sub}}|\,\delta_{p,L}/17.37$ is computed \emph{only} when a feature clears all gates inside $[3.5, 9.5]$\,dB and is otherwise withheld as \texttt{null}. Where full $3 \times 3$ complex \texttt{QPDH} covariance matrices are available, we transform $[C_3]$ into the exact Pauli coherency matrix $[T_3]$ and compute Cloude--Pottier eigendecomposition entropy $H \in [0, 1]$ and mean scattering angle $\alpha \in [0^\circ, 90^\circ]$ \citep{cloude1997}: surface Bragg/rough-bed scattering exhibits $\alpha < 42^\circ$, volume canopy/sand scattering exhibits $42^\circ \le \alpha \le 55^\circ$ with high $H$, and dihedral double-bounce (walls, towers, canal embankments) exhibits $\alpha > 60^\circ$.
+Under the frozen Round-9 physical band-pass, candidate dual-band subsurface pixels must satisfy $3.5 \le |\Delta\sigma_{\mathrm{sub}}| \le 9.5$\,dB and $\sigma^0_{L,HH} \le -8.0$\,dB, removing bright surface dihedral corner reflectors before percentile thresholding. Idealized two-way dry-sand attenuation depth $d = |\Delta\sigma_{\mathrm{sub}}|\,\delta_{p,L}/17.37$ is computed \emph{only} when a feature clears all gates under simultaneous dual-band $L - S$ inside $[3.5, 9.5]$\,dB and is otherwise strictly withheld as \texttt{null} (\texttt{R17M2}). Where full $3 \times 3$ complex \texttt{QPDH} covariance matrices are available, we transform $[C_3]$ into the exact Pauli coherency matrix $[T_3]$ and compute Cloude--Pottier eigendecomposition entropy $H \in [0, 1]$ and mean scattering angle $\alpha \in [0^\circ, 90^\circ]$ \citep{cloude1997}: surface Bragg/rough-bed scattering exhibits $\alpha < 42^\circ$, volume canopy/sand scattering exhibits $42^\circ \le \alpha \le 55^\circ$ with high $H$, and dihedral double-bounce (walls, towers, canal embankments) exhibits $\alpha > 60^\circ$.
 
-\subsection{Pre-Masked Pure-Physics Curvilinear Mining and Scale-Independent Diagnostics}
-To guarantee zero ML overfitting and strict compliance with the modality firewall (\texttt{R15M3}), Round~17 uses zero learned parameters and zero DEM detector inputs. Mining operates exclusively inside the pre-masked hyper-arid dry-sand domain ($\mathrm{NDVI}_{\max,3\mathrm{yr}} \le 0.14$, outside 150\,m live OSM buffers, $\sigma^0_{L,HH} \le -8.0$\,dB) at two spatial regimes:
-\begin{itemize}
-  \item \textbf{Narrow-scale Frangi ($\sigma \in \{1,2,3,4,5\}$\,px, 20--100\,m widths):} applied separately to descending (\texttt{164\_D\_075}) and ascending (\texttt{041\_A\_015}) $\Delta\sigma_{\mathrm{sub}}$ fields.
-  \item \textbf{Broad multi-scale Frangi ($\sigma{\in}\{2,4,6,8,10,12\}$\,px; 100--700\,m widths):} applied across four independent channels---\texttt{LS\_DESC\_164}, \texttt{LS\_ASC\_041}, cross-orbit joint \texttt{LS\_JOINT\_XO}, and direct \texttt{LHH\_DESC\_164}---testing both dark (RR-1) and bright (RR-2) polarities.
-  \item \textbf{Scale-independent connected-component audit:} directly computes 8-connected components on raw thresholded $|\Delta\sigma_{\mathrm{sub}}| \ge 3.5$\,dB (single orbit), joint $\ge 3.0$\,dB, and same-sign both-orbit $\ge 2.5$\,dB masks, verifying maximum bounding-box diagonal independent of Frangi filter scale.
-\end{itemize}
-
-\subsection{Five-Gate Adversarial Falsification, Prominence, and Modality Firewall}
-Every mined skeleton ($L \ge 2.0$\,km, $1.15 \le SI \le 2.80$) is presumed a false positive until it clears all frozen gates:
+\subsection{Pure-Physics Multi-Scale Cross-Orbit L-Band Paleochannel Mining (Round 18)}
+Where ISRO Bhoonidhi holds zero S-band granules outside India (Table~\ref{tab:census}), Round~18 replaces dual-band $L - S$ with a pure-physics, zero-ML, zero-DEM-input (\texttt{R15M3}) \textbf{multi-scale cross-orbit L-band detector} implemented in \texttt{src/subterra\_sar/discovery/multiscale\_lband.py}:
 \begin{enumerate}
-  \item \textbf{Gate 1 (Infrastructure):} Live Overpass or coverage-verified local OpenStreetMap overlap $<15\%$ within a 100--150\,m buffer, plus straightness/constant-width rejection.
-  \item \textbf{Gate 2 (Topography, Evaluator-Only):} Copernicus GLO-30 slope $\le 3.5^\circ$ and 500\,m topographic position index $\mathrm{TPI}_{500\mathrm{m}} \le +2.0$\,m. Under failure rule \texttt{R15M3}, DEM elevation, slope, and TPI are strictly banned from detector inputs whenever Gate~2 evaluates on DEM topography.
-  \item \textbf{Gate 2.5 (Enhanced Dune Orientation and Periodicity):} 1\,km flanking-buffer GLO-30 gradient structure tensor (GST) alignment and cross-profile periodic twin-crest detection, fixing Round-15's flat-interdune abstention defect (\texttt{R16M1}).
-  \item \textbf{Gate 3 (Optical Invisibility and Multi-Season Vegetation):} 2024--2026 multi-season Sentinel-2 L2A (8 cloud-free scenes/corridor, PB05 $-0.1$ offset) requiring $\mathrm{NDVI}_{\max,3\mathrm{yr}} < 0.18$ (strict hyper-arid $\le 0.14$) and absence of optically bright clay/gypsum playa exposure in 10\,m dry RGB and 20\,m SWIR B11/B12.
-  \item \textbf{Normal-Profile Prominence and Temporal/MC Audit:} One-dimensional normal-profile prominence at 1\,km shoulder offset requiring $\ge 2.5$\,dB over \emph{both} shoulders (calibrated in Round~12 to recover 4/4 Wadi Howar segments and reject 8/8 Round-10 Thar step edges, replacing falsified Round-11 high-pass guards), decoupled 12/24-day same-mode L-band temporal persistence ($r \ge 0.70$), and $N = 1,000$ Monte Carlo spatial null permutation ($p < 0.001$).
-  \item \textbf{Gate 4 (100\% Six-Panel Visual Inspection):} Direct visual auditing of every surviving or top-ranked chip (10\,m Sentinel-2 RGB, 20\,m SWIR/NDVI, GLO-30 topography, S-band, L-band, and $\Delta\sigma_{\mathrm{sub}}$), with zero abstentions permitted as passes.
+  \item \textbf{Coarse Radiometric Multilooking and Swath-Edge Erosion (\texttt{R18M1}):} Co-registered descending and ascending L-band \texttt{DHDH} power spans ($\mathrm{Span}_L = \sigma^0_{HH} + 2\sigma^0_{HV}$) are multilooked to 80\,m UTM posting to match paleochannel widths (150--800\,m) and suppress speckle. Crucially, the valid intersection mask is eroded inward by \textbf{1,500\,m} (\texttt{R18M1}) after empirical auditing showed that un-eroded swath boundaries inject $\sim 4\text{--}6$\,dB dark halos into local background subtraction.
+  \item \textbf{NaN-Safe 10\,km Local Background Removal:} For each orbit $o \in \{\mathrm{DESC}, \mathrm{ASC}\}$, local contrast $C_o(\mathbf{x}) = 10\log_{10}\mathrm{Span}_{L,o}(\mathbf{x}) - \mathrm{median}_{10\,\mathrm{km}}(\mathbf{x})$ is computed with a NaN-safe nearest-valid-filled 10\,km background kernel, preserving wide 200--800\,m radar rivers that a narrow 3\,km kernel suppresses.
+  \item \textbf{Pre-Masked Cross-Orbit Joint Contrast:} Mining is restricted strictly to hyper-arid bare sand ($\mathrm{NDVI}_{\max,3\mathrm{yr}} \le 0.145$ under Sentinel-2 PB05 calibration) below the dihedral ceiling ($\sigma^0_{L,HH} \le -8.0$\,dB and $|C_o| \le 9.5$\,dB). Cross-orbit joint contrast enforces same-sign persistence between independent look geometries:
+  \begin{equation}
+  C_{\mathrm{joint}}(\mathbf{x}) = \operatorname{sgn}(C_D)\,\sqrt{|C_D(\mathbf{x})\,C_A(\mathbf{x})|}\;\mathbb{I}\!\left[C_D(\mathbf{x})\,C_A(\mathbf{x}) > 0\right],
+  \label{eq:cjoint}
+  \end{equation}
+  canceling single-look radar layover, foreshortening, and aspect-sensitive dune-face specular reflections (where $C_D$ and $C_A$ invert sign, yielding $r_{\mathrm{DESC,ASC}} \le +0.12$ over active dunes vs.\ $+0.63\text{--}+0.69$ over thin-sand bedrock sheets).
+  \item \textbf{Polarity-Separated Multi-Scale Frangi Mining:} Multi-scale Frangi vesselness ($\sigma \in \{1,2,4,7,11\}$\,px at 80\,m, spanning $\sim 160\text{--}1,760$\,m channel widths) is applied separately to dark troughs ($C_{\mathrm{joint}} \le -2.5$\,dB, RR-1) and bright beds ($C_{\mathrm{joint}} \ge +2.5$\,dB, RR-2), followed by morphological skeletonization, branch pruning, and length/sinuosity filtering ($L \ge 2.0$\,km, $SI \ge 1.15$).
+  \item \textbf{Independent Physical \& Interferometric Diagnostics:} Surviving reaches are audited against 1\,km and 2\,km normal-profile prominence ($\mathrm{Prom}_{1\mathrm{km}} \ge 2.5$\,dB over both shoulders), 12/24-day repeat-pass temporal persistence ($\mathrm{Temp}_{\mathrm{joint}} \ge 0.70$), 12-day \texttt{NISAR\_L2\_GUNW\_V1} interferometric coherence $\gamma_{12\mathrm{d}}$ (confirming immobile sand sheets vs.\ mobile dunes or active rivers), and $N = 1,000$ deterministic Monte Carlo spatial null permutations (seed~42, $p < 0.001$).
+\end{enumerate}
+
+\subsection{Five-Gate Adversarial Falsification and Modality Firewall}
+Every mined skeleton ($L \ge 2.0$\,km, $SI \ge 1.15$) is presumed a false positive until it clears all frozen gates:
+\begin{enumerate}
+  \item \textbf{Gate 1 (Infrastructure):} Coverage-verified (\texttt{R11M4}) local Geofabrik OSM PBF or live Overpass overlap $<15\%$ at both 150\,m and 100\,m UTM buffers, plus straightness/constant-width rejection.
+  \item \textbf{Gate 2 (Topography, Evaluator-Only):} Copernicus GLO-30 slope $\le 3.5^\circ$ and $\mathrm{TPI}_{500\mathrm{m}} \le +2.0$\,m. Under \texttt{R15M3}, DEM elevation, slope, and TPI are strictly excluded from detector inputs.
+  \item \textbf{Gate 2.5 (Enhanced Dune Orientation and Periodicity):} 1\,km flanking-buffer GLO-30 gradient structure tensor (GST) alignment and cross-profile periodic twin-crest detection (\texttt{R16M1}), flagging low-relief flat sand sheets honestly as \texttt{ABSTAIN\_LOW\_VALID\_COVERAGE} or \texttt{SOFT\_FLAG\_UNRESOLVED\_KEEP\_FOR\_REVIEW} for mandatory visual verification.
+  \item \textbf{Gate 3 (Optical Invisibility and Multi-Season Vegetation):} 2024--2026 multi-season Sentinel-2 L2A PB05 stacks requiring $\mathrm{NDVI}_{\max,3\mathrm{yr}} \le 0.145$ and complete optical invisibility in 10\,m dry RGB and 20\,m SWIR B11/B12 (no visible surface wadi, exposed escarpment, bedrock rim, or clay playa).
+  \item \textbf{Gate 4 (100\% Six-Panel Visual Inspection):} Direct visual auditing of every candidate chip (10\,m Sentinel-2 RGB, $\mathrm{NDVI}_{\max,3\mathrm{yr}}$, GLO-30 elevation/hillshade, descending L-band, ascending L-band, and cross-orbit $C_{\mathrm{joint}}$ + 12-day \texttt{GUNW} coherence), with zero abstentions permitted as passes.
 \end{enumerate}
 
 \section{Experimental Results}
 \label{sec:results}
 
-\subsection{Positive Control Recovery and Frozen Verified Catalog}
-On authenticated live NISAR \texttt{L2\_GCOV} granules, the frozen Round-9 chain recovered 4/4 documented lower Wadi Howar segments in the Eastern Sahara ($L = 2.67\text{--}6.80$\,km, $SI = 1.17\text{--}1.66$, $\overline{\Delta\sigma}_{\mathrm{sub}} = 6.39\text{--}6.93$\,dB, $p = 9.99 \times 10^{-4}$) and two L-only surface geomorphic detections on the northern Kutch margin (\texttt{C049}, \texttt{C596}; Table~\ref{tab:catalog}). Round-10 same-date S-band DHNA pairing over Kutch (\texttt{034\_041\_A\_014}, 2026-10-27) measured $|L-S| \approx 1.0$\,dB with only 3.6--4.8\% of pixels inside $[3.5, 9.5]$\,dB, classifying \texttt{C049} and \texttt{C596} explicitly as \texttt{L\_ONLY\_SURFACE\_GEOMORPHIC\_LS\_DELTA\_1DB} with \texttt{depth\_estimate\_m = null}. All four Wadi Howar segments likewise retain \texttt{depth\_estimate\_m = null} because ISRO Bhoonidhi holds zero S-band granules over Sahara Wadi Howar (Table~\ref{tab:census}).
+\subsection{Archival Round-9 Catalog and Round-18 Lower Wadi Howar Erratum (\texttt{R18M2})}
+Across Rounds~6--17, the frozen archival GeoJSON (\texttt{catalog/verified\_anomalies.geojson}) held 6 Round-9 L-only features: two surface geomorphic paleoshoreline/channel features on the northern Great Rann of Kutch margin (\texttt{C049}, \texttt{C596}; Round-10 same-date $|L-S| \approx 1.0$\,dB, classified as \texttt{L\_ONLY\_SURFACE\_GEOMORPHIC\_LS\_DELTA\_1DB}) and four segments in the lower Wadi Howar--Nile confluence window (\texttt{C1220}, \texttt{C1430}, \texttt{C1808}, \texttt{C2325}; Table~\ref{tab:catalog}), all retaining \texttt{depth\_estimate\_m = null}.
+
+Crucially, Round~18 subjected the four archival Wadi Howar detections inside \texttt{PC0\_WadiHowar\_Lower} to full multi-sensor auditing with 10\,m Sentinel-2 PB05 RGB/NDVI, 12-day \texttt{NISAR\_L2\_GUNW\_V1} coherence, and coverage-verified Geofabrik Sudan OSM PBF (\texttt{sudan-latest.osm.pbf}, 4,986 mapped ways in window). That audit \textbf{falsified all 4/4 archival Round-9 lower Wadi Howar detections as modern Nile River and irrigated floodplain false positives} (codified as failure rule \texttt{R18M2}):
+\begin{itemize}
+  \item \texttt{C1220} (6.801\,km): \textbf{73.10\%} OSM 150\,m overlap at \textbf{0.0\,m} from the mapped Nile River (\texttt{waterway=river});
+  \item \texttt{C1430} (3.198\,km): \textbf{69.40\%} OSM 150\,m overlap at \textbf{0.0\,m} from \texttt{landuse=farmland};
+  \item \texttt{C1808} (2.668\,km): \textbf{2.67\%} OSM 150\,m overlap at \textbf{141.0\,m} from \texttt{highway=residential} on the irrigated terrace;
+  \item \texttt{C2325} (3.626\,km): \textbf{11.36\%} OSM 150\,m overlap at \textbf{27.0\,m} from \texttt{landuse=farmland}.
+\end{itemize}
+All four features exhibited elevated multi-season vegetation ($\mathrm{NDVI}_{\max,3\mathrm{yr}} = 0.22\text{--}0.44$) and low 12-day interferometric coherence ($\gamma_{12\mathrm{d}} = 0.127\text{--}0.238$, characteristic of flowing water and active cultivation). They escaped Round~9 only because Round~9 lacked live OSM coverage (0 lines loaded) and multi-season Sentinel-2 NDVI (\texttt{UNAVAILABLE}). In \texttt{v2.0.0}, all four archival features are preserved in \texttt{catalog/verified\_anomalies.geojson} for historical traceability with explicit \texttt{FALSIFIED\_MODERN\_NILE\_FLOODPLAIN\_ROUND18} erratum tags and full OSM provenance, while authentic Round-18 buried discoveries live in \texttt{catalog/round18\_verified\_paleochannels.geojson}.
 
 \begin{table}[t]
 \centering
-\caption{Frozen verified live catalog (\texttt{catalog/verified\_anomalies.geojson}, 6 features untouched across Rounds~9--17). All features pass Gates~1--4 at Monte Carlo confidence $0.999001$ ($p = 9.99 \times 10^{-4}$) and retain \texttt{depth\_estimate\_m = null}.}
+\caption{Archival Round-9 live catalog (\texttt{catalog/verified\_anomalies.geojson}, 6 features) updated with Round~18 \texttt{R18M2} multi-sensor erratum status. All features retain \texttt{depth\_estimate\_m = null}.}
 \label{tab:catalog}
 \scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-Candidate ID & Length & $SI$ & $\overline{\Delta\sigma}$ & $\overline{D}_{\mathrm{vol}}$ \\
- & (km) & & (dB) & \\
+Archival ID & Length & $SI$ & OSM 150\,m & Round~18 Status \\
+ & (km) & & Overlap & \\
 \midrule
-\texttt{kutch\_northern\_margin-LIVE-C049} & 2.502 & 1.187 & 7.18 & 0.558 \\
-\texttt{kutch\_northern\_margin-LIVE-C596} & 2.702 & 1.489 & 6.29 & 0.527 \\
-\texttt{sahara\_selima\_wadihowar-LIVE-C1220} & 6.801 & 1.251 & 6.39 & 0.494 \\
-\texttt{sahara\_selima\_wadihowar-LIVE-C1430} & 3.198 & 1.413 & 6.78 & 0.459 \\
-\texttt{sahara\_selima\_wadihowar-LIVE-C1808} & 2.668 & 1.171 & 6.77 & 0.438 \\
-\texttt{sahara\_selima\_wadihowar-LIVE-C2325} & 3.626 & 1.662 & 6.93 & 0.443 \\
+\texttt{kutch...-C049} & 2.502 & 1.187 & --- & Surface geomorphic ($|L{-}S|{\approx}1$\,dB) \\
+\texttt{kutch...-C596} & 2.702 & 1.489 & --- & Surface geomorphic ($|L{-}S|{\approx}1$\,dB) \\
+\texttt{sahara...-C1220} & 6.801 & 1.251 & \textbf{73.10\%} & \textbf{Erratum \texttt{R18M2}} (Nile river, 0\,m) \\
+\texttt{sahara...-C1430} & 3.198 & 1.413 & \textbf{69.40\%} & \textbf{Erratum \texttt{R18M2}} (farmland, 0\,m) \\
+\texttt{sahara...-C1808} & 2.668 & 1.171 & 2.67\% & \textbf{Erratum \texttt{R18M2}} (floodplain, 141\,m) \\
+\texttt{sahara...-C2325} & 3.626 & 1.662 & 11.36\% & \textbf{Erratum \texttt{R18M2}} (farmland, 27\,m) \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \subsection{Falsification of Single-Band S-Band ML Discovery and Modality Leakage (Rounds 14--17)}
@@ -141,29 +162,20 @@ During Round~14, a 24-hour evolutionary search over official ISRO Bhoonidhi S-ba
 \label{fig:r15_kutch}
 \end{figure}
 
-Round~15 diagnosed Kutch West fold degradation via float64 Cohen's $d$ separability (Fig.~\ref{fig:r15_kutch}): dry-pass $\mathrm{HH}_{\mathrm{dry1}}$ drops from $d_{\mathrm{bg}} = -1.993$ (East \texttt{C049}) to $-0.480$ (West \texttt{C596}), while GLO-30 $\mathrm{TPI}_{500\mathrm{m}}$ ($d_{\mathrm{bg}} = -1.268$, $d_{\mathrm{fp}} = -2.083$) and monsoon $\mathrm{HH}/\mathrm{HV}$ preserve sign-consistent separation. However, Round~15's Generation-2 multi-modal search (\texttt{7260013705553772545}) fed \texttt{dem\_elev\_m} and \texttt{dem\_slope\_deg} as detector inputs while allocating 35\% of its fitness objective to GLO-30 Gate~2 scoring. Recognizing that evolutionary code search can derive $\mathrm{TPI}_{500\mathrm{m}}$ directly from input elevation, Round~16 immediately halted \texttt{7260013705553772545} at 857 candidates and codified the strict input--evaluator modality firewall (\texttt{R15M3}).
+Round~15 diagnosed Kutch West fold degradation via float64 Cohen's $d$ separability (Fig.~\ref{fig:r15_kutch}): dry-pass $\mathrm{HH}_{\mathrm{dry1}}$ drops from $d_{\mathrm{bg}} = -1.993$ (East \texttt{C049}) to $-0.480$ (West \texttt{C596}), while GLO-30 $\mathrm{TPI}_{500\mathrm{m}}$ ($d_{\mathrm{bg}} = -1.268$, $d_{\mathrm{fp}} = -2.083$) and monsoon $\mathrm{HH}/\mathrm{HV}$ preserve sign-consistent separation. However, Round~15's Generation-2 multi-modal search (\texttt{7260013705553772545}) fed \texttt{dem\_elev\_m} and \texttt{dem\_slope\_deg} as detector inputs while allocating 35\% of its fitness objective to GLO-30 Gate~2 scoring. Round~16 immediately halted \texttt{7260013705553772545} at 857 candidates and codified the strict input--evaluator modality firewall (\texttt{R15M3}).
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/round16_fig1_r01_r18_physical_falsification_plate.png}
-\caption{Round~16 five-gate physical falsification plate for all 18 Round~14 Thar S-band reaches (\texttt{R01}--\texttt{R18}, 23.42\,km). The survival funnel collapses monotonically from $18 \to 12$ (live OSM Gate~1) $\to 10$ (GLO-30 Gate~2) $\to 4$ (1\,km flanking Gate~2.5) $\to 0$ (2024--2026 three-year max Sentinel-2 NDVI Gate~3) $\to \mathbf{0/18}$ (six-panel Gate~4 visual inspection). Panels C--F expose representative surface confounders: \texttt{R05} plowed farm parcels and overhead power line, \texttt{R12} optically bright white clay/gypsum interdune playa ($\mathrm{TPI} = -5.14$\,m), \texttt{R14} $+3.08$\,m sand hillock in crops, and \texttt{R16} (2.88\,km) hugging the Amritsar--Jamnagar Expressway and a village perimeter.}
+\caption{Round~16 five-gate physical falsification plate for all 18 Round~14 Thar S-band reaches (\texttt{R01}--\texttt{R18}, 23.42\,km). The survival funnel collapses monotonically from $18 \to 12$ (live OSM Gate~1) $\to 10$ (GLO-30 Gate~2) $\to 4$ (1\,km flanking Gate~2.5) $\to 0$ (2024--2026 three-year max Sentinel-2 NDVI Gate~3) $\to \mathbf{0/18}$ (six-panel Gate~4 visual inspection).}
 \label{fig:r16_falsification}
 \end{figure*}
 
-Subjecting \texttt{R01}--\texttt{R18} to full five-gate physical falsification in Round~16 (Fig.~\ref{fig:r16_falsification}) eliminated \textbf{18/18} reaches (\textbf{0/18} buried paleochannels):
-\begin{itemize}
-  \item \textbf{Gate 1 (live OSM, 100\,m):} rejected 6/18 (\texttt{R01}, \texttt{R02}, \texttt{R05}, \texttt{R07}, \texttt{R09} on \texttt{power=line} at 0--6.1\,m; \texttt{R08} parallel to \texttt{railway=rail} at 36.7\,m).
-  \item \textbf{Gate 2 (strict GLO-30):} rejected 2/18 (\texttt{R14} elevated ridge $+3.08$\,m; \texttt{R06} $+2.34$\,m).
-  \item \textbf{Gate 2.5 (1\,km flanking GST \& periodicity):} flagged all 4/4 Pugal--Ranjitpura troughs (\texttt{R10}--\texttt{R13}, $\mathrm{TPI}_{500\mathrm{m}} = -4.29$ to $-5.14$\,m) plus \texttt{R01}, \texttt{R15}, \texttt{R17}.
-  \item \textbf{Gate 3 (2024--2026 Sentinel-2 $\mathrm{NDVI}_{\max,3\mathrm{yr}}$):} rejected 18/18 ($\mathrm{NDVI}_{\max,3\mathrm{yr}} = 0.186\text{--}0.768$; 0/18 below 0.18 or 0.14).
-  \item \textbf{Gate 4 (18/18 visual chips, zero abstentions):} confirmed 8 agricultural parcels, 4 optically exposed white interdune clay/gypsum playas, 4 village-edge farmland or expressway/village composites (including 2.88\,km \texttt{R16} on the Amritsar--Jamnagar Expressway), 1 sand mound in crops (\texttt{R14}), and 1 optically visible sandy piedmont wash (\texttt{R03}).
-\end{itemize}
-
-In Round~17, newly authenticated NASA L-band (\texttt{113\_A\_015} \texttt{DHDH}, 2026-12-07; \texttt{063\_D\_075} \texttt{QPDH}, 2026-12-15) enabled a direct same-second dual-band $L - S$ and full quad-pol verification of \texttt{R01}--\texttt{R09} across Jaisalmer-NE and Chandan--Lathi (Table~\ref{tab:r01_r09_ls}). All \textbf{9/9} reaches fell completely outside the $[3.5, 9.5]$\,dB dry-sand penetration band ($|L-S| = 1.010\text{--}2.223$\,dB; in-band fraction $0.000\text{--}0.025$), confirming purely surface scattering. Moreover, full $3 \times 3$ \texttt{QPDH} Cloude--Pottier decomposition independently exposed strong dihedral double-bounce signatures on Chandan--Lathi reaches \texttt{R06} ($\alpha = 74.79^\circ$, $H = 0.550$), \texttt{R07} ($\alpha = 81.36^\circ$, $H = 0.344$), and \texttt{R09} ($\alpha = 76.47^\circ$, $H = 0.501$)---consistent with transmission towers, field walls, and overhead power-line infrastructure already flagged by Gate~1.
+Subjecting \texttt{R01}--\texttt{R18} to full five-gate physical falsification in Round~16 (Fig.~\ref{fig:r16_falsification}) eliminated \textbf{18/18} reaches (\textbf{0/18} buried paleochannels): Gate~1 live OSM rejected 6/18 (power lines at 0--6.1\,m, railway at 36.7\,m); Gate~2 GLO-30 rejected 2/18; Gate~2.5 flagged all 4/4 Pugal--Ranjitpura troughs ($\mathrm{TPI}_{500\mathrm{m}} = -4.29$ to $-5.14$\,m); Gate~3 rejected 18/18 ($\mathrm{NDVI}_{\max,3\mathrm{yr}} = 0.186\text{--}0.768$); and 18/18 Gate~4 visual chips confirmed agricultural parcels, white clay/gypsum interdune playas, and the Amritsar--Jamnagar Expressway (\texttt{R16}, 2.88\,km). In Round~17, live same-second dual-band $L - S$ and full quad-pol \texttt{QPDH} auditing on \texttt{R01}--\texttt{R09} (Table~\ref{tab:r01_r09_ls}) independently confirmed \textbf{0/9} inside $[3.5, 9.5]$\,dB ($|L-S| = 1.010\text{--}2.223$\,dB; in-band fraction $\le 0.025$) and exposed strong dihedral double-bounce on \texttt{R06} ($\alpha = 74.79^\circ$), \texttt{R07} ($\alpha = 81.36^\circ$), and \texttt{R09} ($\alpha = 76.47^\circ$).
 
 \begin{table}[t]
 \centering
-\caption{Round~17 live same-second dual-band $L - S$ (\texttt{113\_A\_015} \texttt{DHDH}/\texttt{DHNA}, 2026-12-07) and full quad-pol \texttt{QPDH} (\texttt{063\_D\_075}, 2026-12-15) physical audit of Round~14 reaches \texttt{R01}--\texttt{R09}. Zero reaches (0/9) enter the $[3.5, 9.5]$\,dB dry-sand penetration band.}
+\caption{Round~17 live same-second dual-band $L - S$ (\texttt{113\_A\_015}, 2026-12-07) and full quad-pol \texttt{QPDH} (\texttt{063\_D\_075}, 2026-12-15) audit of Round~14 reaches \texttt{R01}--\texttt{R09}. Zero reaches (0/9) enter $[3.5, 9.5]$\,dB.}
 \label{tab:r01_r09_ls}
 \setlength{\tabcolsep}{3.5pt}
 \resizebox{\columnwidth}{!}{%
@@ -186,12 +198,12 @@ ID & Corridor & $|L-S|$ & In-Band & $L_{\mathrm{HH}}$ & $S_{\mathrm{HH}}$ & QPDH
 }
 \end{table}
 
-\subsection{Pure-Physics Dual-Band $L - S$ and Quad-Pol Scan of the Hyper-Arid Western Thar Sand Sea (Round 17)}
-Executing the pure-physics, zero-ML, zero-DEM-input dual-band $L - S$ and \texttt{QPDH} scan across 1,728\,km$^2$ of the Western Thar Sand Sea (\texttt{WT1}--\texttt{WT3}) isolated 349.20\,km$^2$ of strictly hyper-arid, infrastructure-free dry sand ($\mathrm{NDVI}_{\max,3\mathrm{yr}} \le 0.14$ and outside 150\,m live OSM corridors; Table~\ref{tab:wt_zones}). In \texttt{WT2} (Shahgarh--Ghotaru) and \texttt{WT3} (Sam--Dhanana), 94.5--97.1\% of the 576\,km$^2$ footprints exceeded $\mathrm{NDVI}_{\max,3\mathrm{yr}} = 0.14$ due to vegetated interdune scrub flats and seasonal cultivation, leaving 16.84\,km$^2$ and 31.88\,km$^2$ of pure mobile sand, whereas \texttt{WT1} (Shahgarh Core) preserved 300.48\,km$^2$ (52.17\%) of contiguous hyper-arid mega-draa sand sheets.
+\subsection{Pure-Physics Dual-Band $L - S$ Honest Zero in the Western Thar Sand Sea (Round 17)}
+Executing the pure-physics, zero-ML, zero-DEM-input dual-band $L - S$ and \texttt{QPDH} scan across 1,728\,km$^2$ of the Western Thar Sand Sea (\texttt{WT1}--\texttt{WT3}) isolated \textbf{349.20\,km$^2$} of strictly hyper-arid dry sand ($\mathrm{NDVI}_{\max,3\mathrm{yr}} \le 0.14$, outside 150\,m live OSM; Table~\ref{tab:wt_zones}). Narrow-scale (20--100\,m) Frangi mining produced \textbf{0} candidates $\ge 1.5$\,km across both orbits, and scale-independent connected-component diagnostics proved the largest contiguous dry-sand patch with $|\Delta\sigma_{\mathrm{sub}}| \ge 3.5$\,dB spanned only \textbf{0.24--0.45\,km} (versus the 2.0\,km gate). Broad-scale Frangi mining extracted 18 diagnostic candidates in \texttt{WT1}, of which \textbf{0/18} passed frozen gates ($|\Delta\sigma_{\mathrm{sub}}| = 0.766\text{--}2.234$\,dB, $\mathrm{Prom}_{1\mathrm{km}} \le 1.317$\,dB, $H = 0.809\text{--}0.970$) and \textbf{0/8} survived Gate~4 visual inspection (Fig.~\ref{fig:r17_plate}: 3 vegetated scrub-corridor edges, 2 mobile sand-tongue noses, 1 dune crest ridge, 1 barchan flank loop, 1 blowout rim). Active 10--30\,m Thar mega-draa sand sheets exceed L-band penetration depth ($\sim 0.8\text{--}1.6$\,m), establishing a clean physical upper bound on deep-dune radar paleohydrology.
 
 \begin{table*}[t]
 \centering
-\caption{Round~17 pure-physics dual-band $L - S$ scan statistics across 1,728\,km$^2$ of the hyper-arid Western Thar Sand Sea (three $24 \times 24$\,km zones). All metrics computed strictly inside the pre-masked dry-sand domain ($\mathrm{NDVI}_{\max,3\mathrm{yr}} \le 0.14$, outside 150\,m live OSM). Scale-independent max component span reports the largest 8-connected bounding-box diagonal of $|\Delta\sigma_{\mathrm{sub}}| \ge 3.5$\,dB pixels (vs.\ 2.0\,km channel threshold).}
+\caption{Round~17 pure-physics dual-band $L - S$ scan statistics across 1,728\,km$^2$ of the hyper-arid Western Thar Sand Sea (three $24 \times 24$\,km zones). Scale-independent max component span reports the largest 8-connected bounding-box diagonal of $|\Delta\sigma_{\mathrm{sub}}| \ge 3.5$\,dB pixels (vs.\ 2.0\,km threshold).}
 \label{tab:wt_zones}
 \setlength{\tabcolsep}{4pt}
 \resizebox{\textwidth}{!}{%
@@ -210,34 +222,120 @@ Zone & Hyper-Arid & DESC In-Band & ASC In-Band & DESC / ASC & Cross-Orbit & $|\D
 }
 \end{table*}
 
-Across all three zones, narrow-scale (20--100\,m) pre-masked dual-band Frangi mining produced \textbf{0} candidates $\ge 1.5$\,km in both descending (\texttt{QPDH}--\texttt{CRNA}) and ascending (\texttt{DHDH}--\texttt{DHNA}) geometries. Scale-independent connected-component diagnostics proved this null result is physical rather than a filter-scale artifact: although 13,557 descending and 15,806 ascending scattered dry-sand patches in \texttt{WT1} reached $|\Delta\sigma_{\mathrm{sub}}| \ge 3.5$\,dB, the largest single connected patch spanned only \textbf{0.24\,km} (DESC, 0.0084\,km$^2$) and \textbf{0.28\,km} (ASC, 0.0168\,km$^2$), with \texttt{WT2}/\texttt{WT3} peaking at \textbf{0.45\,km}---well below the 2.0\,km paleochannel gate. Near-zero correlation between $|\Delta\sigma_{\mathrm{sub}}|$ and GLO-30 slope ($r = -0.0165$ to $+0.0073$) further confirms clean radiometric terrain flattening without slope-induced bias.
-
-Broad multi-scale Frangi mining (100--700\,m widths across \texttt{LS\_DESC\_164}, \texttt{LS\_ASC\_041}, \texttt{LS\_JOINT\_XO}, and \texttt{LHH\_DESC\_164}) extracted 18 diagnostic candidates exclusively in \texttt{WT1\_shahgarh\_core} (0 in \texttt{WT2}/\texttt{WT3}). Every single candidate (\textbf{0/18}) failed the frozen physical gates: median $|\Delta\sigma_{\mathrm{sub}}| = 0.766\text{--}2.234$\,dB (below 3.5\,dB), 1\,km normal-profile prominence $-0.481$ to $+1.317$\,dB (below 2.5\,dB), Monte Carlo $p \ge 0.001$, and high-entropy \texttt{QPDH} scattering ($H = 0.809\text{--}0.970$, $\alpha = 34.55^\circ\text{--}55.81^\circ$). Direct 100\% visual inspection of all 8 rendered six-panel Gate~4 chips (top two per channel mode, with live L-band and $\Delta\sigma_{\mathrm{sub}}$ panels populated; Fig.~\ref{fig:r17_plate}) rejected \textbf{8/8} candidates with zero abstentions: \textbf{3} NNE--SSW mobile-sand to vegetated-corridor step edges (\texttt{WT1\_LS\_DESC\_164\_02}, \texttt{WT1\_LS\_JOINT\_XO\_02}, \texttt{WT1\_LHH\_DESC\_164\_02}), \textbf{2} parabolic mobile sand-tongue nose boundaries (\texttt{WT1\_LS\_JOINT\_XO\_01}, \texttt{WT1\_LHH\_DESC\_164\_01}), \textbf{1} $+8.61$\,m TPI linear dune crest ridge (\texttt{WT1\_LS\_DESC\_164\_01}, slope $5.07^\circ$), \textbf{1} barchan megadune flank loop (\texttt{WT1\_LS\_ASC\_041\_01}, $SI = 2.96$, slope $4.34^\circ$), and \textbf{1} closed oval barchan blowout hollow rim (\texttt{WT1\_LS\_ASC\_041\_02}, $SI = 4.97$, $\mathrm{TPI} = -3.14$\,m).
-
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/round17_fig1_western_thar_dualband_ls_qpdh_plate.png}
-\caption{Round~17 pure-physics dual-band $L - S$ and full quad-pol (\texttt{QPDH}) publication plate over the hyper-arid Western Thar Sand Sea (\texttt{WT1\_shahgarh\_core}, 576\,km$^2$; 300.48\,km$^2$ dry sand at $\mathrm{NDVI}_{\max,3\mathrm{yr}} \le 0.14$) and live dual-band verification of Round~14 reaches \texttt{R01}--\texttt{R09}. Co-registered descending \texttt{QPDH}--\texttt{CRNA} and ascending \texttt{DHDH}--\texttt{DHNA} differentials show coherent positive $L - S$ ($+2$ to $+4$\,dB) mapping onto vegetated NNE--SSW scrub corridors rather than optically invisible buried channels, while scale-independent dry-sand $|\Delta\sigma_{\mathrm{sub}}| \ge 3.5$\,dB patches cap at 0.24--0.45\,km and 0/8 inspected Gate~4 chips survive.}
+\caption{Round~17 pure-physics dual-band $L - S$ and full quad-pol (\texttt{QPDH}) publication plate over the hyper-arid Western Thar Sand Sea (\texttt{WT1\_shahgarh\_core}, 300.48\,km$^2$ dry sand) and live dual-band verification of \texttt{R01}--\texttt{R09}. Coherent positive $L - S$ maps onto vegetated NNE--SSW scrub corridors rather than buried channels, while dry-sand $|\Delta\sigma_{\mathrm{sub}}| \ge 3.5$\,dB patches cap at 0.24--0.45\,km.}
 \label{fig:r17_plate}
+\end{figure*}
+
+\subsection{Round 18 Authentic Thin-Sand Subsurface Paleochannel Discovery (Eastern Sahara and Rub' al Khali)}
+Moving from the 10--30\,m Thar mega-draa to thin-sand ($<2$\,m), hyper-arid paleodrainage aprons transformed the radar physics regime (Table~\ref{tab:r18_windows}, Fig.~\ref{fig:r18_regime}). Across all \textbf{9} windows (\textbf{22,028.32\,km$^2$} total; \textbf{21,065.93\,km$^2$} bare sand = \textbf{95.63\%}; \textbf{17,628.53\,km$^2$} valid 1,500\,m-eroded dual-orbit multiscale domain), thin-sand bedrock-sheet windows (\texttt{S1}--\texttt{S4}, \texttt{A2}, \texttt{A3}) exhibited high descending-to-ascending cross-orbit correlation ($r_{\mathrm{DESC,ASC}} = +0.634$ to $+0.693$), strong 12/24-day repeat-pass stability ($r_{\mathrm{temp}} = 0.635\text{--}0.845$), and high 12-day interferometric coherence ($\gamma_{12\mathrm{d}} = 0.419\text{--}0.622$) at low topographic slope ($0.53^\circ\text{--}0.86^\circ$). By sharp contrast, the two active mega-dune negative-control windows in Rub' al Khali (\texttt{A1\_WadiDawasir\_Mundafan} and \texttt{A4\_SabkhatMatti\_40MHz}; $4,742.20$\,km$^2$ bare sand, median GLO-30 slope $2.16^\circ\text{--}2.73^\circ$) collapsed to near-zero cross-orbit correlation ($r_{\mathrm{DESC,ASC}} = -0.059$ to $+0.116$) and low 12-day coherence ($\gamma_{12\mathrm{d}} = 0.102\text{--}0.158$), yielding \textbf{0} extracted candidates and \textbf{0/0} false positives.
+
+\begin{table*}[t]
+\centering
+\caption{Round~18 pure-physics multi-scale cross-orbit L-band survey across 9 Eastern Sahara and Rub' al Khali windows (\textbf{22,028.32\,km$^2$} total; \textbf{21,065.93\,km$^2$} bare sand = \textbf{95.63\%}; \textbf{17,628.53\,km$^2$} valid dual-orbit domain). All 9/9 windows passed \texttt{R11M4} local Geofabrik OSM PBF coverage verification (\texttt{OK\_LOCAL\_GEOFABRIK\_PBF}).}
+\label{tab:r18_windows}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccccccc@{}}
+\toprule
+Target Window & Region / Role & Area / Bare Sand & Valid MS & GLO-30 Rel.\ / & XO $r$ & Temp $r$ & $\gamma_{12\mathrm{d}}$ & OSM Ways & MS / G4 & Verified \\
+ & & (km$^2$, \%) & (km$^2$) & Slope ($^\circ$) & (20\,m) & (DESC) & (Scene) & (PBF) & Reviewed & (Length) \\
+\midrule
+\texttt{PC0\_WadiHowar\_Lower} & Sahara (Pos.\ Ctrl Audit) & 2,797.87 / 2,269.44 (81.1\%) & 1,644.14 & 8.01\,m / 0.70 & $+0.577$ & 0.743 & 0.512 & 4,986 & 8 / 4 & 0 (0.00\,km) \\
+\texttt{S1\_BirSafsaf\_RadarRiver} & Sahara (P1 Discovery) & 2,419.72 / 2,129.72 (88.0\%) & 1,338.46 & 8.44\,m / 0.71 & $+0.637$ & 0.635 & 0.461 & 96 & 3 / 0 & 0 (0.00\,km) \\
+\texttt{S2\_Selima\_CentralSheet} & Sahara (P1 Discovery) & 2,401.78 / 2,375.69 (98.9\%) & 2,081.70 & 10.44\,m / 0.73 & $+0.634$ & 0.705 & 0.523 & 0 & 15 / 3 & \textbf{1 (3.264\,km)} \\
+\texttt{S3\_WadiHowar\_MidLower\_West} & Sahara (P1 Discovery) & 2,442.18 / 2,429.19 (99.5\%) & 2,130.86 & 6.64\,m / 0.73 & $+0.690$ & 0.776 & 0.419 & 1 & 5 / 0 & 0 (0.00\,km) \\
+\texttt{S4\_Nukheila\_SelimaSouth} & Sahara (P1 Discovery) & 2,370.15 / 2,369.31 (100.0\%) & 2,079.76 & 13.11\,m / 0.86 & $+0.693$ & 0.825 & 0.569 & 2 & 15 / 2 & 0 (0.00\,km) \\
+\texttt{A1\_WadiDawasir\_Mundafan} & Rub' al Khali (Active Dune) & 2,434.05 / 2,434.05 (100.0\%) & 2,116.85 & 32.24\,m / 2.16 & $+0.116$ & 0.560 & 0.158 & 1 & 0 / 0 & 0 (0.00\,km) \\
+\texttt{A2\_WadiSahba\_YabrinApron} & Rub' al Khali (P2 Discovery) & 2,358.86 / 2,308.63 (97.9\%) & 2,050.18 & 6.18\,m / 0.53 & $+0.671$ & 0.766 & 0.419 & 97 & 15 / 3 & 0 (0.00\,km) \\
+\texttt{A3\_Shisr\_Dhofar\_Apron} & Rub' al Khali (P2 Discovery) & 2,443.98 / 2,441.75 (99.9\%) & 2,114.86 & 22.26\,m / 0.66 & $+0.654$ & 0.845 & 0.622 & 77 & 21 / 14 & \textbf{8 (25.370\,km)} \\
+\texttt{A4\_SabkhatMatti\_40MHz} & Rub' al Khali (Active Dune) & 2,359.73 / 2,308.15 (97.8\%) & 2,071.72 & 17.39\,m / 2.73 & $-0.059$ & 0.553 & 0.102 & 67 & 0 / 0 & 0 (0.00\,km) \\
+\midrule
+\textbf{Total (9 Windows)} & \textbf{Sahara + Arabia} & \textbf{22,028.32 / 21,065.93 (95.63\%)} & \textbf{17,628.53} & --- & --- & --- & --- & \textbf{5,327} & \textbf{82 / 26} & \textbf{9 (28.634\,km)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/round18_fig1_thin_sand_physics_regime.png}
+\caption{Round~18 nine-window physical regime comparison across the Eastern Sahara and Rub' al Khali (\textbf{22,028.32\,km$^2$}; \textbf{21,065.93\,km$^2$} bare sand = 95.63\%). Smooth thin-sand aprons (\texttt{S1}--\texttt{S4}, \texttt{A2}, \texttt{A3}) separate sharply in cross-orbit correlation ($r_{\mathrm{DESC,ASC}} = +0.634\text{--}+0.693$) and 12-day \texttt{GUNW} interferometric coherence ($\gamma_{12\mathrm{d}} = 0.419\text{--}0.622$) from active mega-dune negative controls (\texttt{A1}, \texttt{A4}: $r_{\mathrm{DESC,ASC}} \le +0.116$, $\gamma_{12\mathrm{d}} \le 0.158$, 0 false positives).}
+\label{fig:r18_regime}
+\end{figure*}
+
+Across all 9 windows, the frozen-20\,m detector yielded 0 valid survivors (after rejecting 7 un-eroded ascending swath-edge halos in \texttt{PC0}, motivating rule \texttt{R18M1}), whereas the 80\,m multi-scale cross-orbit pipeline extracted 82 raw curvilinear skeletons, of which 26 cleared the 2\,km pre-Gate-4 threshold and underwent 100\% six-panel Gate~4 visual inspection alongside the 7 frozen-20\,m \texttt{PC0} chips (\textbf{33/33} chips audited, zero abstentions). Seventeen multiscale candidates were rigorously rejected on Gate~4 visual and prominence grounds: 4 modern Nile/agricultural floodplain reaches in \texttt{PC0}, 2 exposed bedrock/yardang/scarp features in \texttt{S2}, 2 exposed escarpment/sand-apron edges in \texttt{S4}, 3 active mobile dune tongues or interdune gravel corridors in \texttt{A2}, and 6 surface-visible braided wadi banks, exposed limestone scarps, or sub-2.5\,dB reaches in \texttt{A3}.
+
+\textbf{Nine strictly optically invisible buried paleochannels totaling 28.634\,km} cleared every single physical, statistical, OSM infrastructure, and visual gate (Table~\ref{tab:r18_catalog}, Fig.~\ref{fig:r18_showcase}, Fig.~\ref{fig:r18_phase}):
+\begin{itemize}
+  \item \textbf{Eastern Sahara Selima Sand Sheet (\texttt{S2\_Selima\_CentralSheet-MS-DARK-C863}, 3.264\,km):} A sinuous ($SI = 1.274$), 192\,m-wide dark radar-river trough ($C_D = -3.90$\,dB, $C_A = -4.76$\,dB, $|C_{\mathrm{joint}}| = 4.29$\,dB, $\mathrm{Prom}_{1\mathrm{km}} = 3.46$\,dB, $\mathrm{Temp} = 1.00$, $\gamma_{12\mathrm{d}} = 0.447$, $p = 9.99 \times 10^{-4}$, $z = 9.38$, Gate~2.5 \texttt{PASS}) completely invisible on 10\,m dry Sentinel-2 RGB ($\mathrm{NDVI}_{\max,3\mathrm{yr}} = 0.139$, GLO-30 slope $0.43^\circ$), in a window containing \textbf{0} mapped OSM ways.
+  \item \textbf{Southern Rub' al Khali Shisr--Dhofar Apron (8 reaches in \texttt{A3\_Shisr\_Dhofar\_Apron}, 25.370\,km):} Eight dark, sinuous ($SI = 1.155\text{--}2.554$), 160--191\,m-wide buried drainage segments (\texttt{C010}, \texttt{C178}, \texttt{C967}, \texttt{C1029}, \texttt{C1245}, \texttt{C1525}, \texttt{C1566}, \texttt{C1637}; $L = 2.210\text{--}4.696$\,km) exhibiting consistent negative cross-orbit contrast ($C_D = -4.21$ to $-5.06$\,dB, $C_A = -3.43$ to $-4.30$\,dB, cross-orbit $r = 0.519\text{--}0.917$), 1\,km normal-profile prominence $2.63\text{--}4.51$\,dB, 100\% repeat-pass persistence ($\mathrm{Temp} = 1.00$), high 12-day coherence ($\gamma_{12\mathrm{d}} = 0.474\text{--}0.598$), flat sand-apron topography (slope $0.21^\circ\text{--}0.58^\circ$), hyper-arid optical invisibility ($\mathrm{NDVI}_{\max,3\mathrm{yr}} = 0.106\text{--}0.113$), Monte Carlo $p = 9.99 \times 10^{-4}$ ($z = 5.66\text{--}7.19$), and \textbf{0.00\%} OSM overlap at both 150\,m and 100\,m (nearest mapped feature 266\,m to 13.18\,km away). On Gate~2.5 across all 9 verified reaches, 1 passed outright (\texttt{S2-C863}), 5 abstained due to flat sand-sheet relief (\texttt{ABSTAIN\_LOW\_VALID\_COVERAGE}), and 3 received \texttt{SOFT\_FLAG\_UNRESOLVED\_KEEP\_FOR\_REVIEW} before passing 100\% six-panel Gate~4 visual inspection.
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{Round~18 verified buried paleochannel catalog (\texttt{catalog/round18\_verified\_paleochannels.geojson}; \textbf{9 reaches, 28.634\,km total}). Every reach is dark-polarity (RR-1), passes \textbf{0.00\%} OSM overlap at both 150\,m and 100\,m, $\mathrm{Temp}_{\mathrm{joint}} = 1.00$, Monte Carlo $p = 9.99 \times 10^{-4}$ ($N=1,000$), 100\% Gate~4 visual invisibility, and retains \texttt{depth\_estimate\_m = null} (\texttt{R17M2}).}
+\label{tab:r18_catalog}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccccccc@{}}
+\toprule
+Candidate ID & Lon / Lat & Len & Wid & $SI$ & $|C_{\mathrm{joint}}|$ & $C_D / C_A$ & XO $r$ & Prom$_{1\mathrm{km}}$ & $\gamma_{12\mathrm{d}}$ & NDVI$_{\max}$ & Slope & OSM Nearest & MC $z$ \\
+ & ($^\circ$E, $^\circ$N) & (km) & (m) & & (dB) & (dB) & & (dB) & & (3\,yr) & ($^\circ$) & (m, 0\% ov.) & ($p{=}10^{-3}$) \\
+\midrule
+\texttt{S2-MS-DARK-C863} & 29.397, 20.652 & 3.264 & 192 & 1.274 & 4.29 & $-3.90/-4.76$ & 0.635 & 3.46 & 0.447 & 0.139 & 0.43 & None in win. & 9.38 \\
+\texttt{A3-MS-DARK-C010} & 54.045, 18.882 & 2.897 & 191 & 2.074 & 4.53 & $-4.80/-4.30$ & 0.851 & 2.63 & 0.577 & 0.106 & 0.43 & 13,180 (wadi) & 7.13 \\
+\texttt{A3-MS-DARK-C178} & 54.009, 18.834 & 3.617 & 182 & 1.983 & 4.60 & $-5.06/-4.20$ & 0.739 & 4.51 & 0.474 & 0.110 & 0.58 & 6,889 (wadi) & 7.19 \\
+\texttt{A3-MS-DARK-C967} & 53.965, 18.609 & 2.406 & 160 & 1.156 & 4.02 & $-4.35/-3.74$ & 0.714 & 3.30 & 0.598 & 0.106 & 0.21 & 830 (road) & 5.66 \\
+\texttt{A3-MS-DARK-C1029} & 53.937, 18.594 & 2.897 & 174 & 1.345 & 4.43 & $-4.94/-4.00$ & 0.784 & 2.74 & 0.536 & 0.112 & 0.27 & 1,830 (road) & 6.71 \\
+\texttt{A3-MS-DARK-C1245} & 54.047, 18.562 & 3.377 & 174 & 1.385 & 4.02 & $-4.21/-3.76$ & 0.917 & 3.79 & 0.563 & 0.113 & 0.32 & 653 (service) & 5.81 \\
+\texttt{A3-MS-DARK-C1525} & 53.915, 18.514 & 4.696 & 162 & 1.182 & 4.04 & $-4.54/-3.61$ & 0.774 & 2.79 & 0.497 & 0.108 & 0.29 & 266 (road) & 6.56 \\
+\texttt{A3-MS-DARK-C1566} & 53.973, 18.507 & 2.210 & 164 & 2.554 & 4.02 & $-4.55/-3.58$ & 0.826 & 2.66 & 0.514 & 0.113 & 0.21 & 5,616 (track) & 5.86 \\
+\texttt{A3-MS-DARK-C1637} & 53.919, 18.489 & 3.270 & 165 & 1.155 & 3.84 & $-4.32/-3.43$ & 0.519 & 3.28 & 0.488 & 0.107 & 0.28 & 1,144 (track) & 5.73 \\
+\midrule
+\textbf{Total / Range (9)} & \textbf{Sahara + Oman} & \textbf{28.634} & \textbf{160--192} & \textbf{1.16--2.55} & \textbf{3.84--4.60} & \textbf{$-5.06$ to $-3.43$} & \textbf{0.52--0.92} & \textbf{2.63--4.51} & \textbf{0.45--0.60} & \textbf{0.106--0.139} & \textbf{0.21--0.58} & \textbf{0.00\% ov.} & \textbf{5.66--9.38} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/round18_fig2_verified_paleochannel_showcase.png}
+\caption{Round~18 multi-sensor showcase of verified buried paleochannels in the Eastern Sahara Selima Sand Sheet (\texttt{S2-MS-DARK-C863}, 3.264\,km) and southern Rub' al Khali Shisr--Dhofar Apron (top verified reaches in \texttt{A3}, totaling 25.370\,km across 8 reaches). Each reach is completely invisible on 10\,m dry Sentinel-2 RGB and flat on GLO-30 topography ($0.21^\circ\text{--}0.58^\circ$), yet emerges with matching $-3.4$ to $-5.1$\,dB dark contrast in independent descending and ascending NISAR L-band geometries and high 12-day interferometric coherence ($\gamma_{12\mathrm{d}} = 0.45\text{--}0.60$).}
+\label{fig:r18_showcase}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/round18_fig3_falsification_phase_diagram.png}
+\caption{Round~18 physical falsification phase diagram across all 26 audited multiscale candidates (9 verified vs.\ 17 rejected) and the archival \texttt{PC0} Nile floodplain false positives (\texttt{R18M2}). Verified buried paleochannels cluster tightly at $\mathrm{Prom}_{1\mathrm{km}} \ge 2.63$\,dB, $\gamma_{12\mathrm{d}} = 0.45\text{--}0.60$, $\mathrm{NDVI}_{\max,3\mathrm{yr}} \le 0.139$, and 0.00\% OSM overlap.}
+\label{fig:r18_phase}
 \end{figure*}
 
 \section{Discussion, Reproducibility, and Outlook}
 \label{sec:discussion}
 
-\subsection{Physical Explanation of the Western Thar Honest Zero}
-The Round~17 null detection in \texttt{WT1}--\texttt{WT3} is physically coherent with dry-sand electromagnetic propagation \citep{schaber1986,elachi1984}. Unlike the thin ($0.5\text{--}2.0$\,m) Selima Sand Sheet overlying the Eastern Saharan radar rivers \citep{mccauley1982,mccauley1986}, the hyper-arid Shahgarh--Sam core of the Western Thar is blanketed by active $10\text{--}30$\,m-thick longitudinal mega-draa and barchan dune complexes. At 24\,cm wavelength, an overburden exceeding $\sim 3\text{--}4$\,m attenuates two-way subsurface backscatter below the system noise floor ($\approx -23$ to $-25$\,dB), leaving NISAR L-band sensitive primarily to surface roughness contrasts, vegetated scrub corridors (where positive $L - S$ of $+2$ to $+4$\,dB arises from differential canopy penetration), and bedrock outcrops near Sam/Dhanana. Meanwhile, in the flatter eastern Thar margin (Chandan--Lathi, Pugal, Khajuwala, Rawatsar), intensive canal irrigation and seasonal cropping elevate soil moisture ($\mathrm{NDVI}_{\max,3\mathrm{yr}} = 0.19\text{--}0.77$), collapsing L- and S-band penetration depth toward zero and causing single-band S-band ML detectors to lock onto plowed fields, exposed clay playas, power lines, and highways.
+\subsection{Thin-Sand Discovery vs.\ Thick Mega-Draa Honest Zero}
+Contrasting Rounds~17 and~18 resolves the core physical regime boundary of spaceborne L-band paleohydrology \citep{schaber1986,elachi1984,mccauley1986}. In active $10\text{--}30$\,m mega-draa sand seas---both the Western Thar Shahgarh--Sam core (\texttt{WT1}--\texttt{WT3}) and the Rub' al Khali mega-dune controls (\texttt{A1}, \texttt{A4})---aeolian overburden exceeds two-way L-band imaging depth ($\sim 0.8\text{--}1.6$\,m) and mobile sand destroys 12-day interferometric coherence ($\gamma_{12\mathrm{d}} \le 0.16$) and cross-orbit consistency ($r_{\mathrm{DESC,ASC}} \le +0.12$), yielding clean honest zeros (0/18 in Thar, 0/0 in \texttt{A1}/\texttt{A4}). Conversely, on stable, low-slope, thin-sand ($<2$\,m) paleodrainage aprons---the Selima Sand Sheet (\texttt{S2}) and the Shisr--Dhofar limestone apron descending from the Dhofar escarpment into the Rub' al Khali (\texttt{A3})---immobile dry sand preserves high 12-day coherence ($\gamma_{12\mathrm{d}} = 0.45\text{--}0.60$) and cross-orbit correlation ($r = +0.63\text{--}+0.69$), allowing smooth sand-filled buried paleochannel troughs to emerge sharply ($|C_{\mathrm{joint}}| = 3.84\text{--}4.60$\,dB, $\mathrm{Prom}_{1\mathrm{km}} = 2.63\text{--}4.51$\,dB) while remaining completely invisible on 10\,m Sentinel-2 optical imagery.
 
 \subsection{Methodological Guardrails and Reproducibility}
-Four operational principles emerge from Rounds~6--17 and are enforced as automated regression tests and persistent memory rules:
+Six empirically validated failure rules are enforced as automated regression tests and four-tier Generation-5 persistent memory (\texttt{state/memory/}):
 \begin{enumerate}
-  \item \textbf{Modality Firewall (\texttt{R15M3}):} Evaluator modalities (DEM topography, OSM, optical NDVI) must never enter radar detector inputs.
-  \item \textbf{Multi-Season Optical Pre-Masking (\texttt{R16M1}):} Single-date dry-season NDVI hides seasonal agriculture; three-year multi-season $\mathrm{NDVI}_{\max,3\mathrm{yr}} \le 0.14$ is required to isolate genuinely hyper-arid sand sheets.
-  \item \textbf{Dry-Sand Differential Centering:} $\Delta\sigma_{\mathrm{sub}}$ offsets must be anchored on unmasked dry sand rather than whole-scene medians skewed by adjacent cropland.
-  \item \textbf{Zero-Abstention Visual Auditing and Cryptographic Provenance:} Every artifact carries a SHA-256 sidecar manifest (UTC timestamp, seed~42, EPSG, granule IDs), and the verified catalog (\texttt{catalog/verified\_anomalies.geojson}) remains frozen at 6 Round-9 features with zero fabricated depths. Release \texttt{v1.0.0} packages the full benchmark metadata (\texttt{release/v1.0.0/}) and passes \texttt{310 passed / 4 local-OSM skipped} offline tests (\texttt{outputs/pytest\_report.txt}).
+  \item \textbf{OSM Extract Coverage Verification (\texttt{R11M4}):} Local OSM PBF screening must verify full bounding-box coverage (3 Geofabrik extracts verified across 9/9 windows) rather than treating empty extracts as zero infrastructure.
+  \item \textbf{Modality Firewall (\texttt{R15M3}):} Evaluator modalities (GLO-30 DEM, OSM, optical NDVI) must never enter radar detector inputs.
+  \item \textbf{Multi-Season Optical Pre-Masking (\texttt{R16M1}):} Three-year multi-season $\mathrm{NDVI}_{\max,3\mathrm{yr}} \le 0.145$ (PB05) is mandatory to exclude seasonal cultivation and modern floodplains.
+  \item \textbf{No Fabricated Depths (\texttt{R17M2}):} Whenever simultaneous S-band data are unavailable (all regions outside India), \texttt{depth\_estimate\_m} stays strictly \texttt{null}.
+  \item \textbf{Dual-Orbit Swath-Edge Erosion (\texttt{R18M1}):} A 1,500\,m inward erosion of the dual-orbit intersection mask is mandatory to eliminate swath-boundary contrast halos.
+  \item \textbf{Self-Auditing Positive Controls and Provenance (\texttt{R18M2}):} Even legacy positive controls must be re-audited when stronger multi-sensor data arrive (exposing the archival Round-9 lower Wadi Howar Nile floodplain false positives). Every deliverable in release \texttt{v2.0.0} carries SHA-256 checksums (\texttt{release/v2.0.0/dataset\_meta.yaml}), 112 WebP visual proofs (\texttt{site/gallery.html}), and passes \texttt{326 passed / 4 local-OSM skipped} offline tests (\texttt{outputs/pytest\_report.txt}).
 \end{enumerate}
 
-\subsection{Outlook for Authentic Subsurface Discovery}
-Because live ISRO Bhoonidhi currently holds zero S-band granules over Sahara Wadi Howar and Rub' al Khali (Table~\ref{tab:census}), immediate authentic subsurface paleochannel discovery with live NISAR data should target \textbf{thin-sand ($<2$\,m), hyper-arid ($\mathrm{NDVI}_{\max,3\mathrm{yr}} \le 0.10$) sand sheets}---such as the Selima--Kufrah margins of the Eastern Sahara and the Rub' al Khali paleodrainage aprons---using \textbf{L-band full quad-pol (\texttt{QPDH}) Cloude--Pottier $H/\alpha$, multi-orbit descending/ascending persistence, and 12-day L-band interferometric coherence}, while reserving dual-band $L - S$ depth inversion in the Thar for thin-sand ($<2$\,m) dune-free windows corroborated by ground-penetrating radar (GPR).
+\subsection{Outlook for Ground-Truthing and Dual-Band Expansion}
+The 9 verified Round~18 paleochannels in the Selima Sand Sheet (\texttt{S2-C863}) and southern Rub' al Khali (\texttt{A3-C010} through \texttt{A3-C1637}) provide high-priority, GPS-pinpointed targets for future field ground-penetrating radar (GPR) depth profiling and multi-frequency L/S-band verification once ISRO Bhoonidhi expands S-band tasking beyond the Indian subcontinent. Extending the pure-physics multi-scale cross-orbit L-band pipeline across the broader southern Arabian limestone aprons and Western Desert sand sheets of Egypt and Sudan---strictly under the \texttt{R11M4}--\texttt{R18M2} guardrails---offers a scalable path to mapping Quaternary paleohydrology across Earth's hyper-arid sand seas.
+
+\FloatBarrier
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}

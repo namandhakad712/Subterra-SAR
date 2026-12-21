@@ -1,0 +1,32 @@
+{
+  "artifact": "round18_target_summary.csv",
+  "n_targets": 9,
+  "sha256": "aa99d9192f096ed41d42a9a372ecd0e121b5d8b1a18e3e99397d7f5be1669eea",
+  "software": {
+    "earthaccess": "not-installed",
+    "fsspec": "2026.9.0",
+    "geopandas": "not-installed",
+    "h5py": "3.16.0",
+    "matplotlib": "3.11.2",
+    "networkx": "3.7",
+    "numpy": "2.3.5",
+    "pyproj": "3.8.0",
+    "rasterio": "1.5.2",
+    "scikit-image": "0.26.0",
+    "scipy": "1.18.1",
+    "shapely": "2.2.0",
+    "subterra-sar": "not-installed"
+  },
+  "software_manifest_sha256": "9b296203b5dcdb4050358786bcdffd0e2539384c36d9769bbfe25e32da03cce3",
+  "utc": "2026-12-20T20:59:54Z",
+  "bytes": 2279,
+  "generated_utc": "2026-12-21T08:30:47Z",
+  "round": 18,
+  "seed": 42,
+  "synthetic": false,
+  "n_rows": 9,
+  "total_area_km2": 22028.32,
+  "total_bare_sand_km2": 21065.93,
+  "total_valid_ms_km2": 17628.53,
+  "osm_gate1_status": "OK_LOCAL_GEOFABRIK_PBF_9_OF_9"
+}

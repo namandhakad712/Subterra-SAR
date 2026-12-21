@@ -1,6 +1,6 @@
 {
   "schema": "subterra-sar/semantic-v1",
-  "updated_utc": "2026-12-19T04:55:00Z",
+  "updated_utc": "2026-12-21T08:32:04Z",
   "note": "Tier 2 -- empirically calibrated geophysical priors discovered in flight (rounds 6-9). Every value carries its source so no prior is silently reused.",
   "dry_sand_medium": {
     "epsilon_prime": 2.55,
@@ -266,5 +266,119 @@
       },
       "physical_interpretation": "Active 10-30 m Western Thar mega-draa sand dunes exceed L-band dry-sand imaging depth (~0.8-1.6 m, skin depth 3.18 m); positive L-S (+2 to +4 dB) maps onto vegetated NNE-SSW scrub corridors."
     }
+  },
+  "round18_thin_sand_multiscale_lband": {
+    "mode": "PURE_PHYSICS_ZERO_ML_ZERO_DEM_INPUT_R15M3",
+    "windows_scanned": 9,
+    "total_area_km2": 22028.32,
+    "bare_sand_km2": 21065.93,
+    "bare_sand_pct": 95.63,
+    "valid_multiscale_km2": 17628.53,
+    "granules_ingested": {
+      "NISAR_L2_GCOV_V1": 36,
+      "NISAR_L2_GUNW_V1": 18,
+      "Sentinel2_L2A_PB05_mosaics": 34,
+      "GLO30_DEM_stacks": 9
+    },
+    "cmr_qpdh_sahara_arabia_count": 0,
+    "cmr_kufrah_nasv_only": "145/145 NASV single-pol",
+    "detector_parameters": {
+      "posting_m": 80.0,
+      "bg_median_window_m": 10000.0,
+      "dual_orbit_swath_erosion_m": 1500.0,
+      "ndvi_max_3yr_pb05_threshold": 0.145,
+      "frangi_sigmas_px": [
+        1,
+        2,
+        4,
+        7,
+        11
+      ],
+      "prominence_1km_min_db": 2.5,
+      "temporal_overlap_min": 0.7,
+      "mc_trials": 1000
+    },
+    "three_axis_physics_signature": {
+      "verified_buried_paleochannels_n9": {
+        "desc_signed_db_range": [
+          -5.06,
+          -3.9
+        ],
+        "asc_signed_db_range": [
+          -4.76,
+          -3.43
+        ],
+        "coh_12d_range": [
+          0.447,
+          0.598
+        ],
+        "glo30_slope_deg_range": [
+          0.21,
+          0.58
+        ],
+        "glo30_tpi_500m_m_range": [
+          -1.39,
+          -0.28
+        ],
+        "ndvi_max_3yr_range": [
+          0.1058,
+          0.139
+        ],
+        "osm_150m_overlap_pct": 0.0,
+        "osm_100m_overlap_pct": 0.0,
+        "total_length_km": 28.634,
+        "breakdown": {
+          "S2_Selima_CentralSheet": {
+            "n": 1,
+            "length_km": 3.264
+          },
+          "A3_Shisr_Dhofar_Apron": {
+            "n": 8,
+            "length_km": 25.37
+          }
+        }
+      },
+      "active_mobile_dunes_negative_controls": {
+        "windows": [
+          "A1_WadiDawasir_Mundafan",
+          "A4_SabkhatMatti_40MHz"
+        ],
+        "coh_12d_range": [
+          0.102,
+          0.158
+        ],
+        "cross_orbit_r_range": [
+          -0.0592,
+          0.1155
+        ],
+        "false_positives": 0
+      },
+      "exposed_bedrock_or_infrastructure_bright": {
+        "contrast_db_range": [
+          3.8,
+          6.3
+        ],
+        "coh_12d_range": [
+          0.688,
+          0.915
+        ],
+        "survivors": 0
+      },
+      "incised_visible_wadis_aprons": {
+        "tpi_500m_m_range": [
+          -4.87,
+          -3.01
+        ],
+        "survivors": 0
+      }
+    },
+    "osm_gate1_status": "OK_LOCAL_GEOFABRIK_PBF (9/9 windows R11M4 bbox verified; 9/9 verified reaches 0.00% overlap at 150 m and 100 m)",
+    "gate4_visual_review": {
+      "n_reviewed": 33,
+      "n_abstained": 0,
+      "n_verified": 9,
+      "n_rejected": 24
+    },
+    "wadi_howar_v1_erratum": "C1220/C1430/C1808/C2325 falsified as modern Nile River/floodplain false positives (R18M2; OSM 150m overlap 73.10%/69.40%/2.67%/11.36%, NDVI 0.22-0.44, Coh 0.127-0.238)."
   }
 }

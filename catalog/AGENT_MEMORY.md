@@ -1,12 +1,25 @@
-# SUBTERRA-SAR AGENT MEMORY — CROSS-ROUND HANDOFF (`v1.0.0`)
+# SUBTERRA-SAR AGENT MEMORY — CROSS-ROUND HANDOFF (`v2.0.0`)
 
 > **Purpose:** Durable mission memory so any new research session resumes with zero context loss.
-> **Release State:** **`v1.0.0` (`SubTerra-SAR-Bench`)** — Frozen Round 17 checkpoint (`2026-12-19`).
+> **Release State:** **`v2.0.0` (`SubTerra-SAR-Bench`)** — Round 18 Authentic Thin-Sand Discovery & Wadi Howar Erratum (`2026-12-21`, superseding `v1.0.0`).
 > **Repository:** `https://github.com/namandhakad712/Subterra-SAR`
-> **Test Suite:** **310 passed / 310 collected** (`python -m pytest -v`, plus 4 skipped local-OSM extract tests = 314 total; `outputs/pytest_report.txt`).
-> **Verified Live Catalog:** `catalog/verified_anomalies.geojson` strictly untouched at **6 Round-9 features** (`C049`, `C596`, `C1220`, `C1430`, `C1808`, `C2325`), all `depth_estimate_m: null`.
+> **Test Suite:** **326 passed / 326 collected** (`python -m pytest -v`, plus 4 skipped local-OSM extract tests; `outputs/pytest_report.txt`).
+> **Round 18 Verified Buried Catalog:** `catalog/round18_verified_paleochannels.geojson` — **9 strictly verified, optically invisible buried paleochannels (`28.634 km`)**, all `0.00%` Geofabrik OSM PBF overlap (`150 m` & `100 m`), all `depth_estimate_m: null` (`R17M2`).
+> **Archival Round-9 Catalog:** `catalog/verified_anomalies.geojson` preserves **6 Round-9 features** (`C049`, `C596` L-only surface geomorphic; `C1220`, `C1430`, `C1808`, `C2325` formally erratum-flagged `FALSIFIED_MODERN_NILE_FLOODPLAIN_ROUND18` under `R18M2`), all `depth_estimate_m: null`.
 
-## Current State — Release `v1.0.0` / Round 17 (2026-12-19)
+## Current State — Release `v2.0.0` / Round 18 (2026-12-21)
+
+| Component | Verified `v2.0.0` Outcome |
+| --- | --- |
+| **Round 18 Thin-Sand Campaign Domain** | **9 hyper-arid windows (`22,028.32 km²` total; `21,065.93 km²` bare sand = `95.63%`; `17,628.53 km²` valid dual-orbit multiscale)** across Eastern Sahara (`PC0`, `S1`–`S4`) and Rub' al Khali margins (`A1`–`A4`), streaming `36 NISAR_L2_GCOV_V1` + `18 NISAR_L2_GUNW_V1` + `34` seasonal Sentinel-2 L2A PB05 mosaics + `9` GLO-30 DEM stacks + `3` official Geofabrik OSM PBF extracts (`R11M4` bbox verified `9/9`). |
+| **Verified Buried Paleochannels (`N = 9`, `28.634 km`)** | Pure-physics zero-ML zero-DEM detector (`src/subterra_sar/discovery/multiscale_lband.py`, `R15M3`): **1** reach in Central Selima Sand Sheet (`S2-C863`, `3.264 km`, orthogonal to sand streaks, `Gate 2.5 = PASS`) + **8** dendritic reaches on Shisr–Dhofar Nejd Apron, Oman (`A3`, `25.370 km`, `5 ABSTAIN` on flat plain + `3 SOFT_FLAG` cleared by Gate 4). All `9/9`: `Δσ = -5.06 to -3.43 dB`, `Prom_1km = 2.63–4.51 dB`, `Temp = 1.00`, `Coh = 0.447–0.598`, `Slope = 0.21°–0.58°`, `NDVI = 0.1058–0.1390`, `OSM 150m/100m = 0.00%`, `MC p = 0.000999`. |
+| **Gate 4 Visual & Active-Dune Controls** | **33/33** six-panel chips reviewed (`0` abstentions, `state/round18_gate4_visual_review.jsonl`): `7/7` frozen-20m `PC0` ASC halos rejected (`R18M1`); `26/26` multiscale chips resolved (`9` verified, `17` rejected); **0/0** active-dune false positives in `A1` and `A4` (`Coh = 0.102–0.158`, cross-orbit `r = -0.0592 to +0.1155`). |
+| **Legacy Wadi Howar Erratum (`R18M2`)** | Round-9 lower Wadi Howar `C1220/C1430/C1808/C2325` formally falsified as modern Nile River/floodplain features (`OSM 150m = 73.10%/69.40%/2.67%/11.36%`, `NDVI = 0.22–0.44`, `Coh = 0.127–0.238`) and re-tagged in `catalog/verified_anomalies.geojson`. |
+| **New Failure Rules & Gen-5 Memory** | `R18M1` (resolved: `1,500 m` dual-orbit swath erosion + NaN-safe `10 km` median + `80 m` multiscale detector), `R18M2` (open: legacy Wadi Howar Nile erratum). `state/memory/4_evolution_generation.json` at `generation = 5`. |
+
+---
+
+## Historical Archive — Release `v1.0.0` / Round 17 (2026-12-19)
 
 | Component | Verified `v1.0.0` Outcome |
 | --- | --- |
