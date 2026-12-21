@@ -1,8 +1,8 @@
 {
   "artifact": "docs/ROUND19_SCIENTIFIC_VERDICT.md",
   "round": "19b",
-  "sha256": "e87a57a014f14c19d5a320b0cccc815f6d2b3e8423d43166a992cfa44a7ddd08",
-  "size_bytes": 39360,
+  "sha256": "f432d810a04f0647aede23b0dd870dc1362a65f7b8ace1dc5d9ef22a710a9bfa",
+  "size_bytes": 39365,
   "software": {
     "earthaccess": "not-installed",
     "fsspec": "2026.9.0",
