@@ -1,12 +1,12 @@
-target_id,region,mode_label,range_bandwidth_mhz,native_posting_m,n_common_px,n_dark_tail_px,r_vs_palsar2,ols_slope,deming_slope,rma_slope,scene_med_sigma0_db,dark_tail_med_sigma0_db,dark_tail_med_c10_db,dark_tail_frac_le_m3p5_pct,verified_buried_count,verified_length_km
-S5_SelimaNorth_Paillou2017,Egypt_Sudan_Selima_North,PALSAR-2 2015-2021 L-HH,,25.0,282752,24359,1.0,1.0,1.0,1.0,-25.568,-30.297,-5.033,100.0,,
-S5_SelimaNorth_Paillou2017,Egypt_Sudan_Selima_North,NISAR 2005 DESC L-HH,20.0,20.0,282752,24359,0.8141,0.3194,0.3351,0.3923,-19.64,-20.805,-1.341,0.03,0.0,0.0
-S5_SelimaNorth_Paillou2017,Egypt_Sudan_Selima_North,NISAR 0005 NASV DESC L-VV,5.0,80.0,282752,24359,0.9278,0.6793,0.7152,0.7322,-23.93,-26.649,-3.112,36.7,,
-S5_SelimaNorth_Paillou2017,Egypt_Sudan_Selima_North,NISAR 0005 NASV ASC L-VV,5.0,80.0,282752,24359,0.9331,0.8257,0.8772,0.8849,-23.616,-27.515,-4.174,70.48,,
-S5_SelimaNorth_Paillou2017,Egypt_Sudan_Selima_North,NISAR 0005 NASV Mean D+A,5.0,80.0,282752,24359,0.9458,0.7525,0.7855,0.7956,-23.765,-27.103,-3.639,55.15,,
-S5_SelimaNorth_Paillou2017,Egypt_Sudan_Selima_North,NISAR 0005 NASV Joint D+A,5.0,80.0,282752,24359,0.9437,0.7364,0.7691,0.7804,-23.765,-27.103,-3.571,52.56,5.0,21.671
-K1_Kufrah_NASV,Libya_Kufrah_Basin,PALSAR-2 4-ep L-HH (Ref),,25.0,286842,55755,1.0,1.0,1.0,1.0,-19.223,-25.736,-5.995,100.0,,
-K1_Kufrah_NASV,Libya_Kufrah_Basin,NISAR Mode 0005 NASV DESC L-VV (5 MHz),5.0,80.0,286842,55755,0.9133,0.8175,0.8858,0.8951,-18.229,-23.647,-5.135,84.13,,
-K1_Kufrah_NASV,Libya_Kufrah_Basin,NISAR Mode 0005 NASV ASC L-VV (5 MHz),5.0,80.0,286842,55755,0.8788,0.7482,0.8328,0.8513,-17.978,-23.349,-4.901,78.96,,
-K1_Kufrah_NASV,Libya_Kufrah_Basin,NISAR Mode 0005 NASV Mean D+A L-VV,5.0,80.0,286842,55755,0.9267,0.7828,0.8337,0.8447,-18.106,-23.471,-4.972,83.26,,
-K1_Kufrah_NASV,Libya_Kufrah_Basin,NISAR Mode 0005 NASV Joint D+A L-VV,5.0,80.0,286842,55755,0.9242,0.7615,0.8111,0.8239,-18.106,-23.471,-4.921,81.52,0.0,0.0
+target_id,region,mode_label,range_bandwidth_mhz,native_posting_m,n_common_px,n_dark_tail_px,r_vs_palsar2,ols_slope,deming_slope,rma_slope,scene_med_sigma0_db,dark_tail_med_sigma0_db,official_h5_nesz_db,official_h5_inc_deg,dark_tail_med_c10_db,dark_tail_frac_le_m3p5_pct,verified_buried_count,verified_length_km
+S5_SelimaNorth_Paillou2017,Egypt_Sudan_Selima_North,PALSAR-2 2015-2021 L-HH,,25.0,282752,24359,1.0,1.0,1.0,1.0,-25.568,-30.297,,,-5.033,100.0,,
+S5_SelimaNorth_Paillou2017,Egypt_Sudan_Selima_North,NISAR 2005 DESC L-HH,20.0,20.0,282752,24359,0.8141,0.3194,0.3351,0.3923,-19.64,-20.805,-21.858,34.818,-1.341,0.03,0.0,0.0
+S5_SelimaNorth_Paillou2017,Egypt_Sudan_Selima_North,NISAR 0005 NASV DESC L-VV,5.0,80.0,282752,24359,0.9278,0.6793,0.7152,0.7322,-23.93,-26.649,-30.559,46.059,-3.112,36.7,,
+S5_SelimaNorth_Paillou2017,Egypt_Sudan_Selima_North,NISAR 0005 NASV ASC L-VV,5.0,80.0,282752,24359,0.9331,0.8257,0.8772,0.8849,-23.616,-27.515,-33.732,37.402,-4.174,70.48,,
+S5_SelimaNorth_Paillou2017,Egypt_Sudan_Selima_North,NISAR 0005 NASV Mean D+A,5.0,80.0,282752,24359,0.9458,0.7525,0.7855,0.7956,-23.765,-27.103,,,-3.639,55.15,,
+S5_SelimaNorth_Paillou2017,Egypt_Sudan_Selima_North,NISAR 0005 NASV Joint D+A,5.0,80.0,282752,24359,0.9437,0.7364,0.7691,0.7804,-23.765,-27.103,,,-3.571,52.56,5.0,21.671
+K1_Kufrah_NASV,Libya_Kufrah_Basin,PALSAR-2 4-ep L-HH (Ref),,25.0,286842,55755,1.0,1.0,1.0,1.0,-19.223,-25.736,,,-5.995,100.0,,
+K1_Kufrah_NASV,Libya_Kufrah_Basin,NISAR Mode 0005 NASV DESC L-VV (5 MHz),5.0,80.0,286842,55755,0.9133,0.8175,0.8858,0.8951,-18.229,-23.647,,,-5.135,84.13,,
+K1_Kufrah_NASV,Libya_Kufrah_Basin,NISAR Mode 0005 NASV ASC L-VV (5 MHz),5.0,80.0,286842,55755,0.8788,0.7482,0.8328,0.8513,-17.978,-23.349,,,-4.901,78.96,,
+K1_Kufrah_NASV,Libya_Kufrah_Basin,NISAR Mode 0005 NASV Mean D+A L-VV,5.0,80.0,286842,55755,0.9267,0.7828,0.8337,0.8447,-18.106,-23.471,,,-4.972,83.26,,
+K1_Kufrah_NASV,Libya_Kufrah_Basin,NISAR Mode 0005 NASV Joint D+A L-VV,5.0,80.0,286842,55755,0.9242,0.7615,0.8111,0.8239,-18.106,-23.471,,,-4.921,81.52,0.0,0.0

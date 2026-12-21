@@ -5,6 +5,14 @@
     "verified_buried_reaches": 5,
     "verified_total_length_km": 21.671,
     "mode_2005_dhdh_verified_count": 0,
+    "official_h5_nesz_db": {
+      "mode_2005_dhdh_desc_hh": -21.858,
+      "mode_0005_nasv_desc_vv": -30.559,
+      "mode_0005_nasv_asc_vv": -33.732
+    },
+    "dendritic_junctions_m": {
+      "S5_C410_to_C369_m": 452.5
+    },
     "depth_estimate_policy": "R17M2_STRICT_NULL"
   },
   "features": [
