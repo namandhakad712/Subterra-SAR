@@ -10,7 +10,9 @@ url: "https://namandhakad712.github.io/Subterra-SAR/"
 authors:
   - family-names: Dhakad
     given-names: Naman
-  - name: "SubTerra-SAR Research Collective"
+    affiliation: "Independent Researcher, Madhya Pradesh, India"
+    email: "thisisnaman@duck.com"
+    orcid: "https://orcid.org/0009-0006-8490-6169"
 keywords:
   - NISAR
   - Synthetic Aperture Radar
@@ -28,11 +30,13 @@ keywords:
   - Earth Science Benchmark
 preferred-citation:
   type: article
-  title: "Physics-First Multi-Orbit L-Band and Dual-Frequency NISAR Subsurface Paleochannel Discovery, Thin-Sand Verification, and Adversarial Falsification"
+  title: "SubTerra-SAR: Pure-Physics Multi-Scale Cross-Orbit L-Band and Dual-Frequency (L/S-Band) NISAR Subsurface Paleochannel Discovery, Five-Gate Adversarial Falsification, and Modality-Firewall Auditing"
   authors:
     - family-names: Dhakad
       given-names: Naman
-    - name: "SubTerra-SAR Research Collective"
+      affiliation: "Independent Researcher, Madhya Pradesh, India"
+      email: "thisisnaman@duck.com"
+      orcid: "https://orcid.org/0009-0006-8490-6169"
   year: 2026
-  journal: "SubTerra-SAR v2.0.0 Technical Preprint (paper/main.pdf)"
+  journal: "EarthArXiv (Non-Peer-Reviewed Preprint; SubTerra-SAR v2.0.0)"
   url: "https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf"

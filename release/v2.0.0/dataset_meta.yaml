@@ -29,11 +29,11 @@ headline_metrics:
   offline_tests_skipped_local_osm: 4
 files:
 - path: paper/main.pdf
-  bytes: 16995212
-  sha256: 4ec0e91c25ad0b1e60a33846e61f5b2b6355e945faddd810784f2d3551204a47
+  bytes: 17082541
+  sha256: cf00817e35e96335240be6083a130fc3b9a87e7a1c6db395faab3396d51b13ca
 - path: paper/main.tex
-  bytes: 50234
-  sha256: 2e94c0200fe867b04ad7786de43c9368f2589422dbbe4fb1a99bfba84b9cd9af
+  bytes: 53076
+  sha256: 090247f59909f19c774529f77f88c01d215fc9f9d2349f3769db49a91de4feaa
 - path: paper/references.bib
   bytes: 4883
   sha256: 539f41b5d714f30711eb0a35affbdeffd914fb5eba60792756cf6a01cd8d3d66
@@ -107,8 +107,8 @@ files:
   bytes: 36927
   sha256: 6b530ebf87e13de681a801af1fcf115ce3969348be9c2a98783d0a03023a2901
 - path: CITATION.cff
-  bytes: 1507
-  sha256: 323918af20816aa797f48539b8c6cea609cd1ed9c98497137aa262bf502041cd
+  bytes: 1776
+  sha256: c853114b7a9b8073b90effb167a370ba3ebe05905156cd47ab43bdf955681ec7
 - path: README.md
   bytes: 19753
   sha256: 7ce6691b87e933ad95169093f36ca68ed8e336f424596b2ebf244d529c315ad5
