@@ -1,0 +1,26 @@
+{
+  "artifact": "round19_oman_nejd_watershed.geojson",
+  "n_features": 17,
+  "n_verified_reaches": 9,
+  "round": "19b",
+  "sha256": "ee99b43f0f75ea5d776a9071c13f33f21da758defd41b586b6770d2ce8194b59",
+  "software": {
+    "earthaccess": "not-installed",
+    "fsspec": "2026.9.0",
+    "geopandas": "not-installed",
+    "h5py": "3.16.0",
+    "matplotlib": "3.11.2",
+    "networkx": "3.7",
+    "numpy": "2.3.5",
+    "pyproj": "3.8.0",
+    "rasterio": "1.5.2",
+    "scikit-image": "0.26.0",
+    "scipy": "1.18.1",
+    "shapely": "2.2.0",
+    "subterra-sar": "not-installed"
+  },
+  "software_manifest_sha256": "9b296203b5dcdb4050358786bcdffd0e2539384c36d9769bbfe25e32da03cce3",
+  "task": "Oman Nejd Five-Tile Buried Paleodrainage Watershed GeoJSON \u2014 Reconciled Reach Metrics",
+  "total_verified_length_km": 28.634,
+  "utc": "2026-12-21T15:39:14Z"
+}

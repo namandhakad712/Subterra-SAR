@@ -1,0 +1,7 @@
+{
+  "artifact": "outputs/figures/round19_fig3_selima_benchmark_and_extension.svg",
+  "sha256": "96979070be5fd6f7c89af3acea5121774ffb20561bdd34cd59c43fd6ce4ee0d9",
+  "size_bytes": 6308193,
+  "created_utc": "2026-12-21T15:44:08Z",
+  "producer": "make_r19_figures.py (Round 19b)"
+}

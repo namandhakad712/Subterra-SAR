@@ -1,0 +1,2486 @@
+{
+  "type": "FeatureCollection",
+  "name": "round19_oman_nejd_buried_watershed",
+  "metadata": {
+    "total_surveyed_area_km2": 12212.02,
+    "n_tiles": 5,
+    "n_verified_buried_reaches": 9,
+    "total_verified_length_km": 28.634,
+    "width_distribution_m": {
+      "min": 160.0,
+      "p25": 164.3,
+      "median": 173.9,
+      "mean": 171.8,
+      "p75": 174.3,
+      "max": 190.8
+    },
+    "n_d8_connectors": 3,
+    "n_subbasin_clusters": 4,
+    "r15m3_dem_policy": "Copernicus GLO-30 DEM used strictly as post-hoc independent evaluator (zero detector input)",
+    "r17m2_depth_policy": "depth_estimate_m strictly null (zero S-band granules outside India)",
+    "max_buried_graph_strahler_order": 1,
+    "connectivity_method": "Independent 2.8 km Gaussian-smoothed Copernicus GLO-30 regional hydraulic gradient streamlines (3.5 km confluence tolerance)"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "VERIFIED_BURIED_PALEOCHANNEL",
+        "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C010",
+        "round_origin": "R18",
+        "target_id": "A3_Shisr_Dhofar_Apron",
+        "region": "Rub' al Khali (P2)",
+        "subbasin_id": "Oman_Nejd_Corridor_2",
+        "subbasin_reach_count": 2,
+        "buried_graph_strahler_order": 1,
+        "glo30_d8_strahler_order": 1,
+        "downstream_verified_reach_id": null,
+        "downstream_d8_connector_km": null,
+        "length_km": 2.897,
+        "width_m": 190.8,
+        "sinuosity": 2.0736,
+        "centroid_lon": 54.04546,
+        "centroid_lat": 18.8817,
+        "nisar_2026_c_joint_db": -4.53,
+        "nisar_2026_prom_1km_db": 2.63,
+        "palsar2_med_c_10km_db": -5.06,
+        "palsar2_med_prom_1km_db": 2.101,
+        "r_palsarmed_nisar2026": 0.9673,
+        "coh_mean": 0.577,
+        "ndvi_max_3yr": 0.1058,
+        "z_upstream_m": 186.63,
+        "z_downstream_m": 185.37,
+        "elevation_drop_m": 1.25,
+        "longitudinal_grad_m_per_km": 0.43,
+        "channel_flow_azimuth_deg": 284.3,
+        "glo30_reg_slope_azimuth_deg": 26.1,
+        "glo30_reg_slope_m_per_km": 0.91,
+        "flow_alignment_diff_deg": 101.8,
+        "glo30_d8_overlap_300m": 0.0,
+        "glo30_d8_nearest_stream_m": 6400.5,
+        "glo30_corridor_max_acc_km2": 1.38,
+        "depth_estimate_m": null,
+        "nisar_2026_c_joint_skel_med_db": -4.744,
+        "r_palsar2015_nisar2026": 0.959,
+        "r_palsarmed_nisar2026_nonzero_only": 0.9714
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            54.05216,
+            18.8751
+          ],
+          [
+            54.05141,
+            18.87511
+          ],
+          [
+            54.05066,
+            18.87584
+          ],
+          [
+            54.04991,
+            18.87658
+          ],
+          [
+            54.04917,
+            18.87731
+          ],
+          [
+            54.04842,
+            18.87805
+          ],
+          [
+            54.04844,
+            18.87877
+          ],
+          [
+            54.04921,
+            18.87948
+          ],
+          [
+            54.04922,
+            18.8802
+          ],
+          [
+            54.04924,
+            18.88092
+          ],
+          [
+            54.04925,
+            18.88164
+          ],
+          [
+            54.04926,
+            18.88236
+          ],
+          [
+            54.04927,
+            18.88309
+          ],
+          [
+            54.04929,
+            18.88381
+          ],
+          [
+            54.04854,
+            18.88454
+          ],
+          [
+            54.0478,
+            18.88528
+          ],
+          [
+            54.04704,
+            18.88529
+          ],
+          [
+            54.04629,
+            18.88602
+          ],
+          [
+            54.04553,
+            18.88604
+          ],
+          [
+            54.04478,
+            18.88605
+          ],
+          [
+            54.044,
+            18.88534
+          ],
+          [
+            54.04323,
+            18.88463
+          ],
+          [
+            54.04246,
+            18.88392
+          ],
+          [
+            54.04245,
+            18.8832
+          ],
+          [
+            54.04168,
+            18.88249
+          ],
+          [
+            54.04166,
+            18.88177
+          ],
+          [
+            54.04089,
+            18.88106
+          ],
+          [
+            54.04012,
+            18.88035
+          ],
+          [
+            54.03935,
+            18.87964
+          ],
+          [
+            54.03934,
+            18.87892
+          ],
+          [
+            54.03932,
+            18.87819
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "VERIFIED_BURIED_PALEOCHANNEL",
+        "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C178",
+        "round_origin": "R18",
+        "target_id": "A3_Shisr_Dhofar_Apron",
+        "region": "Rub' al Khali (P2)",
+        "subbasin_id": "Oman_Nejd_Corridor_2",
+        "subbasin_reach_count": 2,
+        "buried_graph_strahler_order": 1,
+        "glo30_d8_strahler_order": 0,
+        "downstream_verified_reach_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C010",
+        "downstream_d8_connector_km": 6.56,
+        "length_km": 3.617,
+        "width_m": 182.2,
+        "sinuosity": 1.9827,
+        "centroid_lon": 54.00894,
+        "centroid_lat": 18.83391,
+        "nisar_2026_c_joint_db": -4.6,
+        "nisar_2026_prom_1km_db": 4.51,
+        "palsar2_med_c_10km_db": -4.58,
+        "palsar2_med_prom_1km_db": 4.385,
+        "r_palsarmed_nisar2026": 0.9324,
+        "coh_mean": 0.474,
+        "ndvi_max_3yr": 0.1096,
+        "z_upstream_m": 198.08,
+        "z_downstream_m": 194.33,
+        "elevation_drop_m": 3.74,
+        "longitudinal_grad_m_per_km": 1.04,
+        "channel_flow_azimuth_deg": 129.0,
+        "glo30_reg_slope_azimuth_deg": 31.3,
+        "glo30_reg_slope_m_per_km": 0.9,
+        "flow_alignment_diff_deg": 97.8,
+        "glo30_d8_overlap_300m": 0.0,
+        "glo30_d8_nearest_stream_m": 9769.8,
+        "glo30_corridor_max_acc_km2": 0.67,
+        "depth_estimate_m": null,
+        "nisar_2026_c_joint_skel_med_db": -4.685,
+        "r_palsar2015_nisar2026": 0.9334,
+        "r_palsarmed_nisar2026_nonzero_only": 0.9413
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            54.00682,
+            18.84261
+          ],
+          [
+            54.00605,
+            18.8419
+          ],
+          [
+            54.00604,
+            18.84118
+          ],
+          [
+            54.00603,
+            18.84046
+          ],
+          [
+            54.00601,
+            18.83974
+          ],
+          [
+            54.00524,
+            18.83902
+          ],
+          [
+            54.00523,
+            18.8383
+          ],
+          [
+            54.00446,
+            18.83759
+          ],
+          [
+            54.00444,
+            18.83687
+          ],
+          [
+            54.00367,
+            18.83616
+          ],
+          [
+            54.00366,
+            18.83544
+          ],
+          [
+            54.00365,
+            18.83472
+          ],
+          [
+            54.00364,
+            18.834
+          ],
+          [
+            54.00362,
+            18.83327
+          ],
+          [
+            54.00361,
+            18.83255
+          ],
+          [
+            54.0036,
+            18.83183
+          ],
+          [
+            54.00358,
+            18.83111
+          ],
+          [
+            54.00433,
+            18.83037
+          ],
+          [
+            54.00507,
+            18.82964
+          ],
+          [
+            54.00582,
+            18.8289
+          ],
+          [
+            54.00658,
+            18.82889
+          ],
+          [
+            54.00734,
+            18.82888
+          ],
+          [
+            54.00809,
+            18.82887
+          ],
+          [
+            54.00885,
+            18.82886
+          ],
+          [
+            54.00962,
+            18.82956
+          ],
+          [
+            54.01038,
+            18.82955
+          ],
+          [
+            54.01114,
+            18.82954
+          ],
+          [
+            54.0119,
+            18.82953
+          ],
+          [
+            54.01267,
+            18.83024
+          ],
+          [
+            54.01344,
+            18.83095
+          ],
+          [
+            54.01345,
+            18.83167
+          ],
+          [
+            54.01423,
+            18.83238
+          ],
+          [
+            54.015,
+            18.83309
+          ],
+          [
+            54.01577,
+            18.8338
+          ],
+          [
+            54.01653,
+            18.83379
+          ],
+          [
+            54.01727,
+            18.83305
+          ],
+          [
+            54.01803,
+            18.83304
+          ],
+          [
+            54.01877,
+            18.83231
+          ],
+          [
+            54.01953,
+            18.83229
+          ],
+          [
+            54.02029,
+            18.83228
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "VERIFIED_BURIED_PALEOCHANNEL",
+        "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C967",
+        "round_origin": "R18",
+        "target_id": "A3_Shisr_Dhofar_Apron",
+        "region": "Rub' al Khali (P2)",
+        "subbasin_id": "Oman_Nejd_Corridor_1",
+        "subbasin_reach_count": 5,
+        "buried_graph_strahler_order": 1,
+        "glo30_d8_strahler_order": 0,
+        "downstream_verified_reach_id": null,
+        "downstream_d8_connector_km": null,
+        "length_km": 2.406,
+        "width_m": 160.0,
+        "sinuosity": 1.1557,
+        "centroid_lon": 53.96482,
+        "centroid_lat": 18.60927,
+        "nisar_2026_c_joint_db": -4.02,
+        "nisar_2026_prom_1km_db": 3.3,
+        "palsar2_med_c_10km_db": -4.353,
+        "palsar2_med_prom_1km_db": 3.579,
+        "r_palsarmed_nisar2026": 0.9498,
+        "coh_mean": 0.598,
+        "ndvi_max_3yr": 0.1063,
+        "z_upstream_m": 223.83,
+        "z_downstream_m": 223.33,
+        "elevation_drop_m": 0.5,
+        "longitudinal_grad_m_per_km": 0.21,
+        "channel_flow_azimuth_deg": 88.7,
+        "glo30_reg_slope_azimuth_deg": 350.2,
+        "glo30_reg_slope_m_per_km": 2.3,
+        "flow_alignment_diff_deg": 98.5,
+        "glo30_d8_overlap_300m": 0.0,
+        "glo30_d8_nearest_stream_m": 4802.7,
+        "glo30_corridor_max_acc_km2": 0.95,
+        "depth_estimate_m": null,
+        "nisar_2026_c_joint_skel_med_db": -3.906,
+        "r_palsar2015_nisar2026": 0.9416,
+        "r_palsarmed_nisar2026_nonzero_only": 0.9539
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            53.95499,
+            18.61015
+          ],
+          [
+            53.95574,
+            18.61014
+          ],
+          [
+            53.9565,
+            18.61013
+          ],
+          [
+            53.95726,
+            18.61011
+          ],
+          [
+            53.95802,
+            18.6101
+          ],
+          [
+            53.95876,
+            18.60937
+          ],
+          [
+            53.95952,
+            18.60936
+          ],
+          [
+            53.96028,
+            18.60934
+          ],
+          [
+            53.96102,
+            18.60861
+          ],
+          [
+            53.96178,
+            18.6086
+          ],
+          [
+            53.96254,
+            18.60859
+          ],
+          [
+            53.96329,
+            18.60857
+          ],
+          [
+            53.96405,
+            18.60856
+          ],
+          [
+            53.96481,
+            18.60855
+          ],
+          [
+            53.96556,
+            18.60854
+          ],
+          [
+            53.96632,
+            18.60853
+          ],
+          [
+            53.96708,
+            18.60851
+          ],
+          [
+            53.96782,
+            18.60778
+          ],
+          [
+            53.96858,
+            18.60777
+          ],
+          [
+            53.96934,
+            18.60776
+          ],
+          [
+            53.9701,
+            18.60774
+          ],
+          [
+            53.97085,
+            18.60773
+          ],
+          [
+            53.97161,
+            18.60772
+          ],
+          [
+            53.97237,
+            18.60771
+          ],
+          [
+            53.97314,
+            18.60842
+          ],
+          [
+            53.97389,
+            18.60841
+          ],
+          [
+            53.97467,
+            18.60912
+          ],
+          [
+            53.97468,
+            18.60984
+          ],
+          [
+            53.97469,
+            18.61056
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "VERIFIED_BURIED_PALEOCHANNEL",
+        "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1029",
+        "round_origin": "R18",
+        "target_id": "A3_Shisr_Dhofar_Apron",
+        "region": "Rub' al Khali (P2)",
+        "subbasin_id": "Oman_Nejd_Corridor_1",
+        "subbasin_reach_count": 5,
+        "buried_graph_strahler_order": 1,
+        "glo30_d8_strahler_order": 1,
+        "downstream_verified_reach_id": null,
+        "downstream_d8_connector_km": null,
+        "length_km": 2.897,
+        "width_m": 174.3,
+        "sinuosity": 1.3449,
+        "centroid_lon": 53.93653,
+        "centroid_lat": 18.59382,
+        "nisar_2026_c_joint_db": -4.43,
+        "nisar_2026_prom_1km_db": 2.74,
+        "palsar2_med_c_10km_db": -3.816,
+        "palsar2_med_prom_1km_db": 2.789,
+        "r_palsarmed_nisar2026": 0.9413,
+        "coh_mean": 0.536,
+        "ndvi_max_3yr": 0.1115,
+        "z_upstream_m": 224.91,
+        "z_downstream_m": 221.85,
+        "elevation_drop_m": 3.05,
+        "longitudinal_grad_m_per_km": 1.05,
+        "channel_flow_azimuth_deg": 292.9,
+        "glo30_reg_slope_azimuth_deg": 337.3,
+        "glo30_reg_slope_m_per_km": 1.91,
+        "flow_alignment_diff_deg": 44.4,
+        "glo30_d8_overlap_300m": 0.0,
+        "glo30_d8_nearest_stream_m": 7443.0,
+        "glo30_corridor_max_acc_km2": 1.27,
+        "depth_estimate_m": null,
+        "nisar_2026_c_joint_skel_med_db": -4.762,
+        "r_palsar2015_nisar2026": 0.9406,
+        "r_palsarmed_nisar2026_nonzero_only": 0.9467
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            53.94561,
+            18.59368
+          ],
+          [
+            53.9456,
+            18.59296
+          ],
+          [
+            53.94559,
+            18.59224
+          ],
+          [
+            53.94482,
+            18.59153
+          ],
+          [
+            53.94406,
+            18.59154
+          ],
+          [
+            53.94329,
+            18.59083
+          ],
+          [
+            53.94253,
+            18.59084
+          ],
+          [
+            53.94178,
+            18.59085
+          ],
+          [
+            53.94103,
+            18.59159
+          ],
+          [
+            53.94027,
+            18.5916
+          ],
+          [
+            53.9395,
+            18.59089
+          ],
+          [
+            53.93875,
+            18.5909
+          ],
+          [
+            53.93799,
+            18.59091
+          ],
+          [
+            53.93725,
+            18.59165
+          ],
+          [
+            53.9365,
+            18.59238
+          ],
+          [
+            53.93574,
+            18.59239
+          ],
+          [
+            53.935,
+            18.59313
+          ],
+          [
+            53.93424,
+            18.59314
+          ],
+          [
+            53.93348,
+            18.59315
+          ],
+          [
+            53.93274,
+            18.59388
+          ],
+          [
+            53.93199,
+            18.59462
+          ],
+          [
+            53.93125,
+            18.59535
+          ],
+          [
+            53.9305,
+            18.59609
+          ],
+          [
+            53.92975,
+            18.5961
+          ],
+          [
+            53.929,
+            18.59683
+          ],
+          [
+            53.92826,
+            18.59756
+          ],
+          [
+            53.92827,
+            18.59829
+          ],
+          [
+            53.92753,
+            18.59902
+          ],
+          [
+            53.92754,
+            18.59974
+          ],
+          [
+            53.92755,
+            18.60046
+          ],
+          [
+            53.9268,
+            18.6012
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "VERIFIED_BURIED_PALEOCHANNEL",
+        "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1245",
+        "round_origin": "R18",
+        "target_id": "A3_Shisr_Dhofar_Apron",
+        "region": "Rub' al Khali (P2)",
+        "subbasin_id": "Oman_Nejd_Corridor_3",
+        "subbasin_reach_count": 1,
+        "buried_graph_strahler_order": 1,
+        "glo30_d8_strahler_order": 0,
+        "downstream_verified_reach_id": null,
+        "downstream_d8_connector_km": null,
+        "length_km": 3.377,
+        "width_m": 173.9,
+        "sinuosity": 1.385,
+        "centroid_lon": 54.04731,
+        "centroid_lat": 18.56245,
+        "nisar_2026_c_joint_db": -4.02,
+        "nisar_2026_prom_1km_db": 3.79,
+        "palsar2_med_c_10km_db": -4.184,
+        "palsar2_med_prom_1km_db": 3.489,
+        "r_palsarmed_nisar2026": 0.9448,
+        "coh_mean": 0.563,
+        "ndvi_max_3yr": 0.1125,
+        "z_upstream_m": 237.01,
+        "z_downstream_m": 234.42,
+        "elevation_drop_m": 2.59,
+        "longitudinal_grad_m_per_km": 0.77,
+        "channel_flow_azimuth_deg": 312.2,
+        "glo30_reg_slope_azimuth_deg": 0.6,
+        "glo30_reg_slope_m_per_km": 1.85,
+        "flow_alignment_diff_deg": 48.5,
+        "glo30_d8_overlap_300m": 0.0,
+        "glo30_d8_nearest_stream_m": 8236.5,
+        "glo30_corridor_max_acc_km2": 0.59,
+        "depth_estimate_m": null,
+        "nisar_2026_c_joint_skel_med_db": -4.232,
+        "r_palsar2015_nisar2026": 0.9226,
+        "r_palsarmed_nisar2026_nonzero_only": 0.951
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            54.05935,
+            18.55793
+          ],
+          [
+            54.05859,
+            18.55794
+          ],
+          [
+            54.05782,
+            18.55723
+          ],
+          [
+            54.05706,
+            18.55724
+          ],
+          [
+            54.05631,
+            18.55725
+          ],
+          [
+            54.05556,
+            18.55799
+          ],
+          [
+            54.05481,
+            18.558
+          ],
+          [
+            54.05405,
+            18.55801
+          ],
+          [
+            54.05329,
+            18.55802
+          ],
+          [
+            54.05255,
+            18.55876
+          ],
+          [
+            54.0518,
+            18.55949
+          ],
+          [
+            54.05106,
+            18.56023
+          ],
+          [
+            54.0503,
+            18.56024
+          ],
+          [
+            54.04953,
+            18.55953
+          ],
+          [
+            54.04877,
+            18.55954
+          ],
+          [
+            54.04802,
+            18.55955
+          ],
+          [
+            54.04726,
+            18.55956
+          ],
+          [
+            54.04652,
+            18.5603
+          ],
+          [
+            54.04576,
+            18.56031
+          ],
+          [
+            54.04501,
+            18.56105
+          ],
+          [
+            54.04427,
+            18.56178
+          ],
+          [
+            54.04351,
+            18.56179
+          ],
+          [
+            54.04277,
+            18.56253
+          ],
+          [
+            54.04203,
+            18.56326
+          ],
+          [
+            54.04204,
+            18.56398
+          ],
+          [
+            54.04129,
+            18.56472
+          ],
+          [
+            54.04131,
+            18.56544
+          ],
+          [
+            54.04132,
+            18.56616
+          ],
+          [
+            54.04057,
+            18.56689
+          ],
+          [
+            54.04059,
+            18.56762
+          ],
+          [
+            54.0406,
+            18.56834
+          ],
+          [
+            54.04061,
+            18.56906
+          ],
+          [
+            54.04063,
+            18.56978
+          ],
+          [
+            54.04064,
+            18.57051
+          ],
+          [
+            54.04141,
+            18.57121
+          ],
+          [
+            54.04218,
+            18.57193
+          ],
+          [
+            54.04219,
+            18.57265
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "VERIFIED_BURIED_PALEOCHANNEL",
+        "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1525",
+        "round_origin": "R18",
+        "target_id": "A3_Shisr_Dhofar_Apron",
+        "region": "Rub' al Khali (P2)",
+        "subbasin_id": "Oman_Nejd_Corridor_1",
+        "subbasin_reach_count": 5,
+        "buried_graph_strahler_order": 1,
+        "glo30_d8_strahler_order": 1,
+        "downstream_verified_reach_id": null,
+        "downstream_d8_connector_km": null,
+        "length_km": 4.696,
+        "width_m": 162.1,
+        "sinuosity": 1.1823,
+        "centroid_lon": 53.91472,
+        "centroid_lat": 18.51399,
+        "nisar_2026_c_joint_db": -4.04,
+        "nisar_2026_prom_1km_db": 2.79,
+        "palsar2_med_c_10km_db": -3.897,
+        "palsar2_med_prom_1km_db": 2.759,
+        "r_palsarmed_nisar2026": 0.9543,
+        "coh_mean": 0.497,
+        "ndvi_max_3yr": 0.1075,
+        "z_upstream_m": 240.0,
+        "z_downstream_m": 233.77,
+        "elevation_drop_m": 6.23,
+        "longitudinal_grad_m_per_km": 1.33,
+        "channel_flow_azimuth_deg": 298.7,
+        "glo30_reg_slope_azimuth_deg": 326.5,
+        "glo30_reg_slope_m_per_km": 1.89,
+        "flow_alignment_diff_deg": 27.8,
+        "glo30_d8_overlap_300m": 0.0,
+        "glo30_d8_nearest_stream_m": 8881.4,
+        "glo30_corridor_max_acc_km2": 1.55,
+        "depth_estimate_m": null,
+        "nisar_2026_c_joint_skel_med_db": -4.225,
+        "r_palsar2015_nisar2026": 0.948,
+        "r_palsarmed_nisar2026_nonzero_only": 0.9583
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            53.92894,
+            18.50438
+          ],
+          [
+            53.92819,
+            18.50511
+          ],
+          [
+            53.92745,
+            18.50585
+          ],
+          [
+            53.92746,
+            18.50657
+          ],
+          [
+            53.92747,
+            18.50729
+          ],
+          [
+            53.92824,
+            18.508
+          ],
+          [
+            53.92826,
+            18.50872
+          ],
+          [
+            53.92751,
+            18.50946
+          ],
+          [
+            53.92675,
+            18.50947
+          ],
+          [
+            53.92601,
+            18.5102
+          ],
+          [
+            53.92525,
+            18.51021
+          ],
+          [
+            53.92451,
+            18.51095
+          ],
+          [
+            53.92375,
+            18.51096
+          ],
+          [
+            53.92301,
+            18.51169
+          ],
+          [
+            53.92225,
+            18.5117
+          ],
+          [
+            53.92151,
+            18.51244
+          ],
+          [
+            53.92076,
+            18.51317
+          ],
+          [
+            53.92002,
+            18.51391
+          ],
+          [
+            53.91926,
+            18.51392
+          ],
+          [
+            53.9185,
+            18.51393
+          ],
+          [
+            53.91774,
+            18.51394
+          ],
+          [
+            53.91699,
+            18.51395
+          ],
+          [
+            53.91624,
+            18.51469
+          ],
+          [
+            53.91549,
+            18.5147
+          ],
+          [
+            53.91473,
+            18.51471
+          ],
+          [
+            53.91397,
+            18.51472
+          ],
+          [
+            53.91323,
+            18.51546
+          ],
+          [
+            53.91248,
+            18.51619
+          ],
+          [
+            53.91173,
+            18.5162
+          ],
+          [
+            53.91097,
+            18.51621
+          ],
+          [
+            53.91021,
+            18.51622
+          ],
+          [
+            53.90947,
+            18.51696
+          ],
+          [
+            53.90871,
+            18.51697
+          ],
+          [
+            53.90797,
+            18.5177
+          ],
+          [
+            53.90721,
+            18.51772
+          ],
+          [
+            53.90645,
+            18.51773
+          ],
+          [
+            53.9057,
+            18.51774
+          ],
+          [
+            53.90493,
+            18.51703
+          ],
+          [
+            53.90417,
+            18.51704
+          ],
+          [
+            53.90341,
+            18.51705
+          ],
+          [
+            53.90266,
+            18.51706
+          ],
+          [
+            53.9019,
+            18.51707
+          ],
+          [
+            53.90114,
+            18.51709
+          ],
+          [
+            53.90038,
+            18.5171
+          ],
+          [
+            53.89963,
+            18.51711
+          ],
+          [
+            53.89888,
+            18.51784
+          ],
+          [
+            53.89814,
+            18.51858
+          ],
+          [
+            53.89739,
+            18.51931
+          ],
+          [
+            53.89665,
+            18.52004
+          ],
+          [
+            53.89666,
+            18.52077
+          ],
+          [
+            53.89592,
+            18.5215
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "VERIFIED_BURIED_PALEOCHANNEL",
+        "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1566",
+        "round_origin": "R18",
+        "target_id": "A3_Shisr_Dhofar_Apron",
+        "region": "Rub' al Khali (P2)",
+        "subbasin_id": "Oman_Nejd_Corridor_1",
+        "subbasin_reach_count": 5,
+        "buried_graph_strahler_order": 1,
+        "glo30_d8_strahler_order": 0,
+        "downstream_verified_reach_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1029",
+        "downstream_d8_connector_km": 11.84,
+        "length_km": 2.21,
+        "width_m": 164.3,
+        "sinuosity": 2.5542,
+        "centroid_lon": 53.97289,
+        "centroid_lat": 18.50658,
+        "nisar_2026_c_joint_db": -4.02,
+        "nisar_2026_prom_1km_db": 2.66,
+        "palsar2_med_c_10km_db": -4.469,
+        "palsar2_med_prom_1km_db": 3.146,
+        "r_palsarmed_nisar2026": 0.9434,
+        "coh_mean": 0.514,
+        "ndvi_max_3yr": 0.1126,
+        "z_upstream_m": 244.88,
+        "z_downstream_m": 244.43,
+        "elevation_drop_m": 0.45,
+        "longitudinal_grad_m_per_km": 0.21,
+        "channel_flow_azimuth_deg": 147.4,
+        "glo30_reg_slope_azimuth_deg": 341.1,
+        "glo30_reg_slope_m_per_km": 1.48,
+        "flow_alignment_diff_deg": 166.3,
+        "glo30_d8_overlap_300m": 0.0,
+        "glo30_d8_nearest_stream_m": 11857.8,
+        "glo30_corridor_max_acc_km2": 0.32,
+        "depth_estimate_m": null,
+        "nisar_2026_c_joint_skel_med_db": -4.173,
+        "r_palsar2015_nisar2026": 0.9423,
+        "r_palsarmed_nisar2026_nonzero_only": 0.9488
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            53.96609,
+            18.50741
+          ],
+          [
+            53.96686,
+            18.50812
+          ],
+          [
+            53.96763,
+            18.50883
+          ],
+          [
+            53.9684,
+            18.50954
+          ],
+          [
+            53.96916,
+            18.51025
+          ],
+          [
+            53.96993,
+            18.51096
+          ],
+          [
+            53.97069,
+            18.51095
+          ],
+          [
+            53.97145,
+            18.51094
+          ],
+          [
+            53.97219,
+            18.5102
+          ],
+          [
+            53.97294,
+            18.50947
+          ],
+          [
+            53.97368,
+            18.50874
+          ],
+          [
+            53.97443,
+            18.508
+          ],
+          [
+            53.97517,
+            18.50727
+          ],
+          [
+            53.97516,
+            18.50655
+          ],
+          [
+            53.97514,
+            18.50582
+          ],
+          [
+            53.97438,
+            18.50511
+          ],
+          [
+            53.97361,
+            18.5044
+          ],
+          [
+            53.97284,
+            18.50369
+          ],
+          [
+            53.97207,
+            18.50298
+          ],
+          [
+            53.97206,
+            18.50226
+          ],
+          [
+            53.97129,
+            18.50155
+          ],
+          [
+            53.97052,
+            18.50084
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "VERIFIED_BURIED_PALEOCHANNEL",
+        "candidate_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1637",
+        "round_origin": "R18",
+        "target_id": "A3_Shisr_Dhofar_Apron",
+        "region": "Rub' al Khali (P2)",
+        "subbasin_id": "Oman_Nejd_Corridor_1",
+        "subbasin_reach_count": 5,
+        "buried_graph_strahler_order": 1,
+        "glo30_d8_strahler_order": 1,
+        "downstream_verified_reach_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1525",
+        "downstream_d8_connector_km": 2.56,
+        "length_km": 3.27,
+        "width_m": 165.0,
+        "sinuosity": 1.1551,
+        "centroid_lon": 53.91883,
+        "centroid_lat": 18.48864,
+        "nisar_2026_c_joint_db": -3.84,
+        "nisar_2026_prom_1km_db": 3.28,
+        "palsar2_med_c_10km_db": -4.039,
+        "palsar2_med_prom_1km_db": 3.135,
+        "r_palsarmed_nisar2026": 0.9604,
+        "coh_mean": 0.488,
+        "ndvi_max_3yr": 0.1069,
+        "z_upstream_m": 246.66,
+        "z_downstream_m": 240.71,
+        "elevation_drop_m": 5.95,
+        "longitudinal_grad_m_per_km": 1.82,
+        "channel_flow_azimuth_deg": 318.4,
+        "glo30_reg_slope_azimuth_deg": 324.7,
+        "glo30_reg_slope_m_per_km": 1.85,
+        "flow_alignment_diff_deg": 6.3,
+        "glo30_d8_overlap_300m": 0.0,
+        "glo30_d8_nearest_stream_m": 7489.7,
+        "glo30_corridor_max_acc_km2": 1.12,
+        "depth_estimate_m": null,
+        "nisar_2026_c_joint_skel_med_db": -4.025,
+        "r_palsar2015_nisar2026": 0.9488,
+        "r_palsarmed_nisar2026_nonzero_only": 0.9638
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            53.93078,
+            18.47907
+          ],
+          [
+            53.93002,
+            18.47908
+          ],
+          [
+            53.92927,
+            18.47909
+          ],
+          [
+            53.92852,
+            18.47983
+          ],
+          [
+            53.92778,
+            18.48056
+          ],
+          [
+            53.92703,
+            18.48129
+          ],
+          [
+            53.92629,
+            18.48203
+          ],
+          [
+            53.92554,
+            18.48276
+          ],
+          [
+            53.92479,
+            18.48277
+          ],
+          [
+            53.92404,
+            18.48351
+          ],
+          [
+            53.9233,
+            18.48424
+          ],
+          [
+            53.92255,
+            18.48498
+          ],
+          [
+            53.92181,
+            18.48571
+          ],
+          [
+            53.92106,
+            18.48644
+          ],
+          [
+            53.92032,
+            18.48718
+          ],
+          [
+            53.91958,
+            18.48791
+          ],
+          [
+            53.91883,
+            18.48865
+          ],
+          [
+            53.91807,
+            18.48866
+          ],
+          [
+            53.91732,
+            18.48867
+          ],
+          [
+            53.91656,
+            18.48868
+          ],
+          [
+            53.91582,
+            18.48941
+          ],
+          [
+            53.91507,
+            18.49015
+          ],
+          [
+            53.91431,
+            18.49016
+          ],
+          [
+            53.91357,
+            18.49089
+          ],
+          [
+            53.91282,
+            18.49163
+          ],
+          [
+            53.91208,
+            18.49236
+          ],
+          [
+            53.91285,
+            18.49307
+          ],
+          [
+            53.91286,
+            18.49379
+          ],
+          [
+            53.91287,
+            18.49451
+          ],
+          [
+            53.91289,
+            18.49524
+          ],
+          [
+            53.9129,
+            18.49596
+          ],
+          [
+            53.91291,
+            18.49668
+          ],
+          [
+            53.91292,
+            18.4974
+          ],
+          [
+            53.91293,
+            18.49813
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "VERIFIED_BURIED_PALEOCHANNEL",
+        "candidate_id": "A3E_Shisr_East-MS-DARK-C1275",
+        "round_origin": "R19",
+        "target_id": "A3E_Shisr_East",
+        "region": "Oman Nejd (East of A3)",
+        "subbasin_id": "Oman_Nejd_Corridor_4",
+        "subbasin_reach_count": 1,
+        "buried_graph_strahler_order": 1,
+        "glo30_d8_strahler_order": 0,
+        "downstream_verified_reach_id": null,
+        "downstream_d8_connector_km": null,
+        "length_km": 3.264,
+        "width_m": 173.9,
+        "sinuosity": 1.1581,
+        "centroid_lon": 54.24306,
+        "centroid_lat": 18.66263,
+        "nisar_2026_c_joint_db": -6.07,
+        "nisar_2026_prom_1km_db": 4.98,
+        "palsar2_med_c_10km_db": -7.278,
+        "palsar2_med_prom_1km_db": 5.543,
+        "r_palsarmed_nisar2026": 0.9726,
+        "coh_mean": 0.446,
+        "ndvi_max_3yr": 0.1046,
+        "z_upstream_m": 215.89,
+        "z_downstream_m": 215.62,
+        "elevation_drop_m": 0.27,
+        "longitudinal_grad_m_per_km": 0.08,
+        "channel_flow_azimuth_deg": 264.5,
+        "glo30_reg_slope_azimuth_deg": 14.6,
+        "glo30_reg_slope_m_per_km": 1.05,
+        "flow_alignment_diff_deg": 110.1,
+        "glo30_d8_overlap_300m": 0.0,
+        "glo30_d8_nearest_stream_m": 13698.5,
+        "glo30_corridor_max_acc_km2": 0.56,
+        "depth_estimate_m": null,
+        "nisar_2026_c_joint_skel_med_db": -6.515,
+        "r_palsar2015_nisar2026": 0.9638,
+        "r_palsarmed_nisar2026_nonzero_only": 0.9754
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            54.25669,
+            18.6624
+          ],
+          [
+            54.25592,
+            18.66169
+          ],
+          [
+            54.25516,
+            18.6617
+          ],
+          [
+            54.25441,
+            18.66171
+          ],
+          [
+            54.25366,
+            18.66245
+          ],
+          [
+            54.25291,
+            18.66246
+          ],
+          [
+            54.25215,
+            18.66247
+          ],
+          [
+            54.25139,
+            18.66249
+          ],
+          [
+            54.25065,
+            18.66322
+          ],
+          [
+            54.2499,
+            18.66396
+          ],
+          [
+            54.24916,
+            18.66469
+          ],
+          [
+            54.2484,
+            18.66471
+          ],
+          [
+            54.24764,
+            18.66472
+          ],
+          [
+            54.24689,
+            18.66473
+          ],
+          [
+            54.24612,
+            18.66402
+          ],
+          [
+            54.24535,
+            18.66331
+          ],
+          [
+            54.24457,
+            18.6626
+          ],
+          [
+            54.24382,
+            18.66262
+          ],
+          [
+            54.24306,
+            18.66263
+          ],
+          [
+            54.24229,
+            18.66192
+          ],
+          [
+            54.24153,
+            18.66193
+          ],
+          [
+            54.24077,
+            18.66195
+          ],
+          [
+            54.24002,
+            18.66196
+          ],
+          [
+            54.23926,
+            18.66197
+          ],
+          [
+            54.23852,
+            18.66271
+          ],
+          [
+            54.23776,
+            18.66272
+          ],
+          [
+            54.237,
+            18.66274
+          ],
+          [
+            54.23623,
+            18.66203
+          ],
+          [
+            54.23547,
+            18.66204
+          ],
+          [
+            54.23472,
+            18.66205
+          ],
+          [
+            54.23394,
+            18.66134
+          ],
+          [
+            54.23319,
+            18.66136
+          ],
+          [
+            54.23242,
+            18.66065
+          ],
+          [
+            54.23166,
+            18.66066
+          ],
+          [
+            54.23089,
+            18.65995
+          ],
+          [
+            54.23013,
+            18.65996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "INFERRED_GLO30_MACRO_HYDRAULIC_CONNECTOR",
+        "upstream_reach_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C178",
+        "downstream_reach_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C010",
+        "flowpath_length_km": 6.56,
+        "closest_approach_km": 0.04,
+        "note": "Independent 2.8 km smoothed Copernicus GLO-30 regional hydraulic streamline (NOT radar-observed channel)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            54.02029,
+            18.83228
+          ],
+          [
+            54.02109,
+            18.83351
+          ],
+          [
+            54.02189,
+            18.83474
+          ],
+          [
+            54.02267,
+            18.83597
+          ],
+          [
+            54.02345,
+            18.83721
+          ],
+          [
+            54.02423,
+            18.83845
+          ],
+          [
+            54.025,
+            18.8397
+          ],
+          [
+            54.02575,
+            18.84095
+          ],
+          [
+            54.02651,
+            18.8422
+          ],
+          [
+            54.02725,
+            18.84346
+          ],
+          [
+            54.02798,
+            18.84472
+          ],
+          [
+            54.02871,
+            18.84599
+          ],
+          [
+            54.02943,
+            18.84726
+          ],
+          [
+            54.03014,
+            18.84854
+          ],
+          [
+            54.03084,
+            18.84982
+          ],
+          [
+            54.03154,
+            18.8511
+          ],
+          [
+            54.03222,
+            18.85239
+          ],
+          [
+            54.0329,
+            18.85368
+          ],
+          [
+            54.03357,
+            18.85498
+          ],
+          [
+            54.03424,
+            18.85628
+          ],
+          [
+            54.0349,
+            18.85758
+          ],
+          [
+            54.03555,
+            18.85888
+          ],
+          [
+            54.0362,
+            18.86018
+          ],
+          [
+            54.03685,
+            18.86149
+          ],
+          [
+            54.0375,
+            18.8628
+          ],
+          [
+            54.03814,
+            18.86411
+          ],
+          [
+            54.03878,
+            18.86542
+          ],
+          [
+            54.03942,
+            18.86673
+          ],
+          [
+            54.04005,
+            18.86804
+          ],
+          [
+            54.04069,
+            18.86935
+          ],
+          [
+            54.04134,
+            18.87065
+          ],
+          [
+            54.04198,
+            18.87196
+          ],
+          [
+            54.04263,
+            18.87327
+          ],
+          [
+            54.04328,
+            18.87457
+          ],
+          [
+            54.04393,
+            18.87587
+          ],
+          [
+            54.04459,
+            18.87718
+          ],
+          [
+            54.04526,
+            18.87847
+          ],
+          [
+            54.04594,
+            18.87977
+          ],
+          [
+            54.04662,
+            18.88106
+          ],
+          [
+            54.0473,
+            18.88234
+          ],
+          [
+            54.04799,
+            18.88363
+          ],
+          [
+            54.04869,
+            18.88491
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "INFERRED_GLO30_MACRO_HYDRAULIC_CONNECTOR",
+        "upstream_reach_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1566",
+        "downstream_reach_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1029",
+        "flowpath_length_km": 11.84,
+        "closest_approach_km": 0.24,
+        "note": "Independent 2.8 km smoothed Copernicus GLO-30 regional hydraulic streamline (NOT radar-observed channel)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            53.97052,
+            18.50084
+          ],
+          [
+            53.97007,
+            18.50222
+          ],
+          [
+            53.96962,
+            18.5036
+          ],
+          [
+            53.96915,
+            18.50497
+          ],
+          [
+            53.96868,
+            18.50634
+          ],
+          [
+            53.96819,
+            18.50771
+          ],
+          [
+            53.9677,
+            18.50908
+          ],
+          [
+            53.9672,
+            18.51044
+          ],
+          [
+            53.96668,
+            18.5118
+          ],
+          [
+            53.96616,
+            18.51315
+          ],
+          [
+            53.96563,
+            18.51451
+          ],
+          [
+            53.96509,
+            18.51586
+          ],
+          [
+            53.96454,
+            18.5172
+          ],
+          [
+            53.96398,
+            18.51854
+          ],
+          [
+            53.96341,
+            18.51988
+          ],
+          [
+            53.96283,
+            18.52122
+          ],
+          [
+            53.96225,
+            18.52255
+          ],
+          [
+            53.96166,
+            18.52388
+          ],
+          [
+            53.96106,
+            18.52521
+          ],
+          [
+            53.96045,
+            18.52653
+          ],
+          [
+            53.95984,
+            18.52785
+          ],
+          [
+            53.95922,
+            18.52917
+          ],
+          [
+            53.95859,
+            18.53048
+          ],
+          [
+            53.95796,
+            18.5318
+          ],
+          [
+            53.95733,
+            18.53311
+          ],
+          [
+            53.95669,
+            18.53442
+          ],
+          [
+            53.95605,
+            18.53572
+          ],
+          [
+            53.9554,
+            18.53703
+          ],
+          [
+            53.95475,
+            18.53833
+          ],
+          [
+            53.95409,
+            18.53964
+          ],
+          [
+            53.95344,
+            18.54094
+          ],
+          [
+            53.95278,
+            18.54224
+          ],
+          [
+            53.95212,
+            18.54354
+          ],
+          [
+            53.95146,
+            18.54484
+          ],
+          [
+            53.9508,
+            18.54614
+          ],
+          [
+            53.95014,
+            18.54744
+          ],
+          [
+            53.94947,
+            18.54874
+          ],
+          [
+            53.94881,
+            18.55003
+          ],
+          [
+            53.94814,
+            18.55133
+          ],
+          [
+            53.94748,
+            18.55263
+          ],
+          [
+            53.94681,
+            18.55393
+          ],
+          [
+            53.94615,
+            18.55522
+          ],
+          [
+            53.94548,
+            18.55652
+          ],
+          [
+            53.94482,
+            18.55782
+          ],
+          [
+            53.94416,
+            18.55912
+          ],
+          [
+            53.94349,
+            18.56042
+          ],
+          [
+            53.94283,
+            18.56172
+          ],
+          [
+            53.94217,
+            18.56302
+          ],
+          [
+            53.94151,
+            18.56432
+          ],
+          [
+            53.94085,
+            18.56562
+          ],
+          [
+            53.94019,
+            18.56692
+          ],
+          [
+            53.93953,
+            18.56822
+          ],
+          [
+            53.93888,
+            18.56952
+          ],
+          [
+            53.93823,
+            18.57082
+          ],
+          [
+            53.93757,
+            18.57213
+          ],
+          [
+            53.93692,
+            18.57343
+          ],
+          [
+            53.93627,
+            18.57474
+          ],
+          [
+            53.93563,
+            18.57604
+          ],
+          [
+            53.93498,
+            18.57735
+          ],
+          [
+            53.93434,
+            18.57866
+          ],
+          [
+            53.9337,
+            18.57997
+          ],
+          [
+            53.93307,
+            18.58128
+          ],
+          [
+            53.93244,
+            18.58259
+          ],
+          [
+            53.93181,
+            18.58391
+          ],
+          [
+            53.93119,
+            18.58522
+          ],
+          [
+            53.93057,
+            18.58654
+          ],
+          [
+            53.92995,
+            18.58786
+          ],
+          [
+            53.92935,
+            18.58919
+          ],
+          [
+            53.92875,
+            18.59051
+          ],
+          [
+            53.92815,
+            18.59184
+          ],
+          [
+            53.92757,
+            18.59317
+          ],
+          [
+            53.92699,
+            18.59451
+          ],
+          [
+            53.92642,
+            18.59585
+          ],
+          [
+            53.92586,
+            18.59719
+          ],
+          [
+            53.92532,
+            18.59854
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "INFERRED_GLO30_MACRO_HYDRAULIC_CONNECTOR",
+        "upstream_reach_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1637",
+        "downstream_reach_id": "A3_Shisr_Dhofar_Apron-MS-DARK-C1525",
+        "flowpath_length_km": 2.56,
+        "closest_approach_km": 0.03,
+        "note": "Independent 2.8 km smoothed Copernicus GLO-30 regional hydraulic streamline (NOT radar-observed channel)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            53.91293,
+            18.49813
+          ],
+          [
+            53.91208,
+            18.49933
+          ],
+          [
+            53.91123,
+            18.50052
+          ],
+          [
+            53.91038,
+            18.50172
+          ],
+          [
+            53.90954,
+            18.50292
+          ],
+          [
+            53.90869,
+            18.50411
+          ],
+          [
+            53.90785,
+            18.50531
+          ],
+          [
+            53.90701,
+            18.50651
+          ],
+          [
+            53.90617,
+            18.50772
+          ],
+          [
+            53.90533,
+            18.50892
+          ],
+          [
+            53.90449,
+            18.51012
+          ],
+          [
+            53.90366,
+            18.51133
+          ],
+          [
+            53.90283,
+            18.51254
+          ],
+          [
+            53.90201,
+            18.51375
+          ],
+          [
+            53.90119,
+            18.51496
+          ],
+          [
+            53.90037,
+            18.51618
+          ],
+          [
+            53.89955,
+            18.5174
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "SURVEY_TILE_FOOTPRINT",
+        "target_id": "A3_Shisr_Dhofar_Apron",
+        "round_origin": "R18",
+        "geomorphic_zone": "CORE_PRESERVATION_WINDOW",
+        "area_km2": 2443.98,
+        "cross_orbit_r": 0.654,
+        "scene_mean_coh": 0.622,
+        "verified_buried_reaches": 8
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              53.65,
+              18.45
+            ],
+            [
+              54.1,
+              18.45
+            ],
+            [
+              54.1,
+              18.9
+            ],
+            [
+              53.65,
+              18.9
+            ],
+            [
+              53.65,
+              18.45
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "SURVEY_TILE_FOOTPRINT",
+        "target_id": "A3E_Shisr_East",
+        "round_origin": "R19",
+        "geomorphic_zone": "EASTERN_PRESERVATION_EXTENSION",
+        "area_km2": 2454.85,
+        "cross_orbit_r": 0.9523,
+        "scene_mean_coh": 0.837,
+        "verified_buried_reaches": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              54.1,
+              18.45
+            ],
+            [
+              54.55,
+              18.45
+            ],
+            [
+              54.55,
+              18.9
+            ],
+            [
+              54.1,
+              18.9
+            ],
+            [
+              54.1,
+              18.45
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "SURVEY_TILE_FOOTPRINT",
+        "target_id": "A3N_Shisr_North",
+        "round_origin": "R19",
+        "geomorphic_zone": "NORTHERN_DUNE_BOUNDARY",
+        "area_km2": 2434.97,
+        "cross_orbit_r": 0.6488,
+        "scene_mean_coh": 0.435,
+        "verified_buried_reaches": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              53.65,
+              18.9
+            ],
+            [
+              54.1,
+              18.9
+            ],
+            [
+              54.1,
+              19.35
+            ],
+            [
+              53.65,
+              19.35
+            ],
+            [
+              53.65,
+              18.9
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "SURVEY_TILE_FOOTPRINT",
+        "target_id": "A3S_Shisr_South",
+        "round_origin": "R19",
+        "geomorphic_zone": "SOUTHERN_EXPOSED_PLATEAU_BOUNDARY",
+        "area_km2": 2447.1,
+        "cross_orbit_r": 0.8895,
+        "scene_mean_coh": 0.707,
+        "verified_buried_reaches": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              53.65,
+              18.0
+            ],
+            [
+              54.1,
+              18.0
+            ],
+            [
+              54.1,
+              18.45
+            ],
+            [
+              53.65,
+              18.45
+            ],
+            [
+              53.65,
+              18.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "SURVEY_TILE_FOOTPRINT",
+        "target_id": "A3W_Shisr_West",
+        "round_origin": "R19",
+        "geomorphic_zone": "WESTERN_MEGADUNE_BOUNDARY",
+        "area_km2": 2431.12,
+        "cross_orbit_r": 0.3491,
+        "scene_mean_coh": 0.314,
+        "verified_buried_reaches": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              53.2,
+              18.45
+            ],
+            [
+              53.65,
+              18.45
+            ],
+            [
+              53.65,
+              18.9
+            ],
+            [
+              53.2,
+              18.9
+            ],
+            [
+              53.2,
+              18.45
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

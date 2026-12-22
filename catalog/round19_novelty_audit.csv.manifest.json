@@ -1,0 +1,26 @@
+{
+  "artifact": "round19_novelty_audit.csv",
+  "n_independent_confirmation": 1,
+  "n_newly_mapped_nisar_extension": 9,
+  "n_reaches": 10,
+  "round": "19b",
+  "sha256": "bb9065823343ad2d08b55c440beb292c3a27e1df1c03f09fa9437a12923ea60f",
+  "software": {
+    "earthaccess": "not-installed",
+    "fsspec": "2026.9.0",
+    "geopandas": "not-installed",
+    "h5py": "3.16.0",
+    "matplotlib": "3.11.2",
+    "networkx": "3.7",
+    "numpy": "2.3.5",
+    "pyproj": "3.8.0",
+    "rasterio": "1.5.2",
+    "scikit-image": "0.26.0",
+    "scipy": "1.18.1",
+    "shapely": "2.2.0",
+    "subterra-sar": "not-installed"
+  },
+  "software_manifest_sha256": "9b296203b5dcdb4050358786bcdffd0e2539384c36d9769bbfe25e32da03cce3",
+  "task": "Literature Novelty & Prior-Map Cross-Check Audit \u2014 Reconciled Metrics & Verified Peer-Reviewed References",
+  "utc": "2026-12-21T15:39:14Z"
+}

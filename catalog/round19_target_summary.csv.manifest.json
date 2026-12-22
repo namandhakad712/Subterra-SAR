@@ -1,0 +1,8 @@
+{
+  "file": "catalog/round19_target_summary.csv",
+  "sha256": "d0d4f7f0712bfccc1f3edaff666d79240fd2bc9279bad18066cb9ee629615bb7",
+  "size_bytes": 7417,
+  "generated_utc": "2026-12-21T15:33:05Z",
+  "round": "Round-19b",
+  "note": "Round-19b: added exact GUNW valid fractions and S5 NESZ regression statistics"
+}
