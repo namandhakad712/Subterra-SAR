@@ -1,12 +1,12 @@
 # SUBTERRA-SAR AUDIT CERTIFICATE
 
-- Release: `v2.0.0` (`SubTerra-SAR-Bench`, superseding `v1.0.0` with Round 18 thin-sand discovery)
+- Release: `v3.0.0` (`SubTerra-SAR-Bench`; EarthArXiv DOI `10.31223/X5KV6K`, superseding `v2.0.0` and `v1.0.0` with Rounds 19–20b multi-mission cross-validation, Mode 0005 NASV NESZ unlock, 7-tile Oman watershed, and post-cyclone hydro-radar analysis)
 - Run ID: `subterra-73827f09`
 - Started (UTC): 2026-11-30T13:59:45Z
-- Finished (UTC): 2026-12-21T08:40:49Z
+- Finished (UTC): 2026-12-21T23:20:00Z
 - Software manifest SHA-256: `a82f9ca5233675b8519b205ebe4845ab771c46cb847911cdfbc3cf464e2aa7ca`
 - Random seed: 42
-- Tests: **326 passed / 326 collected** (plus 4 local-OSM skipped; 330 total collected) (`python -m pytest -v`, release v2.0.0 / round 18 thin-sand multi-orbit L-band discovery & Geofabrik OSM PBF audit; 4 local-OSM tests skipped when gitignored extract is absent)
+- Tests: **360 passed / 360 collected** (plus 4 local-OSM skipped; 364 total collected) (`python -m pytest -v`, release v3.0.0 / Rounds 18–20b thin-sand discovery, official HDF5 NESZ scaling, 7-tile Oman watershed, and cyclone hydro-radar audit; 4 local-OSM tests skipped when gitignored extract is absent)
 
 ## 1. Live-data ingestion telemetry (NASA CMR / ASF DAAC)
 
@@ -380,3 +380,15 @@ Round-10 limitations (recorded, not hidden):
 - **Formal Erratum on `v1.0.0` Lower Wadi Howar Control (`R18M2`):** Multi-sensor + Geofabrik Sudan OSM PBF audit proved legacy Round-9 features `C1220` (`73.10%` 150 m OSM overlap at `0.0 m`, Nile River), `C1430` (`69.40%`, `0.0 m`, farmland), `C1808` (`2.67%`, `141.0 m`, residential), and `C2325` (`11.36%`, `27.0 m`, farmland; `NDVI = 0.22–0.44`, `Coh = 0.127–0.238`) sit on the modern Nile floodplain. All 4 features are re-tagged `corroboration_tier = FALSIFIED_MODERN_NILE_FLOODPLAIN_ROUND18` in `catalog/verified_anomalies.geojson` while keeping archival Round-9 provenance intact.
 - **Production Code & Memory:** `src/subterra_sar/discovery/multiscale_lband.py`, `outputs/figures/round18_fig{1,2,3}_*.{png,svg}`, `outputs/chips/round18_thin_sand/` (34 PNGs), and 4-tier `state/memory/` updated (`generation = 5`, `R18M1`, `R18M2`).
 <!-- ROUND18:END -->
+
+<!-- ROUND19_20:BEGIN -->
+## 11. Release `v3.0.0` — Rounds 19–20b Multi-Mission Cross-Validation, Official HDF5 NESZ Discovery (`R20M1`), 7-Tile Oman Watershed, and Post-Cyclone Hydro-Radar Transient (`R20M2`)
+
+- **Preprint DOI:** [`https://doi.org/10.31223/X5KV6K`](https://doi.org/10.31223/X5KV6K) (EarthArXiv Version 2 / SubTerra-SAR `v3.0.0`, sole author Naman Dhakad, ORCID `0009-0006-8490-6169`).
+- **Cumulative Thin-Sand Inventory (Rounds 18–20b):** **19** unique hyper-arid windows (**46,278.52 km²** total; **41,361.96 km²** bare sand) yielding **22 strictly optically invisible buried paleochannels totaling 73.814 km** (`Sahara: 6 reaches = 24.935 km` [`S2-C863` `3.264 km` + `5` Northern Selima `S5` Mode 0005 NASV reaches `21.671 km`] + `Oman Dhofar–Nejd 7-tile watershed [17,133.54 km²]: 16 reaches = 48.879 km` [`8 A3` = `25.370 km`, `2 A3E` = `7.074 km`, `6 A3NE` = `16.435 km`]).
+- **Binding Gate & Visual Audit Compliance:** **79/79** thin-sand six-panel Gate 4 chips reviewed across Rounds 18 (`33`), 19 (`8`), and 20 (`38`) with **0 abstentions**; **0.00%** Geofabrik OSM PBF overlap (`150 m` & `100 m`) on `22/22` reaches; `depth_estimate_m = null` (`R17M2`) on `22/22` reaches; uniform bit-exact triplicate `N = 10,000` Monte Carlo (`seeds 42, 123, 999`, `p < 0.001` on 3/3 seeds) verifying `A3E-C2243` and `A3NE-C241`.
+- **11-Year Multi-Mission Cross-Validation (`22/22`):** 2015–2021 JAXA ALOS-2 PALSAR-2 F02DAR vs. 2026 NASA NISAR corridor correlations `r_all = 0.9324–0.9808` (median `0.9610`) and zero-clamp-excluded `r_nz = 0.9401–0.9821` (median `0.9646`), with `r_nz > r_all` on `22/22` (100%). Conservative novelty audit distinguishes **16** newly mapped Oman Dhofar–Nejd extensions from **6** independent confirmations of known Eastern Saharan Selima drainage systems (`0.0%` 300 m GLO-30 D8 stream overlap on `9/9` R18/R19 and `6/7` R20 Oman reaches).
+- **Official HDF5 NESZ Discovery (`R20M1`):** Over Northern Selima (`S5`), 20 MHz `Mode 2005 DHDH` (`NESZ = -21.858 dB`, `SNR = +1.05 dB`, Deming slope `0.335`, `0.03%` dark-tail recovery, `0` verified) clips dark sand-filled paleochannels (`-30.30 dB` PALSAR-2), whereas 5 MHz `Mode 0005 NASV` (`NESZ = -30.559 / -33.732 dB`, `SNR = +3.91 / +6.22 dB`, Deming slope `0.715–0.877`, Joint `0.769`, `r = 0.9437`, `52.56%` dark-tail recovery) unlocks **5 buried reaches (`21.671 km`)** including the `12.880 km` `C410+C369` trunk (`452.5 m` gap). Cross-basin `Kufrah (K1)` replicates radiometric fidelity (`Deming 0.811`, `r = 0.9242`, `81.52%`) with an honest `0/13` false positives over rugged exposed bedrock.
+- **Post-Cyclone Sand-Mantle Attenuation Transient (`R20M2`):** Eight-epoch tracking (`2015–2026`, `136` reach-epochs: `120 VALID`, `16` Oman 2016 `JAXA_MOSAIC_GAP`) shows Oman interfluves attenuated by `-2.79 to -3.84 dB` HH and `-2.86 to -3.72 dB` HV across `2019–2021` after Cyclones Mekunu/Luban (`114.4 mm` preceding `2019-02-27`) and Hikaa/Kyarr (with `2020-01-15` explicitly preceding May 2020 Cyclone ARB01, `242.5 mm` preceding `2021-01-13`) while channel cores drifted `<= 0.59 dB`, local incidence angle (`linci`) drifted `0.0°` on every reach, and hyper-arid Selima (`S2-C863`) stayed invariant (`< 0.36 dB`) ahead of 2026 NISAR dry recovery (`-16.56 dB`).
+- **Offline Verification Suite & Visual Archive:** **360 passed / 360 collected** (plus `4` local-OSM skipped; `0` failed; `outputs/pytest_report.txt`), **164** WebP-optimized proofs (`site/gallery.html`), and SHA-256 inventory in `release/v3.0.0/dataset_meta.yaml`.
+<!-- ROUND19_20:END -->

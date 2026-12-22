@@ -6,7 +6,7 @@
     "No VLM API key configured \u2014 Gate 4 ran its deterministic surrogate (swath-seam + agricultural-grid spectral tests) and logged the substitution on every record",
     "ISRO Bhoonidhi S-band access not configured \u2014 Sentinel-1 C-band fallback path is implemented but untested against live STAC"
   ],
-  "finished_utc": "2026-12-21T08:40:49Z",
+  "finished_utc": "2026-12-21T23:20:00Z",
   "invariants": {
     "ADVERSARIAL_FALSIFICATION": "PASS \u2014 every candidate passed through Gates 1-4 with a per-candidate rejection audit (JSONL) before truth tests",
     "DETERMINISTIC_REPRODUCIBILITY": "PASS \u2014 sidecar manifests (UTC, seeds, SHA-256, EPSG, software hash) written for every artifact",
@@ -5726,7 +5726,7 @@
     "tests_passed": 310,
     "tests_skipped_local_osm": 4
   },
-  "release_version": "2.0.0",
+  "release_version": "3.0.0",
   "release_v1_0_0": {
     "tag": "v1.0.0",
     "benchmark_name": "SubTerra-SAR-Bench",
@@ -5816,5 +5816,58 @@
       "code": "MIT",
       "dataset": "CC-BY-4.0"
     }
+  },
+  "eartharxiv_doi": "10.31223/X5KV6K",
+  "release_v3_0_0": {
+    "tag": "v3.0.0",
+    "date_utc": "2026-12-21T23:20:00Z",
+    "eartharxiv_doi": "10.31223/X5KV6K",
+    "eartharxiv_url": "https://doi.org/10.31223/X5KV6K",
+    "author": "Naman Dhakad",
+    "orcid": "https://orcid.org/0009-0006-8490-6169",
+    "tests_passed": 360,
+    "tests_skipped_local_osm": 4,
+    "unique_thin_sand_windows_r18_r20": 19,
+    "total_area_km2_r18_r20": 46278.52,
+    "bare_sand_km2_r18_r20": 41361.96,
+    "verified_buried_count": 22,
+    "verified_buried_length_km": 73.814,
+    "sahara_verified_count": 6,
+    "sahara_verified_length_km": 24.935,
+    "oman_verified_count": 16,
+    "oman_verified_length_km": 48.879,
+    "oman_7tile_area_km2": 17133.54,
+    "cross_sensor_11yr_confirmed": 22,
+    "gate4_chips_reviewed_r18_r20": 79,
+    "gate4_abstentions": 0,
+    "gallery_proofs_total": 164,
+    "new_failure_rules": [
+      "R20M1",
+      "R20M2"
+    ],
+    "evolution_generation": 6
+  },
+  "round19_watershed_crosssensor": {
+    "windows_scanned": 7,
+    "gate4_chips_reviewed": 8,
+    "new_verified_count": 1,
+    "new_verified_length_km": 3.264,
+    "cross_sensor_confirmed": "10/10"
+  },
+  "round20_breakthroughs": {
+    "windows_scanned": 5,
+    "gate4_chips_reviewed": 38,
+    "new_verified_count": 12,
+    "new_verified_length_km": 41.916,
+    "s5_nasv_verified_count": 5,
+    "s5_nasv_verified_length_km": 21.671,
+    "k1_kufrah_verified_count": 0,
+    "a3e_c2243_mc10k_verified": true,
+    "a3ne_verified_count": 6,
+    "a3ne_verified_length_km": 16.435,
+    "a3ee_verified_count": 0,
+    "cyclone_timeseries_rows": 136,
+    "cyclone_valid_rows": 120,
+    "cyclone_gap_rows": 16
   }
 }

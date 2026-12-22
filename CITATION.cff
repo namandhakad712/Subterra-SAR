@@ -1,12 +1,17 @@
 cff-version: 1.2.0
-title: "SubTerra-SAR (SubTerra-SAR-Bench): Pure-Physics Multi-Orbit L-Band & Dual-Frequency NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark"
-message: "If you use SubTerra-SAR code, verified paleochannel catalogs, audit ledgers, visual proof chips, or the SubTerra-SAR-Bench dataset in your research, please cite both the software/benchmark release and technical preprint below."
+title: "SubTerra-SAR (SubTerra-SAR-Bench): Pure-Physics Multi-Mission L-Band & Dual-Frequency NISAR Subsurface Paleochannel Discovery, Official NESZ Scaling, Post-Cyclone Hydro-Radar Dynamics, and Adversarial Falsification"
+message: "If you use SubTerra-SAR code, verified paleochannel catalogs, audit ledgers, visual proof chips, or the SubTerra-SAR-Bench dataset in your research, please cite both the software/benchmark release and the EarthArXiv preprint below."
 type: software
-version: "2.0.0"
+version: "3.0.0"
 date-released: "2026-12-21"
+doi: "10.31223/X5KV6K"
 license: MIT
 repository-code: "https://github.com/namandhakad712/Subterra-SAR"
 url: "https://namandhakad712.github.io/Subterra-SAR/"
+identifiers:
+  - type: doi
+    value: "10.31223/X5KV6K"
+    description: "EarthArXiv Preprint (Version 2 / SubTerra-SAR v3.0.0)"
 authors:
   - family-names: Dhakad
     given-names: Naman
@@ -15,22 +20,24 @@ authors:
     orcid: "https://orcid.org/0009-0006-8490-6169"
 keywords:
   - NISAR
+  - ALOS-2 PALSAR-2
   - Synthetic Aperture Radar
   - L-band SAR
   - S-band SAR
+  - Mode 0005 NASV
+  - Noise Equivalent Sigma Zero
   - Interferometric Coherence
   - Quad-Pol SAR
-  - Cloude-Pottier Decomposition
   - Desert Paleohydrology
   - Selima Sand Sheet
   - Rub al Khali
-  - Shisr Dhofar
+  - Oman Dhofar Nejd
   - Thar Desert
   - Adversarial Falsification
   - Earth Science Benchmark
 preferred-citation:
   type: article
-  title: "SubTerra-SAR: Pure-Physics Multi-Scale Cross-Orbit L-Band and Dual-Frequency (L/S-Band) NISAR Subsurface Paleochannel Discovery, Five-Gate Adversarial Falsification, and Modality-Firewall Auditing"
+  title: "SubTerra-SAR: Pure-Physics Multi-Mission L-Band and Dual-Frequency (L/S-Band) NISAR Subsurface Paleochannel Discovery, Official NESZ Scaling, Post-Cyclone Hydro-Radar Dynamics, and Five-Gate Adversarial Falsification"
   authors:
     - family-names: Dhakad
       given-names: Naman
@@ -38,5 +45,6 @@ preferred-citation:
       email: "thisisnaman@duck.com"
       orcid: "https://orcid.org/0009-0006-8490-6169"
   year: 2026
-  journal: "EarthArXiv (Non-Peer-Reviewed Preprint; SubTerra-SAR v2.0.0)"
-  url: "https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf"
+  doi: "10.31223/X5KV6K"
+  journal: "EarthArXiv (Non-Peer-Reviewed Preprint, Version 2; SubTerra-SAR v3.0.0)"
+  url: "https://doi.org/10.31223/X5KV6K"

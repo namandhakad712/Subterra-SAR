@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUPERSEDED_IN_V2 = {
     "paper/main.pdf",
     "paper/main.tex",
+    "paper/references.bib",
     "catalog/verified_anomalies.geojson",
     "catalog/AUDIT_CERTIFICATE.md",
     "catalog/AGENT_MEMORY.md",
@@ -34,7 +35,7 @@ def test_v1_release_directory_and_files_present():
     assert cff_path.exists() and cff_path.stat().st_size > 400
     cff = yaml.safe_load(cff_path.read_text(encoding="utf-8"))
     assert cff["cff-version"] == "1.2.0"
-    assert cff["version"] in {"1.0.0", "2.0.0"}
+    assert cff["version"] in {"1.0.0", "2.0.0", "3.0.0"}
     assert "Subterra-SAR" in cff["repository-code"]
     r16_chips = sorted((ROOT / "outputs" / "chips" / "round16_r01_r18").glob("R*_gate4_6panel.png"))
     assert len(r16_chips) == 18, f"Expected 18 Round 16 Gate 4 chips, got {len(r16_chips)}"
@@ -171,7 +172,7 @@ def test_v1_site_html_zero_stale_banners_and_key_links():
 def test_v1_agent_memory_reconciled_to_round17_v1():
     am = (ROOT / "catalog" / "AGENT_MEMORY.md").read_text(encoding="utf-8")
     head = am[:4500]
-    assert "v1.0.0" in head or "v2.0.0" in head
+    assert "v1.0.0" in head or "v2.0.0" in head or "v3.0.0" in head
     m = re.search(r"(\d+) passed", head)
     assert m is not None and int(m.group(1)) >= 310
     assert "5 LIVE VERIFIED CATALOG" not in head
@@ -180,7 +181,7 @@ def test_v1_agent_memory_reconciled_to_round17_v1():
 
 def test_v1_run_manifest_v1_release_block():
     rm = json.loads((ROOT / "state" / "run_manifest.json").read_text(encoding="utf-8"))
-    assert rm["release_version"] in {"1.0.0", "2.0.0"}
+    assert rm["release_version"] in {"1.0.0", "2.0.0", "3.0.0"}
     rel = rm["release_v1_0_0"]
     assert rel["tag"] == "v1.0.0"
     assert rel["tests_passed"] == 310

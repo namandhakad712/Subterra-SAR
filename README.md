@@ -1,76 +1,76 @@
-# SubTerra-SAR (`v2.0.0` · `SubTerra-SAR-Bench`)
+# SubTerra-SAR (`v3.0.0` · `SubTerra-SAR-Bench`)
 
-[![Release](https://img.shields.io/badge/release-v2.0.0-0f766e.svg)](release/v2.0.0/RELEASE_NOTES_v2.0.0.md)
-[![Live Monograph & Gallery](https://img.shields.io/badge/GitHub%20Pages-Monograph%20%26%20112--Proof%20Gallery-b45309.svg)](https://namandhakad712.github.io/Subterra-SAR/)
-[![Pytest Suite](https://img.shields.io/badge/pytest-326%20passed%20%7C%204%20skipped-16a34a.svg)](outputs/pytest_report.txt)
-[![Round 18 Verified Buried](https://img.shields.io/badge/Round%2018%20buried-9%20reaches%20(28.634%20km%2C%200%25%20OSM)-0f766e.svg)](catalog/round18_verified_paleochannels.geojson)
-[![Visual Proof Archive](https://img.shields.io/badge/visual%20proofs-112%20PNG%20plates%20%26%20chips-7c3aed.svg)](https://namandhakad712.github.io/Subterra-SAR/gallery.html)
+[![EarthArXiv DOI](https://img.shields.io/badge/EarthArXiv-10.31223%2FX5KV6K-1d4ed8.svg)](https://doi.org/10.31223/X5KV6K)
+[![Release](https://img.shields.io/badge/release-v3.0.0-0f766e.svg)](release/v3.0.0/RELEASE_NOTES_v3.0.0.md)
+[![Live Monograph & Gallery](https://img.shields.io/badge/GitHub%20Pages-Monograph%20%26%20164--Proof%20Gallery-b45309.svg)](https://namandhakad712.github.io/Subterra-SAR/)
+[![Pytest Suite](https://img.shields.io/badge/pytest-360%20passed%20%7C%204%20skipped-16a34a.svg)](outputs/pytest_report.txt)
+[![Verified Buried Paleochannels](https://img.shields.io/badge/verified%20buried-22%20reaches%20(73.814%20km%2C%200%25%20OSM)-0f766e.svg)](catalog/round20_oman_nejd_watershed.geojson)
+[![Visual Proof Archive](https://img.shields.io/badge/visual%20proofs-164%20PNG%20plates%20%26%20chips-7c3aed.svg)](https://namandhakad712.github.io/Subterra-SAR/gallery.html)
 [![Code License](https://img.shields.io/badge/code-MIT-475569.svg)](LICENSE)
-[![Dataset License](https://img.shields.io/badge/dataset-CC--BY--4.0-475569.svg)](release/v2.0.0/DATASET_CARD.md)
+[![Dataset License](https://img.shields.io/badge/dataset-CC--BY--4.0-475569.svg)](release/v3.0.0/DATASET_CARD.md)
 
-**Pure-physics multi-orbit L-band (`24 cm`) and dual-frequency (`L/S-band` + quad-pol `QPDH`) NISAR subsurface paleochannel discovery, five-gate adversarial physical falsification, modality-firewall auditing, and cryptographically provenanced Earth-science benchmarking.**
+**Pure-physics multi-mission L-band (`24 cm` NISAR + `22.9 cm` ALOS-2 PALSAR-2) and dual-frequency (`L/S-band` + quad-pol `QPDH`) subsurface paleochannel discovery, official HDF5 NESZ scaling, post-cyclone hydro-radar dynamics, five-gate adversarial physical falsification, and cryptographically provenanced Earth-science benchmarking.**
 
-> **Release `v2.0.0` Scientific Verdict (2026-12-21 · Round 18 Thin-Sand Discovery + Full Falsification Lineage):**
-> Across **9 hyper-arid thin-sand windows totaling 22,028.32 km²** (**21,065.93 km²** bare sand = **95.63%**, `NDVI_max_3yr <= 0.145`; **17,628.53 km²** valid dual-orbit multiscale domain) in the **Eastern Sahara** and **Rub' al Khali margins**, live authenticated NASA NISAR L-band streaming (**36 `NISAR_L2_GCOV_V1`** + **18 `NISAR_L2_GUNW_V1`** granules) coupled with a strictly **zero-ML, zero-DEM-input (`R15M3`)** multi-scale cross-orbit detector (`src/subterra_sar/discovery/multiscale_lband.py`) verified **9 authentic, optically invisible buried paleochannels (`28.634 km` total length)**: **1** cutting orthogonally beneath wind-blown sand streaks in the **Central Selima Sand Sheet** (`S2-C863`, `3.264 km`) and **8** mapping a dendritic sand-filled paleodrainage network beneath the dead-flat **Shisr–Dhofar Nejd Apron, Oman** (`A3`, `25.370 km`). All **9/9** clear programmatic Geofabrik OSM PBF Gate 1 with **`0.00%` overlap** at both `150 m` and `100 m`, **100%** 6-panel Gate 4 visual inspection (`33/33` chips, zero abstentions), `Prom_1km = 2.63–4.51 dB`, `Temp = 1.00`, `MC p = 0.000999`, and **0/0** active-dune false positives (`A1`, `A4`). Simultaneously, Round 18 issued a transparent formal erratum (**`R18M2`**) falsifying the legacy Round-9 lower Wadi Howar control (`C1220/C1430/C1808/C2325`) as modern Nile River/floodplain false positives (`73.10%/69.40%` 150 m OSM overlap, `NDVI = 0.22–0.44`, `Coh = 0.127–0.238`). All earlier `v1.0.0` benchmark baselines—**0/18** Thar `R01`–`R18` S-band ML survivors, **0/9** live `R01`–`R09` `L − S` in-band (`QPDH α = 74.79°–81.36°`), and **349.20 km²** Western Thar `WT1`–`WT3` honest zero (`219` online Bhoonidhi S-band vs. `0` Sahara/Arabia)—remain archived and verified.
+> **Release `v3.0.0` Scientific Verdict (2026-12-21 · EarthArXiv DOI [`10.31223/X5KV6K`](https://doi.org/10.31223/X5KV6K) · Rounds 18–20b):**
+> Across **19 unique hyper-arid thin-sand and active-dune windows totaling 46,278.52 km²** (**41,361.96 km²** bare sand) in the **Eastern Sahara**, **Libya**, and **southern Rub' al Khali**, a strictly **zero-ML, zero-DEM-input (`R15M3`)** multi-scale cross-orbit L-band NISAR pipeline verifies **22 strictly optically invisible buried paleochannels totaling 73.814 km**: **6** in the **Eastern Sahara Selima Sand Sheet (`24.935 km`)** (`S2-C863` `3.264 km` from `v2.0.0`/Round 18 + **5** Northern Selima `S5` reaches `21.671 km` unlocked by `5 MHz Mode 0005 NASV`) and **16** across the contiguous **7-tile, 17,133.54 km² Oman Dhofar–Nejd watershed (`48.879 km`)** (`8 A3` reaches `25.370 km` from `v2.0.0`/Round 18 [`28.634 km` with `S2`], `2 A3E` reaches `7.074 km`, and `6 A3NE` reaches `16.435 km`). Every reach clears Geofabrik OSM PBF Gate 1 with **`0.00%` overlap** (`150 m` & `100 m`), `depth_estimate_m: null` (`R17M2`), **100%** 6-panel Gate 4 visual inspection (**79/79** thin-sand chips across Rounds 18–20, zero abstentions), and **11-year multi-mission confirmation** against 2015–2021 JAXA ALOS-2 PALSAR-2 (`r = 0.9324–0.9808`, median `0.9610`; zero-clamp-excluded `r_nz > r_all` on **22/22**; **16** newly mapped Oman extensions vs. **6** Selima confirmations). Official NISAR HDF5 `noiseEquivalentBackscatter` extraction proves `20 MHz Mode 2005 DHDH` (`NESZ = −21.858 dB`, `SNR = +1.05 dB`, `0` verified) clips dark radar rivers whereas `5 MHz Mode 0005 NASV` (`NESZ = −30.559 / −33.732 dB`, `SNR = +3.91 / +6.22 dB`) restores radiometric linearity (`r = 0.9437`) and unlocks `21.671 km` at `S5` while `Kufrah (K1)` yields an honest `0/13` (**`R20M1`**). Eight-epoch `2015–2026` hydro-radar tracking resolves post-2018 contrast collapse via `−2.79 to −3.84 dB` HH / `−2.86 to −3.72 dB` HV post-cyclone interfluve attenuation while channel cores drift `<= 0.59 dB`, local incidence (`linci`) drifts `0.0°`, and Selima stays invariant (`< 0.36 dB`) ahead of 2026 dry recovery (**`R20M2`**). All earlier **`v1.0.0`** and **`v2.0.0`** baselines—the formal **`R18M2`** lower Wadi Howar Nile-floodplain erratum, **0/18** Thar `R01`–`R18` S-band ML survivors, **0/9** live `R01`–`R09` `L − S` in-band (`QPDH α = 74.79°–81.36°`), and **349.20 km²** Western Thar `WT1`–`WT3` honest zero (`219` online Bhoonidhi S-band vs. `0` Sahara/Arabia)—remain archived and verified.
 
 ### Navigation & Key Deliverables
-- **Interactive Monograph Portal:** [GitHub Pages Monograph (`site/index.html`)](https://namandhakad712.github.io/Subterra-SAR/)
-- **112-Proof Optimized Visual Gallery (WebP + 4× Zoom Lightbox):** [Visual Proof Gallery (`site/gallery.html`)](https://namandhakad712.github.io/Subterra-SAR/gallery.html)
-- **Round 18 Verified Buried Paleochannel Catalog & Verdict:** [`catalog/round18_verified_paleochannels.geojson`](catalog/round18_verified_paleochannels.geojson) · [`docs/ROUND18_SCIENTIFIC_VERDICT.md`](docs/ROUND18_SCIENTIFIC_VERDICT.md)
-- **Publication-Ready Preprint:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex) · [`paper/references.bib`](paper/references.bib)
-- **Cryptographic Provenance & Benchmark Cards:** [`catalog/AUDIT_CERTIFICATE.md`](catalog/AUDIT_CERTIFICATE.md) · [`release/v2.0.0/DATASET_CARD.md`](release/v2.0.0/DATASET_CARD.md) · [`release/v2.0.0/dataset_meta.yaml`](release/v2.0.0/dataset_meta.yaml) (plus archival [`release/v1.0.0/`](release/v1.0.0/DATASET_CARD.md))
-- **Citation & Session Lineage:** [`CITATION.cff`](CITATION.cff) · [`catalog/AGENT_MEMORY.md`](catalog/AGENT_MEMORY.md)
+- **EarthArXiv Preprint (Version 2 · `v3.0.0`):** [DOI `10.31223/X5KV6K`](https://doi.org/10.31223/X5KV6K) · [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex) · [`paper/references.bib`](paper/references.bib)
+- **Interactive Monograph Portal (11-Tab Evidence Explorer):** [GitHub Pages Monograph (`site/index.html`)](https://namandhakad712.github.io/Subterra-SAR/)
+- **164-Proof Optimized Visual Gallery (WebP + 4× Zoom Lightbox):** [Visual Proof Gallery (`site/gallery.html`)](https://namandhakad712.github.io/Subterra-SAR/gallery.html)
+- **Verified Buried Paleochannel Catalogs & Verdicts:** [`catalog/round20_oman_nejd_watershed.geojson`](catalog/round20_oman_nejd_watershed.geojson) · [`catalog/round20_selima_s5_nasv_verified.geojson`](catalog/round20_selima_s5_nasv_verified.geojson) · [`catalog/round18_verified_paleochannels.geojson`](catalog/round18_verified_paleochannels.geojson) · [`docs/ROUND20_SCIENTIFIC_VERDICT.md`](docs/ROUND20_SCIENTIFIC_VERDICT.md) · [`docs/ROUND19_SCIENTIFIC_VERDICT.md`](docs/ROUND19_SCIENTIFIC_VERDICT.md) · [`docs/ROUND18_SCIENTIFIC_VERDICT.md`](docs/ROUND18_SCIENTIFIC_VERDICT.md)
+- **Cryptographic Provenance & Release Archives:** [`catalog/AUDIT_CERTIFICATE.md`](catalog/AUDIT_CERTIFICATE.md) · [`release/v3.0.0/DATASET_CARD.md`](release/v3.0.0/DATASET_CARD.md) · [`release/v3.0.0/dataset_meta.yaml`](release/v3.0.0/dataset_meta.yaml) · archival [`release/v2.0.0/`](release/v2.0.0/DATASET_CARD.md) & [`release/v1.0.0/`](release/v1.0.0/DATASET_CARD.md)
+- **Citation & Session Memory:** [`CITATION.cff`](CITATION.cff) · [`catalog/AGENT_MEMORY.md`](catalog/AGENT_MEMORY.md)
 
 ---
 
-## 1. Quantitative Empirical Summary (`v2.0.0` + Archival `v1.0.0`)
+## 1. Quantitative Empirical Summary (`v3.0.0` + Archival `v2.0.0` & `v1.0.0`)
 
 | Benchmark / Audit Partition | Study Region & Scope | Ground-Truth Quantitative Metrics | Epistemic Verdict |
 | :--- | :--- | :--- | :--- |
-| **Round 18 Verified Buried Paleochannels** (`catalog/round18_verified_paleochannels.geojson`) | 9 Eastern Sahara & Rub' al Khali windows (`22,028.32 km²`; `21,065.93 km²` bare sand = `95.63%`) | **9** optically invisible dark buried reaches (**`28.634 km`**): `1` Selima (`3.264 km`) + `8` Shisr–Dhofar (`25.370 km`); `Δσ = −5.06 to −3.43 dB`, `Prom_1km = 2.63–4.51 dB`, `Coh = 0.447–0.598`, `OSM 150m/100m = 0.00%`, `MC p = 0.000999` | **VERIFIED (`9/9`, `depth = null`)** |
-| **Round 18 Active-Dune Negative Controls** (`A1`, `A4`) | Wadi Dawasir–Mundafan & Sabkhat Matti (`4,793.78 km²`) | `Coh_12d = 0.102–0.158`, cross-orbit `r = −0.0592 to +0.1155`, `0` candidates extracted | **PASS (`0/0` FP)** |
-| **Archival Round-9 Wadi Howar Erratum (`R18M2`)** (`catalog/verified_anomalies.geojson`) | Lower Wadi Howar (`C1220`, `C1430`, `C1808`, `C2325`) | Geofabrik OSM PBF 150 m overlap **`73.10%`** (`0.0 m` Nile River), **`69.40%`** (`0.0 m` farmland), `2.67%`, `11.36%`; `NDVI = 0.22–0.44`, `Coh = 0.127–0.238` | **FALSIFIED ERRATUM (`R18M2`)** |
-| **Great Rann of Kutch Margin** (`kutch_northern_margin`) | Allah Bund northern flank (`C049`, `C596`) | `2.502 km` / `2.702 km`; live same-date `|L − S| = 1.054 / 1.028 dB` (`3.6–4.8%` in band) | **L-Only Surface Geomorphic (`depth = null`)** |
-| **Multi-Archive Dual-Band Census (`R17M2`)** | Western Thar, Rub' al Khali, Sahara | Western Thar: **26 L (`6 QPDH`) / 219 S**; Rub' al Khali: **183 L / 0 S**; Sahara Wadi Howar: **66 L / 0 S**; Sahara/Arabia CMR `QPDH` = **0**, Kufrah = `145/145 NASV` | Simultaneous `L − S` India/Thar only |
-| **Thar `R01`–`R18` Five-Gate Audit (Rounds 14–17)** | 5 Thar corridors (`23.42 km` local / `23.55 km` cloud) | Funnel: `18 → 12 OSM → 10 GLO-30 → 4 1km-GST → 0 S2-3yr-NDVI → 0 Gate-4`; live `R01`–`R09`: **0/9** in `[3.5, 9.5] dB`, `QPDH α = 74.79°–81.36°` (`R06/R07/R09`) | **0 / 18 Falsified** |
-| **Western Thar Pure-Physics Dual-Band Scan (`WT1`–`WT3`)** | `1,728 km²` total (`349.20 km²` unmasked dry sand `NDVI_max_3yr <= 0.14`) | Zero ML, zero DEM input (`R15M3`); **0** narrow-scale, **0/18** broad-scale, **0/8** Gate 4 visual; max `|Δσ_sub| >= 3.5 dB` span **0.12–0.45 km** | **Honest Zero** (10–30 m active dunes) |
+| **v3.0.0 Verified Buried Inventory (R18–R20b)** | 19 Sahara & Arabia windows (`46,278.52 km²`; `41,361.96 km²` bare sand) | **22** optically invisible dark buried reaches (**`73.814 km`**): `6` Sahara (`24.935 km`) + `16` Oman Nejd (`48.879 km`); `11-yr ALOS-2/NISAR r = 0.9324–0.9808` (`r_nz > r_all` on `22/22`); `OSM 150m/100m = 0.00%`; `79/79` Gate 4 chips | **VERIFIED (`22/22`, `depth = null`)** |
+| **Mode 0005 NASV vs. 2005 NESZ (`R20M1`)** | Northern Selima (`S5`) & Kufrah (`K1`) | Official HDF5 NESZ `−21.858 dB` (`Mode 2005`, `0` ver.) vs. `−30.559 / −33.732 dB` (`Mode 0005 NASV`, `SNR +3.91/+6.22 dB`, `r = 0.9437`, unlocks `5` reaches = `21.671 km`); `K1` replicates (`r = 0.9242`) with `0/13` FP | **BREAKTHROUGH (`R20M1`)** |
+| **7-Tile Oman Dhofar–Nejd Watershed** | `A3W, A3N, A3, A3S, A3E, A3NE, A3EE` (`17,133.54 km²`) | `16` verified reaches (`48.879 km`: `8 A3`, `2 A3E`, `6 A3NE`); `0` verified in `A3W/A3N` (mobile dunes `Coh 0.31–0.44`), `A3S` (karst), and `A3EE` (exposed bedrock); `0.0%` 300 m GLO-30 D8 overlap on `9/9` R18/19 & `6/7` R20 reaches | **16 NEWLY MAPPED EXTENSIONS** |
+| **Post-Cyclone Hydro-Radar Transient (`R20M2`)** | `16` Oman reaches vs. Selima `S2-C863` (`2015–2026`, `136` reach-epochs) | `120 VALID`, `16` Oman 2016 `JAXA_MOSAIC_GAP`; Oman interfluve drop `−2.79 to −3.84 dB` HH & `−2.86 to −3.72 dB` HV (`2019–2021`), core `<= 0.59 dB`, `linci` drift `0.0°`, Selima `< 0.36 dB`; `2020-01-15` pre-ARB01 | **MECHANISM PROVEN (`R20M2`)** |
+| **Round 18 Baseline (`v2.0.0`) & Active-Dune Controls** | 9 windows (`22,028.32 km²`; `21,065.93 km²` bare sand = `95.63%`) | **9** buried reaches (`28.634 km`: `1` Selima + `8` Shisr–Dhofar); `A1/A4` active dunes `Coh 0.10–0.16`, `0/0` FP | **VERIFIED (`9/9`) & PASS (`0/0` FP)** |
+| **Archival Round-9 Wadi Howar Erratum (`R18M2`)** | Lower Wadi Howar (`C1220`, `C1430`, `C1808`, `C2325`) | Geofabrik OSM PBF 150 m overlap `73.10%` (`0.0 m` Nile), `69.40%` (`0.0 m` farmland), `2.67%`, `11.36%`; `NDVI 0.22–0.44`, `Coh 0.127–0.238` | **FALSIFIED ERRATUM (`R18M2`)** |
+| **Round 16 Thar `R01`–`R18` & Round 17 Western Thar `WT1`–`WT3` (`v1.0.0`)** | `5` Thar corridors (`23.42 km`) + `1,728 km²` (`349.20 km²` dry sand) | `0/18` five-gate survivors, `0/9` live `L − S` (`QPDH α = 74.8°–81.4°`), `0/8` `WT1` Gate 4 (`0.12–0.45 km` max span); `219` Bhoonidhi S-band vs. `0` Sahara/Arabia (`R17M2`); Kutch `C049/C596` L-only surface | **0/18 Falsified & Honest Zero** |
 
-![Round 18 Verified Thin-Sand Paleochannel Showcase](outputs/figures/round18_fig2_verified_paleochannel_showcase.png)
+![Official NISAR HDF5 NESZ Unlock: 5 MHz Mode 0005 NASV vs 20 MHz Mode 2005 DHDH](outputs/figures/round20_fig1_nasv_vs_2005_nesz_unlock.png)
 
-![Round 18 Three-Axis Desert Falsification Phase Diagram](outputs/figures/round18_fig3_falsification_phase_diagram.png)
+![7-Tile Oman Dhofar-Nejd Buried Watershed Mosaic (17,133.54 km2, 16 Reaches)](outputs/figures/round20_fig2_oman_east_extension_mosaic.png)
+
+![Multi-Epoch Post-Cyclone Sand-Mantle Attenuation Transient (2015-2026)](outputs/figures/round20_fig3_cyclone_mekunu_hydro_radar_transient.png)
 
 ---
 
-## 2. Electromagnetic Formulation & Institutional Failure-Memory Guardrails
+## 2. Electromagnetic Formulation & Institutional Failure-Memory Guardrails (Generation 6)
 
-SubTerra-SAR enforces six binding methodological invariants extracted from empirical failure audits across Rounds 10–18 (`state/memory/3_failure_registry.yaml`, `generation = 5`):
+SubTerra-SAR enforces nine binding methodological invariants extracted from empirical failure audits across Rounds 10–20 (`state/memory/3_failure_registry.yaml`, `generation = 6`):
 
 | Physical Law / Guardrail | Mathematical Formulation & Thresholds | Scientific Rationale |
 | :--- | :--- | :--- |
-| **Dry-Sand Dielectric Skin Depth** (`ε' = 2.55, ε'' = 0.012`) | $\delta_p = \lambda_0 / (2\pi \varepsilon'')$: **L-band (24 cm)** $\delta_p = 3.18\text{ m}$ (two-way imaging $\approx 0.8\text{--}1.6\text{ m}$); **S-band (9.4 cm)** $\delta_p = 1.24\text{ m}$ ($\approx 0.3\text{--}0.6\text{ m}$) | Explains why thin-sand (`< 2 m`) Selima & Shisr–Dhofar aprons yield authentic buried channels while 10–30 m Western Thar mega-draa return an honest zero. |
-| **Multi-Scale Cross-Orbit L-Band + `1,500 m` Erosion (`R18M1`)** | `80 m` multi-looked `DESC + ASC` L-HH, `10 km` NaN-safe nearest-valid background median, `1,500 m` dual-orbit footprint erosion, `|Δσ| <= 9.5 dB`, `L_HH <= −8.0 dB` | Eliminates single-orbit swath-edge median-filter bleed (`7/7` `PC0` ASC halos) and resolves `0.3–3.0 km`-wide buried desert radar rivers flattened by narrow `2.5 km` windows. |
-| **Three-Axis Phase Separation + Geofabrik OSM PBF (`R11M4`)** | Dark cross-orbit contrast (`−5.06 to −3.43 dB`) + intermediate 12-day `GUNW` coherence (`0.447–0.598`) + dead-flat GLO-30 (`slope <= 0.58°`, `TPI >= −1.39 m`) + `0.00%` OSM PBF overlap | Isolates all `9/9` buried paleochannels cleanly from active mobile dunes (`Coh 0.10–0.16`), exposed rock/infrastructure (`+3.8..+6.3 dB`), and incised visible wadis (`TPI −4.87..−3.01 m`). |
-| **Modality Firewall (`R15M3`)** | $\text{Inputs}(\text{detector}) \cap \{\text{DEM}, \text{slope}, \text{TPI}\} = \emptyset$ | Prevents circular evaluation leakage into Gate 2 Copernicus GLO-30 scoring (retired Gen-2 run `7260013705553772545` at 857 candidates). |
-| **Multi-Season Optical Pre-Masking (`R16M1`) & Dry-Sand Centering (`R17M1`)** | Sentinel-2 L2A PB05 (`−0.1` BOA offset) 3-year max $\text{NDVI}_{2024\text{--}2026} \le 0.145$ (thin-sand bare quartz) / $\le 0.14$ (Thar) + dry-sand `Δσ_sub` centering | Eliminates 100% of seasonal cropland confounders and cropland median-centering bias (`−1.11 to −1.82 dB`). |
-| **Multi-Archive Coverage (`R17M2`) & Positive-Control Audit (`R18M2`)** | Live CMR + Bhoonidhi census required; `depth_estimate_m: null` without `L − S`; never trust blind-OSM/blind-NDVI legacy controls | Documents 0 non-India S-band granules (`HTTP 404`) and transparently re-tags legacy Round-9 Wadi Howar `C1220/C1430/C1808/C2325` as modern Nile floodplain false positives. |
+| **Dry-Sand Dielectric Skin Depth** (`ε' = 2.55, ε'' = 0.012`) | $\delta_p = \lambda_0 / (2\pi \varepsilon'')$: **L-band (24 cm)** $\delta_p = 3.18\text{ m}$ (imaging $\approx 0.8\text{--}1.6\text{ m}$); **S-band (9.4 cm)** $\delta_p = 1.24\text{ m}$ ($\approx 0.3\text{--}0.6\text{ m}$) | Explains thin-sand (`< 2 m`) Sahara/Oman discoveries vs. Western Thar 10–30 m mega-draa honest zero. |
+| **Official HDF5 NESZ Bandwidth Law (`R20M1`)** | $\Delta\text{NESZ}_{\text{BW}} = 10\log_{10}(5/20) = -6.02\text{ dB}$ plus single-pol duty-cycle & incidence-angle gain (`-21.86 dB` Mode 2005 -> `-30.56/-33.73 dB` Mode 0005 NASV) | Prevents false-negative thermal-noise clipping of ultra-dark sand-filled paleochannels (`sigma0 < -25 dB`). |
+| **Antecedent Hyper-Aridity Window (`R20M2`)** | Screen ERA5 365-day rainfall; avoid `1–3 yr` post-cyclone windows after `> 100 mm` extreme desert rainfalls | Avoids `-2.79 to -3.84 dB` HH / `-2.86 to -3.72 dB` HV interfluve vadose-moisture attenuation transients. |
+| **Multi-Scale Cross-Orbit L-Band + `1,500 m` Erosion (`R18M1`)** | `80 m` multi-looked `DESC + ASC`, `10 km` NaN-safe nearest-valid background median, `1,500 m` dual-orbit erosion, uniform triplicate `N=10,000` MC (`p < 0.001` on seeds `42, 123, 999`) | Eliminates swath-edge median bleed (`7/7` `PC0` halos) and resolves `0.3–3.0 km`-wide buried radar rivers. |
+| **Modality Firewall (`R15M3`) & Optical/OSM Gates (`R11M4`, `R16M1`)** | Zero ML, zero DEM detector inputs; `NDVI_max_3yr <= 0.145` (PB05); coverage-verified Geofabrik OSM PBF (`0.00%` overlap); 100% Gate 4 visual inspection (`0` abstentions) | Prevents DEM-to-Gate-2 leakage (retired Gen-2 `7260013705553772545`) and seasonal cropland/infrastructure aliasing. |
+| **Dry-Sand Centering (`R17M1`), Multi-Archive Census (`R17M2`) & Positive-Control Audit (`R18M2`)** | Dry-sand `Δσ_sub` centering; `depth_estimate_m: null` without simultaneous `L − S`; formal erratum on blind-OSM/NDVI legacy controls | Eliminates cropland bias (`-1.11..-1.82 dB`), documents `0` non-India S-band granules, and flags legacy Round-9 Wadi Howar features transparently. |
 
 ---
 
-## 3. Complete Archived Proof & Visual Evidence Inventory (112 Unique Proofs)
+## 3. Complete Archived Proof & Visual Evidence Inventory (164 Unique Proofs)
 
-Every machine-readable audit ledger, cryptographic SHA-256 manifest, Gate 4 visual review log, and high-resolution 300-DPI plate/chip is committed in this repository and rendered in the **[112-Proof WebP Visual Gallery](https://namandhakad712.github.io/Subterra-SAR/gallery.html)** (`348.3 MB` archival PNGs compressed **66.0×** to `5.28 MB` WebP thumbnails + `1800 px` lightbox assets):
+Every machine-readable audit ledger, cryptographic SHA-256 manifest, Gate 4 visual review log, and high-resolution 300-DPI plate/chip is committed in this repository and rendered in the **[164-Proof WebP Visual Gallery](https://namandhakad712.github.io/Subterra-SAR/gallery.html)** (`447.7 MB` archival PNGs compressed **52.4×** to `8.54 MB` WebP thumbnails + `1800 px` lightbox assets):
 
 | Proof Archive Partition | Count | Tracked Repository Path | Verification Status |
 | :--- | :---: | :--- | :--- |
-| **Round 18 Hero Publication Plates** | `3` PNG (+ `3` SVG) | `outputs/figures/round18_fig{1,2,3}_*.png` | SHA-256 hashed in `release/v2.0.0/dataset_meta.yaml` |
-| **Round 18 Verified Buried Paleochannel Chips** | `9` PNG | `outputs/chips/round18_thin_sand/*-MS-DARK-*` | Zero-abstention audited (`state/round18_gate4_visual_review.jsonl`) |
-| **Round 18 Rejected & `R18M2` Erratum Chips** | `25` PNG | `outputs/chips/round18_thin_sand/*.png` | `24` Gate-4 rejected (`7` halos + `17` multiscale) + `1` Nile erratum overview |
-| **Hero Publication Plates (Rounds 15–17)** | `4` PNG (+ `4` SVG) | `outputs/figures/round{15,16,17}_fig*.png` | SHA-256 hashed in `release/v1.0.0/` & `release/v2.0.0/` |
-| **Archival Round-9 Controls & Funnels** | `8` PNG | `outputs/figures/{sahara,kutch,ladakh}_*live*.png` | Archival `catalog/verified_anomalies.geojson` (`R18M2` annotated) |
-| **Round 17 Western Thar Gate 4 Chips** | `8` PNG | `outputs/chips/round17_western_thar/*.png` | Zero-abstention audited (`state/round17_gate4_visual_review.jsonl`) |
-| **Round 16 Thar `R01`–`R18` Gate 4 Chips** | `18` PNG | `outputs/chips/round16_r01_r18/*.png` | Zero-abstention audited (`state/gate4_visual_review.jsonl`) |
-| **Round 10–11 Sweeps, Round 14 Archive & Calibration** | `37` PNG | `outputs/figures/` & `outputs/chips/round10_034/` | Complete historical falsification & synthetic calibration lineage |
-| **Structured Audit Ledgers & Test Suite** | `30+` CSV/JSON/GeoJSON | `catalog/`, `state/`, `outputs/pytest_report.txt` | **326 passed, 4 skipped** (`0` failed) |
+| **Rounds 19–20b Hero Publication Plates** | `6` PNG | `outputs/figures/round{19,20}_fig{1,2,3}_*.png` | SHA-256 hashed in `release/v3.0.0/dataset_meta.yaml` |
+| **Rounds 19–20b Verified Buried Paleochannel Chips** | `13` PNG | `outputs/chips/round19_watershed/` & `outputs/proofs/round20_gate4_*.png` | `1` R19 (`A3E-C1275`) + `12` R20 (`A3E-C2243`, `5 S5`, `6 A3NE`) |
+| **Rounds 19–20b Gate 4 Rejected Chips** | `33` PNG | `outputs/chips/round19_watershed/` & `outputs/proofs/round20_gate4_*.png` | `7` R19 + `26` R20 zero-abstention rejections (`K1`, `A3EE`, `S5`, `A3NE`, `A3W/N/S`) |
+| **Round 18 Hero Plates & Chips (`v2.0.0` Archive)** | `37` PNG | `outputs/figures/round18_fig*.png` & `outputs/chips/round18_thin_sand/` | `3` plates + `9` verified buried + `24` rejected + `1` `R18M2` erratum overview |
+| **Rounds 7–17 Plates, Sweeps & Gate 4 Chips (`v1.0.0` Archive)** | `75` PNG | `outputs/figures/` & `outputs/chips/round{10_034,16_r01_r18,17_western_thar}/` | Complete Thar `R01`–`R18`, `WT1`, Kutch, Ladakh & synthetic lineage |
+| **Structured Audit Ledgers & Test Suite** | `40+` CSV/JSON/GeoJSON | `catalog/`, `state/`, `outputs/pytest_report.txt` | **360 passed, 4 skipped** (`0` failed) |
 
 ---
 
@@ -78,7 +78,7 @@ Every machine-readable audit ledger, cryptographic SHA-256 manifest, Gate 4 visu
 
 ```bash
 pip install -e ".[dev,geo,earthdata]"
-python3 -m pytest -v                        # 326 passed, 4 skipped (outputs/pytest_report.txt)
+python3 -m pytest -v                        # 360 passed, 4 skipped (outputs/pytest_report.txt)
 subterra-sar scan --target thar_jaisalmer_core --mode live
 subterra-sar scan --target kutch_northern_margin --mode live
 ```
@@ -89,80 +89,80 @@ subterra-sar scan --target kutch_northern_margin --mode live
 
 ---
 
-## 5. Repository Architecture (`v2.0.0`)
+## 5. Repository Architecture (`v3.0.0`)
 
 | Path | Role |
 | :--- | :--- |
-| `catalog/round18_verified_paleochannels.geojson` | **Round 18 strictly verified buried paleochannel catalog (`9` reaches, `28.634 km`, `0.00%` OSM overlap, `depth_estimate_m: null`)** |
-| `catalog/round18_target_summary.csv` & `catalog/round18_candidates_audit.csv` | 9-window thin-sand summary (`22,028.32 km²`) & 26-candidate multiscale + Geofabrik OSM PBF audit ledger |
-| `src/subterra_sar/discovery/multiscale_lband.py` | Production pure-physics (zero-ML, zero-DEM `R15M3`) multi-scale cross-orbit L-band detector module |
-| `docs/ROUND18_SCIENTIFIC_VERDICT.md` | Complete Round 18 scientific verdict, Gate 1–4 breakdown, and `R18M1`/`R18M2` failure analyses |
-| `paper/main.pdf` · `paper/main.tex` · `paper/references.bib` | Upgraded `v2.0.0` technical preprint integrating Round 18 discoveries, Thar falsification, and `R18M2` erratum |
-| `site/index.html` · `site/gallery.html` · `site/assets/` | GSAP-animated GitHub Pages monograph portal (8-tab explorer) + **112-proof** WebP visual gallery |
-| `release/v2.0.0/` & `release/v1.0.0/` | `SubTerra-SAR-Bench` release metadata, dataset cards, release notes, and SHA-256 checksums |
-| `catalog/verified_anomalies.geojson` | Archival Round-9 live catalog (`6` features, `C1220–C2325` tagged `FALSIFIED_MODERN_NILE_FLOODPLAIN_ROUND18` under `R18M2`) |
-| `catalog/AUDIT_CERTIFICATE.md` & `catalog/AGENT_MEMORY.md` | Cryptographic provenance certificate (`326 passed / 4 local-OSM skipped (330 collected)`) & Generation-5 memory |
-| `CITATION.cff` | Machine-readable Citation File Format (`CFF 1.2.0`, `version: 2.0.0`) |
+| `catalog/round20_oman_nejd_watershed.geojson` | **7-tile (`17,133.54 km²`) Oman Dhofar–Nejd watershed catalog (`16` verified reaches, `48.879 km`, GLO-30 D8 props, `3` inferred connectors, `7` tile footprints)** |
+| `catalog/round20_selima_s5_nasv_verified.geojson` | **Northern Selima `S5` 5 MHz `Mode 0005 NASV` verified catalog (`5` reaches, `21.671 km`)** |
+| `catalog/round20_nasv_vs_2005_nesz_benchmark.csv` & `round20_cyclone_hydro_radar_timeseries.csv` | Official HDF5 NESZ benchmark (`11` rows, `R20M1`) & 8-epoch `2015–2026` hydro-radar time series (`136` reach-epochs, `R20M2`) |
+| `catalog/round18_verified_paleochannels.geojson` & `round19_alos_nisar_11yr_validation.csv` | Round 18 core verified catalog (`9` reaches, `28.634 km`) & Round 19 11-year ALOS-2/NISAR + novelty ledgers |
+| `docs/ROUND20_SCIENTIFIC_VERDICT.md` · `ROUND19_SCIENTIFIC_VERDICT.md` · `ROUND18_SCIENTIFIC_VERDICT.md` | Complete scientific verdicts, Gate 1–4 tables, and `R18M1`/`R18M2`/`R20M1`/`R20M2` physical proofs |
+| `paper/main.pdf` · `paper/main.tex` · `paper/references.bib` | EarthArXiv Version 2 preprint (`DOI 10.31223/X5KV6K`, 14 pages, 24 verified references) |
+| `site/index.html` · `site/gallery.html` · `site/assets/` | GSAP-animated GitHub Pages monograph portal (11-tab explorer) + **164-proof** WebP visual gallery |
+| `release/v3.0.0/` · `release/v2.0.0/` · `release/v1.0.0/` | `SubTerra-SAR-Bench` release metadata, dataset cards, release notes, and SHA-256 checksums |
+| `catalog/AUDIT_CERTIFICATE.md` & `catalog/AGENT_MEMORY.md` | Cryptographic provenance certificate (`360 passed / 4 local-OSM skipped`) & Generation-6 memory |
+| `CITATION.cff` | Machine-readable Citation File Format (`CFF 1.2.0`, `version: 3.0.0`, `doi: 10.31223/X5KV6K`) |
 
 ---
 
-## 6. How to Cite SubTerra-SAR (`v2.0.0`)
+## 6. How to Cite SubTerra-SAR (`v3.0.0` · DOI `10.31223/X5KV6K`)
 
 GitHub parses [`CITATION.cff`](CITATION.cff) directly via the **"Cite this repository"** button.
 
-### BibTeX (Software & `SubTerra-SAR-Bench v2.0.0` Dataset)
+### BibTeX (EarthArXiv Preprint — Version 2 / `v3.0.0`)
 ```bibtex
-@software{subterra_sar_2026_v2,
-  author       = {Dhakad, Naman and {SubTerra-SAR Research Collective}},
-  title        = {{SubTerra-SAR (v2.0.0 / SubTerra-SAR-Bench): Pure-Physics Multi-Orbit L-Band & Dual-Frequency NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark}},
-  version      = {2.0.0},
+@article{dhakad_subterra_sar_2026_eartharxiv,
+  author       = {Dhakad, Naman},
+  title        = {SubTerra-SAR: Pure-Physics Multi-Mission L-Band and Dual-Frequency (L/S-Band) NISAR Subsurface Paleochannel Discovery, Official NESZ Scaling, Post-Cyclone Hydro-Radar Dynamics, and Five-Gate Adversarial Falsification},
+  journal      = {EarthArXiv (Non-Peer-Reviewed Preprint, Version 2; SubTerra-SAR v3.0.0)},
   year         = {2026},
-  month        = dec,
-  publisher    = {GitHub},
-  url          = {https://github.com/namandhakad712/Subterra-SAR},
-  note         = {Release tag v2.0.0 (superseding v1.0.0); 9 verified buried paleochannels (28.634 km, 0.00% OSM); CC-BY-4.0 dataset / MIT code; 326 passed, 4 skipped}
+  doi          = {10.31223/X5KV6K},
+  url          = {https://doi.org/10.31223/X5KV6K}
 }
 ```
 
-### BibTeX (Technical Preprint)
+### BibTeX (Software & `SubTerra-SAR-Bench v3.0.0` Dataset)
 ```bibtex
-@misc{subterra_sar_2026_preprint,
-  author       = {Dhakad, Naman and {SubTerra-SAR Research Collective}},
-  title        = {Physics-First Multi-Orbit L-Band and Dual-Frequency NISAR Subsurface Paleochannel Discovery, Thin-Sand Verification, and Adversarial Falsification},
+@software{dhakad_subterra_sar_2026_v3,
+  author       = {Dhakad, Naman},
+  title        = {{SubTerra-SAR (v3.0.0 / SubTerra-SAR-Bench): Pure-Physics Multi-Mission L-Band & Dual-Frequency NISAR Subsurface Paleochannel Discovery, Official NESZ Scaling, Post-Cyclone Hydro-Radar Dynamics, and Adversarial Falsification}},
+  version      = {3.0.0},
   year         = {2026},
-  howpublished = {SubTerra-SAR v2.0.0 Technical Preprint (paper/main.pdf)},
-  url          = {https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf}
+  month        = dec,
+  publisher    = {GitHub / EarthArXiv},
+  doi          = {10.31223/X5KV6K},
+  url          = {https://github.com/namandhakad712/Subterra-SAR},
+  note         = {Release tag v3.0.0 (superseding v2.0.0 & v1.0.0); 22 verified buried paleochannels (73.814 km, 0.00% OSM); 164 WebP proofs; CC-BY-4.0 dataset / MIT code; 360 passed, 4 skipped}
 }
 ```
 
 ### APA / Nature Style
-> Dhakad, N., & SubTerra-SAR Research Collective. (2026). *SubTerra-SAR (Version 2.0.0 / SubTerra-SAR-Bench): Pure-Physics Multi-Orbit L-Band & Dual-Frequency NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark* [Computer software & dataset]. GitHub. https://github.com/namandhakad712/Subterra-SAR
+> Dhakad, N. (2026). *SubTerra-SAR: Pure-Physics Multi-Mission L-Band and Dual-Frequency (L/S-Band) NISAR Subsurface Paleochannel Discovery, Official NESZ Scaling, Post-Cyclone Hydro-Radar Dynamics, and Five-Gate Adversarial Falsification* (Version 2 / Release v3.0.0). EarthArXiv. https://doi.org/10.31223/X5KV6K
 
 ### IEEE Style
-> N. Dhakad and SubTerra-SAR Research Collective, "SubTerra-SAR (v2.0.0 / SubTerra-SAR-Bench): Pure-Physics Multi-Orbit L-Band & Dual-Frequency NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark," GitHub Repository, Release v2.0.0, Dec. 2026. [Online]. Available: https://github.com/namandhakad712/Subterra-SAR
+> N. Dhakad, "SubTerra-SAR: Pure-Physics Multi-Mission L-Band and Dual-Frequency (L/S-Band) NISAR Subsurface Paleochannel Discovery, Official NESZ Scaling, Post-Cyclone Hydro-Radar Dynamics, and Five-Gate Adversarial Falsification," EarthArXiv Preprint Version 2 (Release v3.0.0), Dec. 2026, doi: 10.31223/X5KV6K.
 
 ---
 
 ## 7. Foundational Literature References
 
-All foundational radar-penetration, polarimetric decomposition, and paleohydrology citations below match `paper/references.bib` verbatim:
+All foundational radar-penetration, polarimetric decomposition, paleohydrology, and Arabian Sea cyclone citations match `paper/references.bib` verbatim (24 verified entries), including:
 
 1. **McCauley, J. F. et al.** (1982). Subsurface valleys and geoarcheology of the eastern Sahara revealed by shuttle radar. *Science*, 218(4576), 1004–1020. `doi:10.1126/science.218.4576.1004`
-2. **Elachi, C., Roth, L. E., & Schaber, G. G.** (1984). Spaceborne radar subsurface imaging in hyperarid regions. *IEEE Transactions on Geoscience and Remote Sensing*, GE-22(4), 383–388. `doi:10.1109/TGRS.1984.350641`
-3. **Schaber, G. G. et al.** (1986). Shuttle imaging radar: physical controls on signal penetration and subsurface scattering in the eastern Sahara. *IEEE Transactions on Geoscience and Remote Sensing*, GE-24(4), 603–623. `doi:10.1109/TGRS.1986.289677`
-4. **McCauley, J. F. et al.** (1986). Paleodrainages of the Eastern Sahara — the radar rivers revisited (SIR-A/B implications for a mid-Tertiary trans-African drainage system). *IEEE Transactions on Geoscience and Remote Sensing*, GE-24(4), 624–648. `doi:10.1109/TGRS.1986.289678`
-5. **Cloude, S. R., & Pottier, E.** (1997). An entropy based classification scheme for land applications of polarimetric SAR. *IEEE Transactions on Geoscience and Remote Sensing*, 35(1), 68–78. `doi:10.1109/36.551935`
-6. **Paillou, P.** (2017). Mapping palaeohydrography in deserts: contribution from space-borne imaging radar. *Water*, 9(3), 194. `doi:10.3390/w9030194`
-7. **Ghose, B., Kar, A., & Husain, Z.** (1979). The lost courses of the Saraswati River in the Great Indian Desert: new evidence from Landsat imagery. *The Geographical Journal*, 145(3), 446–452. `doi:10.2307/633213`
-8. **Giosan, L. et al.** (2012). Fluvial landscapes of the Harappan civilization. *Proceedings of the National Academy of Sciences*, 109(26), E1688–E1694. `doi:10.1073/pnas.1112743109`
-9. **Maurya, D. M. et al.** (2008). Late Quaternary geomorphic evolution of the coastal zone of Kachchh, western India. *Journal of Coastal Research*, 24(3), 746–758. `doi:10.2112/05-0500.1`
-10. **Lancaster, N., Gaddis, L., & Greeley, R.** (1992). New airborne imaging radar observations of sand dunes: Kelso Dunes, California. *Remote Sensing of Environment*, 39(3), 233–238. `doi:10.1016/0034-4257(92)90088-2`
-11. **Dabbagh, A. E., Al-Hinai, K. G., & Khan, M. A.** (1997). Detection of sand-covered geologic features in the Arabian Peninsula using SIR-C/X-SAR data. *Remote Sensing of Environment*, 59(2), 375–382. `doi:10.1016/S0034-4257(96)00160-5`
-12. **Biswas, R. et al.** (2025). Reconstruction of the lost Saraswati river course and its associated palaeochannels using multi-resolution SAR and MSS images in the northwestern desertic plains of Rajasthan, India. *Remote Sensing Applications: Society and Environment*, 38, 101559. `doi:10.1016/j.rsase.2025.101559`
+2. **Elachi, C., Roth, L. E., & Schaber, G. G.** (1984). Spaceborne radar subsurface imaging in hyperarid regions. *IEEE Trans. Geosci. Remote Sens.*, GE-22(4), 383–388. `doi:10.1109/TGRS.1984.350641`
+3. **Schaber, G. G. et al.** (1986). Shuttle imaging radar: physical controls on signal penetration and subsurface scattering in the eastern Sahara. *IEEE Trans. Geosci. Remote Sens.*, GE-24(4), 603–623. `doi:10.1109/TGRS.1986.289677`
+4. **McCauley, J. F. et al.** (1986). Paleodrainages of the Eastern Sahara — the radar rivers revisited. *IEEE Trans. Geosci. Remote Sens.*, GE-24(4), 624–648. `doi:10.1109/TGRS.1986.289678`
+5. **Cloude, S. R., & Pottier, E.** (1997). An entropy based classification scheme for land applications of polarimetric SAR. *IEEE Trans. Geosci. Remote Sens.*, 35(1), 68–78. `doi:10.1109/36.551935`
+6. **Paillou, P. et al.** (2010). Mapping subsurface geology in Sahara using L-band SAR: first results from the ALOS/PALSAR imaging radar. *IEEE JSTARS*, 3(4), 632–636. `doi:10.1109/jstars.2010.2056915`
+7. **Paillou, P.** (2017). Mapping palaeohydrography in deserts: contribution from space-borne imaging radar. *Water*, 9(3), 194. `doi:10.3390/w9030194`
+8. **Wiig, F. et al.** (2018). Mapping a subsurface paleochannel in the Arabian Desert using L-band SAR. *Geosciences*, 8(9), 334. `doi:10.3390/geosciences8090334`
+9. **Saleh, A. et al.** (2025). Intensifying tropical cyclones in the Arabian Sea replenish depleting aquifers. *Communications Earth & Environment*, 6, 513. `doi:10.1038/s43247-025-02493-w`
+10. **Biswas, R. et al.** (2025). Reconstruction of the lost Saraswati river course and its associated palaeochannels using multi-resolution SAR and MSS images. *Remote Sens. Appl.: Soc. Environ.*, 38, 101559. `doi:10.1016/j.rsase.2025.101559`
 
 ---
 
 ## 8. Dual Licensing
 
 - **Source Code (`src/`, `tests/`, `site/`):** [MIT License](LICENSE).
-- **Benchmark Catalogs, Audit Tables, Visual Plates, Chips & Technical Preprint (`catalog/`, `outputs/`, `release/v2.0.0/`, `release/v1.0.0/`, `paper/`):** CC-BY-4.0.
+- **Benchmark Catalogs, Audit Tables, Visual Plates, Chips & Technical Preprint (`catalog/`, `outputs/`, `release/v3.0.0/`, `release/v2.0.0/`, `release/v1.0.0/`, `paper/`):** CC-BY-4.0.

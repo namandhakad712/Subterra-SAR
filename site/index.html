@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SubTerra-SAR (v2.0.0) — Dual-Band L/S &amp; Quad-Pol NISAR Paleochannel Discovery &amp; Falsification</title>
-  <meta name="description" content="SubTerra-SAR v2.0.0 (SubTerra-SAR-Bench): Physics-first dual-frequency (L-band 24 cm, S-band 9.4 cm) and full quad-pol QPDH NISAR subsurface paleochannel discovery, five-gate physical falsification, and cryptographic audit provenance." />
+  <title>SubTerra-SAR (v3.0.0 · DOI 10.31223/X5KV6K) — Multi-Mission L/S-Band NISAR Paleochannel Discovery, NESZ Scaling &amp; Falsification</title>
+  <meta name="description" content="SubTerra-SAR v3.0.0 (SubTerra-SAR-Bench; EarthArXiv DOI 10.31223/X5KV6K): Physics-first dual-frequency (L-band 24 cm, S-band 9.4 cm) and full quad-pol QPDH NISAR subsurface paleochannel discovery, five-gate physical falsification, and cryptographic audit provenance." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
@@ -16,7 +16,7 @@
       <a class="brand" href="index.html">
         <span class="brand-mark">L−S</span>
         <span>SubTerra-SAR</span>
-        <span class="brand-sub">v2.0.0</span>
+        <span class="brand-sub">v3.0.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#physics">Physics</a>
@@ -24,7 +24,7 @@
         <a href="#funnel">Falsification</a>
         <a href="#evidence">Evidence Explorer</a>
         <a href="#plates">Plates</a>
-        <a href="gallery.html" class="nav-gallery-pill">Visual Gallery (112)</a>
+        <a href="gallery.html" class="nav-gallery-pill">Visual Gallery (164)</a>
         <a href="#cite">Cite</a>
         <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf" target="_blank" rel="noopener">Preprint PDF</a>
         <a href="https://github.com/namandhakad712/Subterra-SAR" target="_blank" rel="noopener">GitHub</a>
@@ -41,9 +41,10 @@
       <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="container hero-content">
         <div class="eyebrow-row gsap-hero">
-          <span class="chip-badge teal"><span class="dot"></span>Release v2.0.0 · SubTerra-SAR-Bench</span>
-          <span class="chip-badge copper">NISAR L-Band 24 cm + S-Band 9.4 cm + Full QPDH</span>
-          <span class="chip-badge cobalt">326 passed / 4 local-OSM skipped</span>
+          <span class="chip-badge teal"><span class="dot"></span>Release v3.0.0 · SubTerra-SAR-Bench</span>
+          <a class="chip-badge cobalt" href="https://doi.org/10.31223/X5KV6K" target="_blank" rel="noopener">EarthArXiv DOI: 10.31223/X5KV6K ↗</a>
+          <span class="chip-badge copper">NISAR L/S-Band + 5 MHz NASV + ALOS-2 11-Yr</span>
+          <span class="chip-badge cobalt">360 passed / 4 local-OSM skipped</span>
           <span class="chip-badge">CC-BY-4.0 Dataset · MIT Code</span>
         </div>
 
@@ -54,49 +55,49 @@
         </p>
 
         <div class="verdict-banner gsap-hero" id="verdict">
-          <div class="verdict-label">Release v2.0.0 Scientific Verdict · Round 18 Thin-Sand Breakthrough + Full Falsification Lineage (2026-12-21)</div>
+          <div class="verdict-label">Release v3.0.0 Scientific Verdict · EarthArXiv DOI 10.31223/X5KV6K · Rounds 18–20b Discovery + Full Falsification Lineage (2026-12-21)</div>
           <p>
-            <strong>Round 18 Authentic Thin-Sand Discovery:</strong> Across <strong>9 hyper-arid windows totaling 22,028.32 km²</strong> (<strong>21,065.93 km²</strong> bare sand = <strong>95.63%</strong>, <code>NDVI_max_3yr &lt;= 0.145</code>) in the Eastern Sahara and Rub&rsquo; al Khali margins, a pure-physics (zero-ML, zero-DEM-input <code>R15M3</code>) multi-scale cross-orbit L-band NISAR detector (<code>36 GCOV_V1</code> + <code>18 GUNW_V1</code> granules) verified <strong>9 strictly optically invisible buried paleochannels (28.634 km total)</strong>: <strong>1</strong> cutting orthogonally beneath wind-blown sand streaks in the Central Selima Sand Sheet (<code>S2-C863</code>, <code>3.264 km</code>) and <strong>8</strong> forming a dendritic sand-filled paleodrainage network on the Shisr&ndash;Dhofar Nejd Apron, Oman (<code>A3</code>, <code>25.370 km</code>). All <strong>9/9</strong> pass programmatic Geofabrik OSM PBF Gate 1 with <strong>0.00%</strong> overlap at <code>150 m</code> &amp; <code>100 m</code>, <strong>100%</strong> 6-panel Gate 4 visual inspection (<code>33/33</code> chips, zero abstentions), <code>Prom_1km = 2.63&ndash;4.51 dB</code>, <code>Temp = 1.00</code>, <code>MC p = 0.000999</code>, and <strong>0/0</strong> active-dune false positives (<code>A1</code>, <code>A4</code>). Simultaneously, Round 18 formally falsified the legacy Round-9 lower Wadi Howar control (<code>C1220/C1430/C1808/C2325</code>, rule <code>R18M2</code>) as modern Nile River/floodplain features (<code>73.10%/69.40%</code> OSM overlap, <code>NDVI 0.22&ndash;0.44</code>). <strong>Archival v1.0.0 Thar &amp; Kutch Record:</strong> Retains the historical 4/4 Round-9 Wadi Howar entries (now erratum-flagged <code>R18M2</code>) in the Eastern Sahara (<code>L = 2.67–6.80 km</code>, <code>SI = 1.17–1.66</code>, <code>p = 9.99e-4</code>) and <strong>2</strong> L-only surface geomorphic detections on the northern Great Rann of Kutch margin (<code>C049</code>, <code>C596</code>; live same-date <code>|L − S| ≈ 1.0 dB</code>). Full five-gate physical auditing eliminated <strong>18/18 (0/18 survivors)</strong> of the Round-14 Thar S-band ML reaches (<code>R01</code>–<code>R18</code>), independently confirmed by live same-second <code>L − S</code> and <code>QPDH</code> observations on <code>R01</code>–<code>R09</code> (<strong>0/9</strong> in <code>[3.5, 9.5] dB</code>; <code>|L − S| = 1.010–2.223 dB</code>; dihedral double-bounce <code>α = 74.79°–81.36°</code> on <code>R06/R07/R09</code>). A zero-ML, zero-DEM-input (<code>R15M3</code>) dual-band <code>L − S</code> + <code>QPDH</code> scan over <strong>1,728 km²</strong> of the Western Thar Sand Sea (<strong>349.20 km²</strong> unmasked dry sand, <code>NDVI_max_3yr &lt;= 0.14</code>) yielded an <strong>honest zero</strong> (<strong>0</strong> narrow-scale, <strong>0/18</strong> broad-scale, <strong>0/8</strong> Gate 4 visual survivors; max <code>|L − S| &gt;= 3.5 dB</code> connected-component span <strong>0.12–0.45 km</strong> vs. <code>2.0 km</code> gate). The live catalog remains untouched at <strong>6 Round-9 features</strong> (all <code>depth_estimate_m: null</code>).
+            <strong>v3.0.0 Multi-Mission Thin-Sand Breakthrough (Rounds 18–20b):</strong> Across <strong>19 unique hyper-arid windows spanning 46,278.52 km²</strong> (<strong>41,361.96 km²</strong> bare sand) in the Eastern Sahara, Libya, and southern Rub&rsquo; al Khali, a pure-physics (zero-ML, zero-DEM-input <code>R15M3</code>) cross-orbit L-band NISAR pipeline verifies <strong>22 strictly optically invisible buried paleochannels totaling 73.814 km</strong>&mdash;<strong>6</strong> in the Eastern Sahara Selima Sand Sheet (<code>24.935 km</code>: <code>S2-C863</code> <code>3.264 km</code> in Round 18 + <strong>5</strong> <code>S5</code> reaches <code>21.671 km</code> unlocked by <code>5 MHz Mode 0005 NASV</code>) and <strong>16</strong> across the contiguous <strong>7-tile, 17,133.54 km² Oman Dhofar&ndash;Nejd watershed</strong> (<code>48.879 km</code>: <code>8 A3</code> reaches <code>25.370 km</code> from <code>v2.0.0</code>/Round 18 [<code>28.634 km</code> with <code>S2</code>], <code>2 A3E</code> reaches <code>7.074 km</code>, and <code>6 A3NE</code> reaches <code>16.435 km</code>). All <strong>22/22</strong> pass Geofabrik OSM PBF Gate 1 (<strong>0.00%</strong> overlap at <code>150 m</code> &amp; <code>100 m</code>), <code>depth_estimate_m = null</code> (<code>R17M2</code>), <strong>100%</strong> 6-panel Gate 4 visual audit (<code>79/79</code> chips: 33 R18 + 8 R19 + 38 R20, zero abstentions), and <strong>11-year ALOS-2 PALSAR-2 vs. 2026 NISAR confirmation</strong> (<code>r = 0.9324&ndash;0.9808</code>, <code>r_nz &gt; r_all</code> on <code>22/22</code>; <strong>16</strong> newly mapped Oman extensions vs. <strong>6</strong> Selima confirmations). Official HDF5 NESZ extraction proves <code>5 MHz Mode 0005 NASV</code> (<code>NESZ = &minus;30.56 / &minus;33.73 dB</code>, <code>SNR = +3.91 / +6.22 dB</code>) resolves ultra-dark radar rivers clipped by <code>20 MHz Mode 2005 DHDH</code> (<code>NESZ = &minus;21.86 dB</code>, <code>0</code> verified) while Kufrah (<code>K1</code>) yields an honest <code>0/13</code> (<code>R20M1</code>). Multi-epoch 2015&ndash;2026 hydro-radar tracking explains post-2018 contrast collapse via <code>&minus;2.79 to &minus;3.84 dB</code> HH / <code>&minus;2.86 to &minus;3.72 dB</code> HV post-cyclone interfluve attenuation while channel cores stay within <code>0.59 dB</code> and <code>linci</code> drifts <code>0.0&deg;</code> (<code>R20M2</code>). <strong>Archival v1.0.0 &amp; v2.0.0 Lineage:</strong> Retains the formal <code>R18M2</code> erratum falsifying legacy Round-9 lower Wadi Howar detections (<code>C1220/C1430/C1808/C2325</code>) as modern Nile floodplain, the <code>2</code> Kutch L-only surface reaches (<code>C049</code>, <code>C596</code>), <strong>0/18</strong> five-gate survivors on Round-14 Thar S-band ML reaches (<strong>0/9</strong> live same-second <code>L&minus;S</code>), and the <code>v1.0.0</code> Western Thar honest zero across <strong>1,728 km²</strong> (<strong>349.20 km²</strong> dry sand; <code>219</code> Bhoonidhi S-band granules vs. <code>0</code> outside India).
           </p>
         </div>
 
         <div class="cta-row gsap-hero">
-          <a class="btn btn-primary" href="gallery.html">Explore 112-Proof Visual Gallery &rarr;</a>
-          <a class="btn btn-copper" href="https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf" target="_blank" rel="noopener">Read v2.0.0 Technical Preprint (PDF)</a>
+          <a class="btn btn-primary" href="gallery.html">Explore 164-Proof Visual Gallery &rarr;</a>
+          <a class="btn btn-copper" href="https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf" target="_blank" rel="noopener">Read v3.0.0 Preprint (PDF · DOI 10.31223/X5KV6K)</a>
           <a class="btn" href="#evidence">Inspect Live Audit Tables</a>
-          <a class="btn" href="#cite">Cite v2.0.0</a>
+          <a class="btn" href="#cite">Cite v3.0.0 (DOI)</a>
         </div>
 
         <div class="kpi-grid gsap-hero">
           <div class="kpi-card">
-            <div class="kpi-tag">Round 18 Verified Buried</div>
-            <div class="kpi-value teal" data-count="9" data-suffix=" reaches">9 reaches</div>
-            <div class="kpi-sub">28.634 km (1 Selima + 8 Shisr&ndash;Dhofar) · 0.00% OSM · <code>depth = null</code></div>
+            <div class="kpi-tag">v3.0.0 Verified Buried</div>
+            <div class="kpi-value teal" data-count="22" data-suffix=" reaches">22 reaches</div>
+            <div class="kpi-sub">73.814 km (6 Sahara + 16 Oman) · 0.00% OSM · <code>depth = null</code></div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-tag">Thar R01–R18 5-Gate Audit</div>
-            <div class="kpi-value crimson">0 / 18</div>
-            <div class="kpi-sub">100% falsified via OSM, GLO-30, 3-yr NDVI &amp; 18/18 chips</div>
+            <div class="kpi-tag">11-Yr ALOS-2 vs NISAR</div>
+            <div class="kpi-value teal">22 / 22</div>
+            <div class="kpi-sub"><code>r = 0.9324–0.9808</code> · <code>r_nz &gt; r_all</code> on 100% · 16 new Oman</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-tag">Live Same-Second L−S</div>
-            <div class="kpi-value crimson">0 / 9</div>
-            <div class="kpi-sub"><code>|L−S| = 1.010–2.223 dB</code> · QPDH <code>α = 74.8°–81.4°</code></div>
+            <div class="kpi-tag">Mode 0005 NASV NESZ</div>
+            <div class="kpi-value copper">−33.7 dB</div>
+            <div class="kpi-sub">vs −21.9 dB Mode 2005 (<code>R20M1</code>) · unlocks 21.671 km at S5</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-tag">Western Thar Dry Sand</div>
+            <div class="kpi-tag">Oman 7-Tile Watershed</div>
+            <div class="kpi-value teal">17,133.54 km²</div>
+            <div class="kpi-sub">16 reaches (48.879 km) · post-cyclone −2.8..−3.8 dB (<code>R20M2</code>)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-tag">Thar Falsification / S-Band</div>
             <div class="kpi-value copper" data-count="349.20" data-decimals="2" data-suffix=" km²">349.20 km²</div>
-            <div class="kpi-sub">Unmasked inside 1,728 km² · honest zero (max 0.12–0.45 km)</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-tag">Bhoonidhi S-Band Census</div>
-            <div class="kpi-value" data-count="219" data-suffix=" / 0 / 0">219 / 0 / 0</div>
-            <div class="kpi-sub">Thar 219 S vs. 0 Rub&rsquo; al Khali &amp; 0 Sahara (<code>R17M2</code>)</div>
+            <div class="kpi-sub">0/18 R14 · 0/8 WT1 honest zero · 219 Bhoonidhi S vs 0 Sahara/Arabia</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-tag">Offline Proof Suite</div>
-            <div class="kpi-value teal" data-count="326" data-suffix=" passed">326 passed</div>
-            <div class="kpi-sub">4 local-OSM skipped · 112 WebP-optimized proofs archived</div>
+            <div class="kpi-value teal" data-count="360" data-suffix=" passed">360 passed</div>
+            <div class="kpi-sub">4 local-OSM skipped · 164 WebP proofs (112 v2 + 52 v3)</div>
           </div>
         </div>
       </div>
@@ -110,7 +111,7 @@
             <div class="section-num">Chapter 01 · Electromagnetic Formulation &amp; Binding Invariants</div>
             <h2>Why Dual-Frequency Physics &amp; Quad-Pol Scattering Replace Single-Band ML</h2>
             <p class="section-desc">
-              Four institutional failure-memory rules (<code>R15M3</code>, <code>R16M1</code>, <code>R17M1</code>, <code>R17M2</code>) govern every scan in SubTerra-SAR v2.0.0, closing modality leakage, seasonal agricultural aliasing, and cross-band calibration drift.
+              Seven institutional failure-memory rules (<code>R15M3</code>, <code>R16M1</code>, <code>R17M1</code>, <code>R17M2</code>, <code>R18M1</code>, <code>R20M1</code>, <code>R20M2</code>) govern every scan in SubTerra-SAR v3.0.0, closing modality leakage, seasonal agricultural aliasing, and cross-band calibration drift.
             </p>
           </div>
         </div>
@@ -189,7 +190,7 @@
         <div class="cards-2 gsap-reveal-group">
           <article class="panel-card gsap-reveal">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-              <span class="pill pass">Round 18 Selima Verified (1) · R18M2 Erratum</span>
+              <span class="pill pass">v3.0.0 Selima Verified (6 · 24.935 km) · R18M2 Erratum</span>
               <span class="mono" style="font-size:12px;color:var(--ink-soft);">66 L-Band · 0 S-Band</span>
             </div>
             <h3>Eastern Sahara — Selima / Lower Wadi Howar</h3>
@@ -234,7 +235,7 @@
 
           <article class="panel-card gsap-reveal">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-              <span class="pill pass">Round 18 Verified · 8 Reaches (25.370 km)</span>
+              <span class="pill pass">v3.0.0 Oman 7-Tile Watershed · 16 Reaches (48.879 km)</span>
               <span class="mono" style="font-size:12px;color:var(--ink-soft);">183 L-Band · 0 S-Band</span>
             </div>
             <h3>Rub&rsquo; al Khali Margins — Oman / UAE / Saudi Arabia</h3>
@@ -349,7 +350,10 @@
 
         <div class="explorer-controls">
           <div class="tab-bar" role="tablist" aria-label="Evidence datasets">
-            <button class="tab-btn active" data-tab="r18_verified" type="button">Round 18 Verified Buried (9)</button>
+            <button class="tab-btn active" data-tab="v3_verified_22" type="button">22 Verified Buried Paleochannels (73.814 km)</button>
+            <button class="tab-btn" data-tab="r20_nesz_benchmark" type="button">Mode 0005 NASV vs. 2005 NESZ (11)</button>
+            <button class="tab-btn" data-tab="r20_cyclone_timeseries" type="button">Cyclone Hydro-Radar Time Series (8)</button>
+            <button class="tab-btn" data-tab="r18_verified" type="button">Round 18 Verified Buried (9)</button>
             <button class="tab-btn" data-tab="r18_targets" type="button">Round 18 Windows (9)</button>
             <button class="tab-btn" data-tab="r18_audit" type="button">Round 18 Full Audit (26)</button>
             <button class="tab-btn" data-tab="catalog" type="button">Archival R9 Catalog (6 · R18M2)</button>
@@ -377,13 +381,24 @@
             <div class="section-num">Chapter 05 · Visual Proof Archive (WebP-Optimized)</div>
             <h2>Featured Publication Plates &amp; Gate 4 Verification Chips</h2>
             <p class="section-desc">
-              Every plate below is served from same-origin WebP thumbnails (<strong>66.0&times;</strong> lighter than the raw 348.3 MB 300-DPI PNG archive) with interactive 4&times; zoom/pan Lightbox inspection and one-click links to the archival 300-DPI PNGs.
+              Every plate below is served from same-origin WebP thumbnails (<strong>52.4&times;</strong> lighter than the raw 447.7 MB 300-DPI PNG archive) with interactive 4&times; zoom/pan Lightbox inspection and one-click links to the archival 300-DPI PNGs.
             </p>
           </div>
-          <a class="btn btn-primary" href="gallery.html">Open Full 112-Proof Gallery &rarr;</a>
+          <a class="btn btn-primary" href="gallery.html">Open Full 164-Proof Gallery &rarr;</a>
         </div>
 
         <div class="gallery-grid gsap-reveal-group" id="featuredPlatesGrid"></div>
+
+        <div style="margin-top:3rem;">
+          <div class="section-head" style="margin-bottom:1.3rem;">
+            <div>
+              <div class="section-num">Rounds 19–20b Verified Optically Invisible Buried Paleochannels · 13 / 13 (45.180 km · 0.00% OSM Overlap)</div>
+              <h2 style="font-size:clamp(1.35rem,2.4vw,1.85rem);">Northern Selima 5 MHz NASV (5) &amp; Oman Nejd A3E/A3NE Extension (8) Six-Panel Gate 4 Chips</h2>
+            </div>
+            <a class="btn btn-primary" href="gallery.html?cat=r19_20_verified">View All 13 in Gallery &rarr;</a>
+          </div>
+          <div class="gallery-grid cols-3 gsap-reveal-group" id="r1920VerifiedChipsGrid"></div>
+        </div>
 
         <div style="margin-top:3rem;">
           <div class="section-head" style="margin-bottom:1.3rem;">
@@ -415,9 +430,9 @@
         <div class="section-head">
           <div>
             <div class="section-num">Chapter 06 · Reproducibility, Artifacts &amp; Academic Citation</div>
-            <h2>Release v2.0.0 Artifact Hub &amp; Citation Formats</h2>
+            <h2>Release v3.0.0 Artifact Hub &amp; EarthArXiv DOI Citation</h2>
             <p class="section-desc">
-              All v2.0.0 release artifacts carry verified SHA-256 checksums enforced by <code>tests/test_v2_0_0_release_sync.py</code> and <code>tests/test_round18_thin_sand_discovery.py</code> (326 passed, 4 local-OSM skipped; v1.0.0 archive preserved under <code>release/v1.0.0/</code>). GitHub also parses <code>CITATION.cff</code> natively in the repository sidebar.
+              All v3.0.0 release artifacts carry verified SHA-256 checksums enforced by <code>tests/test_v3_0_0_release_sync.py</code>, <code>tests/test_round20_breakthroughs.py</code>, and <code>tests/test_round19_watershed_crosssensor.py</code> (360 passed, 4 local-OSM skipped; archival releases preserved under <code>release/v1.0.0/</code> and <code>release/v2.0.0/</code>; EarthArXiv DOI <a href="https://doi.org/10.31223/X5KV6K" target="_blank" rel="noopener"><code>10.31223/X5KV6K</code></a>). GitHub also parses <code>CITATION.cff</code> natively in the repository sidebar.
             </p>
           </div>
         </div>
@@ -427,8 +442,9 @@
             <span class="chip-badge teal" style="align-self:flex-start;">Primary Release Deliverables</span>
             <h3>Manuscript, Benchmark Card &amp; Audit Ledgers</h3>
             <ul style="margin:0.3rem 0 0;padding-left:1.2rem;color:var(--ink-muted);font-size:13.8px;line-height:1.85;">
-              <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf" target="_blank" rel="noopener"><strong>8-Page Rewritten Preprint</strong> (<code>paper/main.pdf</code>)</a></li>
+              <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf" target="_blank" rel="noopener"><strong>EarthArXiv Version 2 Preprint (14 pp., DOI 10.31223/X5KV6K)</strong> (<code>paper/main.pdf</code>)</a></li>
               <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/AUDIT_CERTIFICATE.md" target="_blank" rel="noopener"><strong>Cryptographic Audit Certificate</strong> (<code>catalog/AUDIT_CERTIFICATE.md</code>)</a></li>
+              <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/release/v3.0.0/DATASET_CARD.md" target="_blank" rel="noopener"><strong>SubTerra-SAR-Bench v3.0.0 Dataset Card</strong> (<code>release/v3.0.0/DATASET_CARD.md</code>)</a> · <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/docs/ROUND20_SCIENTIFIC_VERDICT.md" target="_blank" rel="noopener">Round 20b Verdict</a> · <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/docs/ROUND19_SCIENTIFIC_VERDICT.md" target="_blank" rel="noopener">Round 19b Verdict</a></li>
               <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/release/v2.0.0/DATASET_CARD.md" target="_blank" rel="noopener"><strong>SubTerra-SAR-Bench v2.0.0 Dataset Card</strong> (<code>release/v2.0.0/DATASET_CARD.md</code>)</a> · <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/release/v1.0.0/DATASET_CARD.md" target="_blank" rel="noopener">v1.0.0 archive</a></li>
               <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/docs/ROUND18_SCIENTIFIC_VERDICT.md" target="_blank" rel="noopener"><strong>Round 18 Scientific Verdict &amp; Audit Report</strong> (<code>docs/ROUND18_SCIENTIFIC_VERDICT.md</code>)</a></li>
               <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/HANDOFF_ROUND18_NEW_SESSION.md" target="_blank" rel="noopener"><strong>Round 18 Thin-Sand Session Bootstrap</strong> (<code>HANDOFF_ROUND18_NEW_SESSION.md</code>)</a></li>
@@ -440,6 +456,9 @@
             <span class="chip-badge copper" style="align-self:flex-start;">Machine-Readable Tables &amp; Hero Plate</span>
             <h3>Ground-Truth CSVs, GeoJSON &amp; 300-DPI Plates</h3>
             <ul style="margin:0.3rem 0 0;padding-left:1.2rem;color:var(--ink-muted);font-size:13.8px;line-height:1.85;">
+              <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/round20_oman_nejd_watershed.geojson" target="_blank" rel="noopener"><strong>7-Tile Oman Nejd Watershed GeoJSON</strong> (<code>catalog/round20_oman_nejd_watershed.geojson</code> · 16 reaches, 48.879 km)</a></li>
+              <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/round20_selima_s5_nasv_verified.geojson" target="_blank" rel="noopener"><strong>Northern Selima S5 5 MHz NASV GeoJSON</strong> (<code>catalog/round20_selima_s5_nasv_verified.geojson</code> · 5 reaches, 21.671 km)</a></li>
+              <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/round20_nasv_vs_2005_nesz_benchmark.csv" target="_blank" rel="noopener"><strong>Official HDF5 NESZ Benchmark CSV</strong> (<code>catalog/round20_nasv_vs_2005_nesz_benchmark.csv</code> · 11 rows)</a> · <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/round20_cyclone_hydro_radar_timeseries.csv" target="_blank" rel="noopener">Cyclone Time Series CSV</a></li>
               <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/round18_verified_paleochannels.geojson" target="_blank" rel="noopener"><strong>Round 18 Verified Buried Paleochannels</strong> (<code>catalog/round18_verified_paleochannels.geojson</code> · 9 reaches, 28.634 km)</a></li>
               <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/round18_candidates_audit.csv" target="_blank" rel="noopener"><strong>Round 18 Candidate &amp; OSM PBF Audit</strong> (<code>catalog/round18_candidates_audit.csv</code> · 26 rows)</a></li>
               <li><a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/catalog/verified_anomalies.geojson" target="_blank" rel="noopener"><strong>Archival Round-9 Catalog (R18M2 Erratum)</strong> (<code>catalog/verified_anomalies.geojson</code> · 6 features)</a></li>
@@ -470,10 +489,10 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <strong>SubTerra-SAR v2.0.0</strong> (<code>SubTerra-SAR-Bench</code>) · Dual-Frequency &amp; Quad-Pol NISAR Paleochannel Verification Monograph.
+        <strong>SubTerra-SAR v3.0.0</strong> (<code>SubTerra-SAR-Bench</code>) · Dual-Frequency &amp; Quad-Pol NISAR Paleochannel Verification Monograph.
       </div>
       <div class="mono" style="font-size:12px;">
-        Code: MIT · Data &amp; Plates: CC-BY-4.0 · <a href="gallery.html">112-Proof Gallery</a> · <a href="https://github.com/namandhakad712/Subterra-SAR" target="_blank" rel="noopener">GitHub</a>
+        DOI: <a href="https://doi.org/10.31223/X5KV6K" target="_blank" rel="noopener">10.31223/X5KV6K</a> · Code: MIT · Data &amp; Plates: CC-BY-4.0 · <a href="gallery.html">164-Proof Gallery</a> · <a href="https://github.com/namandhakad712/Subterra-SAR" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </footer>

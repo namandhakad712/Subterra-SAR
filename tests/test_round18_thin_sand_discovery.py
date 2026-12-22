@@ -264,7 +264,7 @@ def test_r18_publication_figures_and_gen5_memory():
     assert {"R11M4", "R15M3", "R16M1", "R17M1", "R17M2", "R18M1", "R18M2"} <= ids
 
     evo = json.loads((ROOT / "state" / "memory" / "4_evolution_generation.json").read_text(encoding="utf-8"))
-    assert evo["generation"] == 5
+    assert evo["generation"] >= 5
     assert evo["round18_thin_sand_discovery"]["verified_buried_paleochannels"] == 9
     assert evo["round18_thin_sand_discovery"]["wadi_howar_v1_erratum_rule"] == "R18M2"
     assert "R18M2" in evo["gate_positive_control"]["round18_erratum"]

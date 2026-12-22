@@ -1,4 +1,4 @@
-"""Release v2.0.0 (SubTerra-SAR-Bench) metadata, SHA-256 checksums, 112-proof portal sync, and hygiene tests."""
+"""Release v2.0.0 archival metadata, immutable Round-18 artifact SHA-256, and backward-compatibility tests."""
 from __future__ import annotations
 
 import hashlib
@@ -11,15 +11,39 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# Mutable top-level release files updated in v3.0.0 (SHA-256 verified in release/v3.0.0/dataset_meta.yaml)
+SUPERSEDED_IN_V3 = {
+    "paper/main.pdf",
+    "paper/main.tex",
+    "paper/references.bib",
+    "catalog/AUDIT_CERTIFICATE.md",
+    "catalog/AGENT_MEMORY.md",
+    "state/run_manifest.json",
+    "state/memory/3_failure_registry.yaml",
+    "state/memory/4_evolution_generation.json",
+    "site/index.html",
+    "site/gallery.html",
+    "site/assets/data.js",
+    "site/assets/app.js",
+    "CITATION.cff",
+    "README.md",
+}
+
 
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def _live_pytest_passed() -> int:
-    rep = (ROOT / "outputs" / "pytest_report.txt").read_text(encoding="utf-8")
-    m = re.search(r"(\d+) passed", rep)
-    assert m is not None, "outputs/pytest_report.txt missing passed count"
+    rep_path = ROOT / "outputs" / "pytest_report.txt"
+    if rep_path.exists():
+        rep = rep_path.read_text(encoding="utf-8")
+        found = [int(x) for x in re.findall(r"(\d+) passed", rep)]
+        assert found, "outputs/pytest_report.txt missing passed count"
+        return found[-1]
+    cert = (ROOT / "catalog" / "AUDIT_CERTIFICATE.md").read_text(encoding="utf-8")
+    m = re.search(r"^- Tests: \*\*(\d+) passed / (\d+) collected\*\*", cert, flags=re.M)
+    assert m is not None, "AUDIT_CERTIFICATE.md missing test count"
     return int(m.group(1))
 
 
@@ -30,7 +54,7 @@ def test_v2_release_directory_and_citation_cff():
         assert p.exists() and p.stat().st_size > 500, name
     cff = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
     assert cff["cff-version"] == "1.2.0"
-    assert cff["version"] == "2.0.0"
+    assert cff["version"] in {"2.0.0", "3.0.0"}
     assert "Subterra-SAR" in cff["repository-code"]
 
 
@@ -48,41 +72,52 @@ def test_v2_dataset_meta_yaml_schema_and_sha256_integrity():
     assert abs(hm["round18_total_area_km2"] - 22028.32) < 0.05
     assert abs(hm["round18_bare_sand_km2"] - 21065.93) < 0.05
     assert hm["gallery_proofs_total"] == 112
-    assert hm["offline_tests_passed"] == _live_pytest_passed()
+    assert hm["offline_tests_passed"] == 326
     assert len(meta["files"]) >= 20
     for entry in meta["files"]:
         fp = ROOT / entry["path"]
         assert fp.exists(), f"Missing inventoried v2 file: {entry['path']}"
+        if entry["path"] in SUPERSEDED_IN_V3:
+            assert fp.stat().st_size > 0, entry["path"]
+            continue
         assert fp.stat().st_size == entry["bytes"], entry["path"]
         assert _sha256(fp) == entry["sha256"], f"SHA-256 mismatch for {entry['path']}"
 
 
 def test_v2_all_docs_site_paper_and_manifest_synchronized():
     n_passed = _live_pytest_passed()
-    assert n_passed >= 325
-    passed_tok = f"{n_passed} passed"
-    targets = [
+    assert n_passed >= 326
+    archival = [
+        ROOT / "release" / "v2.0.0" / "DATASET_CARD.md",
+        ROOT / "release" / "v2.0.0" / "RELEASE_NOTES_v2.0.0.md",
+    ]
+    for p in archival:
+        txt = p.read_text(encoding="utf-8")
+        assert "__PYTEST_PASSED__" not in txt, f"Unresolved placeholder in {p}"
+        assert "v2.0.0" in txt, p
+        assert "326 passed" in txt, p
+        assert "28.634" in txt, p
+        assert "R18M2" in txt, p
+
+    live = [
         ROOT / "README.md",
         ROOT / "site" / "index.html",
         ROOT / "site" / "assets" / "app.js",
         ROOT / "catalog" / "AUDIT_CERTIFICATE.md",
         ROOT / "catalog" / "AGENT_MEMORY.md",
         ROOT / "paper" / "main.tex",
-        ROOT / "release" / "v2.0.0" / "DATASET_CARD.md",
-        ROOT / "release" / "v2.0.0" / "RELEASE_NOTES_v2.0.0.md",
     ]
-    for p in targets:
+    for p in live:
         txt = p.read_text(encoding="utf-8")
         assert "__PYTEST_PASSED__" not in txt, f"Unresolved placeholder in {p}"
         assert "v2.0.0" in txt, p
-        assert passed_tok in txt, f"{passed_tok} missing in {p}"
-        assert "28.634" in txt, p
+        assert f"{n_passed} passed" in txt, f"{n_passed} passed missing in {p}"
         assert "R18M2" in txt, p
 
     rm = json.loads((ROOT / "state" / "run_manifest.json").read_text(encoding="utf-8"))
-    assert rm["release_version"] == "2.0.0"
+    assert rm["release_version"] in {"2.0.0", "3.0.0"}
     assert rm["release_v2_0_0"]["tag"] == "v2.0.0"
-    assert rm["release_v2_0_0"]["tests_passed"] == n_passed
+    assert rm["release_v2_0_0"]["tests_passed"] == 326
     assert rm["release_v2_0_0"]["round18_verified_buried_count"] == 9
     assert rm["release_v2_0_0"]["gallery_proofs_total"] == 112
     assert rm["round18_thin_sand"]["bare_sand_km2"] == 21065.93
@@ -100,23 +135,18 @@ def test_v2_site_112_webp_gallery_and_8_tab_explorer():
         "catalog/round18_candidates_audit.csv",
         "docs/ROUND18_SCIENTIFIC_VERDICT.md",
         "release/v2.0.0/DATASET_CARD.md",
-        "112",
     ):
         assert req in html, req
-    data_raw_chk = (ROOT / "site" / "assets" / "data.js").read_text(encoding="utf-8")
+    data_raw = (ROOT / "site" / "assets" / "data.js").read_text(encoding="utf-8")
     for fig in (
         "round18_fig1_thin_sand_physics_regime.webp",
         "round18_fig2_verified_paleochannel_showcase.webp",
         "round18_fig3_falsification_phase_diagram.webp",
     ):
-        assert fig in data_raw_chk, fig
+        assert fig in data_raw, fig
 
-    gallery_html = (ROOT / "site" / "gallery.html").read_text(encoding="utf-8")
-    assert "112" in gallery_html
-
-    data_raw = (ROOT / "site" / "assets" / "data.js").read_text(encoding="utf-8")
     data = json.loads(data_raw.split("window.SUBTERRA_DATA = ", 1)[1].rstrip(";\n "))
-    assert len(data["gallery"]) == 112
+    assert len(data["gallery"]) >= 112
     assert len(data["round18_verified"]) == 9
     assert len(data["round18_targets"]) == 9
     assert len(data["round18_audit"]) == 26
@@ -136,7 +166,6 @@ def test_v2_paper_pdf_and_zero_forbidden_tokens():
     for fig in (
         "figures/round18_fig1_thin_sand_physics_regime.png",
         "figures/round18_fig2_verified_paleochannel_showcase.png",
-        "figures/round18_fig3_falsification_phase_diagram.png",
     ):
         assert fig in tex, fig
 

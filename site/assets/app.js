@@ -1,4 +1,4 @@
-/* SubTerra-SAR v2.0.0 — Interactive Controller, GSAP Choreography, Evidence Explorer & Pro Lightbox */
+/* SubTerra-SAR v3.0.0 — Interactive Controller, GSAP Choreography, Evidence Explorer & Pro Lightbox */
 (function () {
   "use strict";
 
@@ -373,12 +373,90 @@
       .replaceAll('"', "&quot;");
   }
 
-  /* ---------- 6. Index Page: 5-Tab Ground-Truth Evidence Explorer ---------- */
+  /* ---------- 6. Index Page: 11-Tab Ground-Truth Evidence Explorer ---------- */
   function initEvidenceExplorer() {
     const tableEl = document.getElementById("evidenceTable");
     if (!tableEl) return;
 
     const tabs = {
+      v3_verified_22: {
+        cols: [
+          { k: "reach_id", label: "Reach ID" },
+          { k: "round", label: "Rnd" },
+          { k: "region", label: "Region" },
+          { k: "mode", label: "NISAR Mode" },
+          { k: "length_km", label: "Len (km)" },
+          { k: "sinuosity", label: "SI" },
+          { k: "c_joint_db", label: "|C_joint| (dB)" },
+          { k: "prom_1km_db", label: "Prom_1km (dB)" },
+          { k: "r_all", label: "11-Yr r" },
+          { k: "r_nz", label: "11-Yr r_nz" },
+          { k: "ndvi_max_3yr", label: "3-Yr NDVI" },
+          { k: "novelty", label: "Novelty" },
+          { k: "chip_id", label: "Proof" },
+        ],
+        rows: DATA.v3_verified_22 || [],
+        renderCell: (r, col) => {
+          if (col === "reach_id") return `<span class="mono" style="font-weight:700;">${escapeHTML(r[col])}</span>`;
+          if (col === "round") return `<span class="pill ${r[col] === "R20" ? "pass" : "info"}">${escapeHTML(r[col])}</span>`;
+          if (col === "r_nz") return `<span class="pill pass">${Number(r[col]).toFixed(4)}</span>`;
+          if (col === "novelty") return `<span class="pill ${r[col].includes("Newly") ? "pass" : "info"}">${escapeHTML(r[col])}</span>`;
+          if (col === "chip_id") return `<button class="chip-inspect-btn" data-open-proof="${escapeHTML(r[col])}">6-Panel Chip</button>`;
+          return `<span class="mono">${escapeHTML(r[col])}</span>`;
+        },
+      },
+      r20_nesz_benchmark: {
+        cols: [
+          { k: "target", label: "Basin" },
+          { k: "sensor_mode", label: "Sensor / Mode" },
+          { k: "bw_mhz", label: "BW (MHz)" },
+          { k: "dark_tail_sigma0_db", label: "Dark-Tail σ⁰ (dB)" },
+          { k: "official_h5_nesz_db", label: "Official NESZ (dB)" },
+          { k: "official_h5_inc_deg", label: "Inc (°)" },
+          { k: "snr_db", label: "SNR (dB)" },
+          { k: "deming_slope", label: "Deming Slope" },
+          { k: "r_vs_palsar2", label: "r vs P2" },
+          { k: "dark_tail_frac_pct", label: "Tail <= −3.5 dB (%)" },
+          { k: "verified_reaches", label: "Verified" },
+          { k: "chip_id", label: "Plate" },
+        ],
+        rows: DATA.r20_nesz_benchmark || [],
+        renderCell: (r, col) => {
+          if (col === "sensor_mode") return `<span class="mono" style="font-weight:700;">${escapeHTML(r[col])}</span>`;
+          if (col === "official_h5_nesz_db" || col === "official_h5_inc_deg" || col === "bw_mhz") {
+            return `<span class="mono">${r[col] === null ? "—" : escapeHTML(r[col])}</span>`;
+          }
+          if (col === "snr_db") {
+            if (r[col] === null) return `<span class="mono">—</span>`;
+            const cls = r[col] >= 3.0 ? "pass" : "fail";
+            return `<span class="pill ${cls}">${r[col] >= 0 ? "+" : ""}${Number(r[col]).toFixed(2)} dB</span>`;
+          }
+          if (col === "chip_id") return `<button class="chip-inspect-btn" data-open-proof="${escapeHTML(r[col])}">NESZ Plate</button>`;
+          return `<span class="mono">${escapeHTML(r[col])}</span>`;
+        },
+      },
+      r20_cyclone_timeseries: {
+        cols: [
+          { k: "year", label: "Epoch" },
+          { k: "date_utc", label: "Date (UTC, N19E054)" },
+          { k: "flag", label: "Flag" },
+          { k: "oman_core_hh_db", label: "Oman Core HH (dB)" },
+          { k: "oman_interfl_hh_db", label: "Oman Interfl. HH (dB)" },
+          { k: "oman_interfl_hv_db", label: "Oman Interfl. HV (dB)" },
+          { k: "oman_c10km_db", label: "Oman C10km (dB)" },
+          { k: "era5_365d_mm", label: "ERA5 365d (mm)" },
+          { k: "selima_interfl_hh_db", label: "Selima Interfl. HH (dB)" },
+          { k: "linci_drift_deg", label: "linci Drift" },
+          { k: "chip_id", label: "Plate" },
+        ],
+        rows: DATA.r20_cyclone_timeseries || [],
+        renderCell: (r, col) => {
+          if (col === "year") return `<span class="mono" style="font-weight:700;">${escapeHTML(r[col])}</span>`;
+          if (col === "flag") return `<span class="pill ${r[col] === "VALID" ? "pass" : "warn"}">${escapeHTML(r[col])}</span>`;
+          if (col === "chip_id") return `<button class="chip-inspect-btn" data-open-proof="${escapeHTML(r[col])}">Hydro Plate</button>`;
+          return `<span class="mono">${r[col] === null ? "—" : escapeHTML(r[col])}</span>`;
+        },
+      },
       r18_verified: {
         cols: [
           { k: "candidate_id", label: "Paleochannel ID" },
@@ -560,7 +638,7 @@
       },
     };
 
-    let activeTab = "r18_verified";
+    let activeTab = "v3_verified_22";
     let query = "";
     let sortKey = null;
     let sortAsc = true;
@@ -624,18 +702,27 @@
     const grid = document.getElementById("featuredPlatesGrid");
     if (!grid) return;
     const featuredIds = [
+      "fig_round20_fig1_nasv_vs_2005_nesz_unlock",
+      "fig_round20_fig2_oman_east_extension_mosaic",
+      "fig_round20_fig3_cyclone_mekunu_hydro_radar_transient",
       "fig_round18_fig1_thin_sand_physics_regime",
       "fig_round18_fig2_verified_paleochannel_showcase",
-      "fig_round18_fig3_falsification_phase_diagram",
       "fig_round17_fig1_western_thar_dualband_ls_qpdh_plate",
-      "fig_round16_fig1_r01_r18_physical_falsification_plate",
-      "chip_r18_pc0_catalog_v1_audit_overview",
     ];
     const items = featuredIds.map((id) => GALLERY_BY_ID[id]).filter(Boolean);
     grid.innerHTML = items.map((item) => buildProofCardHTML(item)).join("");
     grid.querySelectorAll(".proof-card").forEach((card) => {
       card.addEventListener("click", () => openLightbox(card.getAttribute("data-id"), items));
     });
+
+    const r1920Strip = document.getElementById("r1920VerifiedChipsGrid");
+    if (r1920Strip) {
+      const r1920Chips = GALLERY.filter((g) => g.category === "r19_20_verified");
+      r1920Strip.innerHTML = r1920Chips.map((item) => buildProofCardHTML(item, true)).join("");
+      r1920Strip.querySelectorAll(".proof-card").forEach((card) => {
+        card.addEventListener("click", () => openLightbox(card.getAttribute("data-id"), r1920Chips));
+      });
+    }
 
     const r18Strip = document.getElementById("r18VerifiedChipsGrid");
     if (r18Strip) {
@@ -681,25 +768,27 @@
     const pre = document.getElementById("citationCode");
     if (!pre) return;
     const formats = {
-      bibtex: `@software{subterra_sar_2026_v2,
-  author       = {Dhakad, Naman and {SubTerra-SAR Research Collective}},
-  title        = {{SubTerra-SAR (v2.0.0 / SubTerra-SAR-Bench): Pure-Physics Multi-Orbit L-Band & Dual-Frequency NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark}},
-  version      = {2.0.0},
+      bibtex: `@software{dhakad_subterra_sar_2026_v3,
+  author       = {Dhakad, Naman},
+  title        = {{SubTerra-SAR (v3.0.0 / SubTerra-SAR-Bench): Pure-Physics Multi-Mission L-Band & Dual-Frequency NISAR Subsurface Paleochannel Discovery, Official NESZ Scaling, Post-Cyclone Hydro-Radar Dynamics, and Adversarial Falsification}},
+  version      = {3.0.0},
   year         = {2026},
   month        = dec,
-  publisher    = {GitHub},
+  publisher    = {GitHub / EarthArXiv},
+  doi          = {10.31223/X5KV6K},
   url          = {https://github.com/namandhakad712/Subterra-SAR},
-  note         = {Release tag v2.0.0; 9 verified buried paleochannels (28.634 km, 0.00% OSM overlap); CC-BY-4.0 dataset / MIT code; 326 passed, 4 skipped offline verification suite}
+  note         = {Release tag v3.0.0 (superseding v2.0.0 & v1.0.0); 22 verified buried paleochannels (73.814 km; 28.634 km R18 + 45.180 km R19-20; R18M2/R20M1/R20M2); 164 WebP proofs; CC-BY-4.0 dataset / MIT code; 360 passed, 4 local-OSM skipped}
 }`,
-      preprint: `@misc{subterra_sar_2026_preprint,
-  author       = {Dhakad, Naman and {SubTerra-SAR Research Collective}},
-  title        = {Physics-First Multi-Orbit L-Band & Dual-Frequency NISAR Subsurface Paleochannel Discovery, Thin-Sand Verification, and Adversarial Falsification},
+      preprint: `@article{dhakad_subterra_sar_2026_eartharxiv,
+  author       = {Dhakad, Naman},
+  title        = {SubTerra-SAR: Pure-Physics Multi-Mission L-Band and Dual-Frequency (L/S-Band) NISAR Subsurface Paleochannel Discovery, Official NESZ Scaling, Post-Cyclone Hydro-Radar Dynamics, and Five-Gate Adversarial Falsification},
+  journal      = {EarthArXiv (Non-Peer-Reviewed Preprint, Version 2; SubTerra-SAR v3.0.0)},
   year         = {2026},
-  howpublished = {SubTerra-SAR v2.0.0 Technical Preprint (paper/main.pdf)},
-  url          = {https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf}
+  doi          = {10.31223/X5KV6K},
+  url          = {https://doi.org/10.31223/X5KV6K}
 }`,
-      apa: `Dhakad, N., & SubTerra-SAR Research Collective. (2026). SubTerra-SAR (Version 2.0.0 / SubTerra-SAR-Bench): Pure-Physics Multi-Orbit L-Band & Dual-Frequency NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark [Computer software & dataset]. GitHub. https://github.com/namandhakad712/Subterra-SAR`,
-      ieee: `N. Dhakad and SubTerra-SAR Research Collective, "SubTerra-SAR (v2.0.0 / SubTerra-SAR-Bench): Pure-Physics Multi-Orbit L-Band & Dual-Frequency NISAR Subsurface Paleochannel Discovery and Adversarial Falsification Benchmark," GitHub Repository, Release v2.0.0, Dec. 2026. [Online]. Available: https://github.com/namandhakad712/Subterra-SAR`,
+      apa: `Dhakad, N. (2026). SubTerra-SAR: Pure-Physics Multi-Mission L-Band and Dual-Frequency (L/S-Band) NISAR Subsurface Paleochannel Discovery, Official NESZ Scaling, Post-Cyclone Hydro-Radar Dynamics, and Five-Gate Adversarial Falsification (Version 2 / Release v3.0.0). EarthArXiv. https://doi.org/10.31223/X5KV6K`,
+      ieee: `N. Dhakad, "SubTerra-SAR: Pure-Physics Multi-Mission L-Band and Dual-Frequency (L/S-Band) NISAR Subsurface Paleochannel Discovery, Official NESZ Scaling, Post-Cyclone Hydro-Radar Dynamics, and Five-Gate Adversarial Falsification," EarthArXiv Preprint Version 2 (Release v3.0.0), Dec. 2026, doi: 10.31223/X5KV6K.`,
     };
     let current = "bibtex";
     pre.textContent = formats[current];
@@ -725,6 +814,8 @@
     const categories = [
       { id: "all", label: "All Proofs" },
       { id: "hero", label: "Hero Publication Plates" },
+      { id: "r19_20_verified", label: "Rounds 19–20 Verified Buried (13)" },
+      { id: "r19_20_rejected", label: "Rounds 19–20 Gate 4 Rejected (33)" },
       { id: "r18_verified", label: "Round 18 Verified Buried Paleochannels (9)" },
       { id: "r18_chips_rejected", label: "Round 18 Rejected & Erratum Chips (25)" },
       { id: "verified", label: "Legacy Round-9 Controls & Catalog" },

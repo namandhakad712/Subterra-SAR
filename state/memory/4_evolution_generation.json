@@ -20,7 +20,7 @@
     "target": "sahara_selima_wadihowar -- lower Wadi Howar (documented mouth 30.741E/18.199N; Gala Abu Ahmed 30.949E/18.057N; Wikipedia/Wikidata + McCauley et al. 1986 + Pachur & Kroepelin 1987)",
     "round18_erratum": "R18M2: Legacy Round-9 lower Wadi Howar features C1220/C1430/C1808/C2325 falsified as modern Nile River/floodplain (OSM 150m overlap 73.10%/69.40%/2.67%/11.36%, NDVI 0.22-0.44, Coh 0.127-0.238). Historical Round-9 PASS record preserved for audit lineage; v2.0.0 authentic buried paleochannel benchmark anchored on catalog/round18_verified_paleochannels.geojson (N=9, 28.634 km)."
   },
-  "generation": 5,
+  "generation": 6,
   "parent_rounds": [
     "round6",
     "round7",
@@ -34,15 +34,21 @@
     "round15_gen2",
     "round16_physical_audit",
     "round17_dualband_physics",
-    "round18_thin_sand_discovery"
+    "round18_thin_sand_discovery",
+    "round19_watershed_crosssensor",
+    "round20_nesz_watershed_cyclone"
   ],
   "provenance": {
     "catalog_sha256": "96238c8e146cc27e1d0f4bbb7841305518b96512f17becc0c1c1e007fa27210f",
-    "run_manifest_sha256": "3136e56b3a42c5dc0d15d73d980e41268ffae93776956053e8681708985d4626",
-    "round18_catalog_sha256": "574dcd49d8919de9b43c5798103a45d7e87b6c14c63f6ad8342b020760086a63"
+    "run_manifest_sha256": "517d52210ac0ac4bebd28f6ee36c0ac85a6ae867eb3098207d180df8740c5dfd",
+    "round18_catalog_sha256": "359169309c775e5483b7b109af0b506c37e51269ca0a22ade1326ebaef972c5f",
+    "round20_oman_watershed_sha256": "a730978d49241d3729f78cbbc2a8d00fa04794fcd30109fc7eae2d573e2b84a4",
+    "round20_selima_nasv_sha256": "6aebb427e80c9d097e36e88ccc74a8335eb099886b96fe1191445ad53c12d989",
+    "round20_nesz_benchmark_sha256": "3f3bb1dfe953c485ef889099e21339f48018e40c5910777c8d4001307f397068",
+    "round20_cyclone_timeseries_sha256": "c863ec6b1acd829bf31334bf11a43ca53972cb33fde1617fff1846425bdab9e0"
   },
   "schema": "subterra-sar/evolution-v1",
-  "updated_utc": "2026-12-21T08:32:04Z",
+  "updated_utc": "2026-12-21T23:15:00Z",
   "round14_sband_cd_evolution": {
     "experiment_id": "experiments/1990379929065226241",
     "candidates_total": 986,
@@ -136,5 +142,47 @@
     "active_dune_negative_controls_fp": 0,
     "wadi_howar_v1_erratum_rule": "R18M2",
     "round18_catalog_sha256": "359169309c775e5483b7b109af0b506c37e51269ca0a22ade1326ebaef972c5f"
+  },
+  "round19_watershed_crosssensor": {
+    "utc": "2026-12-21T16:40:00Z",
+    "mode": "PURE_PHYSICS_ZERO_ML_ZERO_DEM_INPUT_R15M3",
+    "windows_scanned": 7,
+    "gate4_chips_reviewed": 8,
+    "gate4_abstentions": 0,
+    "new_verified_reaches": 1,
+    "new_verified_length_km": 3.264,
+    "cumulative_verified_reaches": 10,
+    "cumulative_verified_length_km": 31.898,
+    "cross_sensor_11yr_confirmed": "10/10 (r_all=0.9124-0.9726, r_nz>r_all on 10/10)",
+    "novelty_audit": "9 newly mapped Oman extensions + 1 independent Selima confirmation"
+  },
+  "round20_breakthroughs": {
+    "utc": "2026-12-21T22:55:00Z",
+    "release_version": "3.0.0",
+    "eartharxiv_doi": "10.31223/X5KV6K",
+    "mode": "PURE_PHYSICS_ZERO_ML_ZERO_DEM_INPUT_R15M3",
+    "unique_windows_cumulative_r18_r20": 19,
+    "total_area_km2_cumulative": 46278.52,
+    "bare_sand_km2_cumulative": 41361.96,
+    "gate4_chips_reviewed_r20": 38,
+    "gate4_chips_reviewed_cumulative_r18_r20": 79,
+    "gate4_abstentions": 0,
+    "new_verified_reaches_r20": 12,
+    "new_verified_length_km_r20": 41.916,
+    "cumulative_verified_reaches": 22,
+    "cumulative_verified_length_km": 73.814,
+    "sahara_verified": {
+      "n": 6,
+      "length_km": 24.935
+    },
+    "oman_7tile_watershed": {
+      "tiles": 7,
+      "area_km2": 17133.54,
+      "n": 16,
+      "length_km": 48.879
+    },
+    "cross_sensor_11yr_confirmed": "22/22 (r_all=0.9324-0.9808, median 0.9610; r_nz=0.9401-0.9821, median 0.9646; r_nz>r_all on 22/22)",
+    "nesz_rule": "R20M1 (Mode 2005 NESZ -21.858 dB vs Mode 0005 NASV -30.559/-33.732 dB; S5 5/5 unlocked = 21.671 km; K1 0/13 honest zero)",
+    "cyclone_rule": "R20M2 (Oman interfluve -2.79..-3.84 dB HH / -2.86..-3.72 dB HV 2019-2021; core <= 0.59 dB; linci drift 0.0 deg; 2020-01-15 pre-ARB01)"
   }
 }
