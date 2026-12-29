@@ -1,0 +1,590 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "VERIFIED_BURIED_PALEOCHANNEL",
+        "candidate_id": "G1_BirSafsaf_Tushka_0005-MS-DARK-C1935",
+        "target_id": "G1_BirSafsaf_Tushka",
+        "region": "Egypt_BirSafsaf_Tushka",
+        "nisar_mode": "Mode 0005 NASV 5 MHz L-VV",
+        "polarity": "DARK",
+        "length_km": 8.705,
+        "sinuosity": 1.1837,
+        "width_m": 216.9,
+        "c_joint_db": -4.458,
+        "prom_1km_db": 4.568,
+        "temp_overlap": 1.0,
+        "mc_p_1k": 0.000999000999000999,
+        "ndvi_max_3yr": 0.1047,
+        "osm_overlap_150m": 0.0,
+        "coh_12d_med": 0.131,
+        "mean_slope_deg": 0.495,
+        "mean_tpi_500m": 0.391,
+        "palsar2_med_c10km_db": -5.654,
+        "palsar2_med_prom_1km_db": 6.463,
+        "r_palsarmed_nisar2026": 0.954,
+        "r_palsarmed_nisar2026_nonzero": 0.9602,
+        "elev_start_m": 233.92,
+        "elev_end_m": 230.62,
+        "delta_elev_m": 3.29,
+        "grad_m_per_km": 0.378,
+        "monotone_downslope_frac": 0.988,
+        "gate4_verdict": "VERIFIED_BURIED_PALEOCHANNEL",
+        "novelty_class": "CROSS_TILE_REPLICATION_OF_S5_BIR_SAFSAF_TRUNK",
+        "prior_reference": "Schaber et al. (1986, IEEE TGRS, DOI 10.1109/tgrs.1986.289677); Paillou et al. (2003, IEEE TGRS, DOI 10.1109/tgrs.2003.813275)",
+        "depth_estimate_m": null,
+        "overlap_with_s5_500m_frac": 1.0,
+        "deduplicated_new_km": 0.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            29.384646,
+            22.592396
+          ],
+          [
+            29.384634,
+            22.591674
+          ],
+          [
+            29.384621,
+            22.590952
+          ],
+          [
+            29.384609,
+            22.59023
+          ],
+          [
+            29.384596,
+            22.589508
+          ],
+          [
+            29.383806,
+            22.588797
+          ],
+          [
+            29.383016,
+            22.588086
+          ],
+          [
+            29.382226,
+            22.587376
+          ],
+          [
+            29.381436,
+            22.586665
+          ],
+          [
+            29.381424,
+            22.585943
+          ],
+          [
+            29.381411,
+            22.585221
+          ],
+          [
+            29.380621,
+            22.584511
+          ],
+          [
+            29.379831,
+            22.5838
+          ],
+          [
+            29.379041,
+            22.58309
+          ],
+          [
+            29.379029,
+            22.582367
+          ],
+          [
+            29.378239,
+            22.581657
+          ],
+          [
+            29.378226,
+            22.580935
+          ],
+          [
+            29.378214,
+            22.580213
+          ],
+          [
+            29.377424,
+            22.579502
+          ],
+          [
+            29.376634,
+            22.578792
+          ],
+          [
+            29.375844,
+            22.578081
+          ],
+          [
+            29.375054,
+            22.57737
+          ],
+          [
+            29.374264,
+            22.57666
+          ],
+          [
+            29.373487,
+            22.576671
+          ],
+          [
+            29.372709,
+            22.576683
+          ],
+          [
+            29.371932,
+            22.576694
+          ],
+          [
+            29.371142,
+            22.575984
+          ],
+          [
+            29.370352,
+            22.575273
+          ],
+          [
+            29.369562,
+            22.574562
+          ],
+          [
+            29.368772,
+            22.573852
+          ],
+          [
+            29.36876,
+            22.57313
+          ],
+          [
+            29.36797,
+            22.572419
+          ],
+          [
+            29.36718,
+            22.571708
+          ],
+          [
+            29.36639,
+            22.570998
+          ],
+          [
+            29.3656,
+            22.570287
+          ],
+          [
+            29.364823,
+            22.570299
+          ],
+          [
+            29.364033,
+            22.569588
+          ],
+          [
+            29.363243,
+            22.568877
+          ],
+          [
+            29.362466,
+            22.568889
+          ],
+          [
+            29.361676,
+            22.568178
+          ],
+          [
+            29.360886,
+            22.567467
+          ],
+          [
+            29.360108,
+            22.567479
+          ],
+          [
+            29.359331,
+            22.56749
+          ],
+          [
+            29.358553,
+            22.567502
+          ],
+          [
+            29.357776,
+            22.567513
+          ],
+          [
+            29.356998,
+            22.567524
+          ],
+          [
+            29.356221,
+            22.567536
+          ],
+          [
+            29.355443,
+            22.567547
+          ],
+          [
+            29.354666,
+            22.567559
+          ],
+          [
+            29.353876,
+            22.566848
+          ],
+          [
+            29.353099,
+            22.566859
+          ],
+          [
+            29.352321,
+            22.566871
+          ],
+          [
+            29.351556,
+            22.567604
+          ],
+          [
+            29.350778,
+            22.567616
+          ],
+          [
+            29.350001,
+            22.567627
+          ],
+          [
+            29.349223,
+            22.567638
+          ],
+          [
+            29.348446,
+            22.56765
+          ],
+          [
+            29.347668,
+            22.567661
+          ],
+          [
+            29.346891,
+            22.567672
+          ],
+          [
+            29.346101,
+            22.566962
+          ],
+          [
+            29.346089,
+            22.56624
+          ],
+          [
+            29.345299,
+            22.565529
+          ],
+          [
+            29.344521,
+            22.56554
+          ],
+          [
+            29.343744,
+            22.565552
+          ],
+          [
+            29.342979,
+            22.566285
+          ],
+          [
+            29.342201,
+            22.566296
+          ],
+          [
+            29.341411,
+            22.565586
+          ],
+          [
+            29.340634,
+            22.565597
+          ],
+          [
+            29.339856,
+            22.565608
+          ],
+          [
+            29.339079,
+            22.565619
+          ],
+          [
+            29.338314,
+            22.566353
+          ],
+          [
+            29.337548,
+            22.567086
+          ],
+          [
+            29.336771,
+            22.567098
+          ],
+          [
+            29.335993,
+            22.567109
+          ],
+          [
+            29.335216,
+            22.56712
+          ],
+          [
+            29.334426,
+            22.566409
+          ],
+          [
+            29.333649,
+            22.566421
+          ],
+          [
+            29.332871,
+            22.566432
+          ],
+          [
+            29.332081,
+            22.565721
+          ],
+          [
+            29.331304,
+            22.565732
+          ],
+          [
+            29.330526,
+            22.565744
+          ],
+          [
+            29.329749,
+            22.565755
+          ],
+          [
+            29.328959,
+            22.565044
+          ],
+          [
+            29.328169,
+            22.564333
+          ],
+          [
+            29.32738,
+            22.563623
+          ],
+          [
+            29.327368,
+            22.5629
+          ],
+          [
+            29.326578,
+            22.56219
+          ],
+          [
+            29.325788,
+            22.561479
+          ],
+          [
+            29.325011,
+            22.56149
+          ],
+          [
+            29.324221,
+            22.560779
+          ],
+          [
+            29.323432,
+            22.560068
+          ],
+          [
+            29.322642,
+            22.559357
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "SURVEY_TILE_FOOTPRINT",
+        "target_id": "G1_BirSafsaf_Tushka",
+        "region": "Egypt_BirSafsaf_Tushka",
+        "bbox": "[28.95, 22.55, 29.4, 23.0]",
+        "epsg": 32635,
+        "area_km2": 2382.11,
+        "palsar2_scene_med_db": -25.977,
+        "ndvi_p50": 0.0981,
+        "relief_2km_m": 7.16,
+        "coh_12d_med": 0.2409,
+        "osm_pbf_file": "egypt-latest.osm.pbf",
+        "osm_r11m4_enclosed": true,
+        "osm_n_ways": 3,
+        "a_priori_2005_passes_3p5db": false,
+        "a_priori_0005_passes_3p5db": true,
+        "a_priori_prediction": "Mode 2005 FAILS (hdr=-3.95 dB); Mode 0005 UNLOCKS (hdr=+7.86 dB)",
+        "mode_2005_n_extracted": 0,
+        "mode_2005_n_pre_g4": 0,
+        "mode_0005_n_extracted": 9,
+        "mode_0005_n_pre_g4": 6,
+        "n_gate4_inspected": 6,
+        "n_gate4_abstentions": 0,
+        "n_verified_buried": 1,
+        "verified_buried_km": 8.705,
+        "observed_outcome": "Mode 2005: 0 extracted, 0 verified; Mode 0005: 9 extracted, 6 pre-G4, 1 verified buried (8.705 km, r=0.954)",
+        "a_priori_validation_status": "CONFIRMED"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.95,
+              22.55
+            ],
+            [
+              29.4,
+              22.55
+            ],
+            [
+              29.4,
+              23.0
+            ],
+            [
+              28.95,
+              23.0
+            ],
+            [
+              28.95,
+              22.55
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "SURVEY_TILE_FOOTPRINT",
+        "target_id": "G2_Mauritania_Tamanrasset",
+        "region": "Mauritania_Tamanrasset_Arguin",
+        "bbox": "[-15.65, 19.95, -15.2, 20.4]",
+        "epsg": 32628,
+        "area_km2": 2364.0,
+        "palsar2_scene_med_db": -25.319,
+        "ndvi_p50": 0.1065,
+        "relief_2km_m": 5.99,
+        "coh_12d_med": 0.2631,
+        "osm_pbf_file": "mauritania-latest.osm.pbf",
+        "osm_r11m4_enclosed": true,
+        "osm_n_ways": 0,
+        "a_priori_2005_passes_3p5db": false,
+        "a_priori_0005_passes_3p5db": true,
+        "a_priori_prediction": "Mode 2005 FAILS dark channels (hdr=+0.13/+4.07 dB); Mode 0005 required (hdr=+7.61 dB)",
+        "mode_2005_n_extracted": 7,
+        "mode_2005_n_pre_g4": 2,
+        "mode_0005_n_extracted": 0,
+        "mode_0005_n_pre_g4": 0,
+        "n_gate4_inspected": 2,
+        "n_gate4_abstentions": 0,
+        "n_verified_buried": 0,
+        "verified_buried_km": 0,
+        "observed_outcome": "Mode 2005: 0 dark extracted, 0 buried verified (2 bright surface/mesa rejected); Mode 0005 single-orbit ASC boosted C_obs -1.54->-3.69 dB (0% D/A coastal overlap)",
+        "a_priori_validation_status": "CONFIRMED"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -15.65,
+              19.95
+            ],
+            [
+              -15.2,
+              19.95
+            ],
+            [
+              -15.2,
+              20.4
+            ],
+            [
+              -15.65,
+              20.4
+            ],
+            [
+              -15.65,
+              19.95
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "SURVEY_TILE_FOOTPRINT",
+        "target_id": "G3_Taklamakan_Keriya",
+        "region": "China_Taklamakan_Keriya",
+        "bbox": "[81.75, 38.1, 82.2, 38.55]",
+        "epsg": 32644,
+        "area_km2": 2019.2,
+        "palsar2_scene_med_db": -20.034,
+        "ndvi_p50": 0.0948,
+        "relief_2km_m": 32.93,
+        "coh_12d_med": 0.5868,
+        "osm_pbf_file": "xinjiang-latest.osm.pbf",
+        "osm_r11m4_enclosed": true,
+        "osm_n_ways": 38,
+        "a_priori_2005_passes_3p5db": true,
+        "a_priori_0005_passes_3p5db": false,
+        "a_priori_prediction": "Mode 2005 radiometric SNR adequate (hdr=+6.18/+7.94 dB), but thin-sand optical depth & low-relief required",
+        "mode_2005_n_extracted": 7,
+        "mode_2005_n_pre_g4": 6,
+        "mode_0005_n_extracted": 0,
+        "mode_0005_n_pre_g4": 0,
+        "n_gate4_inspected": 6,
+        "n_gate4_abstentions": 0,
+        "n_verified_buried": 0,
+        "verified_buried_km": 0,
+        "observed_outcome": "Mode 2005: 7 extracted, 6 pre-G4, 0 buried verified (3 tall 15-25 m dunes + 3 riparian/saline interdune margins rejected at Gate 4)",
+        "a_priori_validation_status": "CONFIRMED_PHASE_BOUNDARY"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.75,
+              38.1
+            ],
+            [
+              82.2,
+              38.1
+            ],
+            [
+              82.2,
+              38.55
+            ],
+            [
+              81.75,
+              38.55
+            ],
+            [
+              81.75,
+              38.1
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
