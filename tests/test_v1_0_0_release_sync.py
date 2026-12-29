@@ -35,7 +35,7 @@ def test_v1_release_directory_and_files_present():
     assert cff_path.exists() and cff_path.stat().st_size > 400
     cff = yaml.safe_load(cff_path.read_text(encoding="utf-8"))
     assert cff["cff-version"] == "1.2.0"
-    assert cff["version"] in {"1.0.0", "2.0.0", "3.0.0"}
+    assert cff["version"] in {"1.0.0", "2.0.0", "3.0.0", "4.0.0"}
     assert "Subterra-SAR" in cff["repository-code"]
     r16_chips = sorted((ROOT / "outputs" / "chips" / "round16_r01_r18").glob("R*_gate4_6panel.png"))
     assert len(r16_chips) == 18, f"Expected 18 Round 16 Gate 4 chips, got {len(r16_chips)}"

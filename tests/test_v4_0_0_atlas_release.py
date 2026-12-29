@@ -215,3 +215,84 @@ def test_v4_js_physics_engine_and_zero_secrets_and_v3_tag_untouched():
         if tags == "v3.0.0":
             sha = subprocess.check_output(["git", "rev-parse", "v3.0.0^{commit}"], cwd=ROOT, text=True).strip()
             assert sha == V3_TAG_SHA, f"v3.0.0 tag moved! Expected {V3_TAG_SHA}, got {sha}"
+
+
+def test_v4_pure_physics_tgrs_and_eartharxiv_v3_manuscripts_and_citation():
+    import shutil
+    import yaml
+
+    tgrs_dir = ROOT / "paper_tgrs"
+    tgrs_pdf = tgrs_dir / "main_tgrs.pdf"
+    ea_pdf = tgrs_dir / "main_eartharxiv_v3.pdf"
+    body_tex = (tgrs_dir / "body_tgrs.tex").read_text(encoding="utf-8")
+    ea_tex = (tgrs_dir / "main_eartharxiv_v3.tex").read_text(encoding="utf-8")
+
+    for p in (tgrs_pdf, ea_pdf):
+        assert p.exists(), f"Missing compiled manuscript: {p}"
+        assert p.read_bytes().startswith(b"%PDF-"), f"Invalid PDF header: {p}"
+        assert 1_000_000 < p.stat().st_size < 40 * 1024 * 1024, f"PDF size out of bounds: {p}"
+
+    # Pure-physics hygiene in manuscript source (zero software/dev-log jargon)
+    for bad in (
+        r"v[1-4]\.0\.0",
+        r"R1[1-9]M[0-9]",
+        r"R20M[0-9]",
+        r"pytest",
+        r"Modality Firewall",
+        r"Gate\s*[1-4]",
+        r"360\s*tests",
+        r"375\s*tests",
+    ):
+        assert re.search(bad, body_tex, flags=re.I) is None, f"Software jargon '{bad}' in body_tgrs.tex"
+
+    body_no_urls = re.sub(r"https?://\S+", "", body_tex)
+    assert len(re.findall(r"SubTerra-SAR", body_no_urls, flags=re.I)) <= 1, "SubTerra-SAR mentioned >1 time in prose"
+
+    # Mandatory EarthArXiv Version 3 Cover Sheet text
+    for req in (
+        "This manuscript is a non-peer-reviewed preprint submitted to EarthArXiv",
+        "Version 3",
+        DOI,
+        "0009-0006-8490-6169",
+        "thisisnaman@duck.com",
+    ):
+        assert req in ea_tex, f"Missing EarthArXiv cover requirement: {req}"
+
+    # Verify PDF page counts and zero '??' when poppler utilities are present
+    if shutil.which("pdfinfo") and shutil.which("pdftotext"):
+        def _pages(pdf_path: Path) -> int:
+            info = subprocess.check_output(["pdfinfo", str(pdf_path)], text=True)
+            m = re.search(r"^Pages:\s+(\d+)", info, flags=re.M)
+            assert m is not None
+            return int(m.group(1))
+
+        p_tgrs = _pages(tgrs_pdf)
+        p_ea = _pages(ea_pdf)
+        assert 10 <= p_tgrs <= 11, f"IEEE TGRS page budget violated: {p_tgrs} pages (must be 10-11)"
+        assert p_ea == p_tgrs + 1, f"EarthArXiv v3 PDF should be cover + {p_tgrs} pages, got {p_ea}"
+
+        txt_tgrs = subprocess.check_output(["pdftotext", str(tgrs_pdf), "-"], text=True)
+        txt_ea_p1 = subprocess.check_output(["pdftotext", "-f", "1", "-l", "1", str(ea_pdf), "-"], text=True)
+        assert "??" not in txt_tgrs, "Unresolved '??' citation/ref in main_tgrs.pdf"
+        assert "non-peer-reviewed preprint submitted to EarthArXiv" in txt_ea_p1
+        assert DOI in txt_ea_p1
+
+    # CITATION.cff & README.md v4.0.0 sync
+    cff = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
+    assert cff["version"] == "4.0.0"
+    assert cff["title"] == "Two-Layer L-Band Electromagnetic and Thermal-Noise Theory for Subsurface Desert Imaging with NISAR"
+    assert cff["doi"] == DOI
+    assert "Version 3" in cff["preferred-citation"]["journal"]
+
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for tok in (
+        "v4.0.0",
+        "paper_tgrs/main_tgrs.pdf",
+        "paper_tgrs/main_eartharxiv_v3.pdf",
+        "Orbital Subsurface Atlas",
+        "0.463 dB",
+        "0.492 dB",
+        DOI,
+    ):
+        assert tok in readme, f"Missing v4.0.0 token in README.md: {tok}"
+

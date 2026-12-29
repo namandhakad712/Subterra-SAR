@@ -12,8 +12,10 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 DOI = "10.31223/X5KV6K"
 
-# Mutable web portal files redesigned in v4.0.0 (verified in tests/test_v4_0_0_atlas_release.py)
+# Mutable portal & top-level metadata files upgraded in v4.0.0 (verified in tests/test_v4_0_0_atlas_release.py)
 SUPERSEDED_IN_V4 = {
+    "CITATION.cff",
+    "README.md",
     "site/index.html",
     "site/gallery.html",
     "site/assets/data.js",
@@ -47,7 +49,7 @@ def test_v3_release_directory_and_citation_cff_doi():
 
     cff = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
     assert cff["cff-version"] == "1.2.0"
-    assert cff["version"] == "3.0.0"
+    assert cff["version"] in {"3.0.0", "4.0.0"}
     assert cff["doi"] == DOI
     assert len(cff["authors"]) == 1
     assert cff["authors"][0]["given-names"] == "Naman"

@@ -54,7 +54,7 @@ def test_v2_release_directory_and_citation_cff():
         assert p.exists() and p.stat().st_size > 500, name
     cff = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
     assert cff["cff-version"] == "1.2.0"
-    assert cff["version"] in {"2.0.0", "3.0.0"}
+    assert cff["version"] in {"2.0.0", "3.0.0", "4.0.0"}
     assert "Subterra-SAR" in cff["repository-code"]
 
 

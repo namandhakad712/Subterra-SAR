@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-title: "SubTerra-SAR (SubTerra-SAR-Bench): Pure-Physics Multi-Mission L-Band & Dual-Frequency NISAR Subsurface Paleochannel Discovery, Official NESZ Scaling, Post-Cyclone Hydro-Radar Dynamics, and Adversarial Falsification"
-message: "If you use SubTerra-SAR code, verified paleochannel catalogs, audit ledgers, visual proof chips, or the SubTerra-SAR-Bench dataset in your research, please cite both the software/benchmark release and the EarthArXiv preprint below."
+title: "Two-Layer L-Band Electromagnetic and Thermal-Noise Theory for Subsurface Desert Imaging with NISAR"
+message: "If you use the SubTerra-SAR electromagnetic forward-modeling code, official HDF5 NESZ calibration tables, post-cyclone dielectric inversion ledgers, verified paleochannel catalogs, or visual proof archive in your research, please cite the software release and EarthArXiv Version 3 preprint below."
 type: software
-version: "3.0.0"
-date-released: "2026-12-21"
+version: "4.0.0"
+date-released: "2026-12-29"
 doi: "10.31223/X5KV6K"
 license: MIT
 repository-code: "https://github.com/namandhakad712/Subterra-SAR"
@@ -11,7 +11,7 @@ url: "https://namandhakad712.github.io/Subterra-SAR/"
 identifiers:
   - type: doi
     value: "10.31223/X5KV6K"
-    description: "EarthArXiv Preprint (Version 2 / SubTerra-SAR v3.0.0)"
+    description: "EarthArXiv Preprint (Version 3 / SubTerra-SAR v4.0.0)"
 authors:
   - family-names: Dhakad
     given-names: Naman
@@ -23,21 +23,21 @@ keywords:
   - ALOS-2 PALSAR-2
   - Synthetic Aperture Radar
   - L-band SAR
-  - S-band SAR
-  - Mode 0005 NASV
+  - Subsurface Desert Imaging
+  - Two-Layer Radiative Transfer
   - Noise Equivalent Sigma Zero
-  - Interferometric Coherence
-  - Quad-Pol SAR
+  - Mode 0005 NASV
+  - Dielectric Inversion
   - Desert Paleohydrology
   - Selima Sand Sheet
-  - Rub al Khali
+  - Bir Safsaf
   - Oman Dhofar Nejd
+  - Mauritania Tamanrasset
+  - Taklamakan
   - Thar Desert
-  - Adversarial Falsification
-  - Earth Science Benchmark
 preferred-citation:
   type: article
-  title: "SubTerra-SAR: Pure-Physics Multi-Mission L-Band and Dual-Frequency (L/S-Band) NISAR Subsurface Paleochannel Discovery, Official NESZ Scaling, Post-Cyclone Hydro-Radar Dynamics, and Five-Gate Adversarial Falsification"
+  title: "Two-Layer L-Band Electromagnetic and Thermal-Noise Theory for Subsurface Desert Imaging with NISAR"
   authors:
     - family-names: Dhakad
       given-names: Naman
@@ -46,5 +46,5 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0006-8490-6169"
   year: 2026
   doi: "10.31223/X5KV6K"
-  journal: "EarthArXiv (Non-Peer-Reviewed Preprint, Version 2; SubTerra-SAR v3.0.0)"
+  journal: "EarthArXiv (Non-Peer-Reviewed Preprint, Version 3; IEEE TGRS Manuscript)"
   url: "https://doi.org/10.31223/X5KV6K"
