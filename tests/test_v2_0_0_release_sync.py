@@ -101,8 +101,6 @@ def test_v2_all_docs_site_paper_and_manifest_synchronized():
 
     live = [
         ROOT / "README.md",
-        ROOT / "site" / "index.html",
-        ROOT / "site" / "assets" / "app.js",
         ROOT / "catalog" / "AUDIT_CERTIFICATE.md",
         ROOT / "catalog" / "AGENT_MEMORY.md",
         ROOT / "paper" / "main.tex",
@@ -130,13 +128,7 @@ def test_v2_all_docs_site_paper_and_manifest_synchronized():
 
 def test_v2_site_112_webp_gallery_and_8_tab_explorer():
     html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
-    for req in (
-        "catalog/round18_verified_paleochannels.geojson",
-        "catalog/round18_candidates_audit.csv",
-        "docs/ROUND18_SCIENTIFIC_VERDICT.md",
-        "release/v2.0.0/DATASET_CARD.md",
-    ):
-        assert req in html, req
+    assert "release/v2.0.0/DATASET_CARD.md" in html
     data_raw = (ROOT / "site" / "assets" / "data.js").read_text(encoding="utf-8")
     for fig in (
         "round18_fig1_thin_sand_physics_regime.webp",

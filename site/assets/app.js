@@ -1,924 +1,896 @@
-/* SubTerra-SAR v3.0.0 — Interactive Controller, GSAP Choreography, Evidence Explorer & Pro Lightbox */
+/* ==========================================================================
+   Orbital Subsurface Atlas — Client-Side Physics Engine & Interactive Portal
+   Exact JS port of src/subterra/physics/twolayer_em_model.py + Atlas + Gallery
+   ========================================================================== */
 (function () {
   "use strict";
 
   const DATA = window.SUBTERRA_DATA || {};
-  const GALLERY = DATA.gallery || [];
-  const GALLERY_BY_ID = Object.fromEntries(GALLERY.map((g) => [g.id, g]));
-  const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const C0 = 299792458.0;
+  const NISAR_F_GHZ = 1.2575;
+  const LAMBDA0 = C0 / (NISAR_F_GHZ * 1e9); // 0.2384035 m
 
-  /* ---------- 1. Theme Toggle ---------- */
-  const root = document.documentElement;
-  const savedTheme = localStorage.getItem("subterra-theme");
-  if (savedTheme === "light" || savedTheme === "dark") {
-    root.setAttribute("data-theme", savedTheme);
+  // ------------------------------------------------------------------------
+  // 1. Exact Two-Layer Electromagnetic + NESZ Physics Functions
+  // ------------------------------------------------------------------------
+  function cSqrt(re, im) {
+    const r = Math.hypot(re, im);
+    const u = Math.sqrt(Math.max(0, (r + re) / 2));
+    const v = Math.sqrt(Math.max(0, (r - re) / 2)) * (im < 0 ? -1 : 1);
+    return [u, v];
   }
-  function updateThemeBtn() {
+
+  function cDiv(a, b) {
+    const den = b[0] * b[0] + b[1] * b[1];
+    return [(a[0] * b[0] + a[1] * b[1]) / den, (a[1] * b[0] - a[0] * b[1]) / den];
+  }
+
+  // Mätzler (1998) dry quartz sand + Hallikainen (1985) sandy-soil moisture mixing
+  function sandPermittivity(mvPct) {
+    const rhoB = 1.60;
+    const rhoS = 2.65;
+    const epsQ = 4.50;
+    const fSolid = rhoB / rhoS;
+    const nEff = 1.0 + fSolid * (Math.sqrt(epsQ) - 1.0);
+    const epsDryRe = nEff * nEff; // 2.8124
+    const epsDryIm = epsDryRe * 0.004; // 0.01125
+    const mv = Math.max(0, mvPct / 100.0);
+    // Hallikainen et al. (1985) 1.4 GHz sandy soil (S=0.92, C=0.02) polynomial increment
+    const dRe = 18.2 * mv + 225.0 * mv * mv;
+    const dIm = 7.45 * mv + 24.0 * mv * mv;
+    return { re: epsDryRe + dRe, im: epsDryIm + dIm };
+  }
+
+  function attenuationConstants(epsRe, epsIm) {
+    const tanD = epsIm / epsRe;
+    const alpha = (2.0 * Math.PI / LAMBDA0) * Math.sqrt((epsRe / 2.0) * (Math.sqrt(1.0 + tanD * tanD) - 1.0));
+    const kappaE = 2.0 * alpha;
+    const deltaP = kappaE > 1e-9 ? 1.0 / kappaE : 999.0;
+    return { alpha, kappaE, deltaP };
+  }
+
+  function fresnelTwoWay(incDeg, epsRe, epsIm) {
+    const th = (incDeg * Math.PI) / 180.0;
+    const cosT = Math.cos(th);
+    const sin2 = Math.sin(th) ** 2;
+    // Complex convention eps = epsRe - j*epsIm
+    const root = cSqrt(epsRe - sin2, -epsIm);
+    const rH = cDiv([cosT - root[0], -root[1]], [cosT + root[0], root[1]]);
+    const eCos = [epsRe * cosT, -epsIm * cosT];
+    const rV = cDiv([eCos[0] - root[0], eCos[1] - root[1]], [eCos[0] + root[0], eCos[1] + root[1]]);
+    const rH2 = rH[0] * rH[0] + rH[1] * rH[1];
+    const rV2 = rV[0] * rV[0] + rV[1] * rV[1];
+    const tHH = (1.0 - rH2) ** 2;
+    const tVV = (1.0 - rV2) ** 2;
+    const tHV = (1.0 - rH2) * (1.0 - rV2);
+    const thetaTDeg = (Math.asin(Math.min(0.9999, Math.sin(th) / Math.sqrt(epsRe))) * 180.0) / Math.PI;
+    return {
+      tHH, tVV, tHV,
+      tHHdb: 10.0 * Math.log10(tHH),
+      tVVdb: 10.0 * Math.log10(tVV),
+      vvGainDb: 10.0 * Math.log10(tVV / tHH),
+      thetaTDeg,
+    };
+  }
+
+  // Two-layer true contrast under sand optical depth tau & additive NESZ compression
+  function evaluateChannelPhysics(sigma0BgDb, neszDb, incDeg, hMeters, mvPct, pol) {
+    const eps = sandPermittivity(mvPct);
+    const att = attenuationConstants(eps.re, eps.im);
+    const tau = att.kappaE * hMeters;
+    const fr = fresnelTwoWay(incDeg, eps.re, eps.im);
+    const cosTt = Math.cos((fr.thetaTDeg * Math.PI) / 180.0);
+    const twoWayAtt = Math.exp((-2.0 * tau) / cosTt);
+    const T2 = pol === "VV" ? fr.tVV : fr.tHH;
+
+    // Canonical buried paleochannel model: smooth sand-filled core vs rougher bedrock interfluve
+    // Surface sand backscatter floor ~ -27.5 dB; subsurface interfluve backscatter scales with sigma0BgDb
+    const sigmaBgLin = 10 ** (sigma0BgDb / 10.0);
+    const sigmaSurfLin = 10 ** (-27.5 / 10.0);
+    // Intrinsic zero-optical-depth dark-channel contrast = -5.03 dB (Selima/Oman benchmark)
+    const cIntrinsicLin = 10 ** (-5.03 / 10.0);
+    const bgLayerLin = sigmaSurfLin + Math.max(1e-6, sigmaBgLin - sigmaSurfLin) * T2 * twoWayAtt;
+    const chLayerLin = sigmaSurfLin + Math.max(1e-6, sigmaBgLin * cIntrinsicLin - sigmaSurfLin) * T2 * twoWayAtt;
+    const cTrueTauDb = 10.0 * Math.log10(chLayerLin / bgLayerLin);
+
+    const neszLin = 10 ** (neszDb / 10.0);
+    const etaBg = neszLin / bgLayerLin;
+    const headroomDb = 10.0 * Math.log10(sigmaBgLin / neszLin);
+    const cObsDb = 10.0 * Math.log10((10 ** (cTrueTauDb / 10.0) + etaBg) / (1.0 + etaBg));
+    const cRatio = 10 ** (cTrueTauDb / 10.0);
+    const sPred = cRatio / (cRatio + etaBg);
+
+    let regime = "detectable";
+    let regimeTitle = "DETECTABLE BURIAL WINDOW";
+    let regimeDesc = "|C_obs| >= 3.5 dB: sufficient thermal-noise headroom and thin-sand transmission.";
+    if (tau >= 0.85 || Math.abs(cTrueTauDb) < 3.5) {
+      regime = "opaque";
+      regimeTitle = "OPTICALLY OPAQUE SAND MANTLE";
+      regimeDesc = `Two-way dielectric loss (τ = ${tau.toFixed(2)} Np, δ_p = ${att.deltaP.toFixed(2)} m) extinguishes subsurface contrast before thermal noise.`;
+    } else if (Math.abs(cObsDb) < 3.5) {
+      regime = "clipped";
+      regimeTitle = "THERMAL-NOISE (NESZ) CLIPPED";
+      regimeDesc = `Additive NESZ (${neszDb.toFixed(1)} dB) compresses contrast to ${cObsDb.toFixed(2)} dB (slope ${sPred.toFixed(2)}). Switch to 5 MHz Mode 0005.`;
+    }
+
+    return {
+      epsRe: eps.re,
+      epsIm: eps.im,
+      alpha: att.alpha,
+      kappaE: att.kappaE,
+      deltaP: att.deltaP,
+      tau,
+      ...fr,
+      headroomDb,
+      cTrueTauDb,
+      cObsDb,
+      sPred,
+      regime,
+      regimeTitle,
+      regimeDesc,
+    };
+  }
+
+  // Exact analytical contrast at (headroomDb, tau) for 2D Phase Diagram contour
+  function phaseContrastAbs(headroomDb, tau) {
+    // At nominal reference sigma0_bg = -23.0 dB, surface floor -27.5 dB, intrinsic C = -5.5 dB, cos(theta_t)=0.924
+    const bgRef = 10 ** (-22.0 / 10.0);
+    const surf = 10 ** (-27.8 / 10.0);
+    const subInterf = (bgRef - surf) * Math.exp((-2.0 * tau) / 0.924);
+    const subCore = (bgRef * 10 ** (-5.6 / 10.0) - surf * 0.2) * Math.exp((-2.0 * tau) / 0.924);
+    const bgTrue = surf + Math.max(0, subInterf);
+    const chTrue = surf + Math.max(0, subCore);
+    const nesz = bgRef / 10 ** (headroomDb / 10.0);
+    return Math.abs(10.0 * Math.log10((chTrue + nesz) / (bgTrue + nesz)));
+  }
+
+  // ------------------------------------------------------------------------
+  // 2. Theme Toggle & Scroll Progress
+  // ------------------------------------------------------------------------
+  function initChrome() {
+    const html = document.documentElement;
+    const saved = localStorage.getItem("atlas_theme");
+    if (saved === "light" || saved === "dark") html.setAttribute("data-theme", saved);
     const btn = document.getElementById("themeToggle");
-    if (!btn) return;
-    const isLight = root.getAttribute("data-theme") === "light";
-    btn.textContent = isLight ? "☾ Dark" : "☀ Light";
-    btn.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
-  }
-  updateThemeBtn();
-  const themeBtn = document.getElementById("themeToggle");
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-      root.setAttribute("data-theme", next);
-      localStorage.setItem("subterra-theme", next);
-      updateThemeBtn();
-    });
-  }
-
-  /* ---------- 2. Toast Utility ---------- */
-  function showToast(msg) {
-    let el = document.getElementById("toast");
-    if (!el) {
-      el = document.createElement("div");
-      el.id = "toast";
-      el.className = "toast";
-      document.body.appendChild(el);
+    function syncBtn() {
+      if (!btn) return;
+      const dark = html.getAttribute("data-theme") !== "light";
+      btn.textContent = dark ? "Light" : "Obsidian";
     }
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(el._t);
-    el._t = setTimeout(() => el.classList.remove("show"), 2300);
-  }
-  window.copyText = function (text, label) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => showToast("Copied " + (label || "text") + " to clipboard"));
-    } else {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
-      showToast("Copied " + (label || "text"));
+    syncBtn();
+    if (btn) {
+      btn.addEventListener("click", () => {
+        const next = html.getAttribute("data-theme") === "light" ? "dark" : "light";
+        html.setAttribute("data-theme", next);
+        localStorage.setItem("atlas_theme", next);
+        syncBtn();
+      });
     }
-  };
-
-  /* ---------- 3. Ambient Interferometric Phase / Topographic Canvas ---------- */
-  function initRadarCanvas() {
-    const canvas = document.getElementById("radarCanvas");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    let w = 0, h = 0, raf = 0, t = 0;
-
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = canvas.clientWidth;
-      h = canvas.clientHeight;
-      canvas.width = Math.max(1, Math.floor(w * dpr));
-      canvas.height = Math.max(1, Math.floor(h * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resize();
-    window.addEventListener("resize", resize, { passive: true });
-
-    function drawFrame() {
-      ctx.clearRect(0, 0, w, h);
-      const isLight = root.getAttribute("data-theme") === "light";
-      const rows = 14;
-      for (let r = 0; r < rows; r++) {
-        const yBase = (h / (rows + 1)) * (r + 1);
-        ctx.beginPath();
-        const isLBand = r % 2 === 0;
-        ctx.strokeStyle = isLBand
-          ? (isLight ? "rgba(15, 118, 110, 0.28)" : "rgba(45, 212, 191, 0.24)")
-          : (isLight ? "rgba(180, 83, 9, 0.22)" : "rgba(232, 155, 72, 0.20)");
-        ctx.lineWidth = isLBand ? 1.25 : 0.9;
-        for (let x = 0; x <= w; x += 18) {
-          const nx = x / Math.max(w, 1);
-          const wave =
-            Math.sin(nx * 6.2 + t * 0.55 + r * 0.42) * 14 +
-            Math.cos(nx * 11.5 - t * 0.35 + r * 0.7) * 6;
-          const y = yBase + wave;
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-      }
-      if (!REDUCED_MOTION) {
-        t += 0.012;
-        raf = requestAnimationFrame(drawFrame);
-      }
-    }
-    drawFrame();
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) cancelAnimationFrame(raf);
-      else if (!REDUCED_MOTION) raf = requestAnimationFrame(drawFrame);
-    });
-  }
-  initRadarCanvas();
-
-  /* ---------- 4. GSAP 3 + ScrollTrigger Choreography ---------- */
-  function initGSAP() {
-    const progressEl = document.getElementById("scrollProgress");
-    if (progressEl) {
+    const bar = document.getElementById("scrollBar");
+    if (bar) {
       window.addEventListener("scroll", () => {
-        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        progressEl.style.width = ((window.scrollY / max) * 100).toFixed(2) + "%";
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = h > 0 ? `${Math.min(100, (window.scrollY / h) * 100)}%` : "0%";
       }, { passive: true });
     }
-
-    if (REDUCED_MOTION || !window.gsap) return;
-    const gsap = window.gsap;
-    if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
-
-    // Hero entrance
-    const heroItems = document.querySelectorAll(".gsap-hero");
-    if (heroItems.length) {
-      gsap.from(heroItems, {
-        y: 22,
-        opacity: 0,
-        duration: 0.72,
-        stagger: 0.08,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-      });
-    }
-
-    if (!window.ScrollTrigger) return;
-
-    // Animated KPI counters
-    document.querySelectorAll("[data-count]").forEach((el) => {
-      const target = parseFloat(el.getAttribute("data-count"));
-      const decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
-      const prefix = el.getAttribute("data-prefix") || "";
-      const suffix = el.getAttribute("data-suffix") || "";
-      const obj = { val: 0 };
-      window.ScrollTrigger.create({
-        trigger: el,
-        start: "top 92%",
-        once: true,
-        onEnter: () => {
-          gsap.to(obj, {
-            val: target,
-            duration: 1.15,
-            ease: "power2.out",
-            onUpdate: () => {
-              el.textContent = prefix + obj.val.toFixed(decimals) + suffix;
-            },
-          });
-        },
-      });
-    });
-
-    // Falsification funnel bars
-    document.querySelectorAll(".funnel-bar[data-pct]").forEach((bar) => {
-      const pct = bar.getAttribute("data-pct");
-      gsap.fromTo(
-        bar,
-        { width: "0%" },
-        {
-          width: pct + "%",
-          duration: 0.95,
-          ease: "power3.out",
-          scrollTrigger: { trigger: bar, start: "top 90%", once: true },
-        }
-      );
-    });
-
-    // Section card reveals
-    document.querySelectorAll(".gsap-reveal-group").forEach((group) => {
-      const items = group.querySelectorAll(".gsap-reveal");
-      if (!items.length) return;
-      gsap.from(items, {
-        y: 24,
-        opacity: 0,
-        duration: 0.62,
-        stagger: 0.07,
-        ease: "power2.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: { trigger: group, start: "top 86%", once: true },
-      });
-    });
   }
 
-  /* ---------- 5. Pro Scientific Lightbox (Zoom / Pan / Keyboard) ---------- */
-  const lb = {
-    list: GALLERY,
-    index: 0,
-    scale: 1,
-    tx: 0,
-    ty: 0,
-    dragging: false,
-    startX: 0,
-    startY: 0,
-  };
+  // ------------------------------------------------------------------------
+  // 3. Shared 1800 px 4x Zoom & Pan Lightbox
+  // ------------------------------------------------------------------------
+  let lbItems = [];
+  let lbIdx = 0;
+  let lbScale = 1;
+  let lbTx = 0;
+  let lbTy = 0;
+  let lbDrag = false;
+  let lbStartX = 0;
+  let lbStartY = 0;
 
-  function ensureLightboxDOM() {
-    if (document.getElementById("lightbox")) return;
-    const div = document.createElement("div");
-    div.id = "lightbox";
-    div.className = "lightbox";
-    div.setAttribute("role", "dialog");
-    div.setAttribute("aria-modal", "true");
-    div.innerHTML = `
-      <div class="lb-stage">
-        <button class="lb-nav-btn lb-prev" id="lbPrev" aria-label="Previous proof">&#8592;</button>
-        <div class="lb-img-wrap" id="lbImgWrap">
-          <img id="lbImg" alt="" draggable="false" />
-        </div>
-        <button class="lb-nav-btn lb-next" id="lbNext" aria-label="Next proof">&#8594;</button>
+  function ensureLightbox() {
+    let el = document.getElementById("atlasLightbox");
+    if (el) return el;
+    el = document.createElement("div");
+    el.id = "atlasLightbox";
+    el.className = "lightbox";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
+    el.innerHTML = `
+      <div class="lb-bar">
+        <div class="lb-title" id="lbTitle"></div>
         <div class="lb-controls">
-          <button class="lb-btn" id="lbZoomOut" title="Zoom out (-)">−</button>
-          <span class="mono" id="lbZoomVal" style="font-size:12px;padding:0 6px;color:#cbd5e1;">100%</span>
-          <button class="lb-btn" id="lbZoomIn" title="Zoom in (+)">+</button>
-          <button class="lb-btn" id="lbReset" title="Reset view (0)">Reset</button>
-          <span class="mono" id="lbCounter" style="font-size:11px;padding-left:6px;color:#94a3b8;">1 / 1</span>
+          <button class="lb-btn" id="lbPrev" type="button">&larr; Prev</button>
+          <button class="lb-btn" id="lbNext" type="button">Next &rarr;</button>
+          <button class="lb-btn" id="lbZoomOut" type="button">&minus;</button>
+          <button class="lb-btn" id="lbZoomReset" type="button">100%</button>
+          <button class="lb-btn" id="lbZoomIn" type="button">+</button>
+          <a class="lb-btn" id="lbRaw" target="_blank" rel="noopener">300-DPI Source &nearr;</a>
+          <button class="lb-btn" id="lbClose" type="button">Close &times;</button>
         </div>
       </div>
-      <aside class="lb-sidebar">
-        <div class="lb-close-row">
-          <span class="chip-badge copper" id="lbRound"></span>
-          <button class="lb-btn" id="lbClose" aria-label="Close lightbox">✕ Esc</button>
-        </div>
-        <div id="lbVerdictWrap"></div>
-        <h3 id="lbTitle"></h3>
-        <p id="lbSubtitle"></p>
-        <div class="lb-metrics" id="lbMetrics"></div>
-        <div class="lb-note" id="lbNote"></div>
-        <div class="mono" id="lbFileMeta" style="font-size:11px;color:#94a3b8;"></div>
-        <div class="lb-actions">
-          <a class="btn btn-primary" id="lbRawLink" target="_blank" rel="noopener" style="justify-content:center;">Open Archival 300-DPI PNG ↗</a>
-          <a class="btn" id="lbGhLink" target="_blank" rel="noopener" style="justify-content:center;">Inspect File in GitHub Repository</a>
-        </div>
-      </aside>
-    `;
-    document.body.appendChild(div);
+      <div class="lb-stage" id="lbStage"><img id="lbImg" alt="" draggable="false" /></div>
+      <div class="lb-foot">
+        <span id="lbCaption"></span>
+        <span class="mono" id="lbMeta" style="font-size:11px;"></span>
+      </div>`;
+    document.body.appendChild(el);
 
-    const imgWrap = document.getElementById("lbImgWrap");
-    const img = document.getElementById("lbImg");
+    const stage = el.querySelector("#lbStage");
+    const img = el.querySelector("#lbImg");
+    const apply = () => {
+      img.style.transform = `translate(${lbTx}px, ${lbTy}px) scale(${lbScale})`;
+      el.querySelector("#lbZoomReset").textContent = `${Math.round(lbScale * 100)}%`;
+    };
+    const reset = () => { lbScale = 1; lbTx = 0; lbTy = 0; apply(); };
 
-    function applyTransform() {
-      img.style.transform = `translate(${lb.tx}px, ${lb.ty}px) scale(${lb.scale})`;
-      document.getElementById("lbZoomVal").textContent = Math.round(lb.scale * 100) + "%";
-      imgWrap.classList.toggle("zoomed", lb.scale > 1.01);
-    }
-    function setZoom(nextScale) {
-      lb.scale = Math.max(1, Math.min(4, nextScale));
-      if (lb.scale <= 1.01) { lb.tx = 0; lb.ty = 0; }
-      applyTransform();
-    }
+    el.querySelector("#lbClose").onclick = () => el.classList.remove("open");
+    el.querySelector("#lbZoomIn").onclick = () => { lbScale = Math.min(4, lbScale * 1.35); apply(); };
+    el.querySelector("#lbZoomOut").onclick = () => { lbScale = Math.max(1, lbScale / 1.35); if (lbScale === 1) { lbTx = 0; lbTy = 0; } apply(); };
+    el.querySelector("#lbZoomReset").onclick = reset;
+    el.querySelector("#lbPrev").onclick = () => { if (lbItems.length > 1) { lbIdx = (lbIdx - 1 + lbItems.length) % lbItems.length; renderLightbox(); } };
+    el.querySelector("#lbNext").onclick = () => { if (lbItems.length > 1) { lbIdx = (lbIdx + 1) % lbItems.length; renderLightbox(); } };
 
-    document.getElementById("lbClose").addEventListener("click", closeLightbox);
-    document.getElementById("lbPrev").addEventListener("click", () => stepLightbox(-1));
-    document.getElementById("lbNext").addEventListener("click", () => stepLightbox(1));
-    document.getElementById("lbZoomIn").addEventListener("click", () => setZoom(lb.scale + 0.75));
-    document.getElementById("lbZoomOut").addEventListener("click", () => setZoom(lb.scale - 0.75));
-    document.getElementById("lbReset").addEventListener("click", () => setZoom(1));
-
-    imgWrap.addEventListener("dblclick", () => setZoom(lb.scale > 1.2 ? 1 : 2.25));
-    imgWrap.addEventListener("wheel", (e) => {
+    stage.addEventListener("wheel", (e) => {
       e.preventDefault();
-      setZoom(lb.scale + (e.deltaY < 0 ? 0.35 : -0.35));
+      lbScale = Math.min(4, Math.max(1, lbScale * (e.deltaY < 0 ? 1.18 : 0.85)));
+      if (lbScale === 1) { lbTx = 0; lbTy = 0; }
+      apply();
     }, { passive: false });
 
-    imgWrap.addEventListener("mousedown", (e) => {
-      if (lb.scale <= 1.01) return;
-      lb.dragging = true;
-      lb.startX = e.clientX - lb.tx;
-      lb.startY = e.clientY - lb.ty;
-      imgWrap.classList.add("dragging");
+    stage.addEventListener("mousedown", (e) => {
+      if (lbScale <= 1) return;
+      lbDrag = true;
+      lbStartX = e.clientX - lbTx;
+      lbStartY = e.clientY - lbTy;
+      stage.classList.add("dragging");
     });
     window.addEventListener("mousemove", (e) => {
-      if (!lb.dragging) return;
-      lb.tx = e.clientX - lb.startX;
-      lb.ty = e.clientY - lb.startY;
-      applyTransform();
+      if (!lbDrag) return;
+      lbTx = e.clientX - lbStartX;
+      lbTy = e.clientY - lbStartY;
+      apply();
     });
-    window.addEventListener("mouseup", () => {
-      lb.dragging = false;
-      imgWrap.classList.remove("dragging");
+    window.addEventListener("mouseup", () => { lbDrag = false; stage.classList.remove("dragging"); });
+
+    window.addEventListener("keydown", (e) => {
+      if (!el.classList.contains("open")) return;
+      if (e.key === "Escape") el.classList.remove("open");
+      if (e.key === "ArrowLeft" && lbItems.length > 1) { lbIdx = (lbIdx - 1 + lbItems.length) % lbItems.length; renderLightbox(); }
+      if (e.key === "ArrowRight" && lbItems.length > 1) { lbIdx = (lbIdx + 1) % lbItems.length; renderLightbox(); }
     });
 
-    document.addEventListener("keydown", (e) => {
-      const el = document.getElementById("lightbox");
-      if (!el || !el.classList.contains("open")) return;
-      if (e.key === "Escape") closeLightbox();
-      else if (e.key === "ArrowLeft") stepLightbox(-1);
-      else if (e.key === "ArrowRight") stepLightbox(1);
-      else if (e.key === "+" || e.key === "=") setZoom(lb.scale + 0.75);
-      else if (e.key === "-") setZoom(lb.scale - 0.75);
-      else if (e.key === "0") setZoom(1);
-    });
-
-    lb._applyTransform = applyTransform;
+    el._reset = reset;
+    return el;
   }
 
-  function verdictPillClass(v) {
-    const s = (v || "").toLowerCase();
-    if (s.includes("verified") || s.includes("negative control")) return "pass";
-    if (s.includes("falsified") || s.includes("reject") || s.includes("superseded")) return "fail";
-    if (s.includes("honest zero") || s.includes("l-only")) return "warn";
-    return "info";
-  }
-
-  function renderLightboxItem() {
-    const item = lb.list[lb.index];
+  function renderLightbox() {
+    const el = ensureLightbox();
+    const item = lbItems[lbIdx];
     if (!item) return;
-    lb.scale = 1; lb.tx = 0; lb.ty = 0;
-    if (lb._applyTransform) lb._applyTransform();
-
-    const img = document.getElementById("lbImg");
-    img.src = item.full;
-    img.alt = item.title;
-    document.getElementById("lbRound").textContent = item.round;
-    document.getElementById("lbVerdictWrap").innerHTML =
-      `<span class="pill ${verdictPillClass(item.verdict)}">${escapeHTML(item.verdict)}</span>`;
-    document.getElementById("lbTitle").textContent = item.title;
-    document.getElementById("lbSubtitle").textContent = item.subtitle;
-    document.getElementById("lbNote").textContent = item.note;
-    document.getElementById("lbCounter").textContent = `${lb.index + 1} / ${lb.list.length}`;
-    document.getElementById("lbFileMeta").textContent =
-      `Optimized WebP: ${item.full_w}×${item.full_h} (${item.full_kb} KB) · Archival PNG: ${item.orig_w}×${item.orig_h} (${item.orig_kb} KB) · Path: ${item.repo_path}`;
-    document.getElementById("lbRawLink").href = item.raw_url;
-    document.getElementById("lbGhLink").href = item.github_url;
-
-    const mEl = document.getElementById("lbMetrics");
-    mEl.innerHTML = (item.metrics || [])
-      .map(([k, v]) => `<div class="lb-metric"><span>${escapeHTML(k)}</span><strong>${escapeHTML(v)}</strong></div>`)
-      .join("");
+    el._reset();
+    el.querySelector("#lbTitle").textContent = item.title || "";
+    el.querySelector("#lbImg").src = item.full;
+    el.querySelector("#lbImg").alt = item.title || "";
+    el.querySelector("#lbCaption").textContent = item.caption || item.subtitle || "";
+    const meta = [];
+    if (item.basin) meta.push(item.basin);
+    if (item.verdict) meta.push(item.verdict);
+    if (item.full_w && item.full_h) meta.push(`${item.full_w}×${item.full_h} WebP`);
+    el.querySelector("#lbMeta").textContent = meta.join(" · ");
+    const rawA = el.querySelector("#lbRaw");
+    if (item.github_url) { rawA.href = item.github_url; rawA.style.display = "inline-flex"; }
+    else { rawA.style.display = "none"; }
+    el.querySelector("#lbPrev").style.display = lbItems.length > 1 ? "inline-flex" : "none";
+    el.querySelector("#lbNext").style.display = lbItems.length > 1 ? "inline-flex" : "none";
+    el.classList.add("open");
   }
 
-  function openLightbox(id, activeList) {
-    ensureLightboxDOM();
-    lb.list = (activeList && activeList.length) ? activeList : GALLERY;
-    const idx = lb.list.findIndex((g) => g.id === id);
-    lb.index = idx >= 0 ? idx : 0;
-    renderLightboxItem();
-    document.getElementById("lightbox").classList.add("open");
-    document.body.style.overflow = "hidden";
-  }
-  function closeLightbox() {
-    const el = document.getElementById("lightbox");
-    if (el) el.classList.remove("open");
-    document.body.style.overflow = "";
-  }
-  function stepLightbox(delta) {
-    if (!lb.list.length) return;
-    lb.index = (lb.index + delta + lb.list.length) % lb.list.length;
-    renderLightboxItem();
-  }
-  window.openProof = function (id) { openLightbox(id, GALLERY); };
-
-  function escapeHTML(str) {
-    return String(str ?? "")
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;");
+  function openLightbox(items, idx) {
+    lbItems = items;
+    lbIdx = idx || 0;
+    renderLightbox();
   }
 
-  /* ---------- 6. Index Page: 11-Tab Ground-Truth Evidence Explorer ---------- */
-  function initEvidenceExplorer() {
-    const tableEl = document.getElementById("evidenceTable");
-    if (!tableEl) return;
+  // ------------------------------------------------------------------------
+  // 4. Section 2: Interactive Two-Layer EM + NESZ Detectability Lab
+  // ------------------------------------------------------------------------
+  function initPhysicsLab() {
+    const slBg = document.getElementById("slBg");
+    if (!slBg) return;
 
-    const tabs = {
-      v3_verified_22: {
-        cols: [
-          { k: "reach_id", label: "Reach ID" },
-          { k: "round", label: "Rnd" },
-          { k: "region", label: "Region" },
-          { k: "mode", label: "NISAR Mode" },
-          { k: "length_km", label: "Len (km)" },
-          { k: "sinuosity", label: "SI" },
-          { k: "c_joint_db", label: "|C_joint| (dB)" },
-          { k: "prom_1km_db", label: "Prom_1km (dB)" },
-          { k: "r_all", label: "11-Yr r" },
-          { k: "r_nz", label: "11-Yr r_nz" },
-          { k: "ndvi_max_3yr", label: "3-Yr NDVI" },
-          { k: "novelty", label: "Novelty" },
-          { k: "chip_id", label: "Proof" },
-        ],
-        rows: DATA.v3_verified_22 || [],
-        renderCell: (r, col) => {
-          if (col === "reach_id") return `<span class="mono" style="font-weight:700;">${escapeHTML(r[col])}</span>`;
-          if (col === "round") return `<span class="pill ${r[col] === "R20" ? "pass" : "info"}">${escapeHTML(r[col])}</span>`;
-          if (col === "r_nz") return `<span class="pill pass">${Number(r[col]).toFixed(4)}</span>`;
-          if (col === "novelty") return `<span class="pill ${r[col].includes("Newly") ? "pass" : "info"}">${escapeHTML(r[col])}</span>`;
-          if (col === "chip_id") return `<button class="chip-inspect-btn" data-open-proof="${escapeHTML(r[col])}">6-Panel Chip</button>`;
-          return `<span class="mono">${escapeHTML(r[col])}</span>`;
-        },
-      },
-      r20_nesz_benchmark: {
-        cols: [
-          { k: "target", label: "Basin" },
-          { k: "sensor_mode", label: "Sensor / Mode" },
-          { k: "bw_mhz", label: "BW (MHz)" },
-          { k: "dark_tail_sigma0_db", label: "Dark-Tail σ⁰ (dB)" },
-          { k: "official_h5_nesz_db", label: "Official NESZ (dB)" },
-          { k: "official_h5_inc_deg", label: "Inc (°)" },
-          { k: "snr_db", label: "SNR (dB)" },
-          { k: "deming_slope", label: "Deming Slope" },
-          { k: "r_vs_palsar2", label: "r vs P2" },
-          { k: "dark_tail_frac_pct", label: "Tail <= −3.5 dB (%)" },
-          { k: "verified_reaches", label: "Verified" },
-          { k: "chip_id", label: "Plate" },
-        ],
-        rows: DATA.r20_nesz_benchmark || [],
-        renderCell: (r, col) => {
-          if (col === "sensor_mode") return `<span class="mono" style="font-weight:700;">${escapeHTML(r[col])}</span>`;
-          if (col === "official_h5_nesz_db" || col === "official_h5_inc_deg" || col === "bw_mhz") {
-            return `<span class="mono">${r[col] === null ? "—" : escapeHTML(r[col])}</span>`;
-          }
-          if (col === "snr_db") {
-            if (r[col] === null) return `<span class="mono">—</span>`;
-            const cls = r[col] >= 3.0 ? "pass" : "fail";
-            return `<span class="pill ${cls}">${r[col] >= 0 ? "+" : ""}${Number(r[col]).toFixed(2)} dB</span>`;
-          }
-          if (col === "chip_id") return `<button class="chip-inspect-btn" data-open-proof="${escapeHTML(r[col])}">NESZ Plate</button>`;
-          return `<span class="mono">${escapeHTML(r[col])}</span>`;
-        },
-      },
-      r20_cyclone_timeseries: {
-        cols: [
-          { k: "year", label: "Epoch" },
-          { k: "date_utc", label: "Date (UTC, N19E054)" },
-          { k: "flag", label: "Flag" },
-          { k: "oman_core_hh_db", label: "Oman Core HH (dB)" },
-          { k: "oman_interfl_hh_db", label: "Oman Interfl. HH (dB)" },
-          { k: "oman_interfl_hv_db", label: "Oman Interfl. HV (dB)" },
-          { k: "oman_c10km_db", label: "Oman C10km (dB)" },
-          { k: "era5_365d_mm", label: "ERA5 365d (mm)" },
-          { k: "selima_interfl_hh_db", label: "Selima Interfl. HH (dB)" },
-          { k: "linci_drift_deg", label: "linci Drift" },
-          { k: "chip_id", label: "Plate" },
-        ],
-        rows: DATA.r20_cyclone_timeseries || [],
-        renderCell: (r, col) => {
-          if (col === "year") return `<span class="mono" style="font-weight:700;">${escapeHTML(r[col])}</span>`;
-          if (col === "flag") return `<span class="pill ${r[col] === "VALID" ? "pass" : "warn"}">${escapeHTML(r[col])}</span>`;
-          if (col === "chip_id") return `<button class="chip-inspect-btn" data-open-proof="${escapeHTML(r[col])}">Hydro Plate</button>`;
-          return `<span class="mono">${r[col] === null ? "—" : escapeHTML(r[col])}</span>`;
-        },
-      },
-      r18_verified: {
-        cols: [
-          { k: "candidate_id", label: "Paleochannel ID" },
-          { k: "region", label: "Region" },
-          { k: "length_km", label: "Len (km)" },
-          { k: "sinuosity", label: "SI" },
-          { k: "desc_signed_dB", label: "DESC Δσ (dB)" },
-          { k: "asc_signed_dB", label: "ASC Δσ (dB)" },
-          { k: "prom_1km_dB", label: "Prom_1km (dB)" },
-          { k: "coh_mean", label: "Coh 12d" },
-          { k: "ndvi_max_3yr", label: "3-Yr NDVI" },
-          { k: "osm_overlap_150m_pct", label: "OSM 150m (%)" },
-          { k: "g25_status", label: "Gate 2.5" },
-          { k: "chip_id", label: "Proof" },
-        ],
-        rows: DATA.round18_verified || [],
-        renderCell: (r, col) => {
-          if (col === "candidate_id") return `<span class="mono" style="font-weight:700;">${escapeHTML(r[col])}</span>`;
-          if (col === "osm_overlap_150m_pct") return `<span class="pill pass">${Number(r[col]).toFixed(2)}%</span>`;
-          if (col === "g25_status") {
-            const s = r[col] || "";
-            const lbl = s.includes("PASS") ? "PASS" : (s.includes("ABSTAIN") ? "ABSTAIN (flat)" : "SOFT->G4 Clear");
-            return `<span class="pill ${s.includes("PASS") ? "pass" : "info"}">${lbl}</span>`;
-          }
-          if (col === "chip_id") return `<button class="chip-inspect-btn" data-open-proof="${escapeHTML(r[col])}">6-Panel Chip</button>`;
-          return `<span class="mono">${escapeHTML(r[col])}</span>`;
-        },
-      },
-      r18_targets: {
-        cols: [
-          { k: "target_id", label: "Window ID" },
-          { k: "region", label: "Region" },
-          { k: "area_km2", label: "Area (km²)" },
-          { k: "bare_sand_km2", label: "Bare Sand (km²)" },
-          { k: "bare_sand_pct", label: "Bare (%)" },
-          { k: "glo30_relief_2km_m", label: "Relief 2km (m)" },
-          { k: "cross_orbit_r_20m", label: "Cross-Orbit r" },
-          { k: "coh_mean_scene", label: "Coh 12d" },
-          { k: "osm_way_count", label: "OSM Ways (PBF)" },
-          { k: "g4_verified", label: "Verified" },
-        ],
-        rows: DATA.round18_targets || [],
-        renderCell: (r, col) => {
-          if (col === "target_id") return `<span class="mono" style="font-weight:700;">${escapeHTML(r[col])}</span>`;
-          if (col === "g4_verified") return `<span class="pill ${r[col] > 0 ? "pass" : "warn"}">${r[col]}</span>`;
-          return `<span class="mono">${escapeHTML(r[col])}</span>`;
-        },
-      },
-      r18_audit: {
-        cols: [
-          { k: "candidate_id", label: "Candidate ID" },
-          { k: "polarity", label: "Pol" },
-          { k: "length_km", label: "Len (km)" },
-          { k: "desc_signed_dB", label: "DESC (dB)" },
-          { k: "asc_signed_dB", label: "ASC (dB)" },
-          { k: "coh_mean", label: "Coh 12d" },
-          { k: "osm_overlap_150m_pct", label: "OSM 150m (%)" },
-          { k: "gate4_verdict", label: "Gate 4 Verdict" },
-          { k: "chip_id", label: "Proof" },
-        ],
-        rows: DATA.round18_audit || [],
-        renderCell: (r, col) => {
-          if (col === "candidate_id") return `<span class="mono" style="font-weight:600;">${escapeHTML(r[col])}</span>`;
-          if (col === "gate4_verdict") return `<span class="pill ${r.verified ? "pass" : "fail"}">${escapeHTML(r[col].replaceAll("_", " "))}</span>`;
-          if (col === "chip_id") return `<button class="chip-inspect-btn" data-open-proof="${escapeHTML(r[col])}">6-Panel Chip</button>`;
-          return `<span class="mono">${escapeHTML(r[col])}</span>`;
-        },
-      },
-      catalog: {
-        cols: [
-          { k: "candidate_id", label: "Feature ID" },
-          { k: "target_id", label: "Site" },
-          { k: "length_km", label: "Length (km)" },
-          { k: "sinuosity", label: "Sinuosity" },
-          { k: "mean_contrast_db", label: "L-Contrast (dB)" },
-          { k: "ls_delta_db", label: "Live |L−S| (dB)" },
-          { k: "depth_estimate_m", label: "Depth (m)" },
-          { k: "tier", label: "Status / Tier" },
-        ],
-        rows: DATA.verified_catalog || [],
-        renderCell: (r, col) => {
-          if (col === "candidate_id") return `<span class="mono" style="font-weight:600;">${escapeHTML(r[col])}</span>`;
-          if (col === "depth_estimate_m") return `<span class="mono" style="color:var(--ink-soft);">null</span>`;
-          if (col === "ls_delta_db") return r[col] != null ? `<span class="mono">${r[col]} dB</span>` : `<span class="mono" style="color:var(--ink-soft);">0 S-band</span>`;
-          if (col === "tier") {
-            const isSahara = r.target_id.includes("sahara");
-            return `<span class="pill ${isSahara ? "fail" : "warn"}">${isSahara ? "Falsified Nile Floodplain (R18M2)" : "L-Only Surface (~1 dB)"}</span>`;
-          }
-          return `<span class="mono">${escapeHTML(r[col])}</span>`;
-        },
-      },
-      r16: {
-        cols: [
-          { k: "reach_id", label: "Reach" },
-          { k: "corridor", label: "Corridor" },
-          { k: "length_km", label: "Len (km)" },
-          { k: "sinuosity", label: "SI" },
-          { k: "ndvi_max_3yr", label: "3-Yr NDVImax" },
-          { k: "tpi_500m", label: "TPI_500m (m)" },
-          { k: "nearest_osm", label: "Nearest OSM" },
-          { k: "visual_class", label: "Gate 4 Optical Class" },
-          { k: "chip_id", label: "Proof" },
-        ],
-        rows: DATA.round16_audit || [],
-        renderCell: (r, col) => {
-          if (col === "reach_id") return `<span class="mono" style="font-weight:700;">${escapeHTML(r[col])}</span>`;
-          if (col === "visual_class") return `<span class="pill fail">${escapeHTML(r[col].replaceAll("_", " "))}</span>`;
-          if (col === "chip_id") return `<button class="chip-inspect-btn" data-open-proof="${escapeHTML(r[col])}">6-Panel Chip</button>`;
-          return `<span class="mono">${escapeHTML(r[col])}</span>`;
-        },
-      },
-      r17_9: {
-        cols: [
-          { k: "reach_id", label: "Reach" },
-          { k: "corridor", label: "Corridor" },
-          { k: "median_abs_ls_db", label: "med |L−S| (dB)" },
-          { k: "in_band_pct", label: "In [3.5,9.5] (%)" },
-          { k: "l_hh_med_db", label: "L_HH (dB)" },
-          { k: "s_hh_med_db", label: "S_HH (dB)" },
-          { k: "qpdh_H", label: "QPDH H" },
-          { k: "qpdh_alpha_deg", label: "QPDH α (°)" },
-          { k: "chip_id", label: "Proof" },
-        ],
-        rows: DATA.round17_r01_r09 || [],
-        renderCell: (r, col) => {
-          if (col === "reach_id") return `<span class="mono" style="font-weight:700;">${escapeHTML(r[col])}</span>`;
-          if (col === "qpdh_alpha_deg") {
-            const dih = r[col] >= 60;
-            return `<span class="pill ${dih ? "fail" : "info"}">${r[col]}°${dih ? " Dihedral" : ""}</span>`;
-          }
-          if (col === "chip_id") return `<button class="chip-inspect-btn" data-open-proof="${escapeHTML(r[col])}">Inspect</button>`;
-          return `<span class="mono">${escapeHTML(r[col])}</span>`;
-        },
-      },
-      r17_wt: {
-        cols: [
-          { k: "candidate_id", label: "Candidate ID" },
-          { k: "mode", label: "Mode" },
-          { k: "length_km", label: "Len (km)" },
-          { k: "sinuosity", label: "SI" },
-          { k: "med_abs_ls_db", label: "med |L−S| (dB)" },
-          { k: "prom_delta_db", label: "PromΔ (dB)" },
-          { k: "slope_deg", label: "Slope (°)" },
-          { k: "tpi_500m", label: "TPI (m)" },
-          { k: "qpdh_alpha_deg", label: "QPDH α (°)" },
-          { k: "chip_id", label: "Gate 4" },
-        ],
-        rows: DATA.round17_wt_candidates || [],
-        renderCell: (r, col) => {
-          if (col === "candidate_id") return `<span class="mono" style="font-weight:600;">${escapeHTML(r[col])}</span>`;
-          if (col === "chip_id") {
-            return r[col]
-              ? `<button class="chip-inspect-btn" data-open-proof="${escapeHTML(r[col])}">6-Panel Chip</button>`
-              : `<span class="pill fail">Pre-G4 Reject</span>`;
-          }
-          return `<span class="mono">${escapeHTML(r[col])}</span>`;
-        },
-      },
-      r17_g4: {
-        cols: [
-          { k: "candidate_id", label: "Candidate ID" },
-          { k: "mode", label: "Mode" },
-          { k: "visual_class", label: "Visual Class" },
-          { k: "med_abs_ls_db", label: "|L−S| (dB)" },
-          { k: "slope_deg", label: "Slope (°)" },
-          { k: "tpi_500m", label: "TPI (m)" },
-          { k: "qpdh_alpha_deg", label: "QPDH α (°)" },
-          { k: "verdict", label: "Verdict" },
-          { k: "chip_id", label: "Proof" },
-        ],
-        rows: DATA.round17_gate4 || [],
-        renderCell: (r, col) => {
-          if (col === "candidate_id") return `<span class="mono" style="font-weight:600;">${escapeHTML(r[col])}</span>`;
-          if (col === "verdict") return `<span class="pill fail">${escapeHTML(r[col])}</span>`;
-          if (col === "visual_class") return `<span class="mono" style="font-size:11.5px;">${escapeHTML(r[col].replaceAll("_", " "))}</span>`;
-          if (col === "chip_id") return `<button class="chip-inspect-btn" data-open-proof="${escapeHTML(r[col])}">6-Panel Chip</button>`;
-          return `<span class="mono">${escapeHTML(r[col])}</span>`;
-        },
-      },
-    };
+    const slNesz = document.getElementById("slNesz");
+    const slInc = document.getElementById("slInc");
+    const slH = document.getElementById("slH");
+    const slMv = document.getElementById("slMv");
+    const btn2005 = document.getElementById("mode2005Btn");
+    const btn0005 = document.getElementById("mode0005Btn");
+    let pol = "VV";
 
-    let activeTab = "v3_verified_22";
-    let query = "";
-    let sortKey = null;
-    let sortAsc = true;
-
-    function renderTable() {
-      const cfg = tabs[activeTab];
-      let rows = cfg.rows.slice();
-      if (query) {
-        const q = query.toLowerCase();
-        rows = rows.filter((r) => JSON.stringify(r).toLowerCase().includes(q));
+    function setMode(mode) {
+      if (mode === "2005") {
+        pol = "HH";
+        slNesz.value = "-23.5";
+        btn2005.classList.add("active");
+        btn0005.classList.remove("active");
+      } else {
+        pol = "VV";
+        slNesz.value = "-32.0";
+        btn0005.classList.add("active");
+        btn2005.classList.remove("active");
       }
-      if (sortKey) {
-        rows.sort((a, b) => {
-          const va = a[sortKey], vb = b[sortKey];
-          if (typeof va === "number" && typeof vb === "number") return sortAsc ? va - vb : vb - va;
-          return sortAsc ? String(va ?? "").localeCompare(String(vb ?? "")) : String(vb ?? "").localeCompare(String(va ?? ""));
-        });
-      }
-      const thead = `<thead><tr>${cfg.cols.map((c) => `<th data-sort="${c.k}">${escapeHTML(c.label)}${sortKey === c.k ? (sortAsc ? " ↑" : " ↓") : ""}</th>`).join("")}</tr></thead>`;
-      const tbody = `<tbody>${
-        rows.length
-          ? rows.map((r) => `<tr>${cfg.cols.map((c) => `<td>${cfg.renderCell(r, c.k)}</td>`).join("")}</tr>`).join("")
-          : `<tr><td colspan="${cfg.cols.length}" style="text-align:center;color:var(--ink-soft);padding:1.6rem;">No matching records for "${escapeHTML(query)}".</td></tr>`
-      }</tbody>`;
-      tableEl.innerHTML = thead + tbody;
-
-      tableEl.querySelectorAll("th[data-sort]").forEach((th) => {
-        th.addEventListener("click", () => {
-          const k = th.getAttribute("data-sort");
-          if (sortKey === k) sortAsc = !sortAsc;
-          else { sortKey = k; sortAsc = true; }
-          renderTable();
-        });
-      });
-      tableEl.querySelectorAll("[data-open-proof]").forEach((btn) => {
-        btn.addEventListener("click", () => openLightbox(btn.getAttribute("data-open-proof"), GALLERY));
-      });
+      updateLab();
     }
 
-    document.querySelectorAll(".tab-btn[data-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn[data-tab]").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeTab = btn.getAttribute("data-tab");
-        sortKey = null;
-        renderTable();
-      });
-    });
-    const searchEl = document.getElementById("evidenceSearch");
-    if (searchEl) {
-      searchEl.addEventListener("input", (e) => {
-        query = e.target.value.trim();
-        renderTable();
-      });
-    }
-    renderTable();
-  }
+    btn2005.addEventListener("click", () => setMode("2005"));
+    btn0005.addEventListener("click", () => setMode("0005"));
+    [slBg, slNesz, slInc, slH, slMv].forEach((el) => el.addEventListener("input", updateLab));
 
-  /* ---------- 7. Index Page: Featured Plates Preview & Citation Switcher ---------- */
-  function initFeaturedPlates() {
-    const grid = document.getElementById("featuredPlatesGrid");
-    if (!grid) return;
-    const featuredIds = [
-      "fig_round20_fig1_nasv_vs_2005_nesz_unlock",
-      "fig_round20_fig2_oman_east_extension_mosaic",
-      "fig_round20_fig3_cyclone_mekunu_hydro_radar_transient",
-      "fig_round18_fig1_thin_sand_physics_regime",
-      "fig_round18_fig2_verified_paleochannel_showcase",
-      "fig_round17_fig1_western_thar_dualband_ls_qpdh_plate",
-    ];
-    const items = featuredIds.map((id) => GALLERY_BY_ID[id]).filter(Boolean);
-    grid.innerHTML = items.map((item) => buildProofCardHTML(item)).join("");
-    grid.querySelectorAll(".proof-card").forEach((card) => {
-      card.addEventListener("click", () => openLightbox(card.getAttribute("data-id"), items));
-    });
+    function renderPhaseSvg(res) {
+      const svg = document.getElementById("phaseSvg");
+      if (!svg) return;
+      const W = 680, H = 310;
+      const ml = 56, mr = 20, mt = 18, mb = 44;
+      const pw = W - ml - mr, ph = H - mt - mb;
+      const xMin = -4.0, xMax = 15.0;
+      const yMin = 0.0, yMax = 2.0;
+      const sx = (x) => ml + ((Math.max(xMin, Math.min(xMax, x)) - xMin) / (xMax - xMin)) * pw;
+      const sy = (y) => mt + ph - ((Math.max(yMin, Math.min(yMax, y)) - yMin) / (yMax - yMin)) * ph;
 
-    const r1920Strip = document.getElementById("r1920VerifiedChipsGrid");
-    if (r1920Strip) {
-      const r1920Chips = GALLERY.filter((g) => g.category === "r19_20_verified");
-      r1920Strip.innerHTML = r1920Chips.map((item) => buildProofCardHTML(item, true)).join("");
-      r1920Strip.querySelectorAll(".proof-card").forEach((card) => {
-        card.addEventListener("click", () => openLightbox(card.getAttribute("data-id"), r1920Chips));
-      });
-    }
-
-    const r18Strip = document.getElementById("r18VerifiedChipsGrid");
-    if (r18Strip) {
-      const r18Chips = GALLERY.filter((g) => g.category === "r18_verified");
-      r18Strip.innerHTML = r18Chips.map((item) => buildProofCardHTML(item, true)).join("");
-      r18Strip.querySelectorAll(".proof-card").forEach((card) => {
-        card.addEventListener("click", () => openLightbox(card.getAttribute("data-id"), r18Chips));
-      });
-    }
-
-    const chipStrip = document.getElementById("r17ChipsGrid");
-    if (chipStrip) {
-      const chips = GALLERY.filter((g) => g.category === "r17_chips");
-      chipStrip.innerHTML = chips.map((item) => buildProofCardHTML(item, true)).join("");
-      chipStrip.querySelectorAll(".proof-card").forEach((card) => {
-        card.addEventListener("click", () => openLightbox(card.getAttribute("data-id"), chips));
-      });
-    }
-  }
-
-  function buildProofCardHTML(item, compact) {
-    const kv = (item.metrics || []).slice(0, compact ? 2 : 3)
-      .map(([k, v]) => `<span class="proof-kv">${escapeHTML(k)}: <strong>${escapeHTML(v)}</strong></span>`)
-      .join("");
-    return `
-      <article class="proof-card gsap-reveal" data-id="${escapeHTML(item.id)}" tabindex="0" role="button" aria-label="Inspect ${escapeHTML(item.title)}">
-        <div class="proof-media">
-          <img src="${escapeHTML(item.thumb)}" width="${item.thumb_w}" height="${item.thumb_h}" alt="${escapeHTML(item.title)}" loading="lazy" decoding="async" />
-          <span class="proof-round-tag">${escapeHTML(item.round)}</span>
-          <span class="proof-res-tag">${item.orig_w}×${item.orig_h} · ${item.thumb_kb} KB WebP</span>
-        </div>
-        <div class="proof-body">
-          <div><span class="pill ${verdictPillClass(item.verdict)}">${escapeHTML(item.verdict)}</span></div>
-          <h3>${escapeHTML(item.title)}</h3>
-          <p>${escapeHTML(item.subtitle)}</p>
-          <div class="proof-meta-strip">${kv}</div>
-        </div>
-      </article>
-    `;
-  }
-
-  function initCitationWidget() {
-    const pre = document.getElementById("citationCode");
-    if (!pre) return;
-    const formats = {
-      bibtex: `@software{dhakad_subterra_sar_2026_v3,
-  author       = {Dhakad, Naman},
-  title        = {{SubTerra-SAR (v3.0.0 / SubTerra-SAR-Bench): Pure-Physics Multi-Mission L-Band & Dual-Frequency NISAR Subsurface Paleochannel Discovery, Official NESZ Scaling, Post-Cyclone Hydro-Radar Dynamics, and Adversarial Falsification}},
-  version      = {3.0.0},
-  year         = {2026},
-  month        = dec,
-  publisher    = {GitHub / EarthArXiv},
-  doi          = {10.31223/X5KV6K},
-  url          = {https://github.com/namandhakad712/Subterra-SAR},
-  note         = {Release tag v3.0.0 (superseding v2.0.0 & v1.0.0); 22 verified buried paleochannels (73.814 km; 28.634 km R18 + 45.180 km R19-20; R18M2/R20M1/R20M2); 164 WebP proofs; CC-BY-4.0 dataset / MIT code; 360 passed, 4 local-OSM skipped}
-}`,
-      preprint: `@article{dhakad_subterra_sar_2026_eartharxiv,
-  author       = {Dhakad, Naman},
-  title        = {SubTerra-SAR: Pure-Physics Multi-Mission L-Band and Dual-Frequency (L/S-Band) NISAR Subsurface Paleochannel Discovery, Official NESZ Scaling, Post-Cyclone Hydro-Radar Dynamics, and Five-Gate Adversarial Falsification},
-  journal      = {EarthArXiv (Non-Peer-Reviewed Preprint, Version 2; SubTerra-SAR v3.0.0)},
-  year         = {2026},
-  doi          = {10.31223/X5KV6K},
-  url          = {https://doi.org/10.31223/X5KV6K}
-}`,
-      apa: `Dhakad, N. (2026). SubTerra-SAR: Pure-Physics Multi-Mission L-Band and Dual-Frequency (L/S-Band) NISAR Subsurface Paleochannel Discovery, Official NESZ Scaling, Post-Cyclone Hydro-Radar Dynamics, and Five-Gate Adversarial Falsification (Version 2 / Release v3.0.0). EarthArXiv. https://doi.org/10.31223/X5KV6K`,
-      ieee: `N. Dhakad, "SubTerra-SAR: Pure-Physics Multi-Mission L-Band and Dual-Frequency (L/S-Band) NISAR Subsurface Paleochannel Discovery, Official NESZ Scaling, Post-Cyclone Hydro-Radar Dynamics, and Five-Gate Adversarial Falsification," EarthArXiv Preprint Version 2 (Release v3.0.0), Dec. 2026, doi: 10.31223/X5KV6K.`,
-    };
-    let current = "bibtex";
-    pre.textContent = formats[current];
-    document.querySelectorAll(".tab-btn[data-cite]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn[data-cite]").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        current = btn.getAttribute("data-cite");
-        pre.textContent = formats[current];
-      });
-    });
-    const copyBtn = document.getElementById("copyCiteBtn");
-    if (copyBtn) {
-      copyBtn.addEventListener("click", () => window.copyText(formats[current], current.toUpperCase() + " citation"));
-    }
-  }
-
-  /* ---------- 8. Dedicated Gallery Page Controller (gallery.html) ---------- */
-  function initGalleryPage() {
-    const grid = document.getElementById("fullGalleryGrid");
-    if (!grid) return;
-
-    const categories = [
-      { id: "all", label: "All Proofs" },
-      { id: "hero", label: "Hero Publication Plates" },
-      { id: "r19_20_verified", label: "Rounds 19–20 Verified Buried (13)" },
-      { id: "r19_20_rejected", label: "Rounds 19–20 Gate 4 Rejected (33)" },
-      { id: "r18_verified", label: "Round 18 Verified Buried Paleochannels (9)" },
-      { id: "r18_chips_rejected", label: "Round 18 Rejected & Erratum Chips (25)" },
-      { id: "verified", label: "Legacy Round-9 Controls & Catalog" },
-      { id: "r17_chips", label: "Round 17 Gate 4 Chips (WT1)" },
-      { id: "r16_chips", label: "Round 16 Gate 4 Chips (R01–R18)" },
-      { id: "dualband_sweeps", label: "Round 10–11 L−S Sweeps & Chips" },
-      { id: "r14_archive", label: "Round 14 S-Band ML (Falsified)" },
-      { id: "calibration", label: "Synthetic & Baseline Scans" },
-    ];
-
-    const pillsEl = document.getElementById("categoryPills");
-    const countEl = document.getElementById("galleryCount");
-    const searchEl = document.getElementById("gallerySearch");
-    const verdictEl = document.getElementById("verdictFilter");
-
-    let activeCat = new URLSearchParams(window.location.search).get("cat") || "all";
-    if (!categories.some((c) => c.id === activeCat)) activeCat = "all";
-    let activeVerdict = "all";
-    let searchQuery = "";
-    let filtered = GALLERY.slice();
-
-    pillsEl.innerHTML = categories.map((c) => {
-      const n = c.id === "all" ? GALLERY.length : GALLERY.filter((g) => g.category === c.id).length;
-      return `<button class="filter-pill ${c.id === activeCat ? "active" : ""}" data-cat="${c.id}">${escapeHTML(c.label)} <span class="mono" style="opacity:0.75;">(${n})</span></button>`;
-    }).join("");
-
-    function applyFilter() {
-      const q = searchQuery.toLowerCase();
-      filtered = GALLERY.filter((item) => {
-        if (activeCat !== "all" && item.category !== activeCat) return false;
-        if (activeVerdict !== "all") {
-          const cls = verdictPillClass(item.verdict);
-          if (activeVerdict === "verified" && cls !== "pass") return false;
-          if (activeVerdict === "falsified" && cls !== "fail") return false;
-          if (activeVerdict === "zero" && cls !== "warn") return false;
-          if (activeVerdict === "diag" && cls !== "info") return false;
+      // Compute exact |C_obs| = 3.5 dB boundary curve
+      const curvePts = [];
+      for (let i = 0; i <= 76; i++) {
+        const hdr = xMin + (i / 76) * (xMax - xMin);
+        // Binary search max tau where phaseContrastAbs(hdr, tau) >= 3.5
+        if (phaseContrastAbs(hdr, 0.0) < 3.5) continue;
+        let lo = 0.0, hi = 2.0;
+        for (let k = 0; k < 18; k++) {
+          const mid = 0.5 * (lo + hi);
+          if (phaseContrastAbs(hdr, mid) >= 3.5) lo = mid;
+          else hi = mid;
         }
+        curvePts.push([sx(hdr), sy(lo)]);
+      }
+
+      let fillPath = "";
+      let linePath = "";
+      if (curvePts.length > 1) {
+        linePath = "M " + curvePts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" L ");
+        fillPath = linePath + ` L ${curvePts[curvePts.length - 1][0].toFixed(1)},${sy(0).toFixed(1)} L ${curvePts[0][0].toFixed(1)},${sy(0).toFixed(1)} Z`;
+      }
+
+      const basins = DATA.round21_phase_basins || [];
+      const colMap = {
+        verified: "#34D399",
+        replication: "#A78BFA",
+        noise_clipped: "#F59E0B",
+        surface_exposed: "#38BDF8",
+        optically_opaque: "#F87171",
+      };
+
+      const xTicks = [-4, -2, 0, 2, 4, 6, 8, 10, 12, 14];
+      const yTicks = [0, 0.4, 0.8, 1.2, 1.6, 2.0];
+
+      let out = `<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="rgba(10,13,18,0.55)" stroke="rgba(148,163,184,0.22)" />`;
+      // Shaded noise-clipped left band (headroom < 0)
+      out += `<rect x="${ml}" y="${mt}" width="${(sx(0) - ml).toFixed(1)}" height="${ph}" fill="rgba(245,158,11,0.09)" />`;
+      // Shaded opaque top band (tau > 0.85)
+      out += `<rect x="${ml}" y="${mt}" width="${pw}" height="${(sy(0.85) - mt).toFixed(1)}" fill="rgba(248,113,113,0.07)" />`;
+      // Detectable window fill + boundary line
+      if (fillPath) {
+        out += `<path d="${fillPath}" fill="rgba(52,211,153,0.16)" />`;
+        out += `<path d="${linePath}" fill="none" stroke="#34D399" stroke-width="2" stroke-dasharray="5 3" />`;
+      }
+      // Grid & ticks
+      xTicks.forEach((v) => {
+        const x = sx(v);
+        out += `<line x1="${x.toFixed(1)}" y1="${mt}" x2="${x.toFixed(1)}" y2="${mt + ph}" stroke="rgba(148,163,184,0.13)" />`;
+        out += `<text x="${x.toFixed(1)}" y="${mt + ph + 16}" fill="#94A3B8" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">${v > 0 ? "+" + v : v}</text>`;
+      });
+      yTicks.forEach((v) => {
+        const y = sy(v);
+        out += `<line x1="${ml}" y1="${y.toFixed(1)}" x2="${ml + pw}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.13)" />`;
+        out += `<text x="${ml - 8}" y="${(y + 3.5).toFixed(1)}" fill="#94A3B8" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="end">${v.toFixed(1)}</text>`;
+      });
+      out += `<line x1="${sx(0).toFixed(1)}" y1="${mt}" x2="${sx(0).toFixed(1)}" y2="${mt + ph}" stroke="rgba(245,158,11,0.5)" stroke-dasharray="3 3" />`;
+
+      // Zone labels
+      out += `<text x="${sx(9.5).toFixed(1)}" y="${sy(0.45).toFixed(1)}" fill="#34D399" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle" opacity="0.9">DETECTABLE WINDOW (|C_obs| ≥ 3.5 dB)</text>`;
+      out += `<text x="${sx(-2.0).toFixed(1)}" y="${sy(1.15).toFixed(1)}" fill="#F59E0B" font-family="JetBrains Mono,monospace" font-size="9.5" text-anchor="middle">NESZ CLIPPED</text>`;
+      out += `<text x="${sx(10.0).toFixed(1)}" y="${sy(1.78).toFixed(1)}" fill="#F87171" font-family="JetBrains Mono,monospace" font-size="9.5" text-anchor="middle">OPTICALLY OPAQUE (τ ≳ 0.85 Np)</text>`;
+
+      // Axis labels
+      out += `<text x="${(ml + pw / 2).toFixed(1)}" y="${H - 8}" fill="#CBD5E1" font-family="Inter,sans-serif" font-size="11" text-anchor="middle">Thermal-Noise Headroom  σ⁰_bg − NESZ_H5  (dB)</text>`;
+      out += `<text x="16" y="${(mt + ph / 2).toFixed(1)}" fill="#CBD5E1" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" transform="rotate(-90 16 ${(mt + ph / 2).toFixed(1)})">One-Way Optical Depth  τ = κ_e h  (Np)</text>`;
+
+      // Plot all global calibrated basins (clickable presets!)
+      const labelOffsets = {
+        S5_2005: [-4, -10],
+        S5_0005: [6, -9],
+        S2_2005: [6, 13],
+        G1_2005: [-6, 13],
+        G1_0005: [6, 13],
+        G2_2005: [-6, -21],
+        A3_2005: [6, -12],
+        A3E_2005: [6, 13],
+        K1_0005: [-8, -10],
+        G3_2005: [8, -6],
+        WT_2005: [8, 12],
+      };
+      basins.forEach((b) => {
+        const cx = sx(b.headroom_db);
+        const cy = sy(b.tau);
+        const col = colMap[b.status] || "#CBD5E1";
+        const off = labelOffsets[b.id] || [6, -8];
+        out += `<g class="phase-basin" data-basin-id="${b.id}" style="cursor:pointer;">`;
+        out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.2" fill="${col}" stroke="#0A0D12" stroke-width="1.3"><title>${b.name}: ${b.note}</title></circle>`;
+        out += `<text x="${(cx + off[0]).toFixed(1)}" y="${(cy + off[1]).toFixed(1)}" fill="#E2E8F0" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="${off[0] < 0 ? "end" : "start"}">${b.name}</text>`;
+        out += `</g>`;
+      });
+
+      // Live slider crosshair
+      const lx = sx(res.headroomDb);
+      const ly = sy(res.tau);
+      out += `<line x1="${lx.toFixed(1)}" y1="${mt}" x2="${lx.toFixed(1)}" y2="${mt + ph}" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.85" />`;
+      out += `<line x1="${ml}" y1="${ly.toFixed(1)}" x2="${ml + pw}" y2="${ly.toFixed(1)}" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.85" />`;
+      out += `<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="8.5" fill="none" stroke="#38BDF8" stroke-width="1.8" />`;
+      out += `<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="3.2" fill="#7DD3FC" />`;
+
+      svg.innerHTML = out;
+      svg.querySelectorAll(".phase-basin").forEach((g) => {
+        g.addEventListener("click", () => {
+          const b = basins.find((x) => x.id === g.getAttribute("data-basin-id"));
+          if (!b) return;
+          slBg.value = b.sigma0_bg.toFixed(1);
+          slNesz.value = b.nesz_db.toFixed(1);
+          slInc.value = b.inc_deg.toFixed(1);
+          slH.value = Math.min(8.0, b.h_m).toFixed(2);
+          slMv.value = "0.0";
+          pol = b.pol;
+          btn2005.classList.toggle("active", b.mode === "2005");
+          btn0005.classList.toggle("active", b.mode === "0005");
+          updateLab();
+        });
+      });
+    }
+
+    function renderFresnelSvg(res, incDeg) {
+      const svg = document.getElementById("fresnelSvg");
+      if (!svg) return;
+      const W = 680, H = 200;
+      const ml = 56, mr = 20, mt = 16, mb = 38;
+      const pw = W - ml - mr, ph = H - mt - mb;
+      const sx = (deg) => ml + ((deg - 20.0) / 50.0) * pw;
+      const sy = (db) => mt + ph - ((db - (-3.0)) / 3.2) * ph;
+
+      const vvPts = [], hhPts = [];
+      for (let d = 20; d <= 70; d += 1) {
+        const fr = fresnelTwoWay(d, res.epsRe, res.epsIm);
+        vvPts.push(`${sx(d).toFixed(1)},${sy(fr.tVVdb).toFixed(1)}`);
+        hhPts.push(`${sx(d).toFixed(1)},${sy(fr.tHHdb).toFixed(1)}`);
+      }
+
+      const brewster = (Math.atan(Math.sqrt(res.epsRe)) * 180.0) / Math.PI;
+      let out = `<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="rgba(10,13,18,0.55)" stroke="rgba(148,163,184,0.22)" />`;
+      // NISAR operational swath shading (34-47 deg)
+      out += `<rect x="${sx(34).toFixed(1)}" y="${mt}" width="${(sx(47) - sx(34)).toFixed(1)}" height="${ph}" fill="rgba(56,189,248,0.10)" />`;
+      out += `<text x="${sx(40.5).toFixed(1)}" y="${mt + 13}" fill="#7DD3FC" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">NISAR SWATH (34°–47°)</text>`;
+
+      [-3.0, -2.0, -1.0, 0.0].forEach((db) => {
+        const y = sy(db);
+        out += `<line x1="${ml}" y1="${y.toFixed(1)}" x2="${ml + pw}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.13)" />`;
+        out += `<text x="${ml - 8}" y="${(y + 3.5).toFixed(1)}" fill="#94A3B8" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="end">${db.toFixed(1)}</text>`;
+      });
+      [20, 30, 40, 50, 60, 70].forEach((d) => {
+        const x = sx(d);
+        out += `<line x1="${x.toFixed(1)}" y1="${mt}" x2="${x.toFixed(1)}" y2="${mt + ph}" stroke="rgba(148,163,184,0.13)" />`;
+        out += `<text x="${x.toFixed(1)}" y="${mt + ph + 15}" fill="#94A3B8" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">${d}°</text>`;
+      });
+
+      if (brewster >= 20 && brewster <= 70) {
+        out += `<line x1="${sx(brewster).toFixed(1)}" y1="${mt}" x2="${sx(brewster).toFixed(1)}" y2="${mt + ph}" stroke="#D9A45B" stroke-dasharray="3 3" opacity="0.7" />`;
+        out += `<text x="${(sx(brewster) - 4).toFixed(1)}" y="${mt + ph - 6}" fill="#F0C98D" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="end">θ_B = ${brewster.toFixed(1)}°</text>`;
+      }
+
+      out += `<polyline fill="none" stroke="#38BDF8" stroke-width="2.2" points="${vvPts.join(" ")}" />`;
+      out += `<polyline fill="none" stroke="#D9A45B" stroke-width="2.0" stroke-dasharray="6 3" points="${hhPts.join(" ")}" />`;
+
+      // Active incidence angle markers
+      const ix = sx(incDeg);
+      out += `<line x1="${ix.toFixed(1)}" y1="${mt}" x2="${ix.toFixed(1)}" y2="${mt + ph}" stroke="#E2E8F0" stroke-width="1" opacity="0.55" />`;
+      out += `<circle cx="${ix.toFixed(1)}" cy="${sy(res.tVVdb).toFixed(1)}" r="4.5" fill="#38BDF8" stroke="#0A0D12" stroke-width="1.2" />`;
+      out += `<circle cx="${ix.toFixed(1)}" cy="${sy(res.tHHdb).toFixed(1)}" r="4.5" fill="#D9A45B" stroke="#0A0D12" stroke-width="1.2" />`;
+
+      // Legend & axis titles
+      out += `<text x="${ml + 10}" y="${mt + ph - 18}" fill="#7DD3FC" font-family="JetBrains Mono,monospace" font-size="9.5">━━ T²_VV (Brewster gain +${res.vvGainDb.toFixed(2)} dB)</text>`;
+      out += `<text x="${ml + 10}" y="${mt + ph - 6}" fill="#F0C98D" font-family="JetBrains Mono,monospace" font-size="9.5">╌╌ T²_HH</text>`;
+      out += `<text x="${(ml + pw / 2).toFixed(1)}" y="${H - 6}" fill="#CBD5E1" font-family="Inter,sans-serif" font-size="11" text-anchor="middle">Radar Incidence Angle  θ_i  (deg)</text>`;
+      out += `<text x="16" y="${(mt + ph / 2).toFixed(1)}" fill="#CBD5E1" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" transform="rotate(-90 16 ${(mt + ph / 2).toFixed(1)})">T²_pp (dB)</text>`;
+      svg.innerHTML = out;
+    }
+
+    function updateLab() {
+      const bg = parseFloat(slBg.value);
+      const nesz = parseFloat(slNesz.value);
+      const inc = parseFloat(slInc.value);
+      const h = parseFloat(slH.value);
+      const mv = parseFloat(slMv.value);
+
+      document.getElementById("valBg").textContent = `${bg.toFixed(1)} dB`;
+      document.getElementById("valNesz").textContent = `${nesz.toFixed(1)} dB (${pol})`;
+      document.getElementById("valInc").textContent = `${inc.toFixed(1)}°`;
+      document.getElementById("valH").textContent = `${h.toFixed(2)} m`;
+      document.getElementById("valMv").textContent = `${mv.toFixed(1)}%`;
+
+      const res = evaluateChannelPhysics(bg, nesz, inc, h, mv, pol);
+      document.getElementById("outHeadroom").textContent = `${res.headroomDb >= 0 ? "+" : ""}${res.headroomDb.toFixed(2)} dB`;
+      document.getElementById("outCobs").textContent = `${res.cObsDb.toFixed(2)} dB`;
+      document.getElementById("outSpred").textContent = res.sPred.toFixed(3);
+      document.getElementById("outTau").textContent = `${res.tau.toFixed(3)} Np`;
+      document.getElementById("outDeltaP").textContent = `${res.deltaP.toFixed(2)} m`;
+      document.getElementById("outVvGain").textContent = `+${res.vvGainDb.toFixed(2)} dB`;
+      document.getElementById("outEps").textContent = `${res.epsRe.toFixed(2)} − j${res.epsIm.toFixed(4)}`;
+      document.getElementById("outSnell").textContent = `${res.thetaTDeg.toFixed(1)}°`;
+
+      const rb = document.getElementById("regimeBanner");
+      rb.className = `regime-banner ${res.regime}`;
+      rb.innerHTML = `<strong>${res.regimeTitle}</strong><span>${res.regimeDesc}</span>`;
+
+      renderPhaseSvg(res);
+      renderFresnelSvg(res, inc);
+    }
+
+    // Populate 19-orbit HDF5 Calibration Table verbatim
+    const tbody = document.getElementById("neszCalibBody");
+    if (tbody && DATA.round21_nesz_calibration) {
+      tbody.innerHTML = DATA.round21_nesz_calibration.map((r) => `
+        <tr>
+          <td><strong>${r.target_id.split("_")[0]}</strong> <span style="color:var(--ink-muted)">${r.region.replaceAll("_", " ")}</span></td>
+          <td class="mono">${r.mode_label.replace("NISAR ", "")}</td>
+          <td class="num">${Number(r.official_h5_inc_deg).toFixed(2)}</td>
+          <td class="num">${Number(r.official_h5_nesz_db).toFixed(2)}</td>
+          <td class="num">${Number(r.inferred_bg_true_db).toFixed(2)}</td>
+          <td class="num" style="color:${r.nesz_headroom_db < 0 ? "var(--amber)" : "var(--emerald)"}">${r.nesz_headroom_db >= 0 ? "+" : ""}${Number(r.nesz_headroom_db).toFixed(2)}</td>
+          <td class="num">${Number(r.c_obs_dark_tail_db).toFixed(2)}</td>
+          <td class="num">${Number(r.c_pred_dark_tail_db).toFixed(2)}</td>
+          <td class="num">${Number(r.c_pred_ext_palsar2_db).toFixed(2)}</td>
+          <td class="num">${Number(r.deming_obs).toFixed(3)} / ${Number(r.deming_pred).toFixed(3)}</td>
+        </tr>`).join("");
+    }
+
+    updateLab();
+  }
+
+  // ------------------------------------------------------------------------
+  // 5. Section 3: Interactive 3-Continent Subsurface Atlas
+  // ------------------------------------------------------------------------
+  function initSubsurfaceAtlas() {
+    const tabBar = document.getElementById("atlasTabs");
+    const stage = document.getElementById("atlasStage");
+    if (!tabBar || !stage || !DATA.round21_atlas_basins) return;
+
+    const basins = DATA.round21_atlas_basins;
+    let activeId = basins[0].id;
+
+    function render() {
+      tabBar.innerHTML = basins.map((b) => `
+        <button class="basin-tab ${b.id === activeId ? "active" : ""}" data-id="${b.id}" type="button">
+          <span class="basin-dot dot-${b.badge_class}"></span>
+          <span>${b.title.split(" (")[0]}</span>
+        </button>`).join("");
+
+      tabBar.querySelectorAll(".basin-tab").forEach((btn) => {
+        btn.addEventListener("click", () => { activeId = btn.getAttribute("data-id"); render(); });
+      });
+
+      const b = basins.find((x) => x.id === activeId) || basins[0];
+      const tagClass = { verified: "tag-emerald", replication: "tag-violet", clipped: "tag-amber", surface: "tag-cyan", opaque: "tag-rose" }[b.badge_class] || "tag-sand";
+      stage.innerHTML = `
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.85rem;">
+            <span class="tag ${tagClass}">${b.regime}</span>
+            <span class="tag">${b.continent}</span>
+          </div>
+          <h3 style="margin:0 0 0.25rem;font-family:var(--font-serif);font-size:1.55rem;font-weight:500;">${b.title}</h3>
+          <div class="mono" style="font-size:12px;color:var(--ink-muted);margin-bottom:0.9rem;">${b.coords}</div>
+          <p style="margin:0;color:var(--ink-dim);font-size:14px;">${b.summary}</p>
+          <div class="atlas-meta-grid">
+            <div class="tele-cell"><div class="tele-k">Verified Buried</div><div class="tele-v" style="font-size:12.5px;">${b.verified_reaches}</div></div>
+            <div class="tele-cell"><div class="tele-k">NESZ Headroom</div><div class="tele-v" style="font-size:12.5px;">${b.headroom}</div></div>
+            <div class="tele-cell"><div class="tele-k">Topographic Relief</div><div class="tele-v" style="font-size:12.5px;">${b.relief_2km}</div></div>
+            <div class="tele-cell"><div class="tele-k">Multi-Mission Match</div><div class="tele-v" style="font-size:12.5px;">${b.corr_11yr}</div></div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-muted);border-top:1px solid var(--border);padding-top:0.7rem;">
+            <strong>Primary Context:</strong> ${b.reference}
+          </div>
+        </div>
+        <div class="atlas-media-stack">
+          <div class="plate-frame" id="atlasImg1">
+            <img src="${b.primary_img_thumb}" alt="${b.primary_caption}" loading="lazy" />
+            <div class="plate-cap"><span>${b.primary_caption}</span><span class="zoom-hint">1800px Zoom &nearr;</span></div>
+          </div>
+          <div class="plate-frame" id="atlasImg2">
+            <img src="${b.secondary_img_thumb}" alt="${b.secondary_caption}" loading="lazy" />
+            <div class="plate-cap"><span>${b.secondary_caption}</span><span class="zoom-hint">1800px Zoom &nearr;</span></div>
+          </div>
+        </div>`;
+
+      const lbPair = [
+        { title: `${b.title} — Primary Plate`, full: b.primary_img_full, caption: b.primary_caption, basin: b.continent, verdict: b.regime },
+        { title: `${b.title} — Six-Panel Audit`, full: b.secondary_img_full, caption: b.secondary_caption, basin: b.continent, verdict: b.regime },
+      ];
+      stage.querySelector("#atlasImg1").onclick = () => openLightbox(lbPair, 0);
+      stage.querySelector("#atlasImg2").onclick = () => openLightbox(lbPair, 1);
+    }
+
+    // Populate Verified 22 Reaches + G1 Replication table
+    const vBody = document.getElementById("verifiedCatalogBody");
+    if (vBody && DATA.v3_verified_22) {
+      const rows = DATA.v3_verified_22.map((r) => `
+        <tr>
+          <td class="mono">${r.candidate_id}</td>
+          <td>${r.region}</td>
+          <td class="mono">${r.sensor_mode || (String(r.candidate_id).includes("S5") ? "Mode 0005 L-VV" : "Mode 2005 L-HH")}</td>
+          <td class="num">${Number(r.length_km).toFixed(3)}</td>
+          <td class="num">${Number(r.c_joint_db).toFixed(2)}</td>
+          <td class="num">${Number(r.r_palsarmed_nisar2026_nonzero || r.r_palsar2_nisar2026_nz || r.r_11yr_nz || 0).toFixed(4)}</td>
+          <td><span class="tag tag-emerald">Unique Verified</span></td>
+        </tr>`).join("");
+      const g1Row = `
+        <tr>
+          <td class="mono">G1_BirSafsaf_Tushka_0005-MS-DARK-C1935</td>
+          <td>Southern Egypt (G1)</td>
+          <td class="mono">Mode 0005 L-VV</td>
+          <td class="num">8.705 (0.000 new)</td>
+          <td class="num">-4.46</td>
+          <td class="num">0.9602</td>
+          <td><span class="tag tag-violet">Cross-Tile Replication (S5)</span></td>
+        </tr>`;
+      vBody.innerHTML = rows + g1Row;
+    }
+
+    render();
+  }
+
+  // ------------------------------------------------------------------------
+  // 6. Section 4: Post-Cyclone Dielectric Inversion Interactive Chart
+  // ------------------------------------------------------------------------
+  function initCycloneSection() {
+    const svg = document.getElementById("cycloneSvg");
+    if (!svg || !DATA.r20_cyclone_timeseries) return;
+    let mode = "backscatter";
+    const btnBs = document.getElementById("cycBtnBs");
+    const btnTau = document.getElementById("cycBtnTau");
+
+    function draw() {
+      const W = 680, H = 285;
+      const ml = 58, mr = 24, mt = 24, mb = 44;
+      const pw = W - ml - mr, ph = H - mt - mb;
+      let out = `<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="rgba(10,13,18,0.55)" stroke="rgba(148,163,184,0.22)" />`;
+
+      if (mode === "backscatter") {
+        const ts = DATA.r20_cyclone_timeseries.filter((r) => r.oman_interfl_hh_db !== null);
+        const epochs = ts.map((r) => String(r.epoch));
+        const sx = (i) => ml + (i / (epochs.length - 1)) * pw;
+        const yMin = -22.5, yMax = -14.5;
+        const sy = (v) => mt + ph - ((v - yMin) / (yMax - yMin)) * ph;
+
+        // Mekunu (May 2018) vertical marker between 2018 (idx 2) and 2019 (idx 3)
+        const mekX = 0.5 * (sx(2) + sx(3));
+        out += `<line x1="${mekX.toFixed(1)}" y1="${mt}" x2="${mekX.toFixed(1)}" y2="${mt + ph}" stroke="#F59E0B" stroke-width="1.4" stroke-dasharray="4 3" />`;
+        out += `<text x="${(mekX + 5).toFixed(1)}" y="${mt + 13}" fill="#F59E0B" font-family="JetBrains Mono,monospace" font-size="9.5">Cyclone Mekunu (May 2018)</text>`;
+
+        // ARB01 (May 2020) marker between 2020-01-15 (idx 4) and 2021-01-13 (idx 5)
+        const arbX = 0.5 * (sx(4) + sx(5));
+        out += `<line x1="${arbX.toFixed(1)}" y1="${mt}" x2="${arbX.toFixed(1)}" y2="${mt + ph}" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="2 3" />`;
+        out += `<text x="${(arbX + 4).toFixed(1)}" y="${mt + ph - 7}" fill="#94A3B8" font-family="JetBrains Mono,monospace" font-size="8.8">ARB01 (May 2020; after 2020-01-15)</text>`;
+
+        [-22, -20, -18, -16, -15].forEach((v) => {
+          const y = sy(v);
+          out += `<line x1="${ml}" y1="${y.toFixed(1)}" x2="${ml + pw}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.13)" />`;
+          out += `<text x="${ml - 8}" y="${(y + 3.5).toFixed(1)}" fill="#94A3B8" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="end">${v} dB</text>`;
+        });
+
+        const omanPts = ts.map((r, i) => `${sx(i).toFixed(1)},${sy(r.oman_interfl_hh_db).toFixed(1)}`);
+        const selPts = ts.map((r, i) => `${sx(i).toFixed(1)},${sy(r.selima_interfl_hh_db).toFixed(1)}`);
+        out += `<polyline fill="none" stroke="#38BDF8" stroke-width="2.4" points="${omanPts.join(" ")}" />`;
+        out += `<polyline fill="none" stroke="#D9A45B" stroke-width="2.0" stroke-dasharray="6 3" points="${selPts.join(" ")}" />`;
+
+        ts.forEach((r, i) => {
+          const x = sx(i);
+          out += `<circle cx="${x.toFixed(1)}" cy="${sy(r.oman_interfl_hh_db).toFixed(1)}" r="4.5" fill="#38BDF8" stroke="#0A0D12" stroke-width="1.2" />`;
+          out += `<circle cx="${x.toFixed(1)}" cy="${sy(r.selima_interfl_hh_db).toFixed(1)}" r="4.0" fill="#D9A45B" stroke="#0A0D12" stroke-width="1.2" />`;
+          out += `<text x="${x.toFixed(1)}" y="${mt + ph + 16}" fill="#CBD5E1" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">${r.epoch}</text>`;
+        });
+
+        out += `<text x="${ml + 10}" y="${mt + ph - 22}" fill="#7DD3FC" font-family="JetBrains Mono,monospace" font-size="9.8">━━ Oman Interfluve L-HH (n=16; recovers by 2026 NISAR)</text>`;
+        out += `<text x="${ml + 10}" y="${mt + ph - 8}" fill="#F0C98D" font-family="JetBrains Mono,monospace" font-size="9.8">╌╌ Selima Control S2-C863 L-HH (flat hyper-arid baseline)</text>`;
+        out += `<text x="16" y="${(mt + ph / 2).toFixed(1)}" fill="#CBD5E1" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" transform="rotate(-90 16 ${(mt + ph / 2).toFixed(1)})">Interfluve σ⁰_HH (dB)</text>`;
+      } else {
+        const meds = (DATA.round21_cyclone_epoch_medians || []).filter((r) => r.region === "Oman_Dhofar_Nejd");
+        const selMeds = (DATA.round21_cyclone_epoch_medians || []).filter((r) => r.region === "Selima_Control");
+        const xs = [0, 1, 2];
+        const sx = (i) => ml + 95 + i * ((pw - 190) / 2);
+        const yMin = 0.0, yMax = 0.72;
+        const sy = (v) => mt + ph - ((v - yMin) / (yMax - yMin)) * ph;
+
+        [0, 0.2, 0.4, 0.6].forEach((v) => {
+          const y = sy(v);
+          out += `<line x1="${ml}" y1="${y.toFixed(1)}" x2="${ml + pw}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.13)" />`;
+          out += `<text x="${ml - 8}" y="${(y + 3.5).toFixed(1)}" fill="#94A3B8" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="end">${v.toFixed(1)}</text>`;
+        });
+
+        meds.forEach((m, i) => {
+          const x = sx(i);
+          const barW = 54;
+          const topY = sy(m.delta_tau_mle);
+          const barH = sy(0) - topY;
+          out += `<rect x="${(x - barW / 2 - 16).toFixed(1)}" y="${topY.toFixed(1)}" width="${barW}" height="${barH.toFixed(1)}" fill="rgba(56,189,248,0.32)" stroke="#38BDF8" stroke-width="1.5" rx="3" />`;
+          // 95% CI whisker
+          out += `<line x1="${(x - 16).toFixed(1)}" y1="${sy(m.delta_tau_ci95_lo).toFixed(1)}" x2="${(x - 16).toFixed(1)}" y2="${sy(m.delta_tau_ci95_hi).toFixed(1)}" stroke="#E2E8F0" stroke-width="1.6" />`;
+          out += `<text x="${(x - 16).toFixed(1)}" y="${(sy(m.delta_tau_ci95_hi) - 6).toFixed(1)}" fill="#7DD3FC" font-family="JetBrains Mono,monospace" font-size="9.5" text-anchor="middle">Δτ=${m.delta_tau_mle.toFixed(3)} · m_v=${m.delta_mv_hallikainen_pct}%</text>`;
+
+          const sm = selMeds[i];
+          if (sm) {
+            const stY = sy(sm.delta_tau_mle);
+            out += `<rect x="${(x + 20).toFixed(1)}" y="${stY.toFixed(1)}" width="30" height="${Math.max(2, sy(0) - stY).toFixed(1)}" fill="rgba(217,164,91,0.45)" stroke="#D9A45B" stroke-width="1.4" rx="2" />`;
+          }
+          const epNote = m.epoch === 2020 ? "2020 (Jan 15)" : String(m.epoch);
+          out += `<text x="${x.toFixed(1)}" y="${mt + ph + 16}" fill="#CBD5E1" font-family="JetBrains Mono,monospace" font-size="10.5" text-anchor="middle">${epNote}</text>`;
+        });
+
+        out += `<text x="${ml + 12}" y="${mt + 16}" fill="#7DD3FC" font-family="JetBrains Mono,monospace" font-size="9.5">■ Oman Post-Mekunu Δτ (95% CI; Hallikainen m_v shown for h=0.4 m)</text>`;
+        out += `<text x="${ml + 12}" y="${mt + 30}" fill="#F0C98D" font-family="JetBrains Mono,monospace" font-size="9.5">■ Selima Hyper-Arid Control (median Δτ = 0.020 Np)</text>`;
+        out += `<text x="16" y="${(mt + ph / 2).toFixed(1)}" fill="#CBD5E1" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" transform="rotate(-90 16 ${(mt + ph / 2).toFixed(1)})">Optical Depth Δτ (Np)</text>`;
+      }
+
+      svg.innerHTML = out;
+    }
+
+    btnBs.onclick = () => { mode = "backscatter"; btnBs.classList.add("active"); btnTau.classList.remove("active"); draw(); };
+    btnTau.onclick = () => { mode = "tau"; btnTau.classList.add("active"); btnBs.classList.remove("active"); draw(); };
+    draw();
+
+    // Wire clickable plates on index.html
+    document.querySelectorAll("[data-lightbox-id]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const id = el.getAttribute("data-lightbox-id");
+        const item = (DATA.gallery || []).find((g) => g.id === id);
+        if (item) openLightbox([item], 0);
+      });
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // 7. BibTeX Copy Button
+  // ------------------------------------------------------------------------
+  function initCopyBib() {
+    const btn = document.getElementById("copyBibBtn");
+    const pre = document.getElementById("bibtexBlock");
+    if (!btn || !pre) return;
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(pre.textContent.trim());
+        btn.textContent = "Copied BibTeX";
+        setTimeout(() => { btn.textContent = "Copy BibTeX"; }, 1800);
+      } catch (_) {}
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // 8. Upgraded Visual Archive (site/gallery.html) by Basin & Physical Regime
+  // ------------------------------------------------------------------------
+  function initGallery() {
+    const grid = document.getElementById("atlasGalleryGrid");
+    if (!grid || !DATA.gallery) return;
+
+    const all = DATA.gallery;
+    const basinRow = document.getElementById("basinPills");
+    const regimeRow = document.getElementById("regimePills");
+    const searchEl = document.getElementById("gallerySearch");
+    const countEl = document.getElementById("galleryCount");
+
+    const basinOrder = [
+      "All Basins",
+      "Global Physics Plates",
+      "Eastern Sahara · Selima & Bir Safsaf",
+      "Arabia · Dhofar–Nejd Oman",
+      "Western Sahara · Mauritania",
+      "Central Asia · Taklamakan",
+      "Libyan Sahara · Kufrah",
+      "South Asia · Thar & Kutch",
+    ];
+    const regimeOrder = [
+      "All Regimes",
+      "Theory & Calibration",
+      "Verified Buried Channel",
+      "Cross-Tile Replication",
+      "Surface / Bedrock / Wadi",
+      "Deep Dunes / High Optical Depth",
+      "Archival Dual-Band & Controls",
+    ];
+
+    let activeBasin = "All Basins";
+    let activeRegime = "All Regimes";
+    let query = "";
+
+    function renderPills() {
+      basinRow.innerHTML = `<span class="pill-label">Basin</span>` + basinOrder.map((b) => {
+        const n = b === "All Basins" ? all.length : all.filter((x) => x.basin === b).length;
+        return `<button class="filter-pill ${activeBasin === b ? "active" : ""}" data-b="${b}" type="button">${b} (${n})</button>`;
+      }).join("");
+      regimeRow.innerHTML = `<span class="pill-label">Regime</span>` + regimeOrder.map((r) => {
+        const n = r === "All Regimes" ? all.length : all.filter((x) => x.regime === r).length;
+        return `<button class="filter-pill ${activeRegime === r ? "active" : ""}" data-r="${r}" type="button">${r} (${n})</button>`;
+      }).join("");
+
+      basinRow.querySelectorAll("button").forEach((btn) => {
+        btn.onclick = () => { activeBasin = btn.getAttribute("data-b"); renderPills(); renderCards(); };
+      });
+      regimeRow.querySelectorAll("button").forEach((btn) => {
+        btn.onclick = () => { activeRegime = btn.getAttribute("data-r"); renderPills(); renderCards(); };
+      });
+    }
+
+    function renderCards() {
+      const q = query.trim().toLowerCase();
+      const filtered = all.filter((g) => {
+        if (activeBasin !== "All Basins" && g.basin !== activeBasin) return false;
+        if (activeRegime !== "All Regimes" && g.regime !== activeRegime) return false;
         if (q) {
-          const blob = [item.id, item.round, item.title, item.subtitle, item.verdict, item.note, item.repo_path, JSON.stringify(item.metrics)].join(" ").toLowerCase();
-          if (!blob.includes(q)) return false;
+          const hay = `${g.id} ${g.title} ${g.subtitle} ${g.basin} ${g.regime} ${g.verdict} ${g.note || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
         }
         return true;
       });
 
-      countEl.textContent = `Showing ${filtered.length} of ${GALLERY.length} verified scientific proofs`;
-      if (!filtered.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--ink-soft);border:1px dashed var(--border-strong);border-radius:14px;">No proofs match the active filters. Try clearing your search query or switching category.</div>`;
-        return;
-      }
-      grid.innerHTML = filtered.map((item) => buildProofCardHTML(item, false)).join("");
-      grid.querySelectorAll(".proof-card").forEach((card) => {
-        const open = () => openLightbox(card.getAttribute("data-id"), filtered);
-        card.addEventListener("click", open);
-        card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
-      });
+      countEl.textContent = `Showing ${filtered.length} of ${all.length} plates & six-panel audits`;
+      grid.innerHTML = filtered.map((g, idx) => {
+        const tc = g.regime === "Verified Buried Channel" ? "tag-emerald"
+          : g.regime === "Cross-Tile Replication" ? "tag-violet"
+          : g.regime === "Theory & Calibration" ? "tag-cyan"
+          : g.regime === "Deep Dunes / High Optical Depth" ? "tag-rose"
+          : g.regime === "Surface / Bedrock / Wadi" ? "tag-amber" : "";
+        const metricsHtml = (g.metrics || []).slice(0, 4).map(([k, v]) => `<div><strong>${k}</strong>${v}</div>`).join("");
+        return `
+          <article class="g-card" data-idx="${idx}">
+            <div class="g-thumb-wrap"><img src="${g.thumb}" alt="${g.title}" loading="lazy" /></div>
+            <div class="g-body">
+              <div class="g-top">
+                <span class="tag ${tc}">${g.regime}</span>
+                <span class="mono" style="font-size:10.5px;color:var(--ink-muted);">${g.round || ""}</span>
+              </div>
+              <h3 class="g-title">${g.title}</h3>
+              <p class="g-sub">${g.subtitle}</p>
+              <div class="g-metrics">${metricsHtml}</div>
+            </div>
+          </article>`;
+      }).join("");
 
-      if (!REDUCED_MOTION && window.gsap) {
-        window.gsap.from(grid.querySelectorAll(".proof-card"), {
-          y: 16, opacity: 0, duration: 0.42, stagger: 0.025, ease: "power2.out", clearProps: "transform,opacity"
-        });
-      }
+      grid.querySelectorAll(".g-card").forEach((card) => {
+        card.onclick = () => openLightbox(filtered, parseInt(card.getAttribute("data-idx"), 10));
+      });
     }
 
-    pillsEl.querySelectorAll(".filter-pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        pillsEl.querySelectorAll(".filter-pill").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCat = btn.getAttribute("data-cat");
-        applyFilter();
-      });
-    });
-    if (searchEl) {
-      searchEl.addEventListener("input", (e) => { searchQuery = e.target.value.trim(); applyFilter(); });
-    }
-    if (verdictEl) {
-      verdictEl.addEventListener("change", (e) => { activeVerdict = e.target.value; applyFilter(); });
-    }
+    searchEl.addEventListener("input", () => { query = searchEl.value; renderCards(); });
     document.querySelectorAll("[data-cols]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("[data-cols]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        grid.classList.remove("cols-2", "cols-4");
         const c = btn.getAttribute("data-cols");
-        if (c === "2") grid.classList.add("cols-2");
-        if (c === "4") grid.classList.add("cols-4");
+        grid.className = "gallery-grid" + (c === "2" ? " cols-2" : c === "4" ? " cols-4" : "");
       });
     });
 
-    applyFilter();
-
-    // Support deep link ?proof=<id>
-    const deepId = new URLSearchParams(window.location.search).get("proof");
-    if (deepId && GALLERY_BY_ID[deepId]) {
-      openLightbox(deepId, GALLERY);
-    }
+    renderPills();
+    renderCards();
   }
 
-  /* ---------- Bootstrap ---------- */
   document.addEventListener("DOMContentLoaded", () => {
-    initEvidenceExplorer();
-    initFeaturedPlates();
-    initCitationWidget();
-    initGalleryPage();
-    initGSAP();
+    initChrome();
+    initPhysicsLab();
+    initSubsurfaceAtlas();
+    initCycloneSection();
+    initCopyBib();
+    initGallery();
   });
 })();

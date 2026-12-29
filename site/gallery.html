@@ -1,102 +1,80 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Visual Proof Gallery (164 Plates &amp; Chips) — SubTerra-SAR v3.0.0</title>
-  <meta name="description" content="Complete WebP-optimized scientific proof gallery for SubTerra-SAR v3.0.0 (DOI 10.31223/X5KV6K): all 164 verified publication plates, Round 18 buried paleochannel chips, live NISAR L/S-band sweeps, Round 16 R01–R18 and Round 17 WT1 Gate 4 six-panel chips." />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>182-Plate Visual Evidence Archive — Orbital Subsurface Atlas</title>
+  <meta name="description" content="Complete 182-plate visual archive organized by desert basin and physical regime: global electromagnetic theory plates, three-continent six-panel audits, and 1800 px zoomable lightboxes." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
-  <header class="site-nav">
+
+  <header class="atlas-nav">
     <div class="container-wide nav-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark">L−S</span>
-        <span>SubTerra-SAR</span>
-        <span class="brand-sub">v3.0.0</span>
+        <span class="brand-mark">L-BAND · 23.8 CM</span>
+        <span class="brand-title">Orbital Subsurface Atlas</span>
+        <span class="brand-ver">v4.0.0</span>
       </a>
-      <nav class="nav-links" aria-label="Gallery navigation">
-        <a href="index.html">&larr; Monograph Overview</a>
-        <a href="gallery.html" class="nav-gallery-pill active">Visual Gallery (164)</a>
-        <a href="index.html#evidence">Audit Tables</a>
-        <a href="index.html#cite">Cite</a>
-        <a href="https://github.com/namandhakad712/Subterra-SAR/blob/main/paper/main.pdf" target="_blank" rel="noopener">Preprint PDF</a>
-        <a href="https://github.com/namandhakad712/Subterra-SAR" target="_blank" rel="noopener">GitHub</a>
-        <button id="themeToggle" class="theme-btn" type="button">☀ Light</button>
+      <nav class="nav-links" aria-label="Archive navigation">
+        <a href="index.html#physics-lab">EM &amp; NESZ Lab</a>
+        <a href="index.html#subsurface-atlas">3-Continent Atlas</a>
+        <a href="index.html#cyclone-inversion">Cyclone Inversion</a>
+        <a href="gallery.html" class="nav-pill active">182-Plate Archive</a>
+        <a href="https://doi.org/10.31223/X5KV6K" target="_blank" rel="noopener">DOI 10.31223/X5KV6K &nearr;</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Light</button>
       </nav>
     </div>
-    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="scroll-bar" id="scrollBar"></div>
   </header>
 
   <main>
     <section class="hero" style="padding:clamp(2.4rem,4.5vw,3.8rem) 0 clamp(2rem,3.5vw,2.8rem);">
-      <canvas class="hero-canvas" id="radarCanvas" aria-hidden="true"></canvas>
-      <div class="hero-grid-bg" aria-hidden="true"></div>
-      <div class="container-wide hero-content">
-        <div class="eyebrow-row gsap-hero">
-          <span class="chip-badge teal"><span class="dot"></span>Complete Visual Evidence Archive · 164 Unique Proofs</span>
-          <span class="chip-badge copper">447.7 MB Raw PNG &rarr; 8.54 MB WebP Thumbs (52.4&times; Lighter)</span>
-          <span class="chip-badge cobalt">4&times; Zoom &amp; Pan Lightbox · Verbatim CSV/JSON Provenance</span>
+      <div class="container-wide hero-inner">
+        <div class="eyebrow">
+          <span class="tag tag-cyan">182 Zoomable Plates &amp; Six-Panel Audits</span>
+          <span class="tag tag-sand">4 Global Physics Plates · 14 Blind Three-Continent Audits · 164 Archival Proofs</span>
+          <a class="tag" href="index.html">&larr; Back to Atlas &amp; EM Lab</a>
         </div>
-        <h1 class="gsap-hero" style="max-width:28ch;font-size:clamp(2rem,4vw,3.2rem);">
-          Complete Scientific <em>Visual Proof</em> &amp; Falsification Gallery
-        </h1>
-        <p class="hero-lead gsap-hero" style="margin-bottom:0;">
-          Every publication plate, live NISAR L/S-band sweep, Round 9 positive/negative control, Round 10 dual-band chip, Round 14 archived S-band ML plate (explicitly labeled falsified in R16–17), all <strong>18</strong> Round 16 <code>R01</code>–<code>R18</code> six-panel Gate 4 chips, and all <strong>8</strong> Round 17 Western Thar <code>WT1</code> chips, all <strong>37</strong> Round 18 thin-sand plates and chips (<strong>9</strong> verified buried reaches + <code>R18M2</code> erratum), and all <strong>52</strong> Rounds 19&ndash;20b publication plates and six-panel Gate 4 chips (<strong>13</strong> additional verified buried reaches across Oman <code>A3E</code>/<code>A3NE</code> and Northern Selima <code>S5</code> 5 MHz <code>Mode 0005 NASV</code> = <strong>22 verified reaches, 73.814 km</strong>; <code>112</code> v2.0.0 proofs + <code>52</code> v3.0.0 proofs = <strong>164 total proofs</strong>)—each bound directly to verbatim repository audit records with zero synthetic or hallucinated claims.
+        <h1 style="max-width:26ch;">Visual Evidence Archive by <em>Basin &amp; Physical Regime</em></h1>
+        <p class="hero-thesis" style="margin-bottom:0;">
+          Every published physics figure, multi-mission mosaic, and six-panel visual verification chip is indexed below as fast WebP previews paired with 1800 px 4&times; zoom-and-pan lightboxes and direct links to the 300-DPI archival sources.
         </p>
       </div>
     </section>
 
-    <section class="section" style="padding-top:2rem;">
+    <section class="section" style="border-bottom:0;padding-top:2.2rem;">
       <div class="container-wide">
-        <div class="gallery-toolbar">
-          <div class="filter-pills" id="categoryPills" role="group" aria-label="Filter proofs by category"></div>
-
-          <div class="toolbar-row">
-            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
-              <input id="gallerySearch" class="search-input" type="search" placeholder="Search S5-C410, A3NE-C957, A3E-C2243, NASV, Cyclone, S2-C863, R18M2, WT1..." aria-label="Search gallery proofs" />
-              <select id="verdictFilter" class="search-input" style="min-width:190px;cursor:pointer;" aria-label="Filter by verdict">
-                <option value="all">All Verdicts</option>
-                <option value="verified">Verified / Positive &amp; Negative Controls</option>
-                <option value="falsified">Falsified / Rejected / Superseded</option>
-                <option value="zero">Honest Zero / L-Only Surface</option>
-                <option value="diag">Diagnostic &amp; Calibration</option>
-              </select>
-            </div>
-
-            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
-              <span id="galleryCount" class="mono" style="font-size:12px;color:var(--ink-muted);">Loading 164 proofs...</span>
-              <div class="tab-bar" aria-label="Grid density">
-                <button class="tab-btn" data-cols="2" type="button" style="padding:5px 10px;font-size:12px;">2-Col</button>
-                <button class="tab-btn active" data-cols="3" type="button" style="padding:5px 10px;font-size:12px;">3-Col</button>
-                <button class="tab-btn" data-cols="4" type="button" style="padding:5px 10px;font-size:12px;">4-Col</button>
+        <div class="gallery-controls">
+          <div class="pill-row" id="basinPills" aria-label="Filter by desert basin"></div>
+          <div class="pill-row" id="regimePills" aria-label="Filter by physical regime"></div>
+          <div class="gallery-bar">
+            <input class="search-box" id="gallerySearch" type="search" placeholder="Search basin, reach ID, sensor mode, or verdict (e.g. G1, Oman, NESZ, Selima)..." aria-label="Search visual archive" />
+            <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
+              <span class="mono" id="galleryCount" style="font-size:12px;color:var(--ink-muted);">Loading 182 plates...</span>
+              <div class="seg-toggle" role="group" aria-label="Grid columns">
+                <button class="seg-btn" data-cols="2" type="button">2 Col</button>
+                <button class="seg-btn active" data-cols="3" type="button">3 Col</button>
+                <button class="seg-btn" data-cols="4" type="button">4 Col</button>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="gallery-grid" id="fullGalleryGrid"></div>
+        <div class="gallery-grid" id="atlasGalleryGrid"></div>
+
+        <footer class="site-bottom">
+          <span>Naman Dhakad · EarthArXiv DOI <a href="https://doi.org/10.31223/X5KV6K" target="_blank" rel="noopener">10.31223/X5KV6K</a> · MIT Code / CC-BY-4.0 Data</span>
+          <span class="mono"><a href="index.html">&larr; Return to Orbital Subsurface Atlas</a></span>
+        </footer>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container-wide footer-grid">
-      <div>
-        <strong>SubTerra-SAR v3.0.0 Visual Proof Gallery (DOI 10.31223/X5KV6K)</strong> · Click any plate or chip to open interactive 4&times; zoom/pan inspection and download archival 300-DPI PNGs.
-      </div>
-      <div class="mono" style="font-size:12px;">
-        <a href="index.html">Monograph Home</a> · <a href="index.html#cite">Cite v3.0.0</a> · <a href="https://github.com/namandhakad712/Subterra-SAR" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="assets/data.js" defer></script>
-  <script src="assets/app.js" defer></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
 </body>
 </html>

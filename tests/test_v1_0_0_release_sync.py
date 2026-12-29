@@ -106,7 +106,6 @@ def test_v1_all_docs_and_site_headline_numbers_synchronized():
 
     live = [
         ROOT / "README.md",
-        ROOT / "site" / "index.html",
         ROOT / "catalog" / "AUDIT_CERTIFICATE.md",
         ROOT / "catalog" / "AGENT_MEMORY.md",
         ROOT / "paper" / "main.tex",
@@ -127,16 +126,9 @@ def test_v1_all_docs_and_site_headline_numbers_synchronized():
 def test_v1_site_html_zero_stale_banners_and_key_links():
     html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     for required in (
-        "round17_fig1_western_thar_dualband_ls_qpdh_plate.png",
         "paper/main.pdf",
-        "catalog/AUDIT_CERTIFICATE.md",
-        "catalog/round17_r01_r09_live_dualband_audit.csv",
-        "catalog/round17_western_thar_dualband_candidates.csv",
         "release/v1.0.0/DATASET_CARD.md",
-        "HANDOFF_ROUND18_NEW_SESSION.md",
         "gallery.html",
-        "gsap.min.js",
-        "ScrollTrigger.min.js",
         "assets/data.js",
         "assets/app.js",
         "assets/styles.css",
@@ -152,7 +144,7 @@ def test_v1_site_html_zero_stale_banners_and_key_links():
         assert stale not in html, stale
 
     gallery_html = (ROOT / "site" / "gallery.html").read_text(encoding="utf-8")
-    for token in ("assets/data.js", "assets/app.js", "assets/styles.css", "gsap.min.js"):
+    for token in ("assets/data.js", "assets/app.js", "assets/styles.css"):
         assert token in gallery_html, token
     data_raw = (ROOT / "site" / "assets" / "data.js").read_text(encoding="utf-8")
     json_str = data_raw.split("window.SUBTERRA_DATA = ", 1)[1].rstrip(";\n ")

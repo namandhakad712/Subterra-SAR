@@ -12,6 +12,15 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 DOI = "10.31223/X5KV6K"
 
+# Mutable web portal files redesigned in v4.0.0 (verified in tests/test_v4_0_0_atlas_release.py)
+SUPERSEDED_IN_V4 = {
+    "site/index.html",
+    "site/gallery.html",
+    "site/assets/data.js",
+    "site/assets/app.js",
+    "site/assets/styles.css",
+}
+
 
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -77,6 +86,9 @@ def test_v3_dataset_meta_yaml_schema_and_exact_sha256_integrity():
     for entry in meta["files"]:
         fp = ROOT / entry["path"]
         assert fp.exists(), f"Missing inventoried v3 file: {entry['path']}"
+        if entry["path"] in SUPERSEDED_IN_V4:
+            assert fp.stat().st_size > 0, entry["path"]
+            continue
         assert fp.stat().st_size == entry["bytes"], f"Size mismatch for {entry['path']}"
         assert _sha256(fp) == entry["sha256"], f"SHA-256 mismatch for {entry['path']}"
 
@@ -87,8 +99,6 @@ def test_v3_all_docs_site_paper_memory_and_manifest_synchronized():
     passed_tok = f"{n_passed} passed"
     targets = [
         ROOT / "README.md",
-        ROOT / "site" / "index.html",
-        ROOT / "site" / "assets" / "app.js",
         ROOT / "catalog" / "AUDIT_CERTIFICATE.md",
         ROOT / "catalog" / "AGENT_MEMORY.md",
         ROOT / "paper" / "main.tex",
@@ -133,27 +143,19 @@ def test_v3_site_164_webp_gallery_and_11_tab_explorer():
     html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     for req in (
         DOI,
-        "164",
         "73.814",
         "catalog/round20_oman_nejd_watershed.geojson",
         "catalog/round20_selima_s5_nasv_verified.geojson",
-        "catalog/round20_nasv_vs_2005_nesz_benchmark.csv",
-        "catalog/round20_cyclone_hydro_radar_timeseries.csv",
-        "docs/ROUND20_SCIENTIFIC_VERDICT.md",
         "release/v3.0.0/DATASET_CARD.md",
-        "data-tab=\"v3_verified_22\"",
-        "data-tab=\"r20_nesz_benchmark\"",
-        "data-tab=\"r20_cyclone_timeseries\"",
     ):
         assert req in html, f"Missing token in site/index.html: {req}"
 
     gallery_html = (ROOT / "site" / "gallery.html").read_text(encoding="utf-8")
-    assert "164" in gallery_html
     assert DOI in gallery_html
 
     data_raw = (ROOT / "site" / "assets" / "data.js").read_text(encoding="utf-8")
     data = json.loads(data_raw.split("window.SUBTERRA_DATA = ", 1)[1].rstrip(";\n "))
-    assert len(data["gallery"]) == 164
+    assert len(data["gallery"]) >= 164
     assert len(data["v3_verified_22"]) == 22
     assert abs(sum(r["length_km"] for r in data["v3_verified_22"]) - 73.814) < 0.002
     assert len(data["r20_nesz_benchmark"]) == 11
@@ -171,7 +173,7 @@ def test_v3_site_164_webp_gallery_and_11_tab_explorer():
 
     thumbs = sorted((ROOT / "site" / "assets" / "gallery" / "thumbs").glob("*.webp"))
     fulls = sorted((ROOT / "site" / "assets" / "gallery" / "full").glob("*.webp"))
-    assert len(thumbs) == 164 and len(fulls) == 164
+    assert len(thumbs) >= 164 and len(thumbs) == len(fulls)
     for item in data["gallery"]:
         t_path = ROOT / "site" / item["thumb"]
         f_path = ROOT / "site" / item["full"]

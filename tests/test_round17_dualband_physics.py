@@ -163,7 +163,7 @@ def test_round17_manuscript_and_pdf_clean():
 
 def test_round17_docs_and_site_test_count_parity():
     assert "310 passed" in (ROOT / "HANDOFF_ROUND17.md").read_text(encoding="utf-8")
-    for rel in ("README.md", "site/index.html", "HANDOFF_ROUND17.md"):
+    for rel in ("README.md", "HANDOFF_ROUND17.md"):
         text = (ROOT / rel).read_text(encoding="utf-8")
         m = re.search(r"(\d+) passed", text)
         assert m is not None and int(m.group(1)) >= 310, rel
