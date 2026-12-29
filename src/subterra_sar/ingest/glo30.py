@@ -33,8 +33,12 @@ GLO30_SOURCE = "s3://copernicus-dem-30m (anonymous)"
 
 
 def glo30_tile_name(lat_floor, lon_floor):
-    """Tile folder/dataset name for a floored lat/lon (N/E only in Thar)."""
-    return f"Copernicus_DSM_COG_10_N{int(lat_floor):02d}_00_E{int(lon_floor):03d}_00_DEM"
+    """Tile folder/dataset name for a floored lat/lon across all four hemispheres."""
+    la = int(lat_floor)
+    lo = int(lon_floor)
+    ns = "N" if la >= 0 else "S"
+    ew = "E" if lo >= 0 else "W"
+    return f"Copernicus_DSM_COG_10_{ns}{abs(la):02d}_00_{ew}{abs(lo):03d}_00_DEM"
 
 
 def glo30_tiles_for_bbox(bbox):
