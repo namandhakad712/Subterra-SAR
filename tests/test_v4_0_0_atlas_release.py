@@ -296,3 +296,51 @@ def test_v4_pure_physics_tgrs_and_eartharxiv_v3_manuscripts_and_citation():
     ):
         assert tok in readme, f"Missing v4.0.0 token in README.md: {tok}"
 
+
+def test_v4_ieee_checker_tex_and_native_omml_docx_hygiene():
+    import xml.etree.ElementTree as ET
+    import zipfile
+
+    tgrs_dir = ROOT / "paper_tgrs"
+    body_tex = (tgrs_dir / "body_tgrs.tex").read_text(encoding="utf-8")
+    checker_tex = (tgrs_dir / "main_tgrs_ieee_checker.tex").read_text(encoding="utf-8")
+    docx_path = tgrs_dir / "main_tgrs.docx"
+
+    # Inclusive language, solo-author voice, and Africa/Asia scope hygiene in source
+    for pat in (r"\bman-?made\b", r"\bblind\b", r"\b(?:we|We|our|Our)\b", r"three continents"):
+        assert re.search(pat, body_tex) is None, f"Forbidden pattern '{pat}' in body_tgrs.tex"
+
+    # Self-contained single-file IEEE Author Portal .tex
+    assert "\\begin{thebibliography}" in checker_tex
+    assert "\\input{body_tgrs" not in checker_tex
+    assert "\\IEEEPARstart" not in checker_tex
+    assert "\\FloatBarrier" not in checker_tex
+
+    # Native OMML Word deliverable integrity
+    assert docx_path.exists() and docx_path.stat().st_size > 1_000_000
+    m_ns = "http://schemas.openxmlformats.org/officeDocument/2006/math"
+    w_ns = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+    with zipfile.ZipFile(docx_path, "r") as zf:
+        root = ET.fromstring(zf.read("word/document.xml"))
+    omath_paras = root.findall(f".//{{{m_ns}}}oMathPara")
+    omaths = root.findall(f".//{{{m_ns}}}oMath")
+    assert len(omath_paras) == 9, f"Expected 9 display OMML equations, got {len(omath_paras)}"
+    assert len(omaths) >= 200, f"Expected >= 200 OMML nodes, got {len(omaths)}"
+
+    prose_lines = []
+    for p in root.findall(f".//{{{w_ns}}}p"):
+        parts = []
+        for ch in p:
+            if ch.tag in (f"{{{m_ns}}}oMath", f"{{{m_ns}}}oMathPara"):
+                continue
+            for t in ch.findall(f".//{{{w_ns}}}t"):
+                if t.text:
+                    parts.append(t.text)
+        s = "".join(parts).strip()
+        if s:
+            prose_lines.append(s)
+    prose = "\n".join(prose_lines)
+    for pat in (r"\\[a-zA-Z]+", r"[{}]", r"\?\?", r"\bman-?made\b", r"\bblind\b", r"\b(?:we|We|our|Our)\b", r"[\ufb00-\ufb06]"):
+        assert re.search(pat, prose) is None, f"DOCX prose QA violation '{pat}'"
+
+

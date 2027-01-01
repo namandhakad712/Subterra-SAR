@@ -1,0 +1,507 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Two-Layer L-Band Electromagnetic and Thermal-Noise Theory for Subsurface Desert Imaging with NISAR},
+  pdfauthor={Naman Dhakad (ORCID: https://orcid.org/0009-0006-8490-6169)},
+  pdfsubject={IEEE Transactions on Geoscience and Remote Sensing Manuscript}
+}
+
+\begin{document}
+% ===========================================================================
+% Shared IEEE TGRS Manuscript Body (Sections I-VI + References)
+% Strictly pure-physics electromagnetic remote-sensing prose (zero software jargon)
+% ===========================================================================
+
+\title{Two-Layer L-Band Electromagnetic and Thermal-Noise Theory for Subsurface Desert Imaging with NISAR}
+
+\author{Naman~Dhakad%
+\thanks{N.~Dhakad is an independent researcher in Madhya Pradesh, India (e-mail: \href{mailto:thisisnaman@duck.com}{\nolinkurl{thisisnaman@duck.com}}; ORCID: \href{https://orcid.org/0009-0006-8490-6169}{0009-0006-8490-6169}).}}
+
+\markboth{IEEE Transactions on Geoscience and Remote Sensing}{Dhakad: Two-Layer L-Band Electromagnetic and Thermal-Noise Theory for Subsurface Desert Imaging with NISAR}
+
+\maketitle
+
+\begin{abstract}
+Spaceborne L-band synthetic aperture radar (SAR) penetrates hyperarid quartz sand sheets to reveal buried Quaternary paleochannels invisible to optical and elevation sensors, yet operational detectability limits remain poorly constrained. This paper formulates and validates a zero-free-parameter two-layer electromagnetic radiative-transfer and additive noise-equivalent sigma zero (NESZ) theory for L-band ($1.2575\text{ GHz}$, $\lambda_0 = 0.2384\text{ m}$) subsurface desert imaging with NASA--ISRO SAR (NISAR). Combining Snell refraction, complex air--sand Fresnel transmissivity, dielectric permittivity mixing, and exact linear-power NESZ addition yields closed-form expressions for observed contrast $C_{\mathrm{obs}}$, Deming compression slope $S_{\mathrm{pred}}$, and a coupled $(H_{\mathrm{NESZ}}, \tau)$ detectability phase diagram. Evaluated against official NISAR Level-2 Geocoded Covariance (GCOV) noise grids across 19 orbit-mode acquisitions spanning nine desert sites in Africa and Asia, the theory predicts dark-tail contrast with a root-mean-square error ($\mathrm{RMSE}$) of $0.463\text{ dB}$ ($R^2 = 0.851$; $0.492\text{ dB}$ and $R^2 = 0.832$ purely a priori from external ALOS-2 PALSAR-2 backgrounds) and Deming slope with $\mathrm{RMSE} = 0.091$ ($R^2 = 0.781$). Joint dual-polarization (L-HH and L-HV) inversion across 48 post-Cyclone Mekunu reach-epochs in Oman ($2019\text{--}2021$) shows that transient $+2.0$ to $+3.3\text{ dB}$ contrast loss arises predominantly from shallow sand-mantle dielectric moisture attenuation ($\mathrm{RMSE}_{\mathrm{joint}} = 0.323\text{ dB}$; $\Delta\tau = 0.36\text{--}0.54\text{ Np}$), outperforming bare-surface roughness smoothing by $+81.8$ and $+196.0$ in information criteria. Held-out testing across three arid regions confirms every predicted phase boundary, consolidating 22 unique optically buried paleochannels ($73.814\text{ km}$, 11-year ALOS-2/NISAR $r_{\mathrm{nonzero}} = 0.940\text{--}0.982$) and quantitative NISAR tasking rules.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Dielectric inversion, L-band subsurface imaging, noise-equivalent sigma zero (NESZ), radiative transfer, synthetic aperture radar (SAR).
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+Spaceborne L-band synthetic aperture radar (SAR) demonstrated its ability to penetrate hyperarid aeolian sand sheets and reveal buried Quaternary drainage networks during the Shuttle Imaging Radar (SIR-A and SIR-B) experiments over the Eastern Sahara \cite{mccauley1982,elachi1984,schaber1986,mccauley1986,farr1986}. Subsequent L-band surveys using SIR-C/X-SAR and ALOS/PALSAR expanded paleodrainage mapping across North Africa and the Arabian Peninsula \cite{dabbagh1997,paillou2003,paillou2010,paillou2017,xiong2017}, complemented by higher-frequency X- and C-band shallow-channel imaging in Oman \cite{wiig2018}. Beneath dry quartz sand sheets with low dielectric loss, smooth sand-filled paleochannel troughs appear radiometrically dark relative to rougher calcrete, gravel, or fractured bedrock interfluves. This scattering contrast enables synoptic paleohydrological reconstruction across terrains where optical imagery and digital elevation models (DEMs) show featureless plains \cite{schaber1986,paillou2003}.
+
+Despite four decades of qualitative discoveries, three coupled physical limits govern whether a buried desert channel is recoverable from an operational spaceborne SAR acquisition:
+\begin{enumerate}
+\item \emph{Additive thermal-noise (NESZ) clipping:} Hyperarid sand sheets exhibit extremely low co-polarized backscatter ($\sigma^0_{\mathrm{bg}} \approx -23$ to $-27\text{ dB}$). When the instrument noise-equivalent sigma zero ($\mathrm{NESZ}$) approaches or exceeds $\sigma^0_{\mathrm{bg}}$, incoherent thermal noise fills in dark sand-filled channel cores faster than surrounding interfluves. Consequently, logarithmic contrast compresses below detection thresholds even when electromagnetic penetration is unobstructed \cite{carver1985}.
+\item \emph{Sand-mantle optical depth ($\tau$):} Penetration is bounded by the two-way refracted attenuation factor $\exp(-2\tau/\cos\theta_t)$, where $\tau = \kappa_e h$ depends on sand thickness $h$ and power extinction $\kappa_e$ \cite{farr1986,matzler1998}. Deep mobile dune fields and mega-draa ($h > 10\text{ m}$) extinguish subsurface returns regardless of radar sensitivity.
+\item \emph{Transient vadose dielectric loss:} Rare extreme desert rainfall events, such as tropical cyclones over southern Arabia \cite{saleh2025}, inject pore moisture and dissolved evaporites into shallow sand covers. The resulting increase in imaginary permittivity $\varepsilon''$ damps subsurface returns for multiple years \cite{hallikainen1985,dobson1985}.
+\end{enumerate}
+
+The NASA--ISRO SAR (NISAR) mission provides a calibrated global framework for testing these limits quantitatively \cite{kellogg2020,hoffman2016}. Operating at $f = 1.2575\text{ GHz}$ ($\lambda_0 = 0.2384\text{ m}$) across incidence angles $34^\circ\text{--}47^\circ$, NISAR delivers per-pixel \texttt{noiseEquivalentBackscatter} geolocation grids in its Level-2 Geocoded Covariance (GCOV) Hierarchical Data Format version 5 (HDF5) products. Over arid terrains, NISAR acquires two contrasting L-band modes: a nominal $20\text{ MHz}$ dual-polarization horizontal-transmit mode (Mode 2005 DHDH, L-HH and L-HV, $\mathrm{NESZ} \approx -21.9$ to $-29.4\text{ dB}$) and a low-noise $5\text{ MHz}$ single-polarization vertical-transmit mode (Mode 0005 NASV, L-VV, $\mathrm{NESZ} \approx -30.6$ to $-33.8\text{ dB}$).
+
+This paper derives a closed-form, zero-free-parameter two-layer electromagnetic and additive-NESZ theory tailored to NISAR L-band subsurface imaging (Section~\ref{sec:theory}) and establishes a strictly radar-only, elevation-independent validation protocol (Section~\ref{sec:data}). The theory is tested empirically across 19 calibrated NISAR orbits in Africa and Asia, 48 post-cyclone dual-polarization reach-epochs in Oman, and three held-out out-of-distribution desert basins in Southern Egypt, Mauritania, and China (Section~\ref{sec:results}). Quantitative NISAR tasking guidelines follow directly from the verified phase boundaries (Section~\ref{sec:discussion}).
+
+% ===========================================================================
+\section{Two-Layer Electromagnetic and Additive-NESZ Theory}
+\label{sec:theory}
+
+\subsection{Two-Layer Desert Radiative Transfer at L-Band}
+
+Following the two-layer arid scattering formulation of Schaber et al. \cite{schaber1986}, Farr et al. \cite{farr1986}, and Paillou et al. \cite{paillou2003}, consider a homogeneous dry-to-damp quartz sand mantle of thickness $h$ and complex relative permittivity $\varepsilon = \varepsilon' - j\varepsilon''$ (loss tangent $\tan\delta = \varepsilon''/\varepsilon'$) overlying a rough subsurface bedrock or gravel interface. Because volume scattering inside fine aeolian quartz at $\lambda_0 = 0.2384\text{ m}$ is negligible, the observed linear backscatter power $\sigma^0_{\mathrm{obs},pp}$ for polarization $pp \in \{\mathrm{HH}, \mathrm{VV}, \mathrm{HV}\}$ is
+\begin{equation}
+\begin{aligned}
+\sigma^0_{\mathrm{obs},pp}(\theta_i, \tau) &= \sigma^0_{\mathrm{surf},pp}(\theta_i) + \mathrm{NESZ}_{\mathrm{H5}} \\
+&\quad + \mathcal{T}_{pp}^2(\theta_i, \varepsilon)\,\sigma^0_{\mathrm{sub},pp}(\theta_t)\,e^{-2\tau/\cos\theta_t},
+\end{aligned}
+\label{eq:two_layer}
+\end{equation}
+where $\sigma^0_{\mathrm{surf},pp}$ is surface sand-sheet backscatter, $\sigma^0_{\mathrm{sub},pp}$ is intrinsic subsurface interface backscatter evaluated at the refracted angle $\theta_t$, $\tau = \kappa_e h$ is one-way vertical optical depth, and $\mathrm{NESZ}_{\mathrm{H5}}(\theta_i, B, pp)$ is the official per-pixel radiometric thermal-noise power extracted from the NISAR GCOV HDF5 metadata for incidence angle $\theta_i$, range bandwidth $B$, and polarization $pp$.
+
+Snell's law refracts the incident wave steeply toward nadir inside the sand layer:
+\begin{equation}
+\sin\theta_t = \frac{\sin\theta_i}{\sqrt{\varepsilon'}}.
+\label{eq:snell}
+\end{equation}
+Coupling across the air--sand boundary is governed by the two-way Fresnel power transmissivities
+\begin{equation}
+\mathcal{T}_{\mathrm{HH}}^2 = \bigl(1 - |R_{\mathrm{H}}|^2\bigr)^2, \quad \mathcal{T}_{\mathrm{VV}}^2 = \bigl(1 - |R_{\mathrm{V}}|^2\bigr)^2,
+\label{eq:fresnel_copol}
+\end{equation}
+\begin{equation}
+\mathcal{T}_{\mathrm{HV}}^2 = \bigl(1 - |R_{\mathrm{H}}|^2\bigr)\bigl(1 - |R_{\mathrm{V}}|^2\bigr),
+\label{eq:fresnel_xpol}
+\end{equation}
+with complex air--sand Fresnel reflection amplitudes
+\begin{align}
+R_{\mathrm{H}} &= \frac{\cos\theta_i - \sqrt{\varepsilon - \sin^2\theta_i}}{\cos\theta_i + \sqrt{\varepsilon - \sin^2\theta_i}}, \\
+R_{\mathrm{V}} &= \frac{\varepsilon\cos\theta_i - \sqrt{\varepsilon - \sin^2\theta_i}}{\varepsilon\cos\theta_i + \sqrt{\varepsilon - \sin^2\theta_i}}.
+\label{eq:fresnel_amp}
+\end{align}
+In a nonmagnetic lossy dielectric ($\mu_r = 1$), plane-wave field attenuation $\alpha$, power extinction $\kappa_e$, and $1/e$ penetration depth $\delta_p$ obey
+\begin{equation}
+\begin{aligned}
+\alpha &= \frac{2\pi}{\lambda_0}\sqrt{\frac{\varepsilon'}{2}\!\left(\sqrt{1 + \tan^2\delta} - 1\right)}, \\
+\kappa_e &= 2\alpha, \qquad \delta_p = \frac{1}{\kappa_e}.
+\end{aligned}
+\label{eq:attenuation}
+\end{equation}
+
+For dry desert quartz sand at bulk density $\rho_b = 1.60\text{ g cm}^{-3}$, solid quartz density $\rho_s = 2.65\text{ g cm}^{-3}$, and solid quartz permittivity $\varepsilon_q' = 4.50$ \cite{matzler1998}, Lichtenecker refractive-index packing $\sqrt{\varepsilon'} = 1 + (\rho_b/\rho_s)(\sqrt{\varepsilon_q'} - 1) = 1.677$ yields $\varepsilon' = 2.812$. Adopting the dry-quartz loss tangent $\tan\delta = 0.004$ ($\varepsilon'' = 0.01125$) \cite{matzler1998} gives $\alpha = 0.0884\text{ Np m}^{-1}$, $\kappa_e = 0.1768\text{ Np m}^{-1}$, and $\delta_p = 5.66\text{ m}$ at $1.2575\text{ GHz}$. When volumetric pore moisture $m_v$ or dissolved evaporites enter the mantle, $\varepsilon''$ increases through wet-sand dielectric mixing \cite{hallikainen1985,dobson1985,mironov2009} and ionic conduction $\varepsilon''_{\mathrm{cond}} = \sigma_{\mathrm{eff}}/(2\pi f \varepsilon_0)$, shortening $\delta_p$ sharply.
+
+Because the air--sand Brewster angle $\theta_B = \arctan\sqrt{\varepsilon'} = 59.2^\circ$ lies just beyond the far range of the NISAR swath ($34^\circ\text{--}47^\circ$), vertical polarization (L-VV) maintains an intrinsic two-way Fresnel transmission advantage over horizontal polarization (L-HH). Across the operational swath, this coupling gain increases from $+0.594\text{ dB}$ at $\theta_i = 34.8^\circ$ ($\mathcal{T}_{\mathrm{VV}}^2 = -0.314\text{ dB}$ versus $\mathcal{T}_{\mathrm{HH}}^2 = -0.909\text{ dB}$) and $+0.701\text{ dB}$ at $37.4^\circ$ to $+1.154\text{ dB}$ at $46.1^\circ$ ($\mathcal{T}_{\mathrm{VV}}^2 = -0.139\text{ dB}$ versus $\mathcal{T}_{\mathrm{HH}}^2 = -1.293\text{ dB}$), yielding a $+0.59$ to $+1.15\text{ dB}$ advantage for L-VV.
+
+\subsection{Closed-Form Additive-NESZ Contrast-Compression Law}
+
+Denote the noise-free true linear backscatter power of a dark sand-filled channel core by $\sigma^0_{\mathrm{ch,true}}$ and its surrounding rough interfluve background by $\sigma^0_{\mathrm{bg,true}}$, defining intrinsic logarithmic channel contrast $C_{\mathrm{true}} = 10\log_{10}(\sigma^0_{\mathrm{ch,true}} / \sigma^0_{\mathrm{bg,true}}) < 0$. Because thermal noise $\mathrm{NESZ}_{\mathrm{H5}}$ adds incoherently in linear power to both channel and background pixels, the observed logarithmic contrast compresses to
+\begin{equation}
+\begin{aligned}
+C_{\mathrm{obs}} &= 10\log_{10}\!\left(\frac{10^{C_{\mathrm{true}}/10} + \eta_{\mathrm{bg}}}{1 + \eta_{\mathrm{bg}}}\right), \\
+\eta_{\mathrm{bg}} &= \frac{\mathrm{NESZ}_{\mathrm{H5}}}{\sigma^0_{\mathrm{bg,true}}},
+\end{aligned}
+\label{eq:cobs}
+\end{equation}
+where $\eta_{\mathrm{bg}} = 10^{(\mathrm{NESZ}_{\mathrm{H5,dB}} - \sigma^0_{\mathrm{bg,true,dB}})/10}$ is the inverse thermal-noise headroom and headroom in decibels is $H_{\mathrm{NESZ}} = \sigma^0_{\mathrm{bg,true,dB}} - \mathrm{NESZ}_{\mathrm{H5,dB}}$. In empirical calibration, noise-free background power is inverted via linear-power subtraction $\sigma^0_{\mathrm{bg,true}} = \max(\sigma^0_{\mathrm{bg,obs}} - \mathrm{NESZ}_{\mathrm{H5}}, 10^{-12})$, and cross-checked independently by substituting external ALOS-2 PALSAR-2 scene medians directly into $\eta_{\mathrm{bg}}$.
+
+Differentiating (\ref{eq:cobs}) with respect to $C_{\mathrm{true}}$ yields the exact local contrast-compression slope for an arbitrary scene pixel (generalizing subscript $\mathrm{ch}$ to $\mathrm{px}$):
+\begin{equation}
+\frac{\partial C_{\mathrm{obs}}}{\partial C_{\mathrm{true}}} = \frac{10^{C_{\mathrm{true}}/10}}{10^{C_{\mathrm{true}}/10} + \eta_{\mathrm{bg}}} = \frac{\mathrm{SNR}_{\mathrm{px}}}{1 + \mathrm{SNR}_{\mathrm{px}}},
+\label{eq:slope_local}
+\end{equation}
+where $\mathrm{SNR}_{\mathrm{px}} = \sigma^0_{\mathrm{px,true}} / \mathrm{NESZ}_{\mathrm{H5}}$ is the pixel signal-to-noise ratio (SNR). To compare against empirical scene-wide NISAR-versus-PALSAR-2 orthogonal (Deming) regression slopes without tuning parameters, each tile's valid ALOS-2 PALSAR-2 pixel contrast distribution $\{C_{\mathrm{true},i}\}$ is deterministically mapped through (\ref{eq:cobs}) using the tile-median $\eta_{\mathrm{bg}}$, and the same equal-variance ($\lambda = \sigma_{yy}/\sigma_{xx} = 1$) Deming estimator is applied to $\{(C_{\mathrm{true},i}, C_{\mathrm{obs}}(C_{\mathrm{true},i}))\}$ to obtain $S_{\mathrm{pred}}$. Two modeling approximations merit explicit notice: (i) because (\ref{eq:slope_local}) satisfies $\partial C_{\mathrm{obs}}/\partial C_{\mathrm{true}} < 1$ strictly, deterministic propagation excludes single-orbit speckle variance asymmetry that can elevate empirical $S_{\mathrm{obs}}$ slightly above unity; and (ii) using four-epoch ALOS-2 PALSAR-2 L-HH mosaics ($\mathrm{NESZ} \approx -32$ to $-34\text{ dB}$) as a low-noise reference for both Mode 2005 L-HH and Mode 0005 L-VV assumes negligible residual pre-compression and approximate cross-polarization contrast invariance ($C_{\mathrm{true,VV}} \approx C_{\mathrm{true,HH}}$), which holds whenever the air--sand Fresnel gain cancels between channel and interfluve.
+
+Equation (\ref{eq:cobs}) explains the stark contrast between NISAR operating modes over hyperarid sand sheets ($\sigma^0_{\mathrm{bg,true}} \approx -24$ to $-26\text{ dB}$). Narrowing range bandwidth from $20\text{ MHz}$ (Mode 2005) to $5\text{ MHz}$ (Mode 0005) lowers thermal noise by $10\log_{10}(5/20) = -6.02\text{ dB}$. Combined with single-polarization transmit duty-cycle allocation and incidence-angle beam gain, total $\mathrm{NESZ}_{\mathrm{H5}}$ improves by $-8.7$ to $-11.9\text{ dB}$, shifting $\eta_{\mathrm{bg}}$ from $\ge 1$ (severe noise clipping) to $\le 0.3$ (linear radiometric fidelity).
+
+\subsection{Unified Headroom and Optical-Depth Detectability Phase Diagram}
+
+Combining (\ref{eq:two_layer}) and (\ref{eq:cobs}) defines a coupled two-dimensional detectability phase space spanned by thermal-noise headroom $H_{\mathrm{NESZ}}$ and sand-mantle one-way optical depth $\tau = \kappa_e h$. Subsurface paleochannel recovery requires staying inside two approximate asymptotic limits of this coupled frontier:
+\begin{enumerate}
+\item \emph{Radiometric sensitivity limit:} $H_{\mathrm{NESZ}} \gtrsim +3\text{ dB}$ preserves $|C_{\mathrm{obs}}| \ge 3.5\text{ dB}$ (the extraction contrast threshold defined in Section~\ref{sec:data}) for strongly contrasting buried trunks ($C_{\mathrm{true}} \lesssim -7.7\text{ dB}$), whereas moderate buried channels ($C_{\mathrm{true}} \approx -5$ to $-6\text{ dB}$) require $H_{\mathrm{NESZ}} \gtrsim +4.5$ to $+6.3\text{ dB}$ by direct inversion of (\ref{eq:cobs}).
+\item \emph{Optical-depth transparency limit:} $\tau \lesssim 0.8\text{ Np}$ (corresponding to $\sim 7.5\text{ dB}$ two-way refracted attenuation across $34^\circ\text{--}47^\circ$, i.e., $h \lesssim 4.5\text{ m}$ in dry quartz or $h \lesssim 1\text{--}2\text{ m}$ in damp or saline sand) prevents dielectric loss $e^{-2\tau/\cos\theta_t}$ from driving subsurface returns below the bare-sand surface floor $\sigma^0_{\mathrm{surf}}$.
+\end{enumerate}
+Because rising $\tau$ over sand-mantled interfluves simultaneously attenuates $\sigma^0_{\mathrm{bg,true}}$ and lowers $H_{\mathrm{NESZ}}$, the two bounds are physically coupled. Regions violating the radiometric limit occupy the \emph{NESZ-clipped regime} (recoverable via Mode 0005 tasking), whereas regions violating the optical-depth limit occupy the \emph{optically opaque dune regime} (irrecoverable at L-band regardless of NESZ).
+
+% ===========================================================================
+\section{Data and Validation Protocol}
+\label{sec:data}
+
+\subsection{Multimission Satellite Data and Global Census}
+
+Calibrated L-band SAR, interferometric coherence, optical, and auxiliary evaluation datasets were assembled across hyperarid basins in Africa, the Arabian Peninsula, South Asia, Central Asia, and South America:
+\begin{itemize}
+\item \emph{NISAR Level-2 (L2) GCOV and Geocoded Unwrapped Interferogram (GUNW) products:} Live HDF5 \texttt{L2\_PR\_GCOV} granules ($20\text{ MHz}$ Mode 2005 DHDH L-HH/L-HV and $5\text{ MHz}$ Mode 0005 NASV L-VV) and 12-day \texttt{L2\_PR\_GUNW} interferometric coherence ($\gamma_{12\mathrm{d}}$) acquired in 2026 were retrieved via the NASA Earthdata Common Metadata Repository (CMR). A global census across seven iconic hyperarid basins (Bir Safsaf--Tushka, Mauritania--Tamanrasset, Taklamakan Keriya, Taklamakan Niya, Atacama Core, Namib Sand Sea, and Northern Oman Umm As Samim--Safah) cataloged 269 GCOV granules and 234 GUNW interferograms. Dual-orbit Mode 2005 coverage was present on all seven basins, whereas dual-orbit Mode 0005 coverage was restricted to Eastern Saharan and select broader Western Saharan swaths (leaving the coastal Mauritania G2 testbed with single-orbit ascending Mode 0005 only). Native backscatter (terrain-flattened $\gamma^0$, which equals $\sigma^0/\cos\theta_i$ on flat hyperarid plains so $\cos\theta_i$ cancels identically in logarithmic contrast $C$ and headroom $H_{\mathrm{NESZ}}$), \texttt{noiseEquivalentBackscatter}, and \texttt{incidenceAngle} grids were area-averaged in linear power onto $80\text{ m}$ Universal Transverse Mercator (UTM) evaluation grids.
+\item \emph{Japan Aerospace Exploration Agency (JAXA) Advanced Land Observing Satellite-2 (ALOS-2) Phased Array type L-band SAR-2 (PALSAR-2):} Annual $25\text{ m}$ global L-band ($\lambda_0 = 0.229\text{ m}$, L-HH and L-HV) orthorectified mosaics were area-averaged in linear power to $80\text{ m}$ UTM. A four-epoch dry baseline (2015, 2017, 2018, and 2021) provided the low-noise reference for zero-free-parameter NISAR NESZ validation (an 11-year baseline to 2026 NISAR), while annual 2015--2021 epochs combined with 2026 NISAR formed an eight-epoch (2015--2026) polarimetric time series over Oman and Selima.
+\item \emph{Optical, Topographic, and Anthropogenic Evaluation Layers:} Three-year maximum dry-season Sentinel-2 Level-2A (L2A) normalized difference vegetation index ($\mathrm{NDVI}$, $10\text{ m}$), Copernicus GLO-30 DEM ($30\text{ m}$), and local Geofabrik OpenStreetMap (OSM) extracts were held strictly outside the radar candidate detector.
+\end{itemize}
+
+\subsection{Elevation-Independent Extraction and Visual Audit Protocol}
+
+To eliminate topographic leakage and learned overfitting, buried-channel extraction uses a frozen, nonlearned, radar-only algorithm operating exclusively on dual-orbit (ascending and descending) multilooked $80\text{ m}$ NISAR L-band backscatter:
+\begin{enumerate}
+\item \emph{Swath-edge erosion and Not-a-Number (NaN)-safe local contrast:} The intersection of valid ascending and descending footprints is eroded inward by a $1{,}500\text{ m}$ disk to remove swath-margin artifacts. Local logarithmic contrast is then computed relative to a NaN-safe $10\text{ km}$ square median background using nearest-valid boundary padding.
+\item \emph{Morphometric and statistical gating:} Contiguous dark or bright anomalies must persist across both viewing geometries (cross-orbit spatial overlap $\ge 0.70$) and satisfy arithmetic-mean dual-orbit joint contrast $|C_{\mathrm{joint}}| \ge 3.5\text{ dB}$, $1\text{ km}$ normal-profile flanking prominence $P_{1\mathrm{km}} \ge 2.5\text{ dB}$, centerline length $L \ge 2.0\text{ km}$, and sinuosity index ($\mathrm{SI}$) $\ge 1.15$. Statistical significance requires $p < 0.001$ under $N = 1{,}000$ rigid translation-and-rotation spatial permutations of the candidate footprint mask within the eroded swath (estimator $p = (1 + \#\{\text{null} \ge \text{obs}\})/(N_{\mathrm{valid}} + 1)$, preserving speckle and landform spatial autocorrelation; borderline detections are escalated to triplicate $N = 10{,}000$ runs requiring $3/3$ passes).
+\item \emph{Optical, anthropogenic, and visual verification:} Passing candidates are audited against three-year maximum Sentinel-2 $\mathrm{NDVI} \le 0.145$ (bare hyperarid sand) and local OSM $150\text{ m}$ buffer overlap $< 15\%$ (verified strictly enclosed within each regional extract). Decadal morphological persistence is measured via 11-year ALOS-2 PALSAR-2 corridor Pearson correlation computed across all corridor pixels ($r_{\mathrm{all}}$) and exclusively across active non-zero-clamped pixels ($r_{\mathrm{nonzero}}$) to confirm that correlation reflects channel morphology rather than clamped background padding. Post-hoc GLO-30 relief, slope, and downslope monotonicity are inspected alongside 100\% six-panel multisensor visual audits: NISAR ascending (ASC) and descending (DESC) contrast, ALOS-2 PALSAR-2 contrast, $10\text{ m}$ Sentinel-2 red--green--blue (RGB) imagery, 12-day coherence, and GLO-30 hillshade. Across all thin-sand and out-of-distribution surveys, 93/93 prescreened candidates underwent full six-panel visual inspection with zero abstentions. Because simultaneous L- and S-band SAR is absent outside the Indian subcontinent, burial depth is left explicitly unestimated (\texttt{null}) on all L-band-only tiles.
+\end{enumerate}
+
+\subsection{Dual-Frequency Surface-Scattering Boundary in the Western Thar Sand Sea}
+\label{sec:thar_boundary}
+
+Before extending L-band analysis across Africa and Asia, live simultaneous dual-frequency NISAR L-band ($24\text{ cm}$), S-band ($9.4\text{ cm}$), and quad-polarimetric (\texttt{QPDH}) acquisitions over northwestern India established empirical falsification boundaries for desert subsurface radar. Over agricultural and mixed-cover Thar corridors, same-second dual-band local-contrast differences across nine audited linear features remained tightly bounded ($|L - S| = 1.01\text{--}2.22\text{ dB}$, with zero features inside the $[3.5, 9.5]\text{ dB}$ differential-penetration range). Cloude--Pottier \cite{cloude1997} quad-polarimetric decompositions confirmed dihedral double-bounce scattering (mean scattering angle $\bar{\alpha} = 74.8^\circ\text{--}81.4^\circ$) from anthropogenic infrastructure rather than subsurface fluvial beds. Extending dual-band $L - S$ and \texttt{QPDH} screening across $1{,}728\text{ km}^2$ of the hyperarid Western Thar Sand Sea ($349.20\text{ km}^2$ bare dry sand) yielded zero verified buried paleochannels (maximum contiguous $|L - S| \ge 3.5\text{ dB}$ span $0.24\text{--}0.45\text{ km}$), a null outcome consistent with $10\text{--}30\text{ m}$ mobile mega-draa placing the dune field inside the optically opaque regime ($\tau \gg 1$).
+
+% ===========================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Nine-Tile Zero-Free-Parameter NESZ Parity}
+\label{sec:nesz_parity}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/round21_fig1_twolayer_em_nesz_theory_vs_obs.png}
+\caption{Zero-free-parameter validation of the two-layer electromagnetic and official HDF5 NESZ contrast-compression theory across 19 NISAR orbit-mode acquisitions spanning nine desert test sites in Africa and Asia. (A) Analytical NESZ contrast-compression curve versus observed dark-tail contrast $C_{\mathrm{obs}}$ across Mode 2005 (L-HH) and Mode 0005 (L-VV). (B) Zero-free-parameter predicted versus observed contrast parity ($\mathrm{RMSE} = 0.463\text{ dB}$, $R^2 = 0.851$; Deming slope $\mathrm{RMSE} = 0.091$, $R^2 = 0.781$). (C) Unified $(H_{\mathrm{NESZ}}, \tau)$ detectability phase diagram showing nominal illustrative baseline $\tau$ regime placements (consistent with unestimated burial depth on L-band-only tiles; asterisk on G1 0005 denotes the single shifted-grid replication). (D) Two-way air--quartz sand Fresnel power transmissivity at $1.2575\text{ GHz}$ illustrating the $+0.59$ to $+1.15\text{ dB}$ L-VV coupling gain across the NISAR swath.}
+\label{fig:nesz_theory}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering
+\caption{Official NISAR HDF5 NESZ Calibration and Zero-Free-Parameter Contrast and Slope Parity Across 19 Orbits}
+\label{tab:nesz_19}
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.05}
+\scriptsize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrrr@{}}
+\toprule
+Target Basin & Mode \& Polarization & Bandwidth & $\theta_i$ & $\mathrm{NESZ}_{\mathrm{H5}}$ & $\sigma^0_{\mathrm{bg,true}}$ & $H_{\mathrm{NESZ}}$ & $C_{\mathrm{obs}}$ & $C_{\mathrm{pred}}$ & $S_{\mathrm{obs}}$ & $S_{\mathrm{pred}}$ \\
+ & & (MHz) & ($^\circ$) & (dB) & (dB) & (dB) & (dB) & (dB) & & \\
+\midrule
+S5 North Selima (Egypt/Sudan)    & 2005 DESC HH & 20 & 34.82 & $-21.86$ & $-23.62$ & $-1.76$ & $-1.34$ & $-1.39$ & 0.335 & 0.455 \\
+S5 North Selima (Egypt/Sudan)    & 0005 DESC VV &  5 & 46.06 & $-30.56$ & $-24.99$ & $+5.57$ & $-3.11$ & $-3.35$ & 0.715 & 0.790 \\
+S5 North Selima (Egypt/Sudan)    & 0005 ASC VV  &  5 & 37.40 & $-33.73$ & $-24.06$ & $+9.67$ & $-4.17$ & $-4.20$ & 0.877 & 0.900 \\
+K1 Kufrah Basin (Libya)$^\ddagger$ & 0005 DESC VV &  5 & 43.39 & $-32.33$ & $-18.40$ & $+13.93$ & $-5.14$ & $-5.52$ & 0.886 & 0.942 \\
+K1 Kufrah Basin (Libya)$^\ddagger$ & 0005 ASC VV  &  5 & 43.14 & $-31.28$ & $-18.19$ & $+13.09$ & $-4.90$ & $-5.43$ & 0.833 & 0.931 \\
+S2 Central Selima (Sudan)        & 2005 DESC HH & 20 & 35.66 & $-24.35$ & $-23.03$ & $+1.32$ & $-2.35$ & $-2.15$ & 0.593 & 0.600 \\
+A3 Dhofar--Nejd (Oman)           & 2005 MEAN HH & 20 & 42.10 & $-26.25$ & $-19.64$ & $+6.61$ & $-3.20$ & $-3.34$ & 0.750 & 0.813 \\
+A3E Shisr East (Oman)            & 2005 DESC HH & 20 & 41.72 & $-26.29$ & $-15.74$ & $+10.56$ & $-5.27$ & $-4.52$ & 0.992 & 0.884 \\
+A3E Shisr East (Oman)            & 2005 ASC HH  & 20 & 42.68 & $-26.60$ & $-16.27$ & $+10.33$ & $-4.75$ & $-4.49$ & 0.878 & 0.878 \\
+A3NE Shisr Northeast (Oman)      & 2005 DESC HH & 20 & 41.06 & $-26.78$ & $-19.26$ & $+7.52$ & $-4.19$ & $-3.74$ & 0.923 & 0.828 \\
+A3NE Shisr Northeast (Oman)      & 2005 ASC HH  & 20 & 42.03 & $-26.78$ & $-19.75$ & $+7.03$ & $-3.80$ & $-3.64$ & 0.859 & 0.813 \\
+G1 Bir Safsaf (Egypt)            & 2005 DESC HH & 20 & 34.17 & $-22.03$ & $-22.95$ & $-0.93$ & $-1.63$ & $-1.44$ & 0.544 & 0.496 \\
+G1 Bir Safsaf (Egypt)            & 0005 DESC VV &  5 & 45.54 & $-30.68$ & $-25.80$ & $+4.88$ & $-2.71$ & $-2.99$ & 0.745 & 0.789 \\
+G1 Bir Safsaf (Egypt)            & 0005 ASC VV  &  5 & 37.37 & $-33.83$ & $-25.00$ & $+8.84$ & $-3.74$ & $-3.81$ & 0.920 & 0.898 \\
+G2 Mauritania (Western Sahara)   & 2005 DESC HH & 20 & 44.78 & $-25.45$ & $-26.81$ & $-1.36$ & $-1.54$ & $-1.36$ & 0.404 & 0.454 \\
+G2 Mauritania (Western Sahara)   & 2005 ASC HH  & 20 & 34.57 & $-29.39$ & $-22.48$ & $+6.91$ & $-2.21$ & $-3.26$ & 0.984 & 0.840 \\
+G2 Mauritania (Western Sahara)$^\dagger$ & 0005 ASC VV &  5 & 46.04 & $-32.93$ & $-25.65$ & $+7.28$ & $-3.69$ & $-3.37$ & 1.109 & 0.850 \\
+G3 Taklamakan (China)            & 2005 DESC HH & 20 & 43.35 & $-26.21$ & $-21.67$ & $+4.54$ & $-2.65$ & $-3.04$ & 0.725 & 0.698 \\
+G3 Taklamakan (China)            & 2005 ASC HH  & 20 & 38.81 & $-27.98$ & $-21.35$ & $+6.62$ & $-2.47$ & $-3.56$ & 0.804 & 0.785 \\
+\bottomrule
+\end{tabular*}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize\textit{Aggregate parity ($n=19$, zero free parameters):} $C_{\mathrm{obs}}$ versus $C_{\mathrm{pred}}$ $\mathrm{RMSE}=0.463\text{ dB}$, mean absolute error ($\mathrm{MAE}$) $=0.355\text{ dB}$, $R^2=0.851$; purely a priori external PALSAR-2 $\eta_{\mathrm{bg}}$: $\mathrm{RMSE}=0.492\text{ dB}$, $R^2=0.832$. \textit{Deming slope ($n=19$):} $S_{\mathrm{obs}}$ versus $S_{\mathrm{pred}}$ $\mathrm{RMSE}=0.091$, $\mathrm{MAE}=0.069$, $R^2=0.781$. $^\dagger$Single-orbit coastal ascending coverage (39.6\% footprint, 0\% dual-orbit overlap). $^\ddagger$K1 Kufrah serves as a rugged-bedrock ($55\text{ m}$ relief) radiometric NESZ calibration benchmark (zero buried channels). A3, A3E, and A3NE are the three channel-bearing tiles of the seven-tile Oman survey.}
+\end{table*}
+
+Table~\ref{tab:nesz_19} and Fig.~\ref{fig:nesz_theory} present the zero-free-parameter validation across all $n = 19$ NISAR orbit-mode acquisitions spanning nine desert tiles in Africa and Asia (S5, K1, S2, A3, A3E, A3NE, G1, G2, and G3). Defining the dark-tail pixel mask uniformly where four-epoch ALOS-2 PALSAR-2 contrast satisfies $C_{\mathrm{PALSAR2,10km}} \le -4\text{ dB}$, propagating $C_{\mathrm{true}}$ through (\ref{eq:cobs}) with official HDF5 $\mathrm{NESZ}_{\mathrm{H5}}$ reproduces observed NISAR contrast with $\mathrm{RMSE} = 0.463\text{ dB}$ (mean absolute error, $\mathrm{MAE} = 0.355\text{ dB}$, $R^2 = 0.851$, Pearson $r^2 = 0.859$, mean bias $C_{\mathrm{pred}} - C_{\mathrm{obs}} = -0.091\text{ dB}$). Forward-propagated tile-wide Deming slopes $S_{\mathrm{pred}}$ match observed slopes $S_{\mathrm{obs}}$ with $\mathrm{RMSE} = 0.091$ ($\mathrm{MAE} = 0.069$, $R^2 = 0.781$, Pearson $r^2 = 0.797$). Over the Northern Selima benchmark (S5, $n = 3$ modes spanning $20\text{ MHz}$ L-HH and $5\text{ MHz}$ L-VV), zero-free-parameter errors tighten to $\mathrm{RMSE} = 0.138\text{ dB}$ in contrast and $\mathrm{RMSE} = 0.083$ in Deming slope.
+
+To eliminate any circularity from estimating $\sigma^0_{\mathrm{bg,true}}$ via noise subtraction of NISAR scene medians, a purely a priori external-background check substituted the four-epoch ALOS-2 PALSAR-2 scene median $\sigma^0_{\mathrm{bg,PALSAR2}}$ directly into $\eta_{\mathrm{bg}} = \mathrm{NESZ}_{\mathrm{H5}} / \sigma^0_{\mathrm{bg,PALSAR2}}$ with zero NISAR backscatter input. Across all 19 orbits, purely a priori predictions retain nearly identical accuracy: $\mathrm{RMSE} = 0.492\text{ dB}$, $\mathrm{MAE} = 0.384\text{ dB}$, and $R^2 = 0.832$ ($r^2 = 0.834$, mean bias $C_{\mathrm{pred}} - C_{\mathrm{obs}} = +0.011\text{ dB}$).
+
+Three site-specific radiometric behaviors illuminate Table~\ref{tab:nesz_19}. First, on Central Selima (S2, Mode 2005 DESC), reach S2-C863 clears the $|C_{\mathrm{joint}}| \ge 3.5\text{ dB}$ criterion despite modest tile-wide headroom ($+1.32\text{ dB}$) because it crosses a locally brighter gravel-interfluve pocket ($\sigma^0_{\mathrm{interfluve}} \approx -16.5\text{ dB}$ versus core $-21.4\text{ dB}$, yielding $>+7\text{ dB}$ local headroom). Second, on G1 Bir Safsaf (Mode 2005 DESC), full-tile a priori PALSAR-2 headroom across all $2{,}382.1\text{ km}^2$ is $-3.95\text{ dB}$ ($\sigma^0_{\mathrm{bg,PALSAR2}} = -25.98\text{ dB}$), whereas Table~\ref{tab:nesz_19} reports $-0.93\text{ dB}$ on the narrow 16,179-pixel eastern swath-overlap strip clipping brighter basement margins; both values are negative and radiometrically clipped. Third, large residuals exceeding $1.0\text{ dB}$ occur exclusively where surface scatterers evolved over the decade (G3 Taklamakan ASC mobile dunes and riparian scrub: $-2.47$ versus $-3.56\text{ dB}$, residual $+1.09\text{ dB}$) or where steep look-angle sensitivity affected exposed bedrock mesas (G2 ASC: $-2.21$ versus $-3.26\text{ dB}$, residual $+1.05\text{ dB}$). Two intermediate $0.5\text{--}0.8\text{ dB}$ residuals (A3E DESC HH at $-0.75\text{ dB}$ and K1 ASC VV at $+0.53\text{ dB}$) reflect local high-contrast calcrete geometry and cross-polarization incidence differences.
+
+\subsection{Post-Cyclone Oman Dielectric Inversion}
+\label{sec:cyclone}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/round21_fig2_cyclone_dielectric_inversion.png}
+\caption{Joint dual-polarization (L-HH and L-HV) dielectric inversion across 16 verified Oman Dhofar--Nejd buried paleochannels ($N = 48$ post-cyclone reach-epochs, 96 observations) versus the hyperarid Selima control (S2-C863). (A) Synchronized 2019--2021 interfluve L-HH and L-HV backscatter drops relative to the 2015--2018 dry baseline versus muted channel-core shifts. (B) Equal-parameter model discrimination showing observed versus predicted cross-to-co-pol shifts favoring dielectric attenuation ($\mathbf{H1}$) over bare-surface roughness smoothing ($\mathbf{H2b}$, $\mathbf{H2a}$). (C) Inverted one-way sand optical-depth perturbation $\Delta\tau$ with 95\% confidence intervals (CI) across 2019--2021 versus Selima. (D) Effective volumetric moisture bounds under Dobson et al. (1985) and Hallikainen et al. (1985) mixing laws for $h = 0.40\text{ m}$ (with $h = 0.20\text{--}0.60\text{ m}$ thickness bracket).}
+\label{fig:cyclone}
+\end{figure*}
+
+\begin{table}[!t]
+\centering
+\caption{Equal-Parameter ($k=49$, $N=48$ Reach-Epochs, 96 Observations) Model Selection for Oman Post-Cyclone Attenuation}
+\label{tab:cyclone_models}
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.05}
+\scriptsize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Physical Model & $\mathrm{RMSE}_{\mathrm{HH}}$ & $\mathrm{RMSE}_{\mathrm{HV}}$ & $\mathrm{RMSE}_{\mathrm{joint}}$ & $\mathrm{AICc}$ & $\Delta\mathrm{AICc}^\dagger$ \\
+ & (dB) & (dB) & (dB) & & \\
+\midrule
+$\mathbf{H1}$: Dielectric attenuation & \textbf{0.305} & \textbf{0.340} & \textbf{0.323} & \textbf{259.78} & \textbf{0.0} \\
+$\mathbf{H2b}$: Oh et al. (1992) & 0.578 & 0.392 & 0.494 & 341.57 & $+81.8$ \\
+$\mathbf{H2a}$: SPM/IEM & 1.133 & 0.566 & 0.896 & 455.77 & $+196.0$ \\
+\bottomrule
+\end{tabular*}
+\vspace{2pt}
+\parbox{\columnwidth}{\scriptsize\textit{Note:} $^\dagger$Equal $k=49$ (48 reach-epoch perturbation parameters plus one pooled residual variance) implies $\Delta\mathrm{AICc}=\Delta\mathrm{AIC}=\Delta\mathrm{BIC}$ identically ($\mathrm{AIC}=153.25$, $\mathrm{BIC}=278.91$ for $\mathbf{H1}$). Reach-averaged across the three post-cyclone years (16 reaches, 32 observations, $k=17$), $\mathbf{H1}$ retains $\mathrm{RMSE}_{\mathrm{joint}}=0.315\text{ dB}$ with $\Delta\mathrm{AICc}=+25.4$ over $\mathbf{H2b}$ and $+64.9$ over $\mathbf{H2a}$.}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Inverted Post-Cyclone Optical Depth $\Delta\tau$ and Moisture Bounds ($h=0.40\text{ \lowercase{m}}$ Nominal Sand Cover)}
+\label{tab:cyclone_params}
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{1.05}
+\scriptsize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Cohort & $n$ & $\Delta\sigma^0_{\mathrm{HH}}$ & $\Delta\sigma^0_{\mathrm{HV}}$ & $\Delta\tau$ [95\% CI] & $\Delta m_v^{\mathrm{H}}$ & $\Delta m_v^{\mathrm{D}}$ \\
+ & & (dB) & (dB) & (Np) & (\%) & (\%) \\
+\midrule
+Oman 2019 & 16 & $-2.82$ & $-3.11$ & 0.408 [0.33, 0.49] & 0.80 & 3.97 \\
+Oman 2020 & 16 & $-3.58$ & $-3.99$ & 0.539 [0.45, 0.65] & 1.08 & 5.30 \\
+Oman 2021 & 16 & $-2.34$ & $-2.50$ & 0.360 [0.29, 0.43] & 0.70 & 3.50 \\
+Selima control & 3 & $-0.24$ & $-0.30$ & 0.020 [0.00, 0.08] & 0.04 & 0.27 \\
+\bottomrule
+\end{tabular*}
+\vspace{2pt}
+\parbox{\columnwidth}{\scriptsize\textit{Note:} Cohort medians relative to 2015--2018 dry baseline; $\Delta m_v^{\mathrm{H}}$: Hallikainen et al. \cite{hallikainen1985}, $\Delta m_v^{\mathrm{D}}$: Dobson et al. \cite{dobson1985} (inversely proportional to assumed sand thickness $h$). Equivalent bulk conductivity $\sigma_{\mathrm{eff}} = 4.54, 6.00, 4.00\text{ mS m}^{-1}$ (Oman 2019--2021) versus $0.22\text{ mS m}^{-1}$ (Selima).}
+\end{table}
+
+Following Extremely Severe Cyclonic Storm Mekunu (May 2018, $>278\text{ mm}$ rainfall at Salalah and inland runoff across the Dhofar--Nejd gravel-sand apron), all 16 verified Oman buried paleochannel interfluves experienced a synchronized 2019--2021 L-band backscatter drop of $-2.3$ to $-4.0\text{ dB}$ relative to their pre-cyclone (2015, 2017, and 2018) baseline. This drop reduced paleochannel contrast by $+2.0$ to $+3.3\text{ dB}$ before full recovery by the 2026 NISAR epoch. Smooth sand-filled channel cores shifted by only $-0.45$ to $-0.81\text{ dB}$ because their deep sand infill already sat near the bare-sand surface and noise floor in (\ref{eq:two_layer}), local incidence angles drifted $0.0^\circ$, and the hyperarid Selima control (S2-C863) remained invariant ($\Delta\sigma^0_{\mathrm{HH}} = -0.24\text{ dB}$).
+
+Three competing physical mechanisms were evaluated across all $N = 48$ post-cyclone Oman reach-epochs (96 joint L-HH and L-HV observations) under strictly equal parameter counts ($k = 49$, comprising 48 reach-epoch perturbation parameters plus one pooled residual variance):
+\begin{itemize}
+\item \emph{$\mathbf{H1}$ (Two-layer dielectric sand-mantle attenuation):} Retained vadose moisture and dissolved gypsum--saline pore water increase $\varepsilon''$ and one-way optical depth by $\Delta\tau = \Delta\kappa_e h$. Because plane-wave absorption $e^{-2\Delta\tau/\cos\theta_t}$ is polarization-independent (and real-permittivity Fresnel shifts are negligible at low moisture), HH and HV attenuate nearly in lockstep, with the closer baseline L-HV surface/noise floor predicting a small positive mean cross-to-co-pol shift ($\Delta(\sigma^0_{\mathrm{HV}} - \sigma^0_{\mathrm{HH}}) = +0.299\text{ dB}$).
+\item \emph{$\mathbf{H2a}$ (Second-order small perturbation method and integral equation model, SPM/IEM, surface smoothing \cite{fung1992}):} Reducing surface root-mean-square (RMS) height $s$ lowers $(k_0 s)^4$ cross-polarized depolarization (where $k_0 = 2\pi/\lambda_0$) roughly twice as fast as $(k_0 s)^2$ co-polarized backscatter ($\Delta\sigma^0_{\mathrm{HV}} \approx 2\,\Delta\sigma^0_{\mathrm{HH}}$), predicting median $\Delta(\mathrm{HV} - \mathrm{HH}) = -1.86\text{ dB}$.
+\item \emph{$\mathbf{H2b}$ (Oh et al. 1992 bare-soil roughness model \cite{oh1992}):} Empirical polarimetric cross-polarized scaling predicts median $\Delta(\mathrm{HV} - \mathrm{HH}) = -1.13\text{ dB}$.
+\end{itemize}
+
+Observed Oman shifts exhibit median $\Delta(\sigma^0_{\mathrm{HV}} - \sigma^0_{\mathrm{HH}}) = -0.388\text{ dB}$ (mean $-0.301\text{ dB}$; interquartile range $-0.561$ to $-0.137\text{ dB}$), decisively favoring $\mathbf{H1}$ (Table~\ref{tab:cyclone_models}, Fig.~\ref{fig:cyclone}). Because all three models share $k = 49$, small-sample corrections cancel identically in corrected Akaike information criterion ($\mathrm{AICc}$), Akaike information criterion ($\mathrm{AIC}$), and Bayesian information criterion ($\mathrm{BIC}$), yielding $\Delta\mathrm{AICc} = \Delta\mathrm{AIC} = \Delta\mathrm{BIC} = +81.8$ over $\mathbf{H2b}$ and $+196.0$ over $\mathbf{H2a}$. Because spatial and temporal clustering across 16 reaches and three epochs can inflate nominal i.i.d.\ likelihood margins, a reach-averaged sensitivity check collapsing the three post-cyclone years (16 reaches, 32 observations, $k = 17$) confirms that $\mathbf{H1}$ remains decisive ($\mathrm{RMSE}_{\mathrm{joint}} = 0.315\text{ dB}$; $\Delta\mathrm{AICc} = +25.4$ over $\mathbf{H2b}$ and $+64.9$ over $\mathbf{H2a}$; future extensions may also benchmark updated bare-soil roughness parameterizations \cite{verhoest2008}). Subtracting the $+0.299\text{ dB}$ mean $\mathbf{H1}$ prediction from the $-0.301\text{ dB}$ observed mean yields a $-0.600\text{ dB}$ mean $\Delta(\mathrm{HV} - \mathrm{HH})$ residual ($\mathrm{SD} = 0.236\text{ dB}$, $\mathrm{RMS} = 0.644\text{ dB}$), admitting a secondary $\sim 10\%\text{--}20\%$ sheet-wash microroughness smoothing component acting alongside dominant ($\sim 80\%\text{--}90\%$) dielectric attenuation.
+
+Inverted one-way optical-depth perturbations reach $\Delta\tau = 0.408\text{ Np}$ in 2019 (eastern-strip mosaic 2019-02-27), peak at $0.539\text{ Np}$ in 2020 (2020-01-15), and decline to $0.360\text{ Np}$ in 2021 (2021-01-13), versus $0.020\text{ Np}$ at Selima (Table~\ref{tab:cyclone_params}). For a nominal $h = 0.40\text{ m}$ sand cover, these perturbations correspond to $\Delta m_v = 0.70\%\text{--}1.08\%$ under Hallikainen et al. \cite{hallikainen1985} sandy-soil mixing or $3.50\%\text{--}5.30\%$ under Dobson et al. \cite{dobson1985} pure-water mixing (equivalent bulk conductivity $\sigma_{\mathrm{eff}} = 4.00\text{--}6.00\text{ mS m}^{-1}$). Because L-band backscatter cannot decouple $h$ from $m_v$, inverted $\Delta m_v$ scales inversely with assumed $h$, and the 1985 mixing laws omit explicit saline ionic conductivity (motivating spectroscopic mineralogical formulations \cite{mironov2009} where in situ salinity is available). \emph{Chronological note:} the 2020-01-15 PALSAR-2 acquisition preceded Arabian Sea Cyclone ARB01 (May 2020) by 4.5 months. Consequently, the 2020 peak cannot be attributed to ARB01 and instead reflects persistent post-Mekunu evaporitic moisture redistribution or minor intervening 2019 precipitation, whereas Cyclone ARB01 preceded only the 2021-01-13 epoch.
+
+\subsection{Held-Out Three-Region Validation and Global Inventory}
+\label{sec:ood}
+
+\begin{figure*}[!p]
+\centering
+\includegraphics[width=0.92\textwidth,height=0.72\textheight,keepaspectratio]{figures/round21_fig3_global_ood_validation_triptych.png}
+\caption{Held-out out-of-distribution three-region validation comparing NISAR L-band contrast (left column), four-epoch ALOS-2 PALSAR-2 contrast (center column), and dry $10\text{ m}$ Sentinel-2 RGB imagery (right column), all projected north-up in metric UTM coordinates (km). Top row: G1 Bir Safsaf--Tushka (Southern Egypt, EPSG:32635), where Mode 0005 unlocks the $8.705\text{ km}$ buried trunk where Mode 2005 fails. Middle row: G2 Arguin--Tamanrasset Margin (Mauritania, EPSG:32628), where Mode 2005 DESC is noise-clipped and bright wadi C583 is surface-visible. Bottom row: G3 Taklamakan Keriya Margin (China, EPSG:32644), where tall mobile dunes exceed the thin-sand optical-depth window despite positive NESZ headroom.}
+\label{fig:ood_triptych}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering
+\caption{Held-Out Three-Region Predictions Versus Observed Extraction and Visual Audits ($6{,}765.3\text{ \lowercase{km}}^2$)}
+\label{tab:ood_summary}
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{1.10}
+\scriptsize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}p{2.15cm}rrrp{3.65cm}p{4.65cm}rp{1.20cm}@{}}
+\toprule
+Testbed (UTM EPSG) & \shortstack[r]{Area\\(km$^2$)} & \shortstack[r]{PALSAR-2\\$\sigma^0_{\mathrm{bg}}$ (dB)} & \shortstack[r]{Relief$_{2\mathrm{km}}$\\(m)} & A Priori Theory Prediction & Observed Extraction \& Six-Panel Visual Audit (14/14 Inspected, 0 Abstentions) & \shortstack[r]{Unique\\New (km)} & Verdict \\
+\midrule
+G1 Bir Safsaf (Egypt, 32635) & 2,382.1 & $-25.98$ & 7.16 & Mode 2005 fails (full-tile $-3.95\text{ dB}$; overlap $-0.93\text{ dB}$); Mode 0005 unlocks ($+4.70/+7.86\text{ dB}$ a priori) & Mode 2005: 0 extracted. Mode 0005: 9 extracted, 6 prescreened, 1 dark buried verified (C1935, $8.705\text{ km}$, $r_{\mathrm{nonzero}}=0.9602$, 100\% S5 overlap); 5 outcrops rejected & 0.000$^\star$ & Confirmed \\[3pt]
+G2 Mauritania (Western Sahara, 32628) & 2,364.0 & $-25.32$ & 5.99 & Mode 2005 fails dark channels (DESC $-1.36\text{ dB}$); dual-orbit Mode 0005 required & Mode 2005: 0 dark, 7 bright extracted, 2 prescreened (C485 mesa rim and C583 $6.547\text{ km}$ surface wadi rejected); single-orbit Mode 0005 ASC raised $C_{\mathrm{obs}}$ to $-3.69\text{ dB}$ & 0.000 & Confirmed \\[3pt]
+G3 Taklamakan (China, 32644) & 2,019.2 & $-20.03$ & 32.93 & Mode 2005 SNR adequate ($+4.54/+6.62\text{ dB}$), but tall dunes ($\tau\gg 1$) opaque & Mode 2005: 7 extracted, 6 prescreened (including 2 borderlines passing triplicate $10{,}000$-trial Monte Carlo), 0 buried verified (3 tall $15\text{--}25\text{ m}$ dunes and 3 riparian/salt margins rejected) & 0.000 & Phase boundary \\
+\bottomrule
+\end{tabular*}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize\textit{Note:} $^\star$G1-C1935 ($8.705\text{ km}$) independently replicates the S5 Bir Safsaf trunk (100.0\% within $500\text{ m}$) and is excluded from double-counting. EPSG denotes European Petroleum Survey Group projection code.}
+\end{table*}
+
+Three geographically independent hyperarid testbeds (G1 Bir Safsaf--Tushka in Southern Egypt, G2 Arguin--Tamanrasset Margin in Mauritania, and G3 Taklamakan Keriya Margin in China, totaling $6{,}765.3\text{ km}^2$) were scored a priori using Section~\ref{sec:theory} before radar streaming and processed through the frozen radar-only detector (Table~\ref{tab:ood_summary}, Fig.~\ref{fig:ood_triptych}):
+\begin{enumerate}
+\item \emph{G1 Bir Safsaf--Tushka (NESZ unlock and shifted-grid replication):} As predicted, Mode 2005 ($20\text{ MHz}$ L-HH, headroom $-0.93\text{ dB}$ overlap / $-3.95\text{ dB}$ full tile) extracted zero candidates. Mode 0005 ($5\text{ MHz}$ L-VV, headroom $+4.88/+8.84\text{ dB}$ inferred; $+4.70/+7.86\text{ dB}$ a priori) recovered an optically buried $8.705\text{ km}$ dark paleochannel (G1-C1935: $\mathrm{SI} = 1.184$, width $216.9\text{ m}$, $C_{\mathrm{joint}} = -4.458\text{ dB}$, $P_{1\mathrm{km}} = 4.568\text{ dB}$, $\mathrm{NDVI} = 0.105$, OSM $0\%$, $\gamma_{12\mathrm{d}} = 0.131$, $r_{\mathrm{all}} = 0.9540$, $r_{\mathrm{nonzero}} = 0.9602$ versus ALOS-2 PALSAR-2). Post-hoc GLO-30 elevation descends from $233.92$ to $230.62\text{ m}$ ($98.8\%$ monotonically downslope). Spatial deduplication showed $100.0\%$ overlap within $500\text{ m}$ of the Northern Selima S5 Bir Safsaf trunk \cite{schaber1986,paillou2003}, confirming grid-shift invariance while adding $0.000\text{ km}$ of double-counted length. Five bright anomalies were rejected as exposed basement outcrops and dikes.
+\item \emph{G2 Arguin--Tamanrasset Margin (DESC bottleneck and surface-wadi boundary):} Because Mode 2005 descending headroom fell below zero ($-1.36\text{ dB}$, despite ascending $+6.91\text{ dB}$), dual-orbit extraction yielded zero dark buried channels. Two bright prescreened anomalies were rejected during six-panel inspection: C485 (raised mesa escarpment) and C583 ($6.547\text{ km}$, $C_{\mathrm{joint}} = +3.965\text{ dB}$, $r_{\mathrm{nonzero}} = 0.9125$, draining southwest toward the Tamanrasset paleovalley \cite{skonieczny2015}). Although C583 is a genuine calcareous gravel-bed wadi (topographic position index, $\mathrm{TPI} = -0.412\text{ m}$), it is clearly visible at the surface in $10\text{ m}$ Sentinel-2 RGB imagery. Single-orbit coastal Mode 0005 ascending imagery (39.6\% spatial footprint, 0\% dual-orbit overlap) achieved $C_{\mathrm{obs}} = -3.69\text{ dB}$ (versus $-3.37\text{ dB}$ predicted), representing a $+2.15\text{ dB}$ gain over the full-tile descending bottleneck ($-1.54\text{ dB}$) and a $+1.48\text{ dB}$ gain over same-orbit ascending Mode 2005 ($-2.21\text{ dB}$). Full dual-orbit $5\text{ MHz}$ tasking is therefore required to unlock buried Western Saharan channels.
+\item \emph{G3 Taklamakan Keriya Margin (Central Asian optical-depth phase boundary):} Despite ample Mode 2005 radiometric headroom ($+4.54/+6.62\text{ dB}$), $15\text{--}25\text{ m}$ mobile dunes ($2\text{ km}$ relief $= 32.93\text{ m}$, $\tau \gg 1$) and riparian salt flats dominated the scene. All 6/6 prescreened candidates (including two borderlines passing triplicate $N = 10{,}000$ Monte Carlo tests) failed six-panel visual verification as tall barchan or dome dune bodies (slope $3.58^\circ\text{--}4.66^\circ$, $\mathrm{TPI} = +1.52$ to $+6.85\text{ m}$) or saline interdune margins where ALOS-2 PALSAR-2 $1\text{ km}$ prominence collapsed to $0.17\text{--}0.26\text{ dB}$.
+\end{enumerate}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth,height=0.45\textheight,keepaspectratio]{figures/round21_fig4_global_catalog_summary.png}
+\caption{Global L-band buried paleochannel synthesis. (A) Geographic distribution of desert audit windows across Africa, Arabia, South Asia, and Central Asia, noting K1 Kufrah as a radiometric NESZ calibration benchmark. (B) Eleven-year ALOS-2 PALSAR-2 versus 2026 NISAR spatial correlation across all 22 unique verified buried channels plus the G1-C1935 replication (100\% satisfying $r_{\mathrm{nonzero}} > r_{\mathrm{all}}$). (C) Verified unique buried channel length versus minimum-orbit (bottleneck) NESZ headroom (Bir Safsaf Mode 0005 marked ``repl.'' reflects $0.000\text{ km}$ unique new length after deduplication against S5).}
+\label{fig:global_summary}
+\end{figure*}
+
+Consolidating all desert audits yields a strictly deduplicated catalog of 22 unique verified optically buried paleochannel reaches totaling $73.814\text{ km}$. This catalog comprises six reaches in the Eastern Sahara Selima Sand Sheet ($24.935\text{ km}$: one Central Selima reach plus five Northern Selima reaches unlocked by Mode 0005) and 16 reaches across the $17{,}133.54\text{ km}^2$ seven-tile Oman Dhofar--Nejd watershed ($48.879\text{ km}$, concentrated in tiles A3, A3E, and A3NE while four flanking dune and karst tiles yielded zero buried channels), alongside the single shifted-grid replication (G1-C1935, $8.705\text{ km}$, $0.000\text{ km}$ new). Every reach is independently confirmed over an 11-year ALOS-2/NISAR baseline with $r_{\mathrm{nonzero}} = 0.940\text{--}0.982$ (100\% satisfying $r_{\mathrm{nonzero}} > r_{\mathrm{all}}$; Fig.~\ref{fig:global_summary}B), $0.00\%$ OSM overlap, and 93/93 zero-abstention six-panel visual audits.
+
+% ===========================================================================
+\section{Discussion and Operational NISAR Tasking Guidelines}
+\label{sec:discussion}
+
+The verified $(H_{\mathrm{NESZ}}, \tau)$ phase diagram and multiyear Oman dielectric inversion translate into four quantitative operational guidelines for spaceborne L-band paleohydrology with NISAR and future L-band SAR constellations:
+
+\begin{enumerate}
+\item \emph{Minimum Thermal-Noise Headroom ($H_{\mathrm{NESZ}} \ge +3\text{ dB}$ on Both Orbits):} Because dual-orbit cross-validation requires both ascending and descending swaths to resolve buried channels above thermal noise, detectability is governed by the \emph{minimum-orbit (bottleneck) headroom} (Fig.~\ref{fig:global_summary}C). Whenever $H_{\mathrm{NESZ}} < 0\text{ dB}$ over ultra-dark hyperarid quartz sand sheets (e.g., Mode 2005 over Eastern Sahara S5/G1 and Western Sahara G2), additive thermal noise compresses dark-channel contrast magnitude below $1.7\text{ dB}$ ($C_{\mathrm{obs}} > -1.7\text{ dB}$). Dual-orbit $5\text{ MHz}$ Mode 0005 (L-VV) tasking provides $-8.7$ to $-11.9\text{ dB}$ thermal-noise reduction plus $+0.59$ to $+1.15\text{ dB}$ Brewster air--sand Fresnel gain, unlocking buried channels where Mode 2005 fails, at the operational trade-off of coarser range resolution and forfeiture of dual-polarization HH/HV dielectric diagnostics.
+\item \emph{Thin-Sand Optical-Depth Limit ($\tau \lesssim 0.8\text{ Np}$):} Positive NESZ headroom is necessary but insufficient. Across both the Taklamakan (G3, $2\text{ km}$ relief $32.93\text{ m}$) and Western Thar ($10\text{--}30\text{ m}$ mega-draa), thick mobile dunes exceed the L-band $1/e$ penetration depth ($\delta_p = 5.66\text{ m}$ in dry quartz) and block substrate imaging even with high radiometric SNR. Prescreening active ergs using external L-band backscatter medians alongside an approximate active-dune relief heuristic ($2\text{ km}$ relief $\lesssim 15\text{ m}$, applicable to sand seas rather than bedrock escarpments) prevents wasted tasking over opaque dune fields.
+\item \emph{Multiyear Dry-Season Compositing After Desert Cyclones:} Extreme precipitation over evaporitic desert aprons (such as Cyclone Mekunu over Dhofar--Nejd) induces $\Delta\tau = 0.36\text{--}0.54\text{ Np}$ vadose dielectric attenuation lasting $\ge 3\text{ years}$ and suppressing buried-channel contrast by $2\text{--}3\text{ dB}$. Multiyear dry-equilibrium compositing and screening multiyear ($\ge 3$-year) antecedent rainfall records are essential to avoid mistaking transient moisture damping for permanent channel absence.
+\item \emph{Dual-Frequency Requirements for Burial Depth Inversion:} Single-frequency L-band backscatter alone cannot decouple sand thickness $h$ from subsurface interface roughness $\sigma^0_{\mathrm{sub}}$ and volumetric moisture $m_v$. Quantitative burial-depth inversion requires simultaneous coregistered dual-frequency ($L - S$) or multi-incidence polarimetric acquisitions over thin-sand basins; where only L-band data exist, reporting burial depth as unestimated (\texttt{null}) preserves physical rigor.
+\end{enumerate}
+
+% ===========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper formulated and validated a zero-free-parameter two-layer electromagnetic radiative-transfer and additive-NESZ theory for spaceborne L-band subsurface desert imaging with NISAR. Evaluated across 19 calibrated NISAR orbits in Africa and Asia, the closed-form NESZ contrast-compression law predicts observed dark-tail contrast to $\mathrm{RMSE} = 0.463\text{ dB}$ ($R^2 = 0.851$; $0.492\text{ dB}$ purely a priori from external ALOS-2 PALSAR-2 backgrounds) and Deming slopes to $\mathrm{RMSE} = 0.091$ ($R^2 = 0.781$). Joint dual-polarization inversion across 48 post-Cyclone Mekunu reach-epochs in Oman demonstrates that multiyear contrast loss arises predominantly from shallow sand-mantle dielectric moisture attenuation ($\Delta\tau = 0.36\text{--}0.54\text{ Np}$, $\mathrm{RMSE}_{\mathrm{joint}} = 0.323\text{ dB}$) rather than bare-surface roughness smoothing ($\Delta\mathrm{AICc} = +81.8$ versus Oh et al. 1992; $+196.0$ versus SPM/IEM; $+25.4$ and $+64.9$ after reach-averaging). Held-out testing across Southern Egypt, Mauritania, and the Taklamakan confirms every predicted radiometric and optical-depth boundary, consolidating 22 unique optically buried paleochannels ($73.814\text{ km}$) verified over an 11-year ALOS-2/NISAR baseline and providing quantitative tasking criteria for global L-band subsurface paleohydrology.
+
+\section*{Data and Code Availability}
+
+All electromagnetic forward-modeling code, official HDF5 NESZ calibration tables, Oman post-cyclone inversion ledgers, deduplicated regional GeoJSON catalogs, and the 182-plate visual audit archive are openly archived in the SubTerra-SAR repository (\url{https://github.com/namandhakad712/Subterra-SAR}), explored interactively via the Orbital Subsurface Atlas (\url{https://namandhakad712.github.io/Subterra-SAR/}), and linked to the permanent EarthArXiv preprint record (\url{https://doi.org/10.31223/X5KV6K}).
+
+% Generated by IEEEtran.bst, version: 1.14 (2015/08/26)
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{#1}
+\csname url@samestyle\endcsname
+\providecommand{\newblock}{\relax}
+\providecommand{\bibinfo}[2]{#2}
+\providecommand{\BIBentrySTDinterwordspacing}{\spaceskip=0pt\relax}
+\providecommand{\BIBentryALTinterwordstretchfactor}{4}
+\providecommand{\BIBentryALTinterwordspacing}{\spaceskip=\fontdimen2\font plus
+\BIBentryALTinterwordstretchfactor\fontdimen3\font minus
+  \fontdimen4\font\relax}
+\providecommand{\BIBforeignlanguage}[2]{{%
+\expandafter\ifx\csname l@#1\endcsname\relax
+\typeout{** WARNING: IEEEtran.bst: No hyphenation pattern has been}%
+\typeout{** loaded for the language `#1'. Using the pattern for}%
+\typeout{** the default language instead.}%
+\else
+\language=\csname l@#1\endcsname
+\fi
+#2}}
+\providecommand{\BIBdecl}{\relax}
+\BIBdecl
+
+\bibitem{mccauley1982}
+J.~F. McCauley \emph{et~al.}, ``Subsurface valleys and geoarcheology of the
+  eastern {Sahara} revealed by shuttle radar,'' \emph{Science}, vol. 218, no.
+  4576, pp. 1004--1020, 1982.
+
+\bibitem{elachi1984}
+C.~Elachi, L.~E. Roth, and G.~G. Schaber, ``Spaceborne radar subsurface imaging
+  in hyperarid regions,'' \emph{IEEE Trans. Geosci. Remote Sens.}, vol. GE-22,
+  no.~4, pp. 383--388, 1984.
+
+\bibitem{schaber1986}
+G.~G. Schaber, J.~F. McCauley, C.~S. Breed, and G.~R. Olhoeft, ``Shuttle
+  {Imaging Radar}: Physical controls on signal penetration and subsurface
+  scattering in the {Eastern Sahara},'' \emph{IEEE Trans. Geosci. Remote
+  Sens.}, vol. GE-24, no.~4, pp. 603--623, 1986.
+
+\bibitem{mccauley1986}
+J.~F. McCauley \emph{et~al.}, ``Paleodrainages of the {Eastern Sahara}---the
+  radar rivers revisited ({SIR-A/B} implications for a mid-{Tertiary}
+  trans-{African} drainage system),'' \emph{IEEE Trans. Geosci. Remote Sens.},
+  vol. GE-24, no.~4, pp. 624--648, 1986.
+
+\bibitem{farr1986}
+T.~G. Farr, C.~Elachi, P.~Hartl, and K.~Chowdhury, ``Microwave penetration and
+  attenuation in desert soil: A field experiment with the {Shuttle Imaging
+  Radar},'' \emph{IEEE Trans. Geosci. Remote Sens.}, vol. GE-24, no.~4, pp.
+  590--594, 1986.
+
+\bibitem{dabbagh1997}
+A.~E. Dabbagh, K.~G. Al-Hinai, and M.~A. Khan, ``Detection of sand-covered
+  geologic features in the {Arabian Peninsula} using {SIR-C/X-SAR} data,''
+  \emph{Remote Sens. Environ.}, vol.~59, no.~2, pp. 375--382, 1997.
+
+\bibitem{paillou2003}
+P.~Paillou, G.~Grandjean, N.~Baghdadi, E.~Heggy, T.~August-Bernex, and
+  J.~Achache, ``Subsurface imaging in south-central {Egypt} using low-frequency
+  radar: {Bir Safsaf} revisited,'' \emph{IEEE Trans. Geosci. Remote Sens.},
+  vol.~41, no.~7, pp. 1672--1684, 2003.
+
+\bibitem{paillou2010}
+P.~Paillou, S.~Lopez, T.~G. Farr, and {\AA}.~Rosenqvist, ``Mapping subsurface
+  geology in {Sahara} using {L}-band {SAR}: First results from the
+  {ALOS/PALSAR} imaging radar,'' \emph{IEEE J. Sel. Topics Appl. Earth Observ.
+  Remote Sens.}, vol.~3, no.~4, pp. 632--636, 2010.
+
+\bibitem{paillou2017}
+P.~Paillou, ``Mapping palaeohydrography in deserts: Contribution from
+  space-borne imaging radar,'' \emph{Water}, vol.~9, no.~3, p. 194, 2017.
+
+\bibitem{xiong2017}
+S.~Xiong, J.-P. M{\"u}ller, and G.~Li, ``The application of {ALOS/PALSAR}
+  {InSAR} to measure subsurface penetration depths in deserts,'' \emph{Remote
+  Sens.}, vol.~9, no.~6, p. 638, 2017.
+
+\bibitem{wiig2018}
+F.~Wiig \emph{et~al.}, ``Mapping a subsurface water channel with {X}-band and
+  {C}-band synthetic aperture radar at the {Iron Age} archaeological site of
+  `{Uqdat al-Bakrah} ({Safah}), {Oman},'' \emph{Geosciences}, vol.~8, no.~9, p.
+  334, 2018.
+
+\bibitem{carver1985}
+K.~Carver, C.~Elachi, and F.~T. Ulaby, ``Microwave remote sensing from space,''
+  \emph{Proc. IEEE}, vol.~73, no.~6, pp. 970--996, 1985.
+
+\bibitem{matzler1998}
+C.~M{\"a}tzler, ``Microwave permittivity of dry sand,'' \emph{IEEE Trans.
+  Geosci. Remote Sens.}, vol.~36, no.~1, pp. 317--319, 1998.
+
+\bibitem{saleh2025}
+H.~Saleh \emph{et~al.}, ``Intensifying tropical cyclones in the {Arabian Sea}
+  replenish depleting aquifers,'' \emph{Commun. Earth Environ.}, 2025.
+
+\bibitem{hallikainen1985}
+M.~T. Hallikainen, F.~T. Ulaby, M.~C. Dobson, M.~A. El-Rayes, and L.-K. Wu,
+  ``Microwave dielectric behavior of wet soil---{Part I}: Empirical models and
+  experimental observations,'' \emph{IEEE Trans. Geosci. Remote Sens.}, vol.
+  GE-23, no.~1, pp. 25--34, 1985.
+
+\bibitem{dobson1985}
+M.~C. Dobson, F.~T. Ulaby, M.~T. Hallikainen, and M.~A. El-Rayes, ``Microwave
+  dielectric behavior of wet soil---{Part II}: Dielectric mixing models,''
+  \emph{IEEE Trans. Geosci. Remote Sens.}, vol. GE-23, no.~1, pp. 35--46, 1985.
+
+\bibitem{kellogg2020}
+K.~H. Kellogg \emph{et~al.}, ``{NASA--ISRO} {Synthetic Aperture Radar}
+  ({NISAR}) mission,'' in \emph{Proc. IEEE Aerosp. Conf. (AERO)}, 2020, pp.
+  1--21.
+
+\bibitem{hoffman2016}
+J.~P. Hoffman, S.~Shaffer, and D.~Perkovic-Martin, ``{NASA} {L-SAR} instrument
+  for the {NISAR} ({NASA--ISRO}) {Synthetic Aperture Radar} mission,'' in
+  \emph{Proc. SPIE}, vol. 9881, 2016, p. 988108.
+
+\bibitem{mironov2009}
+V.~L. Mironov, L.~G. Kosolapova, and S.~V. Fomin, ``Physically and
+  mineralogically based spectroscopic dielectric model for moist soils,''
+  \emph{IEEE Trans. Geosci. Remote Sens.}, vol.~47, no.~7, pp. 2059--2070,
+  2009.
+
+\bibitem{cloude1997}
+S.~R. Cloude and E.~Pottier, ``An entropy based classification scheme for land
+  applications of polarimetric {SAR},'' \emph{IEEE Trans. Geosci. Remote
+  Sens.}, vol.~35, no.~1, pp. 68--78, 1997.
+
+\bibitem{fung1992}
+A.~K. Fung, Z.~Li, and K.~S. Chen, ``Backscattering from a randomly rough
+  dielectric surface,'' \emph{IEEE Trans. Geosci. Remote Sens.}, vol.~30,
+  no.~2, pp. 356--369, 1992.
+
+\bibitem{oh1992}
+Y.~Oh, K.~Sarabandi, and F.~T. Ulaby, ``An empirical model and an inversion
+  technique for radar scattering from bare soil surfaces,'' \emph{IEEE Trans.
+  Geosci. Remote Sens.}, vol.~30, no.~2, pp. 370--381, 1992.
+
+\bibitem{verhoest2008}
+N.~E.~C. Verhoest, H.~Lievens, W.~Wagner, J.~{\'A}lvarez-Mozos, M.~S. Moran,
+  and F.~Mattia, ``On the soil roughness parameterization problem in soil
+  moisture retrieval of bare surfaces from synthetic aperture radar,''
+  \emph{Sensors}, vol.~8, no.~7, pp. 4213--4248, 2008.
+
+\bibitem{skonieczny2015}
+C.~Skonieczny \emph{et~al.}, ``African humid periods triggered the reactivation
+  of a large river system in {Western Sahara},'' \emph{Nat. Commun.}, vol.~6,
+  p. 8751, 2015.
+
+\end{thebibliography}
+
+\end{document}
